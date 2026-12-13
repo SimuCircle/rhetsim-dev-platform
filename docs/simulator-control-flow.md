@@ -5,6 +5,9 @@
 > 本文只定义从命令行到运行的公共控制流，以及它和现有源码的映射。
 > 产品面的场景/实例/monitor 见 `docs/platform-model.md`；Domain/Scope/
 > Boundary 语义见 `docs/domain-execution-boundary-contract.md`。
+>
+> 迁移状态（2026-12-14）：路径已更新为 `docs/layering.md` 的目标布局；
+> 代码迁移进行中。x86 的启动/拓扑最终决策见 `docs/x86-kvm.md`。
 
 ## 1. 目标
 
@@ -155,7 +158,7 @@ pub fn execute(manifest: &Manifest, options: &RunOptions) -> Result<RunReport, E
 
 | 现有位置 | 目标职责 |
 |---|---|
-| `apps/rhetsim-cli/options.toml` + `build.rs` | 保持不变：CLI 选项单一事实源 |
+| `entry/rhetsim-cli/options.toml` + `build.rs` | 保持不变：CLI 选项单一事实源 |
 | `cli/args.rs` | `ParsedArgs`；不解析 machine 语义 |
 | `main.rs` | argv → Request；`Inspect` 与 `execute` 分发；统一退出码 |
 | `quick.rs` | quick flags → `Overrides`；向 Provider 要 Manifest；不再执行 |
@@ -166,9 +169,9 @@ pub fn execute(manifest: &Manifest, options: &RunOptions) -> Result<RunReport, E
 | `boot/` 设备构造 | 迁移到 ComponentClass；`execute` 只按 class 装配 |
 | `profiles/` | 平台策略；由 Manifest/profile 选择，不由 CLI 判断 |
 | `rhetsim-manifest` | manifest 文档、expander、validator、boot asset plan |
-| `rhetsim-platform`（建议） | Platform/Realizer/Domain/Boundary/Power |
-| `rhetsim-runtime` | 执行后端 trait、scheduler、boot sequencer、MTTCG |
-| `rhetsim-exec-riscv`（建议） | RISC-V 执行适配（`MttcgHart`/`MttcgPlatform`、顺序后端） |
+| `rhetsim-realizer`（future，P2） | Platform/Realizer/Domain/Boundary/Power |
+| `rhetsim-runtime` | scheduler、boot sequencer、MTTCG 引擎（trait 在 foundation） |
+| `rhetsim-cpu-riscv` / `rhetsim-cpu-arm` | per-arch 执行适配；trait 在 foundation（Phase 3） |
 
 `x86.rs` 的收敛是这条流程的关键验收：它不再是一个独立的执行器，而是
 一个 provider + 后端配置；quick 和 manifest 的 x86 走同一个
@@ -176,7 +179,7 @@ pub fn execute(manifest: &Manifest, options: &RunOptions) -> Result<RunReport, E
 
 ## 5. 不变量（应进 CI）
 
-1. `apps/rhetsim-cli` 的公共流程中禁止出现具体 machine 名字
+1. `entry/rhetsim-cli` 的公共流程中禁止出现具体 machine 名字
    （`virt`、`k230`、`x86-kvm` 等）；只允许出现在 Provider 实现和
    reference manifest 中。
 2. 禁止在 `cli/`/`boot/` 手写 argv 解析；选项只来自 `options.toml`。
@@ -188,9 +191,9 @@ pub fn execute(manifest: &Manifest, options: &RunOptions) -> Result<RunReport, E
 建议的 CI 检查（后续实现）：
 
 ```text
-grep -R '"x86-kvm"\|"k230"\|"virt"' apps/rhetsim-cli/src \
+grep -R '"x86-kvm"\|"k230"\|"virt"' entry/rhetsim-cli/src \
   --include='*.rs' | grep -v 'providers/'  # 应为空
-grep -R 'create_unit' apps/rhetsim-cli/src    # 目标为空
+grep -R 'create_unit' entry/rhetsim-cli/src    # 目标为空
 ```
 
 ## 6. 迁移步骤
@@ -205,7 +208,8 @@ grep -R 'create_unit' apps/rhetsim-cli/src    # 目标为空
 ### Step 2 — x86 quick 走同一 execute
 
 - `x86-kvm` 变成 MachineProvider，产出带 `rhetsim-cpu-x86` unit 的 Manifest。
-- quick 的 flat payload / bzImage / inner OS 参数变成 unit config。
+- quick 的 flat payload / bzImage 启动资产映射为 domain boot；`riscv_soc_*`
+  / inner OS 参数归 DPU endpoint 组件（见 `docs/x86-kvm.md`）。
 - 删除 `quick::try_run` 里的 `if machine == "x86-kvm"` 和 `x86.rs` 的直接
   KVM 执行路径；KVM 作为 HostDriven 后端由 execute 选择。
 - 验收：quick x86 与 manifest x86 使用同一个 ComponentClass 构造和同一个
@@ -228,15 +232,17 @@ grep -R 'create_unit' apps/rhetsim-cli/src    # 目标为空
 - 把第 5 节的不变量加入 CI/closeout。
 - quick/manifest/x86/RISC-V 回归；A6 的证据门禁接在 `execute` 出口。
 
-## 7. 待决策
+## 7. 已解决的待决策（指向）
 
-1. `MachineProvider` 注册表放在哪：CLI composition root、`rhetsim-platform`
-   还是独立的 `rhetsim-machines`/preset 模块？
-2. `rhetsim-platform` 是否从 `rhetsim-manifest` 拆出（Realizer/Platform/
-   Boundary/Power）。
-3. x86 flat payload 是普通 unit config，还是单独的 provider/backend 变体？
-4. scenario（`platform-model.md`）作为 Provider 的时间点：A6 还是 A7？
-5. `rhetsim-exec-riscv` 的边界：只放 MTTCG 适配，还是也承接顺序后端。
+1. `MachineProvider` 注册表：`rhetsim-control`（LAYER / CP-P1）。
+2. `rhetsim-platform` → `rhetsim-realizer`（future，P2；LAYER）。
+3. x86 flat payload：domain boot，不是 unit config（X86-BOOT-A）。
+4. scenario 作为 Provider：v1 骨架，`ScenarioProvider` 在 control
+   （CP-SC1）。
+5. `rhetsim-exec-*`：不建；per-arch adapter 在 CPU 组件（LAYER-REMOVED）。
+
+实现细节（JSON-lines、`scenario.toml` schema、x86 boot family 范围等）见
+各自决策文档的“未定项”。
 
 ## 8. 非目标
 
