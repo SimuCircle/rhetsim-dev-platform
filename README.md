@@ -44,7 +44,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > digest/timeline, deterministic replay, metrics/checker integration,
 > observability declarations and a6-closeout). The next work is CLI-UX P2.
 >
-> Platform release `v0.4.1`; pinned simulator `387e335b70db`; status updated
+> Platform release `v0.4.1`; pinned simulator `22a464a380b0`; status updated
 > 2026-12-15.
 <!-- status:end -->
 

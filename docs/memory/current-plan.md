@@ -2,7 +2,7 @@
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `387e335b70db` · updated 2026-12-15. Current focus: A0–A6 and 5A/5B
+> pinned `22a464a380b0` · updated 2026-12-15. Current focus: A0–A6 and 5A/5B
 > complete, CLI-UX P0/P1 closed; CLI-UX P2 next.
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`

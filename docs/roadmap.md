@@ -4,7 +4,7 @@
 > Current focus: Architecture A0–A6, migration Phases 5A/5B and CLI-UX P0/P1
 > are complete; CLI-UX P2 is next.
 >
-> Platform release `v0.4.1`; pinned simulator `387e335b70db`; status updated
+> Platform release `v0.4.1`; pinned simulator `22a464a380b0`; status updated
 > 2026-12-15.
 
 | Phase | Status | Goal |
