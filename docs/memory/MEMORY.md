@@ -82,4 +82,4 @@
 - [Boundary DMA ports](dma-port.md) — A5: core lookup + component DmaPort/registry/client, target-bus binding, NPU dma_port routing
 - [Composite expansion](composite-expansion.md) — A5: child domain template + ports, composite-owned boundaries, SRAM class, CLI/realizer expansion
 - [Boot sequencer](boot-sequencer.md) — A5: typed steps, initial power, SCP-first wait-ready, release AP; 2-hart root layout required
-- [CLI-UX P1 closeout](cli-ux-p1-closeout.md) — 2026-12-14: P1.A run/scenario、P1.B --run-time/错误退出码、P1.C rhetsim-test/报告、P1.D gate（Rust 测试，无 Python golden）
+- [CLI-UX P1 closeout](cli-ux-p1-closeout.md) — 2026-12-14: P1.A run/scenario、P1.B --run-time/错误退出码、P1.C rhetsim-test/报告、P1.D gate（Rust 测试，无 Python golden）；clean digest fnv1a64:2e4428d924c78f49

@@ -42,17 +42,24 @@ cargo test -p rhetsim-tests --test cli-cli_ux --test cli-domains \
   --test cli-run --test cli-monitor --test cli-test
 
 # platform gate
-./run.sh test cli-ux-closeout --source-ref 09e6036
+./run.sh test cli-ux-closeout --source-ref 387e335b70db27928ecc6f4b76adda1e12bf7ed3
 ```
 
 - 门禁报告：`workspace/instances/riscv-virt/logs/cli-ux-closeout/cli-ux-closeout.{json,md}`
   （`closeout: rhetsim-cli-ux-p1`，含 P0 criteria + P1 criteria）。
-- 2026-12-14 初轮验证：`./run.sh test cli-ux-closeout --source-ref 09e6036`
-  `result=passed`（18 步全通过，digest `fnv1a64:732ef7c16aa5da25`，当时平台
-  P1.D 改动未提交 `platform_dirty=10`；平台提交后需重跑记录 clean digest）。
-  P1.D 新增的 `test_binary_quick_mode_and_discovery_are_shared` 在 worktree 中
-  单独验证通过（`cli-test` 7 tests）。
-- 本轮 rhetsim `09e6036`（本地 `dev`，未推送），平台 pin 仍为 `0af36ee`。
+- 2026-12-14 clean 验证：`result=passed`，18 步全通过，digest
+  `fnv1a64:2e4428d924c78f49`，rhetsim
+  `387e335b70db27928ecc6f4b76adda1e12bf7ed3`，platform
+  `afe15be44257561cb6fe512c29706877b0db2b62`（`platform_dirty=0`）。
+- 本轮 rhetsim 本地 `dev` = `387e335`（未推送），平台 pin 仍为 `0af36ee`。
+
+## 提交与分支
+
+- rhetsim `cli-ux-p1`（= 本地 `dev`，未推送）：`c5a1a9c`、`edcfa9d`（P1.A）、
+  `e45dbd6`（P1.B）、`09e6036`（P1.C）、`387e335`（P1.D quick/discovery test）。
+- platform `main`：`ea8c7eb`（rhetsim alias + both CLI bins）、`afe15be`
+  （P1.D extended closeout gate + docs/status/memory；clean gate digest 基于此
+  commit）；本文件记录 clean digest 的收口提交随后。
 
 ## 已知边界
 

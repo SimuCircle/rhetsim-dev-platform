@@ -301,8 +301,8 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
   `./run.sh test cli-ux-closeout` 覆盖 P0+P1（clippy 含 `rhetsim-test`、构建
   `rhetsim-test`、P1 tests 步骤与 P1 exit criteria），报告写入
   `workspace/instances/riscv-virt/logs/cli-ux-closeout/cli-ux-closeout.{json,md}`。
-  2026-12-14 初轮验证 `result=passed`（18 步全通过，`--source-ref 09e6036`；
-  该轮平台 P1.D 改动未提交，clean digest 在平台提交后重跑记录）。
+  2026-12-14 clean 验证 `result=passed`（18 步全通过，digest
+  `fnv1a64:2e4428d924c78f49`，rhetsim `387e335` / platform `afe15be`，树干净）。
 - **后续**：P2 迁移平台脚本测试调用、从 CLI 移除已迁移测试 flag、`--error-json`、
   QMP wiring、`ip` CLI；A6 落地后将测试报告的 FNV-1a64 摘要接入 SHA-256
   evidence bundle。

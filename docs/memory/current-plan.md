@@ -42,8 +42,10 @@
 > `--run-time` 时间预算与 `CliError` 退出码收敛、P1.C `tools/rhetsim-test`
 > 前端（binary 选项过滤、确定性 JSON/Markdown 报告 + FNV-1a64 digest）、
 > P1.D 扩展 `cli-ux-closeout` 门禁（P0+P1，无独立 Python P1 golden）已落地；
-> rhetsim 本地 `dev` = `09e6036`（未推送），平台 pin 仍为 `0af36ee`。A6 与
-> CLI-UX P2 是下一步；限制见 [[cli-ux-p1-closeout]]。
+> clean 门禁 `result=passed`，digest `fnv1a64:2e4428d924c78f49`（rhetsim
+> `387e335` / platform `afe15be`）。rhetsim 本地 `dev` = `387e335`（未推送），
+> 平台 pin 仍为 `0af36ee`。A6 与 CLI-UX P2 是下一步；限制见
+> [[cli-ux-p1-closeout]]。
 
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,
