@@ -47,7 +47,92 @@
 11. **组件作者循环偏重**：A7 前外部组件仍需重建 CLI，`ip install/load`
     未落地。
 
-## 3. 决策与工作项
+## 3. 推荐用户路径（命令形态）
+
+> 决策 ID：CLI-UX-PATH。用户可见词控制在 5 个：**场景、实例、组件、
+> monitor、证据**；Domain/Boundary/Fidelity/ABI 留在开发文档和 dev 入口。
+
+### 3.1 主路径：`rhetsim run <场景或 manifest>`
+
+- 用户默认入口，一条命令跑起来：
+
+```bash
+rhetsim run ca-k230
+rhetsim run x86-kvm-dpu
+rhetsim run x86-kvm-gpgpu
+rhetsim run ./manifest.toml
+```
+
+- 场景/manifest 都是 Manifest source，最后进同一个 `execute`（`CP-SC1`）。
+- 场景绑定资产（firmware/kernel/initrd/dtb/SD 镜像），用户不手拼路径。
+- 默认按终端选择：TTY 交互式（guest 控制台 + 用户 monitor）；管道/CI
+  自动 batch；显式覆盖用 `--batch` / `--monitor stdio`。
+- 少量常用覆盖项：`--fidelity`、`--checker`、`--timeline`、`--monitor`、
+  `--dev-monitor`、`--run-dir`；`--dry-run` 只解析/校验并打印 boot plan。
+- 建议统一二进制名为 `rhetsim`；保留 `rhetsim-cli` alias 兼容现有脚本。
+
+### 3.2 兼容路径：无子命令的 QEMU 风格 quick mode
+
+```bash
+rhetsim -machine virt -cpu rv64imac -m 128M -smp 2 \
+  -bios fw_jump.bin -kernel Image -initrd initramfs.cpio \
+  -append "console=ttyS0" -nographic
+```
+
+- 保留 QEMU 用户的肌肉记忆。
+- `-nographic` 语义按 `CLI-UX-QEMU` 处理：不静默改，先文档化；非交互
+  规范名是 `--batch`。
+
+### 3.3 开发/检查路径：固定子命令
+
+```bash
+rhetsim machines                  # machine/provider、别名、默认 CPU
+rhetsim units [--json --schema]   # 组件 class、模型、配置 schema
+rhetsim inspect <manifest>        # 域/总线/边界/电源/启动计划
+rhetsim validate <manifest>       # 只校验
+rhetsim conformance <crate>       # 组件 conformance
+rhetsim ip install|list|load ...  # A7 后
+rhetsim evidence show <run-dir>   # 证据摘要
+```
+
+- 与现有自省入口（`--list-units --json --schema`、`--print-models`、
+  `--print-expanded`、`--list-domains` 等）合并：子命令是用户面，原
+  flag 保留为兼容/脚本入口。
+- 组件作者：`rhetsim component new <name>`、`rhetsim conformance .`，
+  A7 后 `ip install/load`。
+
+### 3.4 交互路径：monitor 是运行中的主界面
+
+```text
+$ rhetsim run ca-k230
+[guest console...]
+Ctrl-A c  ->  (rhetsim) status
+state=running  sim_time=...  domains=...
+(rhetsim) stop
+(rhetsim) list
+(rhetsim) evidence
+(rhetsim) shutdown
+```
+
+- 用户 monitor（stdio，少而稳）：`status/list/run/stop/shutdown/console/
+  evidence/logs/help`；开发者 monitor（unix，显式 opt-in）：`domain tree`、
+  `irq list`、`metrics`、`slot` 家族、`conformance`、`ip` 等；命令与
+  audience 以 `docs/control-plane.md` 为准。
+- 文本给人看，`--json`/JSON-lines 给脚本；同一套命令语义。
+- 错误可行动：哪个 unit/字段/路径、为什么、下一步命令；退出码
+  `0/1/2` 按 `CLI-UX-IO`。
+- 输出通道保持分离：guest 控制台、simulator log、trace；颜色/进度只在
+  TTY 打开。
+
+### 3.5 分期映射
+
+| 优先级 | 用户路径落地 |
+|---|---|
+| P0 | `--version`、help 分组/audience、`--list-machines`、退出码、`-nographic` 文档 |
+| P1 | `rhetsim run <scenario\|manifest>` 主路径 + control-plane v1 monitor（依赖 5A；scenario source 按 `CP-SC1`）；时间预算/错误收敛 |
+| P2 | `inspect`/`validate`/`conformance`/`component new` 子命令化、`ip install/load`、`evidence show`、JSON 事件流、补全、QMP（按 `CP-Q1` v2/v3） |
+
+## 4. 决策与工作项
 
 **CLI-UX-AUD — audience 与 help 信息架构（P0）**
 - `options.toml` 增加 `audience = "user" | "dev"` 与主题 `help_section`：
@@ -89,7 +174,7 @@
   `status/list/run/stop/shutdown/console/evidence/logs/help`；命令在
   step 边界应用；空闲时响应命令。
 - `Ctrl-A c` 在 guest 串口 ↔ 用户 monitor 间切换。
-- QMP：按 control-plane `CP-Q1`，v1 不接线；v2 再作为前端接入现有
+- QMP：按 control-plane `CP-Q1`，v1 不接线；v2/v3 再作为前端接入现有
   QMP server。
 - `evidence`/`logs` 命令与 A6 对齐。
 
@@ -98,38 +183,39 @@
   `process::exit`；提供稳定的 exit code 表。
 
 **CLI-UX-CMD — 长期形态（P2）**
-- 评估 machine-scoped 子命令（如 `rhetsim run -machine ...`、
-  `rhetsim inspect ...`）、scenario source、JSON 事件流、shell 补全。
+- 按 `CLI-UX-PATH` 子命令化 `inspect`/`validate`/`conformance`/
+  `component new`/`evidence show`；评估 machine-scoped 选项、JSON 事件流、
+  shell 补全。
 - A7 的 `ip install/load` 进入 dev monitor/CLI，闭环组件作者循环。
 
-## 4. 分期与验收
+## 5. 分期与验收
 
 | 优先级 | 工作项 | 依赖 | 估计 |
 |---|---|---|---|
 | P0 | AUD/IO/VER/MACH/QEMU 文档 | 无；与 5A/5B 并行，注意 entry 冲突 | 1–3 天 |
-| P1 | TIME、MON、ERR | 5A；MON 的 evidence 部分依赖 A6 | 2–4 周（MON 为主） |
+| P1 | TIME、MON、ERR、PATH（run 主路径） | 5A；MON 的 evidence 部分依赖 A6 | 2–4 周（MON/run 为主） |
 | P2 | CMD、`--error-json`、QMP wiring、ip CLI | A6/A7 | 后续 |
 
-- 顺序：P0 可在 5A 收口后立即做（或与 5B 并行）；MON 在 5A 后启动，
-  其 evidence 命令随 A6；QMP 按 `CP-Q1` 的 v2。
+- 顺序：P0 可在 5A 收口后立即做（或与 5B 并行）；MON/run 在 5A 后启动，
+  其 evidence 命令随 A6；QMP 按 `CP-Q1`（v2/v3）。
 - 验收：`./run.sh test cli-ux-closeout`（脚本随实现落地）——
   P0：help 流/section/audience golden、`--version`、`--list-machines`、
-  退出码、`-nographic` 回归；P1：monitor 命令/audience/生命周期测试。
+  退出码、`-nographic` 回归；P1：`run`/monitor 命令、audience、生命周期测试。
 
-## 5. 非目标
+## 6. 非目标
 
 - GUI/Web 控制台、多实例 daemon、远程认证（platform-model v3）。
 - AI agent API/MCP（等控制 API 与证据 JSON 稳定）。
 - 改变 control-plane `CP-Q1`（QMP v1 不接线）的现状。
 - 动态 CPU/IP 插件（A7/5B）。
 
-## 6. 相关
+## 7. 相关
 
 `docs/control-plane.md`、`docs/platform-model.md`、
 `docs/simulator-control-flow.md`、`docs/evidence.md`、
 `docs/component-kit-abi.md`。
 
-## 7. 决策索引
+## 8. 决策索引
 
 | ID | 决策 |
 |---|---|
@@ -139,6 +225,7 @@
 | CLI-UX-MACH | `--list-machines` 由 provider registry 生成 |
 | CLI-UX-QEMU | `-nographic` 差异先文档化，不静默改语义 |
 | CLI-UX-TIME | mode→时间预算明确；help 说明单位/默认 |
-| CLI-UX-MON | control-plane v1 monitor；QMP 按 CP-Q1 的 v2 |
+| CLI-UX-MON | control-plane v1 monitor；QMP 按 CP-Q1 的 v2/v3 |
 | CLI-UX-ERR | 统一错误/退出码；boot 路径不再 process::exit |
-| CLI-UX-CMD | 长期：subcommand/scenario/JSON events/completion/ip CLI |
+| CLI-UX-PATH | 推荐用户路径：`run` 场景 + QEMU 兼容 quick + inspect/validate/conformance；5 个用户词 |
+| CLI-UX-CMD | 长期：inspect/validate/conformance/component new/evidence show 子命令、JSON events、completion、ip CLI |
