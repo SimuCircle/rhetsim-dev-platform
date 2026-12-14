@@ -129,8 +129,26 @@ state=running  sim_time=...  domains=...
 | 优先级 | 用户路径落地 |
 |---|---|
 | P0 | `--version`、help 分组/audience、`--list-machines`、退出码、`-nographic` 文档 |
-| P1 | `rhetsim run <scenario\|manifest>` 主路径 + control-plane v1 monitor（依赖 5A；scenario source 按 `CP-SC1`）；时间预算/错误收敛 |
-| P2 | `inspect`/`validate`/`conformance`/`component new` 子命令化、`ip install/load`、`evidence show`、JSON 事件流、补全、QMP（按 `CP-Q1` v2/v3） |
+| P1 | `rhetsim run <scenario\|manifest>` 主路径 + control-plane v1 monitor（依赖 5A；scenario source 按 `CP-SC1`）；时间预算/错误收敛；`rhetsim-test` 骨架（依赖 5A） |
+| P2 | `rhetsim-test` 脚本迁移/CLI 清理、`inspect`/`validate`/`conformance`/`component new` 子命令化、`ip install/load`、`evidence show`、JSON 事件流、补全、QMP（按 `CP-Q1` v2/v3） |
+
+### 3.6 测试/CI 路径：`rhetsim-test`（`tools/`）
+
+- 独立于 `rhetsim-cli` 的测试/CI 前端：`tools/rhetsim-test`，二进制
+  `rhetsim-test`；与 `rhetsim-cli`（用户）、`rhetsim-dbg`（交互调试）
+  并列。不进 SDK release 资产。
+- **不是测试端口**：它复用 `rhetsim-control` 的
+  Request/MachineProvider/Session/execute，与 `rhetsim-cli` 共享同一套
+  执行内核；不复制 manifest/boot/run 路径。
+- 示例：
+
+```bash
+rhetsim-test run ./manifest.toml --stop-marker ... \
+  --dump-mem ... --report out.json
+```
+
+- 测试退出码与报告：0 pass、1 fail、2 usage、3 skip/partial（可选）；
+  报告复用 A6 的 JSON/Markdown/digest。
 
 ## 4. 决策与工作项
 
@@ -188,25 +206,58 @@ state=running  sim_time=...  domains=...
   shell 补全。
 - A7 的 `ip install/load` 进入 dev monitor/CLI，闭环组件作者循环。
 
+**CLI-UX-TEST — `tools/rhetsim-test` 测试前端（P1/P2，依赖 5A）**
+- 目标：把测试驱动器职责从 `rhetsim-cli` 拆到独立二进制
+  `rhetsim-test`；CLI 只保留用户面。两个前端共享 `rhetsim-control`，
+  不开测试端口。
+- 前提：5A 收口后 `rhetsim-test` 直接依赖 control 的
+  Request/Provider/execute/Session；先抽共享 frontend 库，避免复制
+  quick/boot 逻辑。
+- 选项表：`options.toml` 增加 `audience` 与 `binary`
+  （`rhetsim-cli` / `rhetsim-test` / both），由 build.rs 生成两套
+  OPTIONS/help/校验；不维护第二份参数表。
+- 迁移清单（从 CLI 迁出）：`--child-stop-marker`、
+  `--child-uart-input-at`、`--child-uart-log`、`--k230-media-frames`/
+  `--k230-media-jobs`/`--k230-ai-stop-at-done`、`--k230-pipeline-frames`、
+  `--k230-*-perf-report`/`-label`、`--dump-mem*`、`--no-init-early-stop`、
+  `--uart-input-at`/`--aux-uart-input*`，以及未来的
+  `--expect`/`--script`/`--report-json`/`--timeout`。
+- 留在 CLI：machine/cpu/mem/smp/bios/kernel/initrd/dtb/append、
+  virtio/net/sd/riscv-soc/inner-os/big-core、fidelity/checker/timeline/
+  seed/mttcg/no-jit/log/trace、`--print-*`/`--list-*`、help/version/
+  list-machines。
+- 步骤：
+  - P1：`tools/rhetsim-test` 骨架 + 共享库 + options audience/binary；
+    先兼容现有测试 flag，减少脚本改动。
+  - P2：迁移平台脚本 `scripts/tests/*.sh`、`instance-run.sh` 的测试调用；
+    `tests/cli` 拆成“CLI 用户面测试”和“测试驱动器测试”；从 CLI 删除/
+    隐藏已迁移 flag；确认 `rhetsim-test` 不进 SDK release。
+- 边界：测试 fixture/断言/conformance 仍在 `tests/`、`tests/fixtures`、
+  `rhetsim-component-test`；`tools/rhetsim-dbg` 做交互调试客户端；
+  `rhetsim-test` 只做测试/CI 前端。
+
 ## 5. 分期与验收
 
 | 优先级 | 工作项 | 依赖 | 估计 |
 |---|---|---|---|
 | P0 | AUD/IO/VER/MACH/QEMU 文档 | 无；与 5A/5B 并行，注意 entry 冲突 | 1–3 天 |
-| P1 | TIME、MON、ERR、PATH（run 主路径） | 5A；MON 的 evidence 部分依赖 A6 | 2–4 周（MON/run 为主） |
-| P2 | CMD、`--error-json`、QMP wiring、ip CLI | A6/A7 | 后续 |
+| P1 | TIME、MON、ERR、PATH（run 主路径）、TEST（骨架 + flag 迁移） | 5A；MON 的 evidence 部分依赖 A6 | 2–5 周（MON/run/TEST 为主） |
+| P2 | CMD、TEST（脚本迁移/CLI 清理）、`--error-json`、QMP wiring、ip CLI | A6/A7 | 后续 |
 
 - 顺序：P0 可在 5A 收口后立即做（或与 5B 并行）；MON/run 在 5A 后启动，
   其 evidence 命令随 A6；QMP 按 `CP-Q1`（v2/v3）。
 - 验收：`./run.sh test cli-ux-closeout`（脚本随实现落地）——
   P0：help 流/section/audience golden、`--version`、`--list-machines`、
-  退出码、`-nographic` 回归；P1：`run`/monitor 命令、audience、生命周期测试。
+  退出码、`-nographic` 回归；P1：`run`/monitor 命令、audience、生命周期
+  测试、`rhetsim-test` 骨架/退出码/报告；P2：CLI 不含已迁移测试 flag，
+  SDK 资产不含 `rhetsim-test`。
 
 ## 6. 非目标
 
 - GUI/Web 控制台、多实例 daemon、远程认证（platform-model v3）。
 - AI agent API/MCP（等控制 API 与证据 JSON 稳定）。
 - 改变 control-plane `CP-Q1`（QMP v1 不接线）的现状。
+- 新增测试专用端口/网络协议；测试前端复用 control/Session（CLI-UX-TEST）。
 - 动态 CPU/IP 插件（A7/5B）。
 
 ## 7. 相关
@@ -228,4 +279,5 @@ state=running  sim_time=...  domains=...
 | CLI-UX-MON | control-plane v1 monitor；QMP 按 CP-Q1 的 v2/v3 |
 | CLI-UX-ERR | 统一错误/退出码；boot 路径不再 process::exit |
 | CLI-UX-PATH | 推荐用户路径：`run` 场景 + QEMU 兼容 quick + inspect/validate/conformance；5 个用户词 |
+| CLI-UX-TEST | `tools/rhetsim-test` 测试前端；共享 control；测试 flag 从 CLI 迁出；不进 SDK |
 | CLI-UX-CMD | 长期：inspect/validate/conformance/component new/evidence show 子命令、JSON events、completion、ip CLI |
