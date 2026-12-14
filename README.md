@@ -49,7 +49,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > select/install rhetsim-test, and SDK release assets exclude it. The next
 > work is CLI-UX P2.B/C.
 >
-> Platform release `v0.4.1`; pinned simulator `22a464a380b0`; status updated
+> Platform release `v0.4.1`; pinned simulator `daf850015728`; status updated
 > 2026-12-15.
 <!-- status:end -->
 
