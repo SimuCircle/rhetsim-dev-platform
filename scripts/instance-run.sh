@@ -40,7 +40,8 @@ Instance selection:
   --print-manifest-only  Write the run manifest and print its path, do not boot
 
 Everything else is passed to rhetsim-cli, e.g. --batch, --steps N, --trace ...,
---no-jit, --log-level debug.
+--no-jit, --log-level debug. Test-driver flags listed in docs/cli-ux.md select
+bin/rhetsim-test automatically for platform test runs.
 
 The boot mode comes from config/instance.toml ([run] boot, default "platform");
 --platform/--distro (or RHETSIM_BOOT) override it. RISC-V distro boots use
@@ -88,6 +89,35 @@ ws="$(instance_workspace "$INSTANCE")"
 [ -d "$ws" ] || die "instance '$INSTANCE' not found; run scripts/instance-create.sh $INSTANCE"
 load_instance_env "$INSTANCE"
 
+uses_test_driver_flag() {
+    local arg name
+    for arg in "$@"; do
+        name="${arg%%=*}"
+        case "$name" in
+            --report-json|--report-md|--replay)
+                return 0
+                ;;
+            --k230-perf-report|--k230-perf-label|\
+            --k230-ai2d-perf-report|--k230-ai2d-perf-label|\
+            --k230-pipeline-perf-report|--k230-pipeline-perf-label|\
+            --k230-media-frames|--k230-media-jobs|--k230-pipeline-frames|\
+            --k230-ai-stop-at-done|--no-init-early-stop|\
+            --child-uart-log|--uart-input|--aux-uart-input|--aux-uart-input-fifo|\
+            --uart-input-delay-ms|--aux-uart-input-delay-ms|\
+            --uart-input-at|--aux-uart-input-at|--child-uart-input-at|\
+            --child-stop-marker|--dump-mem|--dump-mem-bin|--dump-mem-at-ms)
+                return 0
+                ;;
+        esac
+    done
+    return 1
+}
+
+default_bin="$ws/bin/rhetsim-cli"
+if [ "${#PASSTHROUGH[@]}" -gt 0 ] && uses_test_driver_flag "${PASSTHROUGH[@]}"; then
+    default_bin="$ws/bin/rhetsim-test"
+fi
+
 machine_type="$(instance_machine_type "$INSTANCE")"
 big_core="$(instance_run_big_core "$INSTANCE")"
 if [ "$machine_type" = "x86-kvm" ]; then
@@ -132,7 +162,7 @@ if [ "$machine_type" = "x86-kvm" ]; then
         mkfifo "$ws/run/inner-uart.in" 2>/dev/null || true
     fi
     scenario="${SCENARIO:-$(instance_run_scenario "$INSTANCE")}"
-    BIN="${RHETSIM_BIN:-$ws/bin/rhetsim-cli}"
+    BIN="${RHETSIM_BIN:-$default_bin}"
     boot_mode="$BOOT_MODE"
     if [ -z "$boot_mode" ]; then
         boot_mode="$(instance_run_boot "$INSTANCE")"
@@ -206,7 +236,7 @@ else
     manifest_name="$(instance_platform_manifest_name "$INSTANCE")"
     dtb_name="$(instance_platform_dtb_name "$INSTANCE")"
 
-    BIN="${RHETSIM_BIN:-$ws/bin/rhetsim-cli}"
+    BIN="${RHETSIM_BIN:-$default_bin}"
     # build materializes the selected profile in bin/; older instances still have
     # their manifest under config/. An explicit RHETSIM_MANIFEST is always honored.
     if [ -n "${RHETSIM_MANIFEST:-}" ]; then

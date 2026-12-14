@@ -36,7 +36,7 @@ done
 validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in bin/rhetsim-cli bin/platform.toml bin/fw_jump.bin bin/Image bin/initramfs.cpio; do
+for f in bin/rhetsim-cli bin/rhetsim-test bin/platform.toml bin/fw_jump.bin bin/Image bin/initramfs.cpio; do
     require_file "$ws/$f"
 done
 
@@ -166,7 +166,7 @@ EOF
 
 log "booting '$INSTANCE' with a two-hart child (timeout ${TIMEOUT}s)"
 set +e
-timeout "$TIMEOUT" "$ws/bin/rhetsim-cli" "$manifest" \
+timeout "$TIMEOUT" "$ws/bin/rhetsim-test" "$manifest" \
     --batch \
     --steps "$STEPS" \
     --child-uart-input-at "dpu0:$INPUT_MS:$input" \

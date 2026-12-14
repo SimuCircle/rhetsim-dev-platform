@@ -104,3 +104,16 @@ x86 集成测试中的 `manifest_mode_enumerates_riscv_soc` 需要
   --test cli-cli_ux --test cli-domains --test cli-run --test cli-monitor
   --test cli-test`；平台门禁 `./run.sh test cli-ux-closeout`（P0 golden +
   P1 Rust tests）。
+
+## 2026-12-15 更新（CLI-UX P2.A）
+
+- 24 个测试/性能报告选项（Test hooks 全部 + K230 perf report/label 6 项）改为
+  `binary = "rhetsim-test"`；加上已有 `--report-json`/`--report-md`/`--replay`，
+  CLI 按 metadata 立即拒绝全部 test-only 选项（usage exit 2）。
+- `help_text_for` 的可用 topic 改为按 binary 计算；CLI `--help-all` 不显示
+  `Test hooks`，CLI 的 `test` topic 返回 unknown；`rhetsim-test` 保留完整
+  test hooks/test frontend 段。
+- `tests/cli/test_driver.rs`（target `cli-test_driver`）承接 test driver 测试；
+  `tests/cli/test.rs`（target `cli-test`）只覆盖 CLI 用户面边界与拒绝规则。
+
+相关：[[cli-ux-p2a]]。

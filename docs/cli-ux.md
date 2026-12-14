@@ -1,6 +1,6 @@
 # CLI / 人机接口改进计划（CLI-UX）
 
-> 状态：P0/P1 已实现并收口 · 2026-12-14
+> 状态：P0/P1 已实现并收口；P2.A（测试前端迁移/CLI 清理）已实现 · 2026-12-15
 >
 > 本文是 CLI 人机接口的决策与计划记录；实现与收口记录见 §9。
 >
@@ -303,6 +303,14 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
   `workspace/instances/riscv-virt/logs/cli-ux-closeout/cli-ux-closeout.{json,md}`。
   2026-12-14 clean 验证 `result=passed`（18 步全通过，digest
   `fnv1a64:2e4428d924c78f49`，rhetsim `387e335` / platform `afe15be`，树干净）。
-- **后续**：P2 迁移平台脚本测试调用、从 CLI 移除已迁移测试 flag、`--error-json`、
-  QMP wiring、`ip` CLI；A6 落地后将测试报告的 FNV-1a64 摘要接入 SHA-256
-  evidence bundle。
+- **P2.A（测试前端迁移 / CLI 清理，2026-12-15）**：24 个测试/性能报告 flag
+  （Test hooks 全部 + K230 perf report/label）从 `both` 收敛为 `rhetsim-test`；
+  CLI 立即拒绝已迁移 flag（usage exit 2），CLI `--help`/`--help-all` 不再显示
+  `Test hooks`，help topic 按 binary 过滤（CLI 的 `test` topic 不再存在）。
+  `instance-run.sh` 检测到测试 flag 时自动选择 `bin/rhetsim-test`；构建脚本
+  安装 `rhetsim-test`，SDK release 校验明确禁止该二进制进入资产。测试拆分为
+  CLI 用户面边界（`cli-test`）与测试驱动器（`cli-test_driver`），
+  `cli-ux-closeout` 增加 P2.A 步骤与 criterion。
+- **后续**：P2.B/C（`inspect`/`validate`/`evidence show` 等子命令、
+  `--error-json`、JSON 事件流、completion、QMP wiring、A7 后的 `ip` CLI）；
+  A6 落地后测试报告摘要后续可接入 SHA-256 evidence bundle。

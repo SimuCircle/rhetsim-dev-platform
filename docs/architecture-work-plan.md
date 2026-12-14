@@ -12,7 +12,7 @@
 > Component API + ModelDesc/conformance 为入口。迁移 Phase 5A（控制面抽取，
 > 见 `docs/simulator-control-flow.md` §6）与 Phase 5B（CPU 模块化收口，见
 > `docs/cpu-design.md` §7）已完成；用户可见 CLI 改进见
-> `docs/cli-ux.md`（P0/P1 已收口，P2 后续）。
+> `docs/cli-ux.md`（P0/P1/P2.A 已收口，P2.B/C 后续）。
 
 ## 0. 目标
 

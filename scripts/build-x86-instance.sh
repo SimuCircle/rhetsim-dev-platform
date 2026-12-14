@@ -62,6 +62,12 @@ mkdir -p "$ws/bin" "$ws/bin/scenarios" "$ws/logs"
 [ "$variant" != "hetero" ] || mkdir -p "$ws/bin/inner-os"
 ln -sfn "$sim" "$ws/bin/rhetsim-cli"
 ln -sfn "$sim" "$ws/bin/rhetsim"
+sim_test="$(dirname "$sim")/rhetsim-test"
+if [ -f "$sim_test" ]; then
+    ln -sfn "$sim_test" "$ws/bin/rhetsim-test"
+else
+    warn "rhetsim-test is not staged next to $sim; test-only instance flags are unavailable"
+fi
 cp -f --remove-destination "$kernel" "$ws/bin/vmlinuz"
 chmod 644 "$ws/bin/vmlinuz"
 # The sriov scenario uses the host kernel so the host-built hetero module

@@ -51,8 +51,13 @@ cli-x86_kvm
 3. 都没有时在测试内执行一次 `cargo build -p rhetsim-cli --bin rhetsim-cli`。
 
 `tests/support::test_bin()` 同理用于 `rhetsim-test`（`RHETSIM_TEST_BIN` 或
-`cargo build -p rhetsim-test --bin rhetsim-test`）；`tests/cli/test.rs` 对应
-target `cli-test`，覆盖 binary 选项过滤、退出码与报告。
+`cargo build -p rhetsim-test --bin rhetsim-test`）。
+
+CLI-UX P2.A 拆分：
+- `tests/cli/test.rs` → target `cli-test`：用户 CLI 边界（拒绝全部 test-driver
+  flag、help/topic 不暴露 Test hooks）。
+- `tests/cli/test_driver.rs` → target `cli-test_driver`：`rhetsim-test` 的
+  binary 选项过滤、退出码、报告与 replay。
 
 `manifest_mode_enumerates_riscv_soc` 仍需要
 `RHETSIM_RISCV_SOC_FIRMWARE=<platform>/software/hetero/firmware/hetero.bin`；

@@ -46,7 +46,7 @@ done
 validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in "$ws/bin/platform.toml" "$ws/bin/rhetsim-cli"; do
+for f in "$ws/bin/platform.toml" "$ws/bin/rhetsim-cli" "$ws/bin/rhetsim-test"; do
     require_file "$f"
 done
 
@@ -60,6 +60,7 @@ for f in "$ws/bin/fw_jump.bin" "$ws/bin/Image" "$ws/bin/initramfs.cpio" \
 done
 
 bin="$ws/bin/rhetsim-cli"
+test_bin="$ws/bin/rhetsim-test"
 platform="$ws/bin/platform.toml"
 manifest="$ws/bin/em-1.toml"
 evidence="$(mktemp -d "$ws/logs/em-1.XXXXXX")"
@@ -178,7 +179,7 @@ sim_log="$evidence/sim.log"
 rm -f "$linux_log" "$rt_log" "$sim_log"
 log "booting '$INSTANCE' from the domain manifest (timeout ${BOOT_TIMEOUT}s, steps ${STEPS})"
 set +e
-timeout "$BOOT_TIMEOUT" "$bin" "$manifest" \
+timeout "$BOOT_TIMEOUT" "$test_bin" "$manifest" \
     --batch --no-init-early-stop --steps "$STEPS" \
     --uart-log "$linux_log" --aux-uart-log "$rt_log" --log-file "$sim_log" \
     >"$evidence/stdout.log" 2>"$evidence/stderr.log"

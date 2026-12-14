@@ -55,6 +55,7 @@ fi
 
 require_dir "$REUSE"
 sim="$REUSE/rhetsim/target/release/rhetsim-cli"
+sim_test="$(dirname "$sim")/rhetsim-test"
 fw="$REUSE/opensbi/build/platform/generic/firmware/fw_jump.bin"
 kernel="$REUSE/linux-6.1/arch/riscv/boot/Image"
 cpio="$REUSE/rhetsim-initramfs/initramfs.cpio"
@@ -96,6 +97,11 @@ install_artifact() {
 mkdir -p "$ws/bin"
 install_artifact "$sim" "$ws/bin/rhetsim-cli"
 install_artifact "$sim" "$ws/bin/rhetsim"
+if [ -f "$sim_test" ]; then
+    install_artifact "$sim_test" "$ws/bin/rhetsim-test"
+else
+    warn "rhetsim-test is not staged next to $sim; test-only instance flags are unavailable"
+fi
 install_artifact "$fw" "$ws/bin/fw_jump.bin"
 install_artifact "$kernel" "$ws/bin/Image"
 install_artifact "$dtb" "$ws/bin/$dtb_name"
@@ -107,16 +113,22 @@ else
     "$sim" "$machine_manifest" --flatten --manifest-out "$ws/bin/$manifest_name"
 fi
 
+manifest_artifacts=(
+    "rhetsim-cli=$ws/bin/rhetsim-cli"
+    "fw_jump.bin=$ws/bin/fw_jump.bin"
+    "Image=$ws/bin/Image"
+    "initramfs.cpio=$ws/bin/initramfs.cpio"
+    "$manifest_name=$ws/bin/$manifest_name"
+    "$dtb_name=$ws/bin/$dtb_name"
+)
+if [ -f "$ws/bin/rhetsim-test" ]; then
+    manifest_artifacts+=("rhetsim-test=$ws/bin/rhetsim-test")
+fi
 python3 "$ROOT/scripts/lib/write_runtime_manifest.py" \
     --instance "$INSTANCE" \
     --output "$ws/bin/runtime.manifest.json" \
     --reused-from "$REUSE" \
     --platform-profile "$profile" \
-    "rhetsim-cli=$ws/bin/rhetsim-cli" \
-    "fw_jump.bin=$ws/bin/fw_jump.bin" \
-    "Image=$ws/bin/Image" \
-    "initramfs.cpio=$ws/bin/initramfs.cpio" \
-    "$manifest_name=$ws/bin/$manifest_name" \
-    "$dtb_name=$ws/bin/$dtb_name" >/dev/null
+    "${manifest_artifacts[@]}" >/dev/null
 
 log "instance '$INSTANCE' linked from $REUSE (copy=$COPY_MODE profile=$profile)"

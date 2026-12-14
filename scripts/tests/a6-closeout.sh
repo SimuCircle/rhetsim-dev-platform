@@ -156,7 +156,7 @@ run_step dependency_rule "$src/scripts/check-component-deps.sh"
 run_step control_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-control
 run_step cli_evidence_tests cargo test --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-tests --test cli-test
+    -p rhetsim-tests --test cli-test --test cli-test_driver
 run_step cli_domains_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test cli-domains
 run_step core_observability_tests cargo test --manifest-path "$src/Cargo.toml" \

@@ -44,7 +44,7 @@ validate_instance_name "$INSTANCE"
 [ "$BUILD" -eq 1 ] && "$ROOT/run.sh" build "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in "$ws/bin/rhetsim-cli" "$ws/bin/platform.toml" \
+for f in "$ws/bin/rhetsim-cli" "$ws/bin/rhetsim-test" "$ws/bin/platform.toml" \
     "$ws/bin/big-core-fw_payload.bin"; do
     require_file "$f"
 done
@@ -69,7 +69,7 @@ fail() {
 cleanup() {
     "$tmux_bin" kill-session -t "$session" 2>/dev/null || true
     for _ in $(seq 1 50); do
-        pgrep -f "$ws/bin/rhetsim-cli" >/dev/null 2>&1 || break
+        pgrep -f "$ws/bin/rhetsim-(cli|test)" >/dev/null 2>&1 || break
         sleep 0.1
     done
 }

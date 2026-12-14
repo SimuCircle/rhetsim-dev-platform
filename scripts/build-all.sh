@@ -54,6 +54,8 @@ if [ -n "${RHETSIM_CLI:-}" ]; then
 else
     sim="$("$ROOT/scripts/build-simulator.sh" "${sim_patches[@]}" | tail -n1)"
 fi
+sim_dir="$(dirname "$sim")"
+sim_test="$sim_dir/rhetsim-test"
 big_core_fw=""
 if [ "$profile" = "canmv-k230" ]; then
     # Stage the big-core RT-Smart firmware so an interactive `start` can load
@@ -198,6 +200,11 @@ install_artifact() {
 mkdir -p "$ws/bin"
 install_artifact "$sim" "$ws/bin/rhetsim-cli"
 install_artifact "$sim" "$ws/bin/rhetsim"
+if [ -f "$sim_test" ]; then
+    install_artifact "$sim_test" "$ws/bin/rhetsim-test"
+else
+    warn "rhetsim-test is not staged next to $sim; test-only instance flags are unavailable"
+fi
 install_artifact "$fw" "$ws/bin/fw_jump.bin"
 if [ -n "$big_core_fw" ]; then
     install_artifact "$big_core_fw" "$ws/bin/big-core-fw_payload.bin"
@@ -234,6 +241,10 @@ manifest_artifacts=(
     "$manifest_name=$ws/bin/$manifest_name"
     "$dtb_name=$ws/bin/$dtb_name"
 )
+if [ -f "$ws/bin/rhetsim-test" ]; then
+    manifest_build_ids+=(--build-id "rhetsim-test=$sim_build_id")
+    manifest_artifacts+=("rhetsim-test=$ws/bin/rhetsim-test")
+fi
 if [ -n "$fw_distro" ]; then
     manifest_build_ids+=(--build-id "fw_jump.distro.bin=$(basename "$(dirname "$fw_distro")")")
     manifest_artifacts+=("fw_jump.distro.bin=$ws/bin/fw_jump.distro.bin")

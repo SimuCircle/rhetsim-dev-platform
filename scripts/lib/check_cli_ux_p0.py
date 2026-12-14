@@ -105,17 +105,23 @@ def main():
     expect_rc0(help_all, "--help-all")
     all_text = help_all.stdout
     for needle in [
-        "Test hooks:",
         "Manifest inspection:",
         "x86 manifest units",
-        "--dump-mem <addr:len>",
-        "--child-uart-input-at <domain>:<ms>:<path>",
         "--print-expanded",
         "--print-boot-plan",
         "--dev-monitor",
-        "Topics: general, boot, devices, debug, fidelity, k230, x86, test, inspection",
+        "Topics: general, boot, devices, debug, fidelity, k230, x86, inspection",
     ]:
         check(needle in all_text, f"--help-all missing {needle!r}")
+    for hidden in [
+        "Test hooks:",
+        "--dump-mem <addr:len>",
+        "--child-uart-input-at <domain>:<ms>:<path>",
+        "--child-stop-marker <domain>:<marker>",
+        "--k230-media-frames <N>",
+        "--report-json <path>",
+    ]:
+        check(hidden not in all_text, f"--help-all leaked test-driver flag {hidden!r}")
 
     boot_help = run(binary, ["--help", "boot"])
     expect_rc0(boot_help, "--help boot")
@@ -128,12 +134,21 @@ def main():
     hidden_topic = run(binary, ["--help", "test"])
     check(hidden_topic.returncode == 2, "--help test must exit 2")
     check(hidden_topic.stdout == "", "--help test wrote stdout")
-    check("no user options" in hidden_topic.stderr, "--help test missing hint")
-    check("--help-all test" in hidden_topic.stderr, "--help test missing --help-all hint")
+    check(
+        "unknown help topic 'test'" in hidden_topic.stderr,
+        "--help test should reject the removed test topic",
+    )
+    hidden_dev_topic = run(binary, ["--help-all", "test"])
+    check(hidden_dev_topic.returncode == 2, "--help-all test must exit 2")
+    check(hidden_dev_topic.stdout == "", "--help-all test wrote stdout")
+    check(
+        "unknown help topic 'test'" in hidden_dev_topic.stderr,
+        "--help-all test should reject the removed test topic",
+    )
 
-    dev_topic = run(binary, ["--help-all", "test"])
-    expect_rc0(dev_topic, "--help-all test")
-    check("--dump-mem <addr:len>" in dev_topic.stdout, "--help-all test missing hooks")
+    dev_topic = run(binary, ["--help-all", "inspection"])
+    expect_rc0(dev_topic, "--help-all inspection")
+    check("--print-expanded" in dev_topic.stdout, "--help-all inspection missing hooks")
 
     bad_topic = run(binary, ["--help", "bogus"])
     check(bad_topic.returncode == 2, "--help bogus must exit 2")

@@ -33,7 +33,7 @@ done
 validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in bin/rhetsim-cli bin/platform.toml bin/fw_jump.bin bin/Image bin/initramfs.cpio bin/riscv-virt.dtb; do
+for f in bin/rhetsim-cli bin/rhetsim-test bin/platform.toml bin/fw_jump.bin bin/Image bin/initramfs.cpio bin/riscv-virt.dtb; do
     require_file "$ws/$f"
 done
 
@@ -147,7 +147,7 @@ EOF
 
 log "booting '$INSTANCE' with a Linux child (timeout ${TIMEOUT}s, sleep ${SLEEP_SECS}s)"
 set +e
-timeout "$TIMEOUT" "$ws/bin/rhetsim-cli" "$manifest" \
+timeout "$TIMEOUT" "$ws/bin/rhetsim-test" "$manifest" \
     --uart-input-at "7000:$input" \
     --child-uart-log "$evidence/child" \
     > "$evidence/console.log" \

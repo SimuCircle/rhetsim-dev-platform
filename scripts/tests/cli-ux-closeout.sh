@@ -137,12 +137,51 @@ fi
 run_step cli_ux_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test cli-cli_ux --test cli-domains
 run_step cli_p1_tests cargo test --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-tests --test cli-run --test cli-monitor --test cli-test
+    -p rhetsim-tests --test cli-run --test cli-monitor --test cli-test_driver
+run_step cli_p2_tests cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-tests --test cli-test
 
 if [ "$NO_BUILD" -eq 1 ]; then
     record_skipped build_riscv "--no-build"
 else
     run_step build_riscv "$ROOT/run.sh" build "$INSTANCE"
+fi
+
+if [ -x "$ws/bin/rhetsim-test" ]; then
+    run_step test_driver_install bash -c '
+        set -euo pipefail
+        ws="$1"
+        "$ws/bin/rhetsim-cli" --help-all >"$2" 2>&1
+        if grep -q "Test hooks:" "$2"; then
+            echo "CLI help-all still advertises Test hooks" >&2
+            exit 1
+        fi
+        "$ws/bin/rhetsim-test" --help >"$2" 2>&1
+        grep -q "Test hooks:" "$2"
+        if "$ws/bin/rhetsim-cli" "$ws/bin/platform.toml" --batch \
+            --dump-mem 0x80000000:16 >"$2" 2>&1; then
+            echo "CLI accepted a migrated test-driver flag" >&2
+            exit 1
+        fi
+    ' _ "$ws" "$report_dir/test_driver_install.log"
+    run_step test_driver_launch bash -c '
+        set -euo pipefail
+        export RHETSIM_NO_TMUX=1
+        log="$2/test_driver_launch.log"
+        if ! "$1/run.sh" start "$3" --platform --no-lock --print-expanded \
+            --dump-mem 0x80000000:16 >"$log" 2>&1; then
+            cat "$log" >&2
+            exit 1
+        fi
+        if grep -q "unknown option" "$log"; then
+            cat "$log" >&2
+            exit 1
+        fi
+        grep -q "^schema_version = 2" "$log"
+    ' _ "$ROOT" "$report_dir" "$INSTANCE"
+else
+    record_skipped test_driver_install "missing $ws/bin/rhetsim-test"
+    record_skipped test_driver_launch "missing $ws/bin/rhetsim-test"
 fi
 
 run_step boot "$ROOT/run.sh" test boot "$INSTANCE"
@@ -228,6 +267,15 @@ criteria = {
         "cli_test_build",
         "cli_p1_tests",
     ],
+    "p2_test_flag_migration": [
+        "cli_build",
+        "cli_test_build",
+        "cli_p1_tests",
+        "cli_p2_tests",
+        "cli_golden",
+        "test_driver_install",
+        "test_driver_launch",
+    ],
     "code_quality": [
         "status_check",
         "verify_lock",
@@ -255,7 +303,7 @@ elif int(partial) != 0 or any(status == "partial" for status in exit_criteria.va
 else:
     result = "passed"
 payload = {
-    "closeout": "rhetsim-cli-ux-p1",
+    "closeout": "rhetsim-cli-ux-p2",
     "schema": 1,
     "instance": instance,
     "rhetsim_commit": rhetsim_commit,
@@ -277,7 +325,7 @@ with open(f"{report_dir}/cli-ux-closeout.json", "w") as handle:
     handle.write("\n")
 
 lines = [
-    "# RhetSim CLI-UX P0/P1 closeout",
+    "# RhetSim CLI-UX P0/P1/P2.A closeout",
     "",
     f"- instance: `{instance}`",
     f"- rhetsim: `{rhetsim_commit}`",
@@ -320,6 +368,8 @@ lines.extend([
     f"`cli_p1_tests` | {exit_criteria['monitor_lifecycle']} |",
     "| P1: rhetsim-test builds with binary-scoped options, exit codes and deterministic reports | "
     f"`cli_test_build`, `cli_p1_tests` | {exit_criteria['rhetsim_test_frontend']} |",
+    "| P2.A: CLI rejects migrated test flags; test driver accepts them; platform wrapper selects the test driver | "
+    f"`cli_build`, `cli_test_build`, `cli_p1_tests`, `cli_p2_tests`, `cli_golden`, `test_driver_install`, `test_driver_launch` | {exit_criteria['p2_test_flag_migration']} |",
     "| Existing manifest/quick/boot/x86 behavior stays green | "
     f"`build_riscv`, `boot`, `boot_matrix`, `x86_smoke`, `workspace_tests` | {exit_criteria['compatibility']} |",
     "| Status, lock, source pin, fmt and clippy pass | "

@@ -125,6 +125,8 @@ def check_cli(root: Path, manifest: dict, args) -> None:
         fail("missing rhetsim-cli")
     if not (root / "rhetsim").is_file():
         fail("missing rhetsim")
+    if (root / "rhetsim-test").exists():
+        fail("rhetsim-test must not be in the CLI release asset")
 
 
 def check_env(root: Path, manifest: dict, args) -> None:

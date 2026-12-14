@@ -2,8 +2,8 @@
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `22a464a380b0` · updated 2026-12-15. Current focus: A0–A6 and 5A/5B
-> complete, CLI-UX P0/P1 closed; CLI-UX P2 next.
+> pinned `22a464a380b0` · updated 2026-12-15. Current focus: A0–A6, 5A/5B and
+> CLI-UX P0/P1/P2.A complete; CLI-UX P2.B/C next.
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
@@ -57,6 +57,13 @@
 > platform `b3170fc`，tree clean）。rhetsim 本地 `dev` = `22a464a`（未推送），
 > 平台 pin 已更新为 `22a464a`。CLI-UX P2 是下一步；限制见
 > [[a6-closeout]]。
+
+> **2026-12-15 CLI-UX P2.A：** 测试/CI 专用 flag 立即移出 `rhetsim-cli`
+> 并全部归 `rhetsim-test`；CLI 拒绝已迁移 flag（usage exit 2），
+> help/topic 按 binary 过滤；`instance-run.sh` 自动选择 test driver，
+> 平台构建安装 `bin/rhetsim-test`，SDK release 校验排除测试二进制；
+> `tests/cli` 拆为 `cli-test`（用户面边界）与 `cli-test_driver`（测试驱动器）。
+> 详见 [[cli-ux-p2a]]；P2.B/C（子命令/JSON/QMP 等）后续。
 
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,

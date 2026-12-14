@@ -31,7 +31,7 @@ validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
 require_cmd python3
-for f in bin/rhetsim-cli bin/platform.toml bin/fw_jump.bin bin/Image bin/riscv-virt.dtb bin/initramfs.cpio; do
+for f in bin/rhetsim-cli bin/rhetsim-test bin/platform.toml bin/fw_jump.bin bin/Image bin/riscv-virt.dtb bin/initramfs.cpio; do
     require_file "$ws/$f"
 done
 
@@ -378,7 +378,7 @@ done
 
 log "booting '$INSTANCE' with two active children and guest PowerControl (timeout ${TIMEOUT}s)"
 set +e
-timeout "$TIMEOUT" "$ws/bin/rhetsim-cli" "$manifest" \
+timeout "$TIMEOUT" "$ws/bin/rhetsim-test" "$manifest" \
     "${input_args[@]}" \
     --child-uart-log "$evidence/child" \
     > "$evidence/console.log" \
