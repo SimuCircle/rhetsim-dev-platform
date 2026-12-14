@@ -2,8 +2,9 @@
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > Current focus: Phase 5A (control-plane extraction) is the current migration
-> focus: 5A.1 done, 5A.2 in progress, 5A.3 next; A6 validation/observability
-> gates follow once execute is the single run path.
+> focus: 5A.1 done, 5A.2 in progress, 5A.3 next; Phase 5B CPU modularization
+> follows, then A6 validation/observability gates once execute is the single
+> run path.
 >
 > Platform release `v0.4.1`; pinned simulator `b0586ddf612e`; status updated
 > 2026-12-14.
@@ -17,6 +18,7 @@
 | A4 | Done | 架构：ModelDesc / 功能-性能模型族（A4 收口：统一 fidelity、per-fidelity 工厂、TimingCoordinator、metrics 契约与跨模型校验；NPU/GPGPU/DRAM 记账式，K230 perf 延迟完成） |
 | A5 | Done | 架构：Fabric/Translation/IRQ/Power/安全等横切能力（A5 收口：boundary kinds/capabilities + schema/validator、DmaPort、PCIe FLR、Composite 展开、可执行 BootSequencer、DC-2/EM-2 参考拓扑；SMMU/ITS/vGIC/NoC/MPU/TrustZone 为声明/test double） |
 | 5A | In progress | 迁移 Phase 5A：控制面抽取（Request/MachineProvider/execute、entry 收口；A6 之前） |
+| 5B | Planned | 迁移 Phase 5B：CPU 模块化收口（宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派；A6/K230 之前） |
 | A6 | Planned | 架构：验证/可观测/证据门禁 |
 | A7 | Planned | 架构：动态插件 ABI、IP 分发、外部模拟器 Domain |
 | P0 | Done | Repository skeleton, instance model, scripts, Claude assets, reuse-existing boot path |

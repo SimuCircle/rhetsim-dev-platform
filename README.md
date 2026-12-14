@@ -16,16 +16,20 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > PCIe function-level reset, component-declared composite child domains, an
 > executable typed BootSequencer with SCP-first/release-AP ordering, and the
 > DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane
-> extraction) is in progress; A6 (validation/observability gates) follows on
-> the single execute path.
+> extraction) is in progress; Phase 5B (CPU modularization) and A6
+> (validation/observability gates) follow.
 >
-> **Current focus: Phase 5A control-plane extraction in progress; A6 next.**
-> Phase 5A moves quick/manifest selection, manifest construction, platform
-> realization and the scheduler into rhetsim-control so entry only keeps argv
-> → Request. 5A.1 is done; 5A.2 (x86 quick through the manifest path) is in
-> progress; 5A.3 (entry/execute convergence) is next. The 5A batches and
-> closeout are defined in docs/layering.md and docs/simulator-control-flow.md
-> §6. A6 evidence/replay gates follow once execute is the single run path.
+> **Current focus: Phase 5A control-plane extraction in progress; 5B then
+> A6.** Phase 5A moves quick/manifest selection, manifest construction,
+> platform realization and the scheduler into rhetsim-control so entry only
+> keeps argv → Request. 5A.1 is done; 5A.2 (x86 quick through the manifest
+> path) is in progress; 5A.3 (entry/execute convergence) is next. The 5A
+> batches and closeout are defined in docs/layering.md and
+> docs/simulator-control-flow.md §6. Phase 5B (CPU modularization:
+> host-backend seam, profile generalization, CPU CK migration, boot/DTB
+> dispatch) follows before A6 and the verticals; its closeout is
+> docs/cpu-design.md §7. A6 evidence/replay gates follow once execute is the
+> single run path.
 >
 > Platform release `v0.4.1`; pinned simulator `b0586ddf612e`; status updated
 > 2026-12-14.

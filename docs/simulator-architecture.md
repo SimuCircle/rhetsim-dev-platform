@@ -102,6 +102,9 @@ foundation/  -> 不依赖 simulator/、components/、entry/
   （`rhetsim-realizer` 待抽）；Phase 5A 控制面抽取进行中，Phase 5
   hotplug 未启动；Phase 6 已集中到 `tests/`；Phase 7 平台路径已同步。
   详见 `docs/layering.md` 与 `docs/simulator-control-flow.md` §6。
+- **CPU 模块化收口（CPU-MOD）**：宿主后端接缝、profile 泛化、CPU CK 化、
+  boot/DTB 按 arch 分派；见 `docs/cpu-design.md` §7，5A 之后、A6/K230
+  之前。
 - **CPU/exec 动态 ABI**：A7 v1 不做，留以后。
 - **release SDK / 下游场景**：见 `docs/sdk-spec.md`/`docs/release.md`；
   不在本索引的架构决策范围。

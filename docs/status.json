@@ -6,10 +6,10 @@
   },
   "platform": {
     "headline": "Architecture A0–A5 complete; migration Phase 5A in progress",
-    "summary": "The architecture track has closed A0–A5: the component object model and manifest expansion (A1), the Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component Kit API and conformance harness (A3), the ModelDesc/functional-performance model family (A4), and cross-cutting heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary kinds with typed manifest schema and validation, boundary-owned DMA ports, PCIe function-level reset, component-declared composite child domains, an executable typed BootSequencer with SCP-first/release-AP ordering, and the DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane extraction) is in progress; A6 (validation/observability gates) follows on the single execute path.",
-    "focus_title": "Phase 5A control-plane extraction in progress; A6 next",
-    "focus": "Phase 5A moves quick/manifest selection, manifest construction, platform realization and the scheduler into rhetsim-control so entry only keeps argv → Request. 5A.1 is done; 5A.2 (x86 quick through the manifest path) is in progress; 5A.3 (entry/execute convergence) is next. The 5A batches and closeout are defined in docs/layering.md and docs/simulator-control-flow.md §6. A6 evidence/replay gates follow once execute is the single run path.",
-    "roadmap_focus": "Phase 5A (control-plane extraction) is the current migration focus: 5A.1 done, 5A.2 in progress, 5A.3 next; A6 validation/observability gates follow once execute is the single run path."
+    "summary": "The architecture track has closed A0–A5: the component object model and manifest expansion (A1), the Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component Kit API and conformance harness (A3), the ModelDesc/functional-performance model family (A4), and cross-cutting heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary kinds with typed manifest schema and validation, boundary-owned DMA ports, PCIe function-level reset, component-declared composite child domains, an executable typed BootSequencer with SCP-first/release-AP ordering, and the DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane extraction) is in progress; Phase 5B (CPU modularization) and A6 (validation/observability gates) follow.",
+    "focus_title": "Phase 5A control-plane extraction in progress; 5B then A6",
+    "focus": "Phase 5A moves quick/manifest selection, manifest construction, platform realization and the scheduler into rhetsim-control so entry only keeps argv → Request. 5A.1 is done; 5A.2 (x86 quick through the manifest path) is in progress; 5A.3 (entry/execute convergence) is next. The 5A batches and closeout are defined in docs/layering.md and docs/simulator-control-flow.md §6. Phase 5B (CPU modularization: host-backend seam, profile generalization, CPU CK migration, boot/DTB dispatch) follows before A6 and the verticals; its closeout is docs/cpu-design.md §7. A6 evidence/replay gates follow once execute is the single run path.",
+    "roadmap_focus": "Phase 5A (control-plane extraction) is the current migration focus: 5A.1 done, 5A.2 in progress, 5A.3 next; Phase 5B CPU modularization follows, then A6 validation/observability gates once execute is the single run path."
   },
   "phases": [
     {
@@ -46,6 +46,11 @@
       "id": "5A",
       "status": "In progress",
       "goal": "迁移 Phase 5A：控制面抽取（Request/MachineProvider/execute、entry 收口；A6 之前）"
+    },
+    {
+      "id": "5B",
+      "status": "Planned",
+      "goal": "迁移 Phase 5B：CPU 模块化收口（宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派；A6/K230 之前）"
     },
     {
       "id": "A6",

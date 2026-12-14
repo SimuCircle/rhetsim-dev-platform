@@ -10,7 +10,8 @@
 >
 > A0–A5 已完成（A5 为 v1 收口）；此前的设备冻结解除，但新增设备仍以
 > Component API + ModelDesc/conformance 为入口。A6 之前先完成迁移
-> Phase 5A（控制面抽取），见 `docs/simulator-control-flow.md` §6。
+> Phase 5A（控制面抽取，见 `docs/simulator-control-flow.md` §6）与
+> Phase 5B（CPU 模块化收口，见 `docs/cpu-design.md` §7）。
 
 ## 0. 目标
 
@@ -34,6 +35,9 @@
 | **A5** | 异构横切能力（Fabric/Translation/Power/IRQ/Security/Boot） | L | 已完成（v1） |
 | **A6** | 验证/可观测/证据门禁 | M | 待启动 |
 | **A7** | 生态与互操作（动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet） | M/L | 后续 |
+
+> 迁移 Phase 5A（控制面抽取）与 5B（CPU 模块化收口）是 A6 的前置结构
+> 工作，不占 A 编号；顺序见 §6。
 
 ## 2. 阶段详情
 
@@ -326,10 +330,11 @@ A7 依赖 A3/A5
 
 A0–A5 已完成（A2 为 v1 验收，A3 为 v1 Component API，A4 为 v1 模型族，
 A5 为 v1 横切能力收口）；A6 是下一阶段，依赖 A2 的边界/域与 A3/A4 的
-conformance。启动 A6 前先完成迁移 Phase 5A（控制面抽取），让
-evidence/replay 门禁建立在单一 `execute` 路径上。A2 遗留（产品
-lifecycle、PcieFunction 数据面/FLR、DmaPort、真实 Composite）与 A4 限制
-不阻塞 5A/A6。
+conformance。启动 A6 前先完成迁移 Phase 5A（控制面抽取，让 evidence/
+replay 门禁建立在单一 `execute` 路径上）与 5B（CPU 模块化收口，让 CPU
+type、guest ISA、宿主 ISA 三条轴独立开发）。A2 遗留（产品 lifecycle、
+PcieFunction 数据面/FLR、DmaPort、真实 Composite）与 A4 限制不阻塞
+5A/5B/A6。
 
 ## 4. 验收与度量
 
@@ -364,8 +369,13 @@ lifecycle、PcieFunction 数据面/FLR、DmaPort、真实 Composite）与 A4 限
    分支，`execute` 成为唯一 realization/run 入口；批次与验收见
    `docs/simulator-control-flow.md` §6。这是 A6 evidence/replay 门禁的
    结构前提。
-2. **A6**（P1）：在单一 `execute` 路径上补验证/可观测/证据门禁
+2. **5B CPU 模块化收口（P0，A6/K230 之前）**：宿主后端接缝
+   （`call_conv`/`native_backend`、aarch64 后端）、CPU profile 泛化、
+   RISC-V/ARM CPU CK 化、boot/DTB 按 arch 分派；让新增 CPU type、
+   guest ISA、宿主 ISA 三条轴独立开发。验收见 `docs/cpu-design.md` §7，
+   预计 4–8 周。
+3. **A6**（P1）：在单一 `execute` 路径上补验证/可观测/证据门禁
    （evidence/replay/coverage/multi-instance/conformance）。
-3. **遗留**（按需并行）：A2 的产品 `run/stop/shutdown` 与证据落盘；
+4. **遗留**（按需并行）：A2 的产品 `run/stop/shutdown` 与证据落盘；
    PcieFunction 数据面/FLR 与 DmaPort；真实 Composite 展开（A5）；
    NPU/GPGPU 异步完成与 CycleAccurate 模型（A5）。

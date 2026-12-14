@@ -299,6 +299,10 @@ tests/
      5A.1 骨架（完成，`5201b6b`）、5A.2 provider/接线（进行中，
      `7a4dd81`…`b0586dd`）、5A.3 entry 收口（待做）。
    - Phase 5 的 hotplug 部分不在 5A 范围，按 A7/H1 计划另立。
+   - **Phase 5B — CPU 模块化收口（计划）**：宿主后端接缝
+     （`call_conv`/`native_backend`、aarch64 后端）、CPU profile 泛化、
+     RISC-V/ARM CPU CK 化、boot/DTB 按 arch 分派；验收见
+     `docs/cpu-design.md` §7。顺序在 5A 之后、K230 垂直之前，预计 4–8 周。
 7. **Phase 6 — tests 布局**：L1/L2/L3 目录、fixtures、target 命名、测试集。
 8. **Phase 7 — dev-platform**：脚本/文档中的路径（`crates/`、`apps/`）同步；
    pin 到迁移后的 rhetsim 提交。
@@ -331,4 +335,5 @@ tests/
 | LAYER-REMOVED | exec-* 不建；platform→realizer(future)；cpu-mock/component-test→tests |
 | LAYER-MIGRATION | Phase 0–7 |
 | LAYER-5A | Phase 5A 控制面抽取：Request/MachineProvider/execute、entry 收口、5A closeout |
+| LAYER-5B | Phase 5B CPU 模块化收口：宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派 |
 | LAYER-OPEN | 第 10 节未定项 |
