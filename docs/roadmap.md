@@ -1,8 +1,8 @@
 # Roadmap
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
-> Current focus: Architecture A0–A6, migration Phases 5A/5B and CLI-UX
-> P0/P1/P2.A/P2.B are complete; CLI-UX P2.C is next.
+> Current focus: Architecture A0–A6, migration Phases 5A/5B and CLI-UX P0–P2
+> are complete; A7 is next.
 >
 > Platform release `v0.4.1`; pinned simulator `a9090537afcf`; status updated
 > 2026-12-15.
@@ -17,7 +17,7 @@
 | A5 | Done | 架构：Fabric/Translation/IRQ/Power/安全等横切能力（A5 收口：boundary kinds/capabilities + schema/validator、DmaPort、PCIe FLR、Composite 展开、可执行 BootSequencer、DC-2/EM-2 参考拓扑；SMMU/ITS/vGIC/NoC/MPU/TrustZone 为声明/test double） |
 | 5A | Done | 迁移 Phase 5A：控制面抽取（完成：Request/MachineProvider/execute、entry 收口与 5a-closeout） |
 | 5B | Done | 迁移 Phase 5B：CPU 模块化收口（完成：宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派与 cpu-mod-closeout） |
-| CLI-UX | In progress | CLI/人机接口改进：P0/P1 已收口；P2.A 已收口（测试 flag 仅 rhetsim-test，CLI 立即拒绝已迁移 flag，help/topic 按 binary 过滤，平台脚本/构建迁移到 rhetsim-test，SDK 资产不含 rhetsim-test）；P2.B 已实现（inspect/validate/evidence show 子命令、--error-json，保留 legacy flag 与退出码）；P2.C（JSON 事件流、completion、QMP wiring）与 A7 ip CLI 后续 |
+| CLI-UX | Done | CLI/人机接口改进：P0/P1/P2.A/P2.B/P2.C 全部实现（audience help/version/发现/退出码；run/scenario/时间预算/rhetsim-test；测试 flag 迁移；inspect/validate/evidence show 与 --error-json；JSON monitor 事件流、bash/zsh/fish completion、本地 QMP 子集、component new/conformance；A7 ip CLI 除外） |
 | A6 | Done | 架构：验证/可观测/证据门禁（A6 收口：evidence schema v1 + canonical SHA-256、timeline/metrics/checker、确定性 replay 与首个分歧 diff、--list-domains --tree、PMU/RAS/错误注入接口与 test double、evidence/replay/coverage/multi-instance/conformance 独立 gate + a6-closeout） |
 | A7 | Planned | 架构：动态插件 ABI、IP 分发、外部模拟器 Domain |
 | P0 | Done | Repository skeleton, instance model, scripts, Claude assets, reuse-existing boot path |

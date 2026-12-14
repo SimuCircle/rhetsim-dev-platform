@@ -86,3 +86,4 @@
 - [A6 closeout](a6-closeout.md) — 2026-12-15: evidence schema v1/SHA-256、timeline/metrics/checker、replay、--list-domains --tree、PMU/RAS/错误注入 test double；a6-evidence/replay/coverage/multi-instance/conformance + a6-closeout 门禁
 - [CLI-UX P2.A](cli-ux-p2a.md) — 2026-12-15: 测试 flag 立即移出 rhetsim-cli、help/topic 按 binary 过滤、instance-run/build 迁移到 rhetsim-test、SDK release 排除测试二进制、cli-test/cli-test_driver 拆分
 - [CLI-UX P2.B](cli-ux-p2b.md) — 2026-12-15: inspect/validate/evidence show 子命令、inspect/validate JSON、evidence 工件/摘要校验、全局 --error-json、cli-subcommands 与 P0 golden 更新
+- [CLI-UX P2.C](cli-ux-p2c.md) — 2026-12-15: JSON monitor 事件流 v1（schema_version/audience/lifecycle）、bash/zsh/fish completion、本地 unix QMP 子集、component new/conformance、cli-qmp

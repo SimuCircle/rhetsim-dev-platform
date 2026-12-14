@@ -3,7 +3,7 @@
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
 > pinned `a9090537afcf` · updated 2026-12-15. Current focus: A0–A6, 5A/5B and
-> CLI-UX P0/P1/P2.A/P2.B complete; CLI-UX P2.C next.
+> CLI-UX P0–P2 complete; A7 next.
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
@@ -80,6 +80,14 @@
 > rhetsim 本地 `dev` = `a909053`（未推送），平台 pin 已更新为 `a909053`；
 > 详见 [[cli-ux-p2b]]；P2.C（JSON 事件流、completion、QMP wiring）与 A7 ip
 > CLI 后续。
+>
+> **2026-12-15 CLI-UX P2.C：** JSON monitor 事件流 v1（stdio/dev 统一
+> `schema_version:1` envelope，新增 lifecycle/evidence 事件与 detail，
+> `--monitor-json` stdout 纯 JSON 且 guest console 仅写日志）；`completion
+> bash|zsh|fish`；本地 `--qmp unix:<path>`（0600，Session typed commands/QMP
+> 事件映射，无 TCP）；A7 前薄封装 `component new`/`conformance`；新增
+> `cli-qmp` 目标与 P0 golden/closeout 检查。rhetsim 分支 `cli-ux-p2c`，待
+> 提交/pin/clean 门禁；详见 [[cli-ux-p2c]]；A7 后续。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,

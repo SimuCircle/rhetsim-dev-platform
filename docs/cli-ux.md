@@ -1,6 +1,6 @@
 # CLI / 人机接口改进计划（CLI-UX）
 
-> 状态：P0/P1 已实现并收口；P2.A（测试前端迁移/CLI 清理）与 P2.B（用户子命令 / 结构化错误）已实现 · 2026-12-15
+> 状态：P0/P1 已实现并收口；P2.A（测试前端迁移/CLI 清理）、P2.B（用户子命令 / 结构化错误）与 P2.C（JSON 事件流 / 补全 / QMP / 组件作者子命令）已实现 · 2026-12-15
 >
 > 本文是 CLI 人机接口的决策与计划记录；实现与收口记录见 §9。
 >
@@ -241,7 +241,7 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
 |---|---|---|---|
 | P0 | AUD/IO/VER/MACH/QEMU 文档 | 无；与 5A/5B 并行，注意 entry 冲突 | 1–3 天 |
 | P1 | TIME、MON、ERR、PATH（run 主路径）、TEST（骨架 + flag 迁移） | 5A；MON 的 evidence 部分依赖 A6 | 2–5 周（MON/run/TEST 为主） |
-| P2 | CMD（inspect/validate/evidence show、`--error-json` 已实现；JSON 事件流、completion、QMP wiring、`conformance`/`component new`/A7 `ip` CLI 后续）、TEST（脚本迁移/CLI 清理已完成） | A6/A7 | 后续 |
+| P2 | CMD（inspect/validate/evidence show、`--error-json`、JSON monitor 事件流、completion、`component new`/`conformance`、本地 QMP wiring 已实现；A7 `ip` CLI 后续）、TEST（脚本迁移/CLI 清理已完成） | A6/A7 | 已完成（ip 留 A7） |
 
 - 顺序：P0 可在 5A 收口后立即做（或与 5B 并行）；MON/run 在 5A 后启动，
   其 evidence 命令随 A6；QMP 按 `CP-Q1`（v2/v3）。
@@ -255,7 +255,7 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
 
 - GUI/Web 控制台、多实例 daemon、远程认证（platform-model v3）。
 - AI agent API/MCP（等控制 API 与证据 JSON 稳定）。
-- 改变 control-plane `CP-Q1`（QMP v1 不接线）的现状。
+- 把 QMP 扩成主控制协议或开放远程/TCP；只提供本地 unix 兼容子集（`CP-Q1`）。
 - 新增测试专用端口/网络协议；测试前端复用 control/Session（CLI-UX-TEST）。
 - 动态 CPU/IP 插件（A7/5B）。
 
@@ -346,5 +346,35 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
     （含 `p2_subcommands_and_error_json`）全部 passed；clean A6 回归
     `./run.sh test a6-closeout` `result=passed`，digest
     `fnv1a64:0f2fa6f25c265a74`（23 步、11 criteria 全部 passed）。
-- **后续**：P2.C（JSON monitor 事件流、shell completion、QMP wiring）与 A7
-  后的 `ip` CLI；当前 `inspect`/`validate`/`evidence show` 已从 P2 提前落地。
+- **P2.C（JSON 事件流 / completion / QMP / 组件作者子命令，2026-12-15）**：
+  - **JSON monitor 事件流 v1**：stdio `--monitor-json`、dev unix monitor 与
+    QMP 共享同一 SessionEvent 源；`Session` 新增生命周期事件
+    `session.started/resumed/stopped/destroyed/evidence` 与 event detail。
+    JSON-lines envelope 带 `schema_version: 1`：响应为
+    `{schema_version,request_id,name,result|error}`（dev monitor 另带 `id`），
+    事件为 `{schema_version,event,seq,step,audience,request_id,detail}`；
+    `--monitor-json` stdout 保持纯 JSON 行，guest console 仅写
+    `logs/console.log`（x86 KVM 通过 `set_property("console","off")` 静音，
+    文本 monitor 行为不变）。
+  - **Shell completion**：新增 `rhetsim completion <bash|zsh|fish>`，由
+    `options.toml` 元数据（按 binary/user audience 过滤）、子命令和 machine
+    registry 生成确定性脚本；未知 shell 为 usage exit 2，兼容 `--error-json`。
+  - **QMP 本地接线**：dev 选项 `--qmp unix:<path>`（0600 unix socket），与
+    `--monitor`/`--dev-monitor` 共用同一 Session/SchedulerRuntime；复用
+    `rhetsim-qemu-adapter` 协议类型，映射
+    `qmp_capabilities/query-status/query-version/query-commands/stop/cont/
+    system_powerdown/system_reset/quit` 到 Session typed commands 与事件；
+    `SessionEvent` 映射 `STOP/RESUME/SHUTDOWN`，`system_powerdown` 另发
+    `POWERDOWN`，`system_reset` 接受并返回 `RESET`（不新增 guest 重启）。
+  - **组件作者子命令（A7 前薄封装）**：
+    `rhetsim component new <name> [--dir <path>]` 从嵌入的 timer 模板生成独立
+    crate（重写 package/kind/identifier，计算到 simulator 源码树的 path 依赖，
+    拒绝覆盖既有目录）；`rhetsim conformance <path> [--json]` 调用
+    `cargo test --manifest-path <path>/Cargo.toml --test conformance`，传递
+    `RHETSIM_CONFORMANCE_DIR` 并汇总 `*-conformance.json` 报告。`ip` CLI 留 A7。
+  - **测试/门禁**：`cli-subcommands` 覆盖 completion/component/conformance；
+    `cli-monitor` 增加 JSON schema/生命周期事件/纯 JSON 校验；新增
+    `tests/cli/qmp.rs`（target `cli-qmp`）覆盖握手、查询、stop/cont/reset/
+    powerdown/quit、事件与 socket 清理；`check_cli_ux_p0.py` 与
+    `cli-ux-closeout.sh` 增加 P2.C 检查/步骤/criterion。
+  - **后续**：A7（动态插件 ABI / IP 包 / `ip` CLI）。

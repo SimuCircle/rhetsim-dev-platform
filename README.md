@@ -6,12 +6,12 @@ initramfs, run isolated instances, and publish the rhetsim-cli and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
-> **Status: Architecture A0–A6 and migration Phases 5A/5B complete; CLI-UX
-> P0/P1/P2.A/P2.B closed, P2.C next.** The architecture track has closed
-> A0–A5: the component object model and manifest expansion (A1), the
-> Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component
-> Kit API and conformance harness (A3), the ModelDesc/functional-performance
-> model family (A4), and cross-cutting heterogeneous capabilities (A5):
+> **Status: Architecture A0–A6, migration Phases 5A/5B and CLI-UX P0–P2
+> complete; A7 next.** The architecture track has closed A0–A5: the component
+> object model and manifest expansion (A1), the Domain/ExecutionScope/Boundary
+> v1 runtime with DC-1/EM-1 (A2), the Component Kit API and conformance
+> harness (A3), the ModelDesc/functional-performance model family (A4), and
+> cross-cutting heterogeneous capabilities (A5):
 > fabric/translation/IRQ/security boundary kinds with typed manifest schema
 > and validation, boundary-owned DMA ports, PCIe function-level reset,
 > component-declared composite child domains, an executable typed
@@ -44,15 +44,21 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > verified evidence artifacts, legacy inspection flags remain compatible, and
 > global --error-json emits stable usage/runtime/skip errors on stderr for
 > both rhetsim-cli and rhetsim-test while preserving exit codes 0/1/2/3.
-> Remaining work is CLI-UX P2.C (JSON monitor event stream, shell completion,
-> QMP wiring) and A7 ip CLI.
+> CLI-UX P2.C (JSON monitor events, shell completion, QMP wiring and pre-A7
+> component authoring commands) is implemented: monitor streams share a
+> schema-v1 JSON-lines envelope with lifecycle events and pure JSON stdout,
+> completion generates bash/zsh/fish from option metadata, local QMP runs over
+> a 0600 unix socket mapped to the Session, and component new/conformance wrap
+> the timer template and crate conformance tests; the A7 ip CLI remains.
+> Remaining work is A7 (dynamic plugin ABI, IP packages and ip CLI).
 >
-> **Current focus: A0–A6, 5A/5B and CLI-UX P0/P1/P2.A/P2.B complete; CLI-UX
-> P2.C next.** The architecture track and migration Phases 5A/5B are closed.
-> CLI-UX P0/P1, P2.A and P2.B are closed: rhetsim inspect/validate/evidence
-> show and --error-json are implemented with text/JSON output and verified
-> evidence bundles, while test-only flags remain on rhetsim-test and SDK
-> release assets exclude it. The next work is CLI-UX P2.C and A7.
+> **Current focus: A0–A6, 5A/5B and CLI-UX P0–P2 complete; A7 next.** The
+> architecture track, migration Phases 5A/5B and CLI-UX P0–P2 are complete:
+> user subcommands, structured errors, JSON monitor events, shell completion,
+> local QMP compatibility and pre-A7 component authoring commands are
+> implemented, while test-only flags remain on rhetsim-test and SDK release
+> assets exclude it. The next work is A7 (dynamic plugin ABI, IP packages and
+> ip CLI).
 >
 > Platform release `v0.4.1`; pinned simulator `a9090537afcf`; status updated
 > 2026-12-15.

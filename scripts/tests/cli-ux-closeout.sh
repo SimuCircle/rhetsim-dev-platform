@@ -112,6 +112,7 @@ run_step source_pin bash -c '
 run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-control -p rhetsim-cli -p rhetsim-test -p rhetsim-tests \
+    -p rhetsim-cpu-x86 -p rhetsim-qemu-adapter \
     --all-targets --no-deps -- -D warnings
 run_step workspace_tests "$ROOT/run.sh" test sim --instance "$INSTANCE"
 run_step control_tests cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-control
@@ -142,6 +143,8 @@ run_step cli_p2_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test cli-test
 run_step cli_p2b_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test cli-subcommands
+run_step cli_qmp_tests cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-tests --test cli-qmp
 
 if [ "$NO_BUILD" -eq 1 ]; then
     record_skipped build_riscv "--no-build"
@@ -285,6 +288,15 @@ criteria = {
         "cli_p2b_tests",
         "cli_golden",
     ],
+    "p2_monitor_json_completion_qmp": [
+        "cli_build",
+        "cli_test_build",
+        "cli_p1_tests",
+        "cli_p2_tests",
+        "cli_p2b_tests",
+        "cli_qmp_tests",
+        "cli_golden",
+    ],
     "code_quality": [
         "status_check",
         "verify_lock",
@@ -381,6 +393,8 @@ lines.extend([
     f"`cli_build`, `cli_test_build`, `cli_p1_tests`, `cli_p2_tests`, `cli_golden`, `test_driver_install`, `test_driver_launch` | {exit_criteria['p2_test_flag_migration']} |",
     "| P2.B: inspect/validate/evidence show subcommands and structured --error-json errors pass | "
     f"`cli_build`, `cli_test_build`, `cli_p2_tests`, `cli_p2b_tests`, `cli_golden` | {exit_criteria['p2_subcommands_and_error_json']} |",
+    "| P2.C: JSON monitor events, completion, component/conformance commands and QMP wiring pass | "
+    f"`cli_build`, `cli_test_build`, `cli_p1_tests`, `cli_p2_tests`, `cli_p2b_tests`, `cli_qmp_tests`, `cli_golden` | {exit_criteria['p2_monitor_json_completion_qmp']} |",
     "| Existing manifest/quick/boot/x86 behavior stays green | "
     f"`build_riscv`, `boot`, `boot_matrix`, `x86_smoke`, `workspace_tests` | {exit_criteria['compatibility']} |",
     "| Status, lock, source pin, fmt and clippy pass | "

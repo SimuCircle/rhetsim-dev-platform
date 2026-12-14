@@ -62,6 +62,9 @@ CLI-UX P2.A 拆分：
 CLI-UX P2.B 新增：
 - `tests/cli/subcommands.rs` → target `cli-subcommands`：`inspect`/`validate`/
   `evidence show` 与 `--error-json`（含 `rhetsim-test` usage 错误）。
+- CLI-UX P2.C 扩展 `cli-subcommands`（completion/component/conformance），
+  `cli-monitor`（JSON schema/生命周期事件/纯 JSON 输出），并新增
+  `tests/cli/qmp.rs` → target `cli-qmp`（本地 QMP 会话接线）。
 
 `manifest_mode_enumerates_riscv_soc` 仍需要
 `RHETSIM_RISCV_SOC_FIRMWARE=<platform>/software/hetero/firmware/hetero.bin`；

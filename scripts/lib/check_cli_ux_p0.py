@@ -81,6 +81,9 @@ def main():
         "rhetsim inspect",
         "rhetsim validate",
         "rhetsim evidence show",
+        "rhetsim completion",
+        "rhetsim component new",
+        "rhetsim conformance",
         "--schema",
         "-machine <name>",
         "-nographic",
@@ -95,6 +98,7 @@ def main():
         "--child-stop-marker",
         "--print-expanded",
         "--dev-monitor",
+        "--qmp",
     ]:
         check(hidden not in user_text, f"--help leaks developer text {hidden!r}")
     check(
@@ -115,6 +119,8 @@ def main():
         "--print-expanded",
         "--print-boot-plan",
         "--dev-monitor",
+        "--qmp <unix:path>",
+        "--dir <path>",
         "Topics: general, boot, devices, debug, fidelity, k230, x86, inspection",
     ]:
         check(needle in all_text, f"--help-all missing {needle!r}")

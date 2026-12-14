@@ -153,6 +153,12 @@ schema 是模拟器契约，数据在 dev-platform；dev-platform 不定义 Rust
 
 ## 10. Session 事件流（CP-E1）
 
+> 实现状态（2026-12-15）：`SessionEvent { seq, step, audience, request_id, kind, detail }`；
+> stdio `--monitor-json` 与 dev unix monitor 输出统一 schema v1 envelope：
+> 事件 `{schema_version:1,event,seq,step,audience,request_id,detail}`，响应
+> `{schema_version:1,request_id,name,result|error}`（dev 另带 `id`）；
+> `--monitor-json` stdout 保持纯 JSON 行，guest console 仅写日志。
+
 - `SessionEvent { seq, step, audience, request_id?, kind }`。
 - 事件在 step 边界广播给订阅的 frontends（user/dev/QMP）。
 - canonical 事件（生命周期、热插拔、拓扑变更）同时写进 timeline，
@@ -171,6 +177,13 @@ schema 是模拟器契约，数据在 dev-platform；dev-platform 不定义 Rust
   `DEVICE_DELETED` 等，来源是同一个 `SessionEvent`。
 - QMP 客户端按 dev audience 处理。
 - v1 不接线，保留 `rhetsim-qemu-adapter`；v2/v3 再开 `--qmp`。
+- 实现状态（2026-12-15）：`rhetsim --qmp unix:<path>` 以 0600 本地 unix
+  socket 接入同一 Session（仅 Platform/manifest 会话路径），复用
+  `rhetsim-qemu-adapter` 协议类型；映射 `qmp_capabilities`、`query-status`、
+  `query-version`、`query-commands`、`stop`、`cont`、`system_powerdown`、
+  `system_reset`、`quit`。Session 事件映射 `STOP`/`RESUME`/`SHUTDOWN`；
+  `system_powerdown` 额外发 `POWERDOWN`，`system_reset` 返回 `RESET`（不新增
+  guest 重启）；不开 TCP/远程。
 
 ## 12. 产品 run dir（CP-RD1）
 

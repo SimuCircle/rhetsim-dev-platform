@@ -130,4 +130,18 @@ x86 集成测试中的 `manifest_mode_enumerates_riscv_soc` 需要
 - 新增 `tests/cli/subcommands.rs`（target `cli-subcommands`），CLI 侧新增
   `subcommands.rs` 模块（见 [[cli-ux-p2b]]）。
 
-相关：[[cli-ux-p2a]]、[[cli-ux-p2b]]。
+## 2026-12-15 更新（CLI-UX P2.C）
+
+- 新增 `--qmp <unix:path>`（dev，`binary=both`）与 `--dir <path>`（dev，
+  `component new` 目标目录）；usage 与 `Subcommands` 静态段增加 `completion`、
+  `component new`、`conformance`。
+- `completion <bash|zsh|fish>` 从 `options_generated::OPTIONS` 读取
+  binary+user audience 选项，并补充子命令与 machine registry 名称；按调用
+  程序的 basename 生成脚本（`rhetsim-cli`/`rhetsim`/`rhetsim-test`）。
+- `component new` / `conformance` 的辅助解析在 `authoring.rs`；
+  `conformance --json` 可生成摘要，其他运行 flag 仍由全局 `--error-json`
+  渲染错误。
+- MONITOR JSON schema 与 QMP 映射见 [[cli-ux-p2c]] 与
+  `docs/control-plane.md` §10/§11。
+
+相关：[[cli-ux-p2a]]、[[cli-ux-p2b]]、[[cli-ux-p2c]]。
