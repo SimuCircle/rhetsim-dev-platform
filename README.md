@@ -39,7 +39,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > convergence, monitor lifecycle and rhetsim-test reports). The next work is
 > A6 validation/observability/evidence gates and CLI-UX P2.
 >
-> Platform release `v0.4.1`; pinned simulator `0af36ee54ce4`; status updated
+> Platform release `v0.4.1`; pinned simulator `387e335b70db`; status updated
 > 2026-12-14.
 <!-- status:end -->
 

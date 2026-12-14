@@ -51,7 +51,8 @@ cargo test -p rhetsim-tests --test cli-cli_ux --test cli-domains \
   `fnv1a64:2e4428d924c78f49`，rhetsim
   `387e335b70db27928ecc6f4b76adda1e12bf7ed3`，platform
   `afe15be44257561cb6fe512c29706877b0db2b62`（`platform_dirty=0`）。
-- 本轮 rhetsim 本地 `dev` = `387e335`（未推送），平台 pin 仍为 `0af36ee`。
+- 本轮 rhetsim `dev` = `387e335`（已推送 `origin/dev`），平台 pin 更新为
+  `387e335b70db27928ecc6f4b76adda1e12bf7ed3`。
 
 ## 提交与分支
 
