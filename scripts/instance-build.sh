@@ -95,6 +95,7 @@ install_artifact() {
 
 mkdir -p "$ws/bin"
 install_artifact "$sim" "$ws/bin/rhetsim-cli"
+install_artifact "$sim" "$ws/bin/rhetsim"
 install_artifact "$fw" "$ws/bin/fw_jump.bin"
 install_artifact "$kernel" "$ws/bin/Image"
 install_artifact "$dtb" "$ws/bin/$dtb_name"

@@ -197,6 +197,7 @@ install_artifact() {
 
 mkdir -p "$ws/bin"
 install_artifact "$sim" "$ws/bin/rhetsim-cli"
+install_artifact "$sim" "$ws/bin/rhetsim"
 install_artifact "$fw" "$ws/bin/fw_jump.bin"
 if [ -n "$big_core_fw" ]; then
     install_artifact "$big_core_fw" "$ws/bin/big-core-fw_payload.bin"

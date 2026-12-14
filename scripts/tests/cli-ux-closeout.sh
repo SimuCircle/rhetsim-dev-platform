@@ -115,7 +115,7 @@ run_step workspace_tests "$ROOT/run.sh" test sim --instance "$INSTANCE"
 run_step control_tests cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-control
 run_step cli_tests cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-cli
 run_step cli_build cargo build --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-cli --bin rhetsim-cli
+    -p rhetsim-cli --bins
 
 cli_bin="$CARGO_TARGET_DIR/debug/rhetsim-cli"
 if [ -x "$cli_bin" ]; then

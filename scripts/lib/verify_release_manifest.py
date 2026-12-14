@@ -123,6 +123,8 @@ def check_cli(root: Path, manifest: dict, args) -> None:
         fail("missing host.runtime_dependencies")
     if not (root / "rhetsim-cli").is_file():
         fail("missing rhetsim-cli")
+    if not (root / "rhetsim").is_file():
+        fail("missing rhetsim")
 
 
 def check_env(root: Path, manifest: dict, args) -> None:

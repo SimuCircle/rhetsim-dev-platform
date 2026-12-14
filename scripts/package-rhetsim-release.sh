@@ -71,6 +71,7 @@ fi
 mkdir -p "$pkg"
 
 cp -f "$cli_real" "$pkg/rhetsim-cli"
+cp -f "$cli_real" "$pkg/rhetsim"
 cp -f "$REPOS_DIR/rhetsim/LICENSE" "$pkg/LICENSE"
 cp -f "$REPOS_DIR/rhetsim/NOTICE" "$pkg/NOTICE"
 cat >"$pkg/README.md" <<EOF
@@ -84,10 +85,14 @@ RhetSim platform simulator binary.
 - license: Apache-2.0 (Copyright 2026 OpenFunTech; HetWorld Community)
 - attribution: see NOTICE
 
-Run a platform manifest with the matching firmware, kernel, initrd and DTB:
+Run a scenario or manifest with the matching firmware, kernel, initrd and DTB:
 
+    ./rhetsim run <scenario.toml|manifest.toml> --batch
     ./rhetsim-cli <platform.toml> --firmware fw_jump.bin --kernel Image \\
         --initrd initramfs.cpio --dtb platform.dtb --batch
+
+`rhetsim` and `rhetsim-cli` are the same CLI (the unified `rhetsim` name is
+preferred; `rhetsim-cli` remains the compatibility entry point).
 EOF
 
 python3 "$ROOT/scripts/lib/write_release_manifest.py" \
