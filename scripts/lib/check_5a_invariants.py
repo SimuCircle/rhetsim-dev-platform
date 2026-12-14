@@ -54,11 +54,10 @@ def main() -> int:
                 failures.append(
                     f"{rel}:{lineno}: Scheduler created in entry: {line.strip()}"
                 )
-            # Step 4 (A3 debt) is non-blocking; keep create_unit confined to
-            # the legacy catalog factory until components migrate.
-            if "create_unit" in line and rel != "entry/rhetsim-cli/src/composition/catalog.rs":
+            # A3 Step 4 / 5A cleanup: the legacy create_unit factory is gone.
+            if "create_unit" in line:
                 failures.append(
-                    f"{rel}:{lineno}: create_unit outside catalog.rs: {line.strip()}"
+                    f"{rel}:{lineno}: entry create_unit remains: {line.strip()}"
                 )
 
     if failures:
@@ -67,8 +66,7 @@ def main() -> int:
             print(f"  {failure}")
         return 1
     print(
-        f"Phase 5A invariants OK ({len(files)} entry files; "
-        "create_unit confined to composition/catalog.rs)"
+        f"Phase 5A invariants OK ({len(files)} entry files; no create_unit)"
     )
     return 0
 

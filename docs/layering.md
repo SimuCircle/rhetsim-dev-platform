@@ -298,6 +298,7 @@ tests/
      批次与验收见 `docs/simulator-control-flow.md` §6：
      5A.1 骨架（完成，`5201b6b`）、5A.2 provider/接线（完成，
      `7a4dd81`…`b0586dd`）、5A.3 entry 收口（完成，`33e9cb4`）、
+     `boot/root` 拆分（`ec4b345`）、`create_unit` 清理（`512a091`）、
      `5a-closeout` 门禁（`./run.sh test 5a-closeout`）。
    - Phase 5 的 hotplug 部分不在 5A 范围，按 A7/H1 计划另立。
    - **Phase 5B — CPU 模块化收口（计划）**：宿主后端接缝

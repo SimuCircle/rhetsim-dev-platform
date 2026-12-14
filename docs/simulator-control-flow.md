@@ -223,19 +223,20 @@ grep -R 'create_unit' entry/rhetsim-cli/src    # 目标为空
 `b0586dd`），`x86.rs` 已移除；entry 的 `MachineKind` 分支已在 5A.3
 移除（`33e9cb4`）。
 
-### 5A.3 — main/execute 收敛（完成，`33e9cb4`）
+### 5A.3 — main/execute 收敛（完成，`33e9cb4`、`ec4b345`）
 
 - `main.rs` 只做 argv → Request 和 Inspect/execute 分发。
-- `boot/root.rs` 收敛为 runner；machine 装配和循环拆分。
+- `boot/root.rs` 收敛为 runner；machine 装配和循环拆分为
+  `boot/root/{config,machine,run,mod}.rs`（`ec4b345`）。
 - `Inspect`（print/list/flatten/schema）与运行共享同一个 Manifest 来源。
 - RISC-V quick 也走 `provider.build`；删除 entry 的 `build_manifest`；
   `MachineKind` 路由从 entry 移除。
 - 验收：quick、x86 quick、manifest 三种来源都经过
   `rhetsim_control::execute`；`Scheduler` 只在 control 中创建。
 
-### Step 4 — 组件化收尾（A3 欠账，非 5A 阻塞项）
+### Step 4 — 组件化收尾（A3 欠账，非 5A 阻塞项；完成，`512a091`）
 
-- 删除 `composition/catalog.rs` 的 `create_unit` 大 `match`。
+- 删除 `composition/catalog.rs` 的 `create_unit` 大 `match`（`512a091`）。
 - CLINT/PLIC/UART/DRAM/i2c/K230 媒体等迁成 ComponentClass。
 - `execute` 完全由 catalog 驱动。
 
