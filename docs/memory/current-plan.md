@@ -2,8 +2,8 @@
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `31d035d33f24` · updated 2026-12-14. Current focus: 5A/5B complete,
-> CLI-UX monitor integrated; CLI-UX P0/P1 and A6 next.
+> pinned `0af36ee54ce4` · updated 2026-12-14. Current focus: 5A/5B complete,
+> CLI-UX P0 closed; CLI-UX P1 and A6 next.
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
