@@ -25,10 +25,12 @@ canonical digest/timeline 并输出首个分歧；PMU/RAS/error injection 仅提
 ```
 
 - 报告：`workspace/instances/riscv-virt/logs/a6-closeout/a6-closeout.{json,md}`。
-- 本轮（2026-12-15）：`result=passed`，digest `fnv1a64:d532ebd6eb5cb545`，
-  rhetsim `22a464a`（worktree clean；pin 仍 `387e335`，A6 未推送），
-  platform `548bc55`（A6.6 scripts/docs 未提交，dirty=20）；
-  `--source-ref 22a464a380b08bb85e8d3e50c55732fa7b35d76d`。
+- 本轮（2026-12-15）clean 验证：`result=passed`，digest
+  `fnv1a64:840da32828cb695e`，rhetsim
+  `22a464a380b08bb85e8d3e50c55732fa7b35d76d`（本地 `dev`，未推送；平台 pin
+  已更新为 `22a464a`），platform
+  `b3170fcbe5868fd1a68e25824a76ffa0a3a3e4e3`（tree clean，
+  `platform_dirty=0`）。
 - 独立 gate 产物：`logs/a6-evidence/`（两次 deterministic rerun bundle）、
   `logs/a6-replay/`（match / timeline diff / input diff / partial skip /
   non-replayable skip / tampered）、`logs/a6-multi-instance/`（3 个参考实例
@@ -93,6 +95,7 @@ canonical digest/timeline 并输出首个分歧；PMU/RAS/error injection 仅提
   - A6.3 `3c48c26` Timeline / causal trace
   - A6.4 `4db0cf5` Replay v1
   - A6.5 `22a464a` Observability O1
-  - A6.6 平台门禁/文档/矩阵（未提交）
-- 平台：`548bc55` 为 A6.6 前基线；A6.6 门禁脚本、状态/文档与矩阵修改
-  待提交。
+  - A6.6 平台门禁/文档/矩阵（平台 `503a43d` + 本文件收口提交）
+- 平台：`503a43d` A6.6 门禁脚本 + 矩阵/状态/文档/记忆；`b3170fc` pin
+  rhetsim 到 `22a464a` 并刷新状态块；本文件记录 clean closeout digest 的
+  收口提交随后。

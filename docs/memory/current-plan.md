@@ -52,10 +52,10 @@
 > skip 策略）、`--list-domains --tree`、PMU/RAS/error injection 接口与
 > test double、五个独立 gate（evidence/replay/coverage/multi-instance/
 > conformance）与 `a6-closeout` 聚合门禁已落地；覆盖矩阵 P0 无 `✗`、P1
-> 有明确计划、PMU/RAS/error injection 标 `◐`。A6.6 门禁本轮
-> `result=passed`，digest `fnv1a64:d532ebd6eb5cb545`（rhetsim `22a464a` /
-> platform `548bc55` + A6.6 未提交改动）；rhetsim 本地 `dev` = `22a464a`
-> （未推送），pin 仍为 `387e335`。CLI-UX P2 是下一步；限制见
+> 有明确计划、PMU/RAS/error injection 标 `◐`。A6.6 clean 门禁
+> `result=passed`，digest `fnv1a64:840da32828cb695e`（rhetsim `22a464a` /
+> platform `b3170fc`，tree clean）。rhetsim 本地 `dev` = `22a464a`（未推送），
+> 平台 pin 已更新为 `22a464a`。CLI-UX P2 是下一步；限制见
 > [[a6-closeout]]。
 
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
