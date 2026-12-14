@@ -8,11 +8,11 @@
 > `docs/platform-model.md`（用户/场景/实例与控制面）、
 > `docs/memory/manifest-authoring-model.md`（作者面/展开面）。
 >
-> A0–A5 已完成（A5 为 v1 收口）；此前的设备冻结解除，但新增设备仍以
-> Component API + ModelDesc/conformance 为入口。A6 之前先完成迁移
-> Phase 5A（控制面抽取，见 `docs/simulator-control-flow.md` §6）与
-> Phase 5B（CPU 模块化收口，见 `docs/cpu-design.md` §7）；用户可见
-> CLI 改进见 `docs/cli-ux.md`（P0 与 5B 并行）。
+> A0–A6 已完成（A5/A6 为 v1 收口）；此前的设备冻结解除，但新增设备仍以
+> Component API + ModelDesc/conformance 为入口。迁移 Phase 5A（控制面抽取，
+> 见 `docs/simulator-control-flow.md` §6）与 Phase 5B（CPU 模块化收口，见
+> `docs/cpu-design.md` §7）已完成；用户可见 CLI 改进见
+> `docs/cli-ux.md`（P0/P1 已收口，P2 后续）。
 
 ## 0. 目标
 
@@ -34,7 +34,7 @@
 | **A3** | CK / Component API + conformance | L | 已完成 |
 | **A4** | ModelDesc / 功能-性能模型族 | M | 已完成（v1） |
 | **A5** | 异构横切能力（Fabric/Translation/Power/IRQ/Security/Boot） | L | 已完成（v1） |
-| **A6** | 验证/可观测/证据门禁 | M | 待启动 |
+| **A6** | 验证/可观测/证据门禁 | M | 已完成（v1） |
 | **A7** | 生态与互操作（动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet） | M/L | 后续 |
 
 > 迁移 Phase 5A（控制面抽取）与 5B（CPU 模块化收口）是 A6 的前置结构
@@ -278,23 +278,35 @@
 - 覆盖矩阵 P1 `✗` 消除或标 `◐` + 计划；SMMU/ITS/vGIC/MHU/SCMI/
   NoC/TrustZone 明确为声明/test double。
 
-### A6 — 验证 / 可观测 / 证据门禁
+### A6 — 验证 / 可观测 / 证据门禁（已完成，v1）
 
 **目标：** 把"验证与证据、可观测与调试"变成默认能力。
 
-交付：
+交付（2026-12-15 收口状态）：
 
-- 组件 conformance gate；多实例 gate；覆盖矩阵 gate。
-- Domain 树内省（`--list-domains --tree`）；逐组件 metrics；
-  跨域因果 trace；PMU/RAS；错误注入。
-- 确定性 replay/evidence：canonical digest、证据报告。
-- CI/closeout 集成。
+- Evidence schema v1：`evidence.json` canonical SHA-256、artifact 哈希、
+  `timeline.jsonl` / `metrics.json` / `checker.json` / `report.md` 原子落盘；
+  partial evidence `complete=false`。
+- Timeline / replay：canonical/observed 分层、correlation id；确定性 replay
+  比较 canonical digest/timeline 并输出首个分歧；partial/non-replayable
+  skip；KVM/host-driven `replayable=false`。
+- Metrics / checker：逐组件 metrics（observed 不进 digest）；Off/Warn/Fail
+  checker 门禁。
+- Observability：`--list-domains --tree`；PMU/RAS/error injection 接口与
+  确定性 test double（`--list-observability`），明确不是硬件模型。
+- 独立 gate：`a6-evidence`、`a6-replay`、`a6-coverage`、
+  `a6-multi-instance`、`a6-conformance`；聚合 gate：`a6-closeout`。
+- 覆盖矩阵更新：P0 无 `✗`、P1 有明确计划、PMU/RAS/error injection 标 `◐`。
 
 **验收：**
 
-- 新增 gate 进入 CI 和 closeout。
+- 新增 gate 进入 `run.sh` 与 `a6-closeout`。
 - 覆盖矩阵 P0 无 `✗`；P1 有明确计划。
-- 每次运行有 digest/证据。
+- 每次控制面完整运行有 digest/证据；legacy batch/firmware-boot 路径暂未
+  统一为 Session evidence（限制记录在 `docs/evidence.md` §14）。
+- 收口门禁：`./run.sh test a6-closeout`；报告
+  `<instance>/logs/a6-closeout/a6-closeout.{json,md}`；详见
+  `docs/memory/a6-closeout.md`。
 
 ### A7 — 生态与互操作（后续）
 
@@ -329,10 +341,10 @@ A7 依赖 A3/A5
 - **P2**：A7。
 - **P3**：Automotive。
 
-A0–A5 已完成（A2 为 v1 验收，A3 为 v1 Component API，A4 为 v1 模型族，
-A5 为 v1 横切能力收口）；A6 是下一阶段，依赖 A2 的边界/域与 A3/A4 的
-conformance。启动 A6 前先完成迁移 Phase 5A（控制面抽取，让 evidence/
-replay 门禁建立在单一 `execute` 路径上）与 5B（CPU 模块化收口，让 CPU
+A0–A6 已完成（A2 为 v1 验收，A3 为 v1 Component API，A4 为 v1 模型族，
+A5 为 v1 横切能力收口，A6 为 v1 验证/可观测/证据门禁收口）；A7 是下一
+阶段，依赖 A2 的边界/域与 A3/A4 的 conformance。A6 建立在迁移 Phase 5A
+（控制面抽取，让 evidence/replay 门禁建立在单一 `execute` 路径上）与 5B（CPU 模块化收口，让 CPU
 type、guest ISA、宿主 ISA 三条轴独立开发）；用户可见 CLI 改进
 （CLI-UX，P0 与 5B 并行）见 `docs/cli-ux.md`。A2 遗留（产品 lifecycle、
 PcieFunction 数据面/FLR、DmaPort、真实 Composite）与 A4 限制不阻塞

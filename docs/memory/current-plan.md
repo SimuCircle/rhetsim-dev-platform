@@ -2,8 +2,8 @@
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `387e335b70db` · updated 2026-12-14. Current focus: 5A/5B complete,
-> CLI-UX P0/P1 closed; A6 and CLI-UX P2 next.
+> pinned `387e335b70db` · updated 2026-12-15. Current focus: A0–A6 and 5A/5B
+> complete, CLI-UX P0/P1 closed; CLI-UX P2 next.
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
@@ -46,6 +46,17 @@
 > `387e335` / platform `afe15be`）。rhetsim 本地 `dev` = `387e335`（未推送），
 > 平台 pin 已更新为 `387e335`。A6 与 CLI-UX P2 是下一步；限制见
 > [[cli-ux-p1-closeout]]。
+
+> **2026-12-15 A6 收口：** evidence schema v1（SHA-256 canonical digest /
+> artifact hash）、timeline/metrics/checker、确定性 replay（首个分歧 diff +
+> skip 策略）、`--list-domains --tree`、PMU/RAS/error injection 接口与
+> test double、五个独立 gate（evidence/replay/coverage/multi-instance/
+> conformance）与 `a6-closeout` 聚合门禁已落地；覆盖矩阵 P0 无 `✗`、P1
+> 有明确计划、PMU/RAS/error injection 标 `◐`。A6.6 门禁本轮
+> `result=passed`，digest `fnv1a64:d532ebd6eb5cb545`（rhetsim `22a464a` /
+> platform `548bc55` + A6.6 未提交改动）；rhetsim 本地 `dev` = `22a464a`
+> （未推送），pin 仍为 `387e335`。CLI-UX P2 是下一步；限制见
+> [[a6-closeout]]。
 
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,

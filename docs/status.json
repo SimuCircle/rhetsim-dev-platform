@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "release": {
     "tag": "v0.4.1"
   },
   "platform": {
-    "headline": "Architecture A0–A5 and migration Phases 5A/5B complete; CLI-UX P0/P1 closed, A6 next",
-    "summary": "The architecture track has closed A0–A5: the component object model and manifest expansion (A1), the Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component Kit API and conformance harness (A3), the ModelDesc/functional-performance model family (A4), and cross-cutting heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary kinds with typed manifest schema and validation, boundary-owned DMA ports, PCIe function-level reset, component-declared composite child domains, an executable typed BootSequencer with SCP-first/release-AP ordering, and the DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane extraction) is complete: Request/MachineProvider/execute, provider-built quick manifests, shared Inspect/run manifest sources, manifest-declared Platform/FirmwareBoot routing, and the 5a-closeout gate. Migration Phase 5B (CPU modularization) is complete: host-backend seam (call_conv/native_backend and the aarch64 backend), generic per-arch CPU profiles, CPU CK migration with conformance, arch-dispatched boot/DTB construction, and the cpu-mod-closeout gate. The CLI-UX monitor v1 and CLI-UX P0/P1 are complete: audience-aware grouped help and topic help, --version with build commit/pin, --list-machines discovery, stdout/stderr and exit-code contract, documented -nographic semantics, the rhetsim run scenario path, canonical --run-time/--time budgets and CliError convergence, and the shared rhetsim-test test/CI frontend with binary-scoped options, exit codes and deterministic reports, validated by the extended cli-ux-closeout gate. Remaining work is A6 validation/observability/evidence gates and CLI-UX P2.",
-    "focus_title": "5A/5B complete, CLI-UX P0/P1 closed; A6 and CLI-UX P2 next",
-    "focus": "Migration Phases 5A and 5B are closed and pinned, the CLI-UX monitor v1 is integrated, and CLI-UX P0/P1 are closed with the extended cli-ux-closeout gate (P0 surface plus run path, time budgets, error convergence, monitor lifecycle and rhetsim-test reports). The next work is A6 validation/observability/evidence gates and CLI-UX P2.",
-    "roadmap_focus": "Migration Phases 5A/5B and CLI-UX P0/P1 are complete; A6 validation/observability gates and CLI-UX P2 are next."
+    "headline": "Architecture A0–A6 and migration Phases 5A/5B complete; CLI-UX P0/P1 closed, CLI-UX P2 next",
+    "summary": "The architecture track has closed A0–A5: the component object model and manifest expansion (A1), the Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component Kit API and conformance harness (A3), the ModelDesc/functional-performance model family (A4), and cross-cutting heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary kinds with typed manifest schema and validation, boundary-owned DMA ports, PCIe function-level reset, component-declared composite child domains, an executable typed BootSequencer with SCP-first/release-AP ordering, and the DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane extraction) is complete: Request/MachineProvider/execute, provider-built quick manifests, shared Inspect/run manifest sources, manifest-declared Platform/FirmwareBoot routing, and the 5a-closeout gate. Migration Phase 5B (CPU modularization) is complete: host-backend seam (call_conv/native_backend and the aarch64 backend), generic per-arch CPU profiles, CPU CK migration with conformance, arch-dispatched boot/DTB construction, and the cpu-mod-closeout gate. The CLI-UX monitor v1 and CLI-UX P0/P1 are complete: audience-aware grouped help and topic help, --version with build commit/pin, --list-machines discovery, stdout/stderr and exit-code contract, documented -nographic semantics, the rhetsim run scenario path, canonical --run-time/--time budgets and CliError convergence, and the shared rhetsim-test test/CI frontend with binary-scoped options, exit codes and deterministic reports, validated by the extended cli-ux-closeout gate. A6 validation, observability and evidence is complete: schema v1 evidence bundles with canonical SHA-256 digests and artifact hashes, metrics/checker/timeline integration, deterministic replay with first-divergence diffs and skip policy, domain-tree introspection and observability declarations/test doubles (PMU/RAS/error injection), independent evidence/replay/coverage/multi-instance/conformance gates, and the a6-closeout gate. Remaining work is CLI-UX P2.",
+    "focus_title": "A0–A6 and 5A/5B complete, CLI-UX P0/P1 closed; CLI-UX P2 next",
+    "focus": "The architecture track has closed A0–A6 and migration Phases 5A/5B; the CLI-UX monitor v1 and P0/P1 are closed, and A6 adds validation, observability and evidence gates (evidence bundle schema v1, canonical digest/timeline, deterministic replay, metrics/checker integration, observability declarations and a6-closeout). The next work is CLI-UX P2.",
+    "roadmap_focus": "Architecture A0–A6, migration Phases 5A/5B and CLI-UX P0/P1 are complete; CLI-UX P2 is next."
   },
   "phases": [
     {
@@ -59,8 +59,8 @@
     },
     {
       "id": "A6",
-      "status": "Planned",
-      "goal": "架构：验证/可观测/证据门禁"
+      "status": "Done",
+      "goal": "架构：验证/可观测/证据门禁（A6 收口：evidence schema v1 + canonical SHA-256、timeline/metrics/checker、确定性 replay 与首个分歧 diff、--list-domains --tree、PMU/RAS/错误注入接口与 test double、evidence/replay/coverage/multi-instance/conformance 独立 gate + a6-closeout）"
     },
     {
       "id": "A7",

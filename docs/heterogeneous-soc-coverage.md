@@ -1,6 +1,6 @@
 # 异构 SoC 建模覆盖矩阵（v0.1）
 
-> 状态：draft · 2026-12-10（A5 v1 收口）
+> 状态：draft · 2026-12-15（A6 收口）
 >
 > 目的：把"模拟器要成为异构 SoC 建模第一选择"拆成可验证的覆盖矩阵。
 > 每个参考拓扑是一列；每个能力是一行。任何 `✗` 是抽象缺口，任何 `◐` 是实现/扩展缺口。
@@ -112,7 +112,7 @@ Boundary            PowerControl: PMU / retention / wake
 | 管理 / 常驻域 | PowerControl + always-on | O ◐ | R ◐ | O – | R ◐ | R ◐ |
 | 加速器 + 本地 SoC | Component + Container | R ✅ | R ◐ | R ✗ | R ✅ | R ◐ |
 | 宿主可见设备边界 | PcieFunction / CxlBoundary | R ◐ | R ✅ | R ✗ | – | – |
-| Fabric / Interconnect / NoC | FabricBoundary | R ◐ | R ◐ | R ✗ | R ◐ | R ◐ |
+| Fabric / Interconnect / NoC | FabricBoundary | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 地址翻译 | TranslationDomain | R ✅ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 一致性 | CoherencyDomain | R ◐ | R ◐ | R ✗ | R ◐ | R ◐ |
 | 中断域 | IrqDomain | R ✅ | R ◐ | R ◐ | R ✅ | R ◐ |
@@ -124,10 +124,16 @@ Boundary            PowerControl: PMU / retention / wake
 | 时序 / QoS / 保真 | Boundary QoS + ModelDesc | R ◐ | R ◐ | R ✗ | R ✅ | R ◐ |
 | 确定性 / replay | Timeline + Coordinator | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 可观测性 / checker / evidence | Checker + trace + metrics | R ✅ | R ◐ | R ◐ | R ✅ | R ◐ |
+| PMU / RAS / 错误注入 | observability interfaces + test doubles | O ◐ | O ◐ | O ◐ | O ◐ | O ◐ |
 | 多实例 / 参数化 | Domain-scoped registry | R ✅ | R ✅ | R ✅ | R ✅ | R ✅ |
 
-说明：A5 v1 后，DC-2/EM-2 的 P1 行已无 `✗`；矩阵中剩余的 `✗` 全部属于 DC-3
-（CXL/chiplet 与相关一致性/安全能力），列入 A7/P2，不属于 A5 范围。
+说明：A5 v1 后，DC-2/EM-2 的 P1 行已无 `✗`；A6 收口后 P0 的通用 Fabric 行
+也无 `✗`（FabricPort 提供结构性窗口/路由，QoS/NoC 执行与 CXL 数据面仍为计划项）。
+矩阵中剩余的 `✗` 全部属于 DC-3 的 CXL 专项能力（CXL 加速器/宿主设备、一致性、
+安全、QoS/时序），列入 A7/P2，不属于 A5/A6 范围。
+A6 O1 的 PMU/RAS/error injection 仅提供接口、声明和确定性 test double（`◐`），
+不是完整硬件模型；接口见 core `observability`，CLI 可用 `--list-observability` 查看声明。
+`./run.sh test a6-coverage` 解析本矩阵并强制 P0 无 `✗`、P1 有明确计划及上述 `◐` 标注。
 
 说明：DC-1 的 `pcie_function` 数据面仍由 adapter 设备承载（A5 增加了
 function-level reset 路由与 composite-owned 边界）；EM-1 的 IPCM Channel

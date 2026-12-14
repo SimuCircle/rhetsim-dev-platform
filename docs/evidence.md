@@ -1,9 +1,8 @@
 # Evidence / 可观测 / 门禁（A6）
 
-> 状态：讨论定稿 · 2026-12-11
+> 状态：已实现（A6 收口）· 2026-12-15
 >
-> 本文是 A6 的**决策记录**，不是实现方案。evidence schema 的具体字段、
-> timeline 事件分类、gate 脚本细节留到实现时再定。
+> 本文记录 A6 的决策与实现契约；落地文件与门禁见 §14。
 >
 > 相关文档：`docs/cpu-design.md`、`docs/hotplug-design.md`、
 > `docs/layering.md`、`docs/simulator-control-flow.md`、
@@ -168,6 +167,8 @@ v1 replay = **确定性重跑 + digest/timeline 对比**：
 
 - **evidence**：校验 schema v1、SHA-256、`complete`、`replayable`；
   对 deterministic 实例重跑并比较 canonical digest。
+- **replay**：确定性重跑匹配、timeline/inputs 首个分歧 diff、
+  partial/non-replayable skip（exit 3）与篡改证据拒绝。
 - **coverage**：解析覆盖矩阵；P0 无 `✗`，P1 有明确计划。
 - **multi-instance**：参考实例集启动并检查 evidence bundle。
 - **conformance**：沿用 A3/A4，覆盖 L1 + cross_model。
@@ -234,3 +235,29 @@ A6 v1 落地：
 | A6-G1 | 独立 gate + a6-closeout；CI 分层 |
 | A6-O1 | domain tree/metrics/causal trace 落地；PMU/RAS/error injection 声明 `◐` |
 | A6-EXIT | 第 11 节 exit criteria |
+
+## 14. 实现记录（2026-12-15，A6 收口）
+
+- **Evidence / digest**：core `digest.rs` 纯 Rust SHA-256；control
+  `evidence.rs` schema v1（manifest/replay/session/commands/artifacts/
+  digest/observed）、canonical JSON（sorted keys、compact UTF-8）与
+  `report.md`；`run_dir.rs` 原子落盘与 artifact 收集。
+- **Metrics / checker**：control `metrics.rs` 逐组件采样、canonical 标记由
+  `ModelGuarantees.deterministic` 推导、observed 不进入 digest；`checker.rs`
+  Off/Warn/Fail 门禁与 violation summary。
+- **Timeline / replay**：core `time.rs` canonical/observed 事件与
+  correlation id；control `replay.rs` 加载、完整性与首个分歧比较；CLI
+  `rhetsim-test run --replay`（exit 0 匹配 / 1 不匹配或损坏 / 3 skip）。
+- **Observability**：`--list-domains --tree`；core `observability.rs` 的 PMU
+  / RAS / error-injection 接口与确定性 test double（`--list-observability`
+  可见）；它们是声明/test double，不是完整硬件模型。
+- **Gates**：`scripts/tests/a6-{evidence,replay,coverage,multi-instance,
+  conformance}.sh` 与聚合 `a6-closeout.sh`；解析辅助脚本在
+  `scripts/lib/check_a6_*.py`；覆盖矩阵在
+  `docs/heterogeneous-soc-coverage.md`。
+- **已知限制**：evidence/replay 路径覆盖控制面 monitor Session 与 test
+  frontend；legacy batch/firmware-boot 路径尚未统一为 Session evidence。
+  multi-instance gate 用参考实例的平台会话（剥离 `[boot]`，不执行
+  固件启动）检查启动与 evidence，平台整机回归仍由 boot/em-1/dc-1/k230
+  步骤覆盖。PMU/RAS/error injection 仅声明/test double；NPU/GPGPU 异步
+  完成与 CycleAccurate 模型未纳入 A6。

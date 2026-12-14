@@ -6,8 +6,8 @@ initramfs, run isolated instances, and publish the rhetsim-cli and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
-> **Status: Architecture A0–A5 and migration Phases 5A/5B complete; CLI-UX
-> P0/P1 closed, A6 next.** The architecture track has closed A0–A5: the
+> **Status: Architecture A0–A6 and migration Phases 5A/5B complete; CLI-UX
+> P0/P1 closed, CLI-UX P2 next.** The architecture track has closed A0–A5: the
 > component object model and manifest expansion (A1), the
 > Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component
 > Kit API and conformance harness (A3), the ModelDesc/functional-performance
@@ -29,18 +29,23 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > rhetsim run scenario path, canonical --run-time/--time budgets and CliError
 > convergence, and the shared rhetsim-test test/CI frontend with binary-scoped
 > options, exit codes and deterministic reports, validated by the extended
-> cli-ux-closeout gate. Remaining work is A6 validation/observability/evidence
-> gates and CLI-UX P2.
+> cli-ux-closeout gate. A6 validation, observability and evidence is complete:
+> schema v1 evidence bundles with canonical SHA-256 digests and artifact
+> hashes, metrics/checker/timeline integration, deterministic replay with
+> first-divergence diffs and skip policy, domain-tree introspection and
+> observability declarations/test doubles (PMU/RAS/error injection),
+> independent evidence/replay/coverage/multi-instance/conformance gates, and
+> the a6-closeout gate. Remaining work is CLI-UX P2.
 >
-> **Current focus: 5A/5B complete, CLI-UX P0/P1 closed; A6 and CLI-UX P2
-> next.** Migration Phases 5A and 5B are closed and pinned, the CLI-UX monitor
-> v1 is integrated, and CLI-UX P0/P1 are closed with the extended
-> cli-ux-closeout gate (P0 surface plus run path, time budgets, error
-> convergence, monitor lifecycle and rhetsim-test reports). The next work is
-> A6 validation/observability/evidence gates and CLI-UX P2.
+> **Current focus: A0–A6 and 5A/5B complete, CLI-UX P0/P1 closed; CLI-UX P2
+> next.** The architecture track has closed A0–A6 and migration Phases 5A/5B;
+> the CLI-UX monitor v1 and P0/P1 are closed, and A6 adds validation,
+> observability and evidence gates (evidence bundle schema v1, canonical
+> digest/timeline, deterministic replay, metrics/checker integration,
+> observability declarations and a6-closeout). The next work is CLI-UX P2.
 >
 > Platform release `v0.4.1`; pinned simulator `387e335b70db`; status updated
-> 2026-12-14.
+> 2026-12-15.
 <!-- status:end -->
 
 ## Layout
