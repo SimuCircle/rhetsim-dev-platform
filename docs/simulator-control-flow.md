@@ -7,7 +7,8 @@
 > Boundary 语义见 `docs/domain-execution-boundary-contract.md`。
 >
 > 迁移状态（2026-12-14）：路径已更新为 `docs/layering.md` 的目标布局；
-> 代码迁移进行中。x86 的启动/拓扑最终决策见 `docs/x86-kvm.md`。
+> 控制面抽取已作为 **迁移 Phase 5A** 正式列入计划（见 §6）：5A.1 完成、
+> 5A.2 进行中、5A.3 待做。x86 的启动/拓扑最终决策见 `docs/x86-kvm.md`。
 
 ## 1. 目标
 
@@ -196,16 +197,19 @@ grep -R '"x86-kvm"\|"k230"\|"virt"' entry/rhetsim-cli/src \
 grep -R 'create_unit' entry/rhetsim-cli/src    # 目标为空
 ```
 
-## 6. 迁移步骤
+## 6. 5A 迁移批次与验收
 
-### Step 1 — Request / Provider 骨架
+5A 是 `docs/layering.md` 迁移 Phase 5 的控制面部分，拆成三个批次；
+下面的 Step 4 是 A3 欠账，不阻塞 5A closeout。
+
+### 5A.1 — Request / Provider 骨架（完成，`5201b6b`）
 
 - 引入 `Request`、`ManifestSource`、`Overrides`、`MachineProvider`。
 - 把 `machine_name` / `cpu_profile` 的 match 移入 Provider。
 - quick RISC-V 行为不变；manifest 模式行为不变。
 - 只做接线，不改执行路径。
 
-### Step 2 — x86 quick 走同一 execute
+### 5A.2 — x86 quick 走同一 execute（进行中）
 
 - `x86-kvm` 变成 MachineProvider，产出带 `rhetsim-cpu-x86` unit 的 Manifest。
 - quick 的 flat payload / bzImage 启动资产映射为 domain boot；`riscv_soc_*`
@@ -215,22 +219,35 @@ grep -R 'create_unit' entry/rhetsim-cli/src    # 目标为空
 - 验收：quick x86 与 manifest x86 使用同一个 ComponentClass 构造和同一个
   运行入口；现有 x86 测试保持通过。
 
-### Step 3 — main/execute 收敛
+**状态（2026-12-14）：** provider 与 manifest 路由已落（`12a0124`、
+`b0586dd`），`x86.rs` 已移除；剩余：删除 entry 的 `MachineKind` 分支。
+
+### 5A.3 — main/execute 收敛（待做）
 
 - `main.rs` 只做 argv → Request 和 Inspect/execute 分发。
 - `boot/root.rs` 收敛为 runner；machine 装配和循环拆分。
 - `Inspect`（print/list/flatten/schema）与运行共享同一个 Manifest 来源。
+- RISC-V quick 也走 `provider.build`；删除 entry 的 `build_manifest`；
+  `MachineKind` 路由从 entry 移除。
+- 验收：quick、x86 quick、manifest 三种来源都经过
+  `rhetsim_control::execute`；`Scheduler` 只在 control 中创建。
 
-### Step 4 — 组件化收尾（A3 欠账）
+### Step 4 — 组件化收尾（A3 欠账，非 5A 阻塞项）
 
 - 删除 `composition/catalog.rs` 的 `create_unit` 大 `match`。
 - CLINT/PLIC/UART/DRAM/i2c/K230 媒体等迁成 ComponentClass。
 - `execute` 完全由 catalog 驱动。
 
-### Step 5 — 门禁
+### 5A closeout — 门禁与验收
 
-- 把第 5 节的不变量加入 CI/closeout。
-- quick/manifest/x86/RISC-V 回归；A6 的证据门禁接在 `execute` 出口。
+- 把第 5 节的不变量加入 CI/closeout（machine 名字、`create_unit`、
+  entry 内 `build_manifest` / `MachineKind` 分支的 grep 检查）。
+- `provider.build` 是 quick manifest 的唯一来源；quick 与
+  `platforms/reference` 的拓扑等价测试通过。
+- RISC-V quick / x86 quick / manifest 三种来源都经过 `execute`。
+- 现有 boot matrix、riscv-virt/x86 smoke 与 a5-closeout 兼容回归全绿。
+- 新增 `./run.sh test 5a-closeout`（脚本随 5A.3 实现）：输出 steps.tsv、
+  JSON/Markdown 与 digest；A6 的证据门禁接在 `execute` 出口。
 
 ## 7. 已解决的待决策（指向）
 

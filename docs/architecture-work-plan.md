@@ -8,8 +8,9 @@
 > `docs/platform-model.md`（用户/场景/实例与控制面）、
 > `docs/memory/manifest-authoring-model.md`（作者面/展开面）。
 >
-> A1–A4 已完成；此前的设备冻结解除，但新增设备仍以 Component API +
-> ModelDesc/conformance 为入口。
+> A0–A5 已完成（A5 为 v1 收口）；此前的设备冻结解除，但新增设备仍以
+> Component API + ModelDesc/conformance 为入口。A6 之前先完成迁移
+> Phase 5A（控制面抽取），见 `docs/simulator-control-flow.md` §6。
 
 ## 0. 目标
 
@@ -323,10 +324,12 @@ A7 依赖 A3/A5
 - **P2**：A7。
 - **P3**：Automotive。
 
-A1–A4 已完成（A2 为 v1 验收，A3 为 v1 Component API，A4 为 v1 模型族）；
-A5/A6 是下一步，依赖 A2 的边界/域与 A3/A4 的 conformance。A2 遗留（产品
+A0–A5 已完成（A2 为 v1 验收，A3 为 v1 Component API，A4 为 v1 模型族，
+A5 为 v1 横切能力收口）；A6 是下一阶段，依赖 A2 的边界/域与 A3/A4 的
+conformance。启动 A6 前先完成迁移 Phase 5A（控制面抽取），让
+evidence/replay 门禁建立在单一 `execute` 路径上。A2 遗留（产品
 lifecycle、PcieFunction 数据面/FLR、DmaPort、真实 Composite）与 A4 限制
-不阻塞 A5/A6。
+不阻塞 5A/A6。
 
 ## 4. 验收与度量
 
@@ -356,8 +359,13 @@ lifecycle、PcieFunction 数据面/FLR、DmaPort、真实 Composite）与 A4 限
 
 ## 6. 立即启动
 
-1. **A5 / A6**（P1）：Fabric/Translation/IRQ/Power/Security 横切能力；
-   在 A3/A4 conformance 基础上补验证/可观测/证据门禁。
-2. **遗留**（按需并行）：A2 的产品 `run/stop/shutdown` 与证据落盘；
+1. **5A 控制面收口（P0，A6 之前）**：完成迁移 Phase 5A——RISC-V quick
+   也走 `provider.build`，删除 entry 的 `build_manifest` 与 `MachineKind`
+   分支，`execute` 成为唯一 realization/run 入口；批次与验收见
+   `docs/simulator-control-flow.md` §6。这是 A6 evidence/replay 门禁的
+   结构前提。
+2. **A6**（P1）：在单一 `execute` 路径上补验证/可观测/证据门禁
+   （evidence/replay/coverage/multi-instance/conformance）。
+3. **遗留**（按需并行）：A2 的产品 `run/stop/shutdown` 与证据落盘；
    PcieFunction 数据面/FLR 与 DmaPort；真实 Composite 展开（A5）；
    NPU/GPGPU 异步完成与 CycleAccurate 模型（A5）。

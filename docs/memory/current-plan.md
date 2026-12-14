@@ -1,9 +1,9 @@
 # Current plan and progress
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
-> **Status snapshot (generated).** Platform release `v0.3.1` · simulator
-> pinned `de358c8f7982` · updated 2026-12-10. Current focus: A5 cross-cutting
-> capabilities closed; A6 next.
+> **Status snapshot (generated).** Platform release `v0.4.1` · simulator
+> pinned `b0586ddf612e` · updated 2026-12-14. Current focus: Phase 5A
+> control-plane extraction in progress; A6 next.
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
