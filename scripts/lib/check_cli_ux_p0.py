@@ -61,6 +61,7 @@ def main():
         "Fidelity and performance:",
         "K230 platform:",
         "x86 and heterogeneous:",
+        "Subcommands:",
         "Quick mode:",
     ]
     positions = []
@@ -76,6 +77,10 @@ def main():
         "--list-units",
         "--print-models",
         "--json",
+        "--error-json",
+        "rhetsim inspect",
+        "rhetsim validate",
+        "rhetsim evidence show",
         "--schema",
         "-machine <name>",
         "-nographic",

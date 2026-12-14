@@ -140,6 +140,8 @@ run_step cli_p1_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test cli-run --test cli-monitor --test cli-test_driver
 run_step cli_p2_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test cli-test
+run_step cli_p2b_tests cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-tests --test cli-subcommands
 
 if [ "$NO_BUILD" -eq 1 ]; then
     record_skipped build_riscv "--no-build"
@@ -276,6 +278,13 @@ criteria = {
         "test_driver_install",
         "test_driver_launch",
     ],
+    "p2_subcommands_and_error_json": [
+        "cli_build",
+        "cli_test_build",
+        "cli_p2_tests",
+        "cli_p2b_tests",
+        "cli_golden",
+    ],
     "code_quality": [
         "status_check",
         "verify_lock",
@@ -325,7 +334,7 @@ with open(f"{report_dir}/cli-ux-closeout.json", "w") as handle:
     handle.write("\n")
 
 lines = [
-    "# RhetSim CLI-UX P0/P1/P2.A closeout",
+    "# RhetSim CLI-UX P0/P1/P2 closeout",
     "",
     f"- instance: `{instance}`",
     f"- rhetsim: `{rhetsim_commit}`",
@@ -346,7 +355,7 @@ for step in steps:
     )
 lines.extend([
     "",
-    "## CLI-UX P0+P1 exit criteria",
+    "## CLI-UX P0/P1/P2 exit criteria",
     "",
     "| Criterion | Evidence | Status |",
     "|---|---|---|",
@@ -370,6 +379,8 @@ lines.extend([
     f"`cli_test_build`, `cli_p1_tests` | {exit_criteria['rhetsim_test_frontend']} |",
     "| P2.A: CLI rejects migrated test flags; test driver accepts them; platform wrapper selects the test driver | "
     f"`cli_build`, `cli_test_build`, `cli_p1_tests`, `cli_p2_tests`, `cli_golden`, `test_driver_install`, `test_driver_launch` | {exit_criteria['p2_test_flag_migration']} |",
+    "| P2.B: inspect/validate/evidence show subcommands and structured --error-json errors pass | "
+    f"`cli_build`, `cli_test_build`, `cli_p2_tests`, `cli_p2b_tests`, `cli_golden` | {exit_criteria['p2_subcommands_and_error_json']} |",
     "| Existing manifest/quick/boot/x86 behavior stays green | "
     f"`build_riscv`, `boot`, `boot_matrix`, `x86_smoke`, `workspace_tests` | {exit_criteria['compatibility']} |",
     "| Status, lock, source pin, fmt and clippy pass | "

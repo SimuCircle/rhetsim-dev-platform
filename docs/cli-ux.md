@@ -1,6 +1,6 @@
 # CLI / 人机接口改进计划（CLI-UX）
 
-> 状态：P0/P1 已实现并收口；P2.A（测试前端迁移/CLI 清理）已实现 · 2026-12-15
+> 状态：P0/P1 已实现并收口；P2.A（测试前端迁移/CLI 清理）与 P2.B（用户子命令 / 结构化错误）已实现 · 2026-12-15
 >
 > 本文是 CLI 人机接口的决策与计划记录；实现与收口记录见 §9。
 >
@@ -241,7 +241,7 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
 |---|---|---|---|
 | P0 | AUD/IO/VER/MACH/QEMU 文档 | 无；与 5A/5B 并行，注意 entry 冲突 | 1–3 天 |
 | P1 | TIME、MON、ERR、PATH（run 主路径）、TEST（骨架 + flag 迁移） | 5A；MON 的 evidence 部分依赖 A6 | 2–5 周（MON/run/TEST 为主） |
-| P2 | CMD、TEST（脚本迁移/CLI 清理）、`--error-json`、QMP wiring、ip CLI | A6/A7 | 后续 |
+| P2 | CMD（inspect/validate/evidence show、`--error-json` 已实现；JSON 事件流、completion、QMP wiring、`conformance`/`component new`/A7 `ip` CLI 后续）、TEST（脚本迁移/CLI 清理已完成） | A6/A7 | 后续 |
 
 - 顺序：P0 可在 5A 收口后立即做（或与 5B 并行）；MON/run 在 5A 后启动，
   其 evidence 命令随 A6；QMP 按 `CP-Q1`（v2/v3）。
@@ -313,6 +313,32 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
   `cli-ux-closeout` 增加 P2.A 步骤与 criterion。2026-12-15 clean 门禁
   `result=passed`，digest `fnv1a64:fe376a20901ef609`（rhetsim `daf8500` /
   platform `dca2c7a`，`platform_dirty=0`）。
-- **后续**：P2.B/C（`inspect`/`validate`/`evidence show` 等子命令、
-  `--error-json`、JSON 事件流、completion、QMP wiring、A7 后的 `ip` CLI）；
-  A6 落地后测试报告摘要后续可接入 SHA-256 evidence bundle。
+- **P2.B（用户子命令 / 结构化错误，2026-12-15）**：新增三个用户面子命令：
+  - `rhetsim inspect <source> [--json] [existing inspection flags]`：默认输出
+    domains/scopes/boundaries/power/boot plan 总览；`--json` 输出确定性 JSON
+    （domains/scopes/boundaries/power_grants/boot_plan/warnings）；原有检查 flag
+    （`--print-manifest`、`--print-expanded`、`--list-domains/scopes/boundaries/
+    power`、`--print-boot-plan`、`--flatten`、`--tree` 等）仍选择原有视图并
+    与 legacy 入口字节级兼容，`--json` 仅用于默认总览。
+  - `rhetsim validate <source> [--json]`：共用 manifest/scenario 加载、展开与
+    catalog 校验；成功文本 `valid: <name> (...)`，JSON
+    `{name, valid, domains, boundaries, warnings}`；无效 manifest 统一 runtime
+    exit 1，usage exit 2。
+  - `rhetsim evidence show <run-dir> [--json]`：加载 A6 evidence bundle，校验
+    schema v1、canonical SHA-256、timeline digest/seed，并按 bundle 内 artifacts
+    （含 observed 混合工件）重算大小与 SHA-256；文本/JSON 摘要包含
+    complete/replayable、digest、manifest/replay/session/checker/metrics/
+    timeline 与已验证工件数。
+  - 全局 `--error-json`（`rhetsim-cli` 与 `rhetsim-test` 均可用）：错误写
+    stderr，格式
+    `{"error":{"binary":"rhetsim-cli","kind":"usage|runtime|skip","exit_code":2,"message":"..."}}`；
+    退出码保持 0 success / 1 runtime / 2 usage / 3 skip；成功输出不受影响。
+  - `rhetsim run` 与 legacy manifest/quick 入口不变；新子命令拒绝
+    `--dry-run`/`--replay`/`--report-json`/`--report-md`。
+  - 测试：`tests/cli/subcommands.rs`（target `cli-subcommands`）覆盖 inspect
+    总览/JSON/legacy 兼容、validate 有效/无效/scenario、evidence 摘要/工件
+    篡改/摘要篡改、`--error-json` usage/runtime 与双二进制；`cli-ux-closeout`
+    增加 `cli_p2b_tests` 步骤与 `p2_subcommands_and_error_json` criterion，
+    `check_cli_ux_p0.py` golden 纳入 `Subcommands` 段与 `--error-json`。
+- **后续**：P2.C（JSON monitor 事件流、shell completion、QMP wiring）与 A7
+  后的 `ip` CLI；当前 `inspect`/`validate`/`evidence show` 已从 P2 提前落地。

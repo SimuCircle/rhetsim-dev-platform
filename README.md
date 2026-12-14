@@ -7,8 +7,8 @@ release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status: Architecture A0–A6 and migration Phases 5A/5B complete; CLI-UX
-> P0/P1/P2.A closed, P2.B/C next.** The architecture track has closed A0–A5:
-> the component object model and manifest expansion (A1), the
+> P0/P1/P2.A/P2.B closed, P2.C next.** The architecture track has closed
+> A0–A5: the component object model and manifest expansion (A1), the
 > Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component
 > Kit API and conformance harness (A3), the ModelDesc/functional-performance
 > model family (A4), and cross-cutting heterogeneous capabilities (A5):
@@ -38,16 +38,21 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > the a6-closeout gate. CLI-UX P2.A (test-driver migration and CLI cleanup) is
 > complete: test-only flags live on rhetsim-test only, rhetsim-cli rejects
 > them, help/topics and tests are binary-scoped, platform scripts/builds use
-> rhetsim-test, and SDK release assets exclude it. Remaining work is CLI-UX
-> P2.B/C (user-facing subcommands, structured errors/JSON, completion, QMP, ip
-> CLI).
+> rhetsim-test, and SDK release assets exclude it. CLI-UX P2.B (user-facing
+> subcommands and structured errors) is complete: rhetsim
+> inspect/validate/evidence show provide deterministic text/JSON output with
+> verified evidence artifacts, legacy inspection flags remain compatible, and
+> global --error-json emits stable usage/runtime/skip errors on stderr for
+> both rhetsim-cli and rhetsim-test while preserving exit codes 0/1/2/3.
+> Remaining work is CLI-UX P2.C (JSON monitor event stream, shell completion,
+> QMP wiring) and A7 ip CLI.
 >
-> **Current focus: A0–A6, 5A/5B and CLI-UX P0/P1/P2.A complete; CLI-UX P2.B/C
-> next.** The architecture track and migration Phases 5A/5B are closed. CLI-UX
-> P0/P1 and P2.A are closed: the test-driver flags moved to rhetsim-test,
-> rhetsim-cli rejects them immediately, platform scripts and builds
-> select/install rhetsim-test, and SDK release assets exclude it. The next
-> work is CLI-UX P2.B/C.
+> **Current focus: A0–A6, 5A/5B and CLI-UX P0/P1/P2.A/P2.B complete; CLI-UX
+> P2.C next.** The architecture track and migration Phases 5A/5B are closed.
+> CLI-UX P0/P1, P2.A and P2.B are closed: rhetsim inspect/validate/evidence
+> show and --error-json are implemented with text/JSON output and verified
+> evidence bundles, while test-only flags remain on rhetsim-test and SDK
+> release assets exclude it. The next work is CLI-UX P2.C and A7.
 >
 > Platform release `v0.4.1`; pinned simulator `daf850015728`; status updated
 > 2026-12-15.

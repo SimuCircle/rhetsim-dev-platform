@@ -59,6 +59,10 @@ CLI-UX P2.A 拆分：
 - `tests/cli/test_driver.rs` → target `cli-test_driver`：`rhetsim-test` 的
   binary 选项过滤、退出码、报告与 replay。
 
+CLI-UX P2.B 新增：
+- `tests/cli/subcommands.rs` → target `cli-subcommands`：`inspect`/`validate`/
+  `evidence show` 与 `--error-json`（含 `rhetsim-test` usage 错误）。
+
 `manifest_mode_enumerates_riscv_soc` 仍需要
 `RHETSIM_RISCV_SOC_FIRMWARE=<platform>/software/hetero/firmware/hetero.bin`；
 平台 closeout 脚本会导出。

@@ -3,7 +3,7 @@
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
 > pinned `daf850015728` · updated 2026-12-15. Current focus: A0–A6, 5A/5B and
-> CLI-UX P0/P1/P2.A complete; CLI-UX P2.B/C next.
+> CLI-UX P0/P1/P2.A/P2.B complete; CLI-UX P2.C next.
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
@@ -68,6 +68,15 @@
 > （未推送），平台 pin 已更新为 `daf8500`。详见 [[cli-ux-p2a]]；P2.B/C
 > （子命令/JSON/QMP 等）后续。
 
+> **2026-12-15 CLI-UX P2.B：** `rhetsim inspect <source> [--json]`
+> （默认总览 + legacy inspection flag 兼容）、`rhetsim validate <source>
+> [--json]`、`rhetsim evidence show <run-dir> [--json]`（canonical SHA-256 /
+> timeline / 工件大小与哈希校验）落地；全局 `--error-json` 以
+> `{"error":{"binary","kind","exit_code","message"}}` 写 stderr，退出码保持
+> 0/1/2/3；`cli-subcommands` 测试、P0 golden 与 closeout criterion 已更新。
+> 实现分支 `cli-ux-p2b`，待提交/pin/clean 门禁；详见 [[cli-ux-p2b]]；P2.C
+> （JSON 事件流、completion、QMP wiring）与 A7 ip CLI 后续。
+>
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,
 > x86 smoke, boot matrix, SMP; `riscv-virt-advanced` platform and distro boot

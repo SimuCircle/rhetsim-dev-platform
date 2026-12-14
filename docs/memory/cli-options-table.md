@@ -116,4 +116,18 @@ x86 集成测试中的 `manifest_mode_enumerates_riscv_soc` 需要
 - `tests/cli/test_driver.rs`（target `cli-test_driver`）承接 test driver 测试；
   `tests/cli/test.rs`（target `cli-test`）只覆盖 CLI 用户面边界与拒绝规则。
 
-相关：[[cli-ux-p2a]]。
+## 2026-12-15 更新（CLI-UX P2.B）
+
+- 新增 `--error-json`（`binary = "both"`, user, general）作为全局结构化错误
+  开关；`run_cli_for` 检测原始 args 中的 `--error-json`，将 `CliError`
+  以 `{"error":{"binary","kind","exit_code","message"}}` 单行 JSON 输出到
+  stderr，退出码保持 0/1/2/3。
+- `options.toml` usage 增加 `inspect`/`validate`/`evidence show` 条目，并
+  新增用户静态段 `Subcommands`；P0 golden 检查该段与 `--error-json`。
+- 子命令分发改用 `ParsedArgs::positionals().first()`，因此
+  `rhetsim-cli --error-json validate <source>` 仍进入 validate 子命令；
+  `--error-json` 单独触发缺 manifest path 的用法错误 JSON。
+- 新增 `tests/cli/subcommands.rs`（target `cli-subcommands`），CLI 侧新增
+  `subcommands.rs` 模块（见 [[cli-ux-p2b]]）。
+
+相关：[[cli-ux-p2a]]、[[cli-ux-p2b]]。
