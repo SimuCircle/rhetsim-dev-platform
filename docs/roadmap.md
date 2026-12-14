@@ -4,7 +4,7 @@
 > Current focus: Phase 5A control-plane extraction is complete; Phase 5B CPU
 > modularization and CLI-UX follow, then A6 validation/observability gates.
 >
-> Platform release `v0.4.1`; pinned simulator `6dd3e0093034`; status updated
+> Platform release `v0.4.1`; pinned simulator `b42cde1054f4`; status updated
 > 2026-12-14.
 
 | Phase | Status | Goal |

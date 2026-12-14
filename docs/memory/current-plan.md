@@ -2,7 +2,7 @@
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `6dd3e0093034` · updated 2026-12-14. Current focus: Phase 5A
+> pinned `b42cde1054f4` · updated 2026-12-14. Current focus: Phase 5A
 > complete; Phase 5B CPU modularization and CLI-UX next, then A6.
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
