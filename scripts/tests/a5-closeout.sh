@@ -136,8 +136,8 @@ run_step source_pin bash -c '
 run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-core -p rhetsim-component -p rhetsim-component-test \
-    -p rhetsim-manifest -p rhetsim-runtime -p rhetsim-cli -p rhetsim-components \
-    -p rhetsim-bus-pci -p rhetsim-accel-dpu -p rhetsim-cpu-x86 \
+    -p rhetsim-manifest -p rhetsim-runtime -p rhetsim-cli -p rhetsim-builtin \
+    -p rhetsim-control -p rhetsim-bus-pci -p rhetsim-accel-dpu -p rhetsim-cpu-x86 \
     -p rhetsim-accel-npu -p rhetsim-mem-dram -p rhetsim-mem-sram \
     -p rhetsim-misc-composite-npu \
     --all-targets --no-deps -- -D warnings
