@@ -83,9 +83,33 @@ python3 scripts/lib/check_cli_ux_p0.py <rhetsim-cli> <src> <commit> <pin>
 
 以上均在实现阶段通过（P0 golden 以当前 HEAD/pin 验证）。
 
-## 待办
+- 2026-12-15 clean 门禁：`./run.sh test cli-ux-closeout` `result=passed`，
+  digest `fnv1a64:5860d68a97682068`，rhetsim
+  `b086331edf6fb5d76c0709a4c7d691cbeddb88e8`，platform
+  `2d2d630f809045866a12cf8423acc26a9c92d7c8`（`platform_dirty=0`），
+  23 步全部 passed；14 个 exit criteria（含
+  `p2_monitor_json_completion_qmp`）全部 passed。
+- A6 回归：clean `./run.sh test a6-closeout` `result=passed`，digest
+  `fnv1a64:d64c42fb53eed58d`，23 步全部 passed、11 criteria 全部 passed，
+  `platform_dirty=0`。
+- 环境注意：`x86_smoke` 需要 `HETERO_CC=/tmp/gcc12/root/usr/bin/gcc-12`
+  （同 P2.A/P2.B）。
 
-- 尚未提交、更新 pin 或运行 clean `cli-ux-closeout` / A6 回归；待用户确认
-  提交后再记录 clean digest 与 pin。
+## 提交与分支
+
+- rhetsim：`cli-ux-p2c`（= 本地 `dev`，未推送）`b086331`
+  `feat(cli): add monitor JSON events, completion and QMP frontend`。
+- platform `main`：`c58af57` P2.C 平台门禁/脚本/文档/状态；`2d2d630`
+  `build: pin rhetsim after the CLI-UX P2.C closeout`；本文件记录 clean
+  digest 的收口提交随后。
+
+## 已知边界 / 后续
+
+- A7 后续：动态插件 ABI / IP 包 / `ip install|list|load|remove|unload` CLI；
+  当前 `component new`/`conformance` 是 A7 前的薄封装（依赖 simulator 源码树
+  path 依赖与 cargo）。
+- QMP 仅本地 unix socket 兼容子集；`system_reset` 返回 `RESET` 事件但未实现
+  guest 重启；`system_powerdown`/`quit` 映射 Session `shutdown`。
+- `--monitor-json` 只输出 User audience 事件；dev/QMP 客户端可见全部。
 
 相关：[[cli-ux-p2b]]、[[cli-options-table]]、[[test-layout]]。

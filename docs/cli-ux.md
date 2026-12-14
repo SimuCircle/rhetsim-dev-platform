@@ -377,4 +377,10 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
     `tests/cli/qmp.rs`（target `cli-qmp`）覆盖握手、查询、stop/cont/reset/
     powerdown/quit、事件与 socket 清理；`check_cli_ux_p0.py` 与
     `cli-ux-closeout.sh` 增加 P2.C 检查/步骤/criterion。
+  - clean 门禁（2026-12-15）：`./run.sh test cli-ux-closeout` `result=passed`，
+    digest `fnv1a64:5860d68a97682068`（rhetsim `b086331` / platform
+    `2d2d630`，`platform_dirty=0`），23 步全部通过、14 个 exit criteria
+    （含 `p2_monitor_json_completion_qmp`）全部 passed；clean A6 回归
+    `./run.sh test a6-closeout` `result=passed`，digest
+    `fnv1a64:d64c42fb53eed58d`（23 步、11 criteria 全部 passed）。
   - **后续**：A7（动态插件 ABI / IP 包 / `ip` CLI）。

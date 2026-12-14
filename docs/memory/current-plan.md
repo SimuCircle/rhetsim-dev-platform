@@ -86,8 +86,12 @@
 > `--monitor-json` stdout 纯 JSON 且 guest console 仅写日志）；`completion
 > bash|zsh|fish`；本地 `--qmp unix:<path>`（0600，Session typed commands/QMP
 > 事件映射，无 TCP）；A7 前薄封装 `component new`/`conformance`；新增
-> `cli-qmp` 目标与 P0 golden/closeout 检查。rhetsim 分支 `cli-ux-p2c`，待
-> 提交/pin/clean 门禁；详见 [[cli-ux-p2c]]；A7 后续。
+> `cli-qmp` 目标与 P0 golden/closeout 检查。clean 门禁 `result=passed`，
+> digest `fnv1a64:5860d68a97682068`（rhetsim `b086331` / platform `2d2d630`，
+> tree clean，23 步全部通过，14 criteria）；clean A6 回归 digest
+> `fnv1a64:d64c42fb53eed58d`（23 步、11 criteria）。rhetsim 本地 `dev` =
+> `b086331`（未推送），平台 pin 已更新为 `b086331`；详见 [[cli-ux-p2c]]；
+> A7 后续。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,
