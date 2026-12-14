@@ -54,7 +54,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > evidence bundles, while test-only flags remain on rhetsim-test and SDK
 > release assets exclude it. The next work is CLI-UX P2.C and A7.
 >
-> Platform release `v0.4.1`; pinned simulator `daf850015728`; status updated
+> Platform release `v0.4.1`; pinned simulator `a9090537afcf`; status updated
 > 2026-12-15.
 <!-- status:end -->
 
