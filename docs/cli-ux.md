@@ -340,5 +340,11 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
     篡改/摘要篡改、`--error-json` usage/runtime 与双二进制；`cli-ux-closeout`
     增加 `cli_p2b_tests` 步骤与 `p2_subcommands_and_error_json` criterion，
     `check_cli_ux_p0.py` golden 纳入 `Subcommands` 段与 `--error-json`。
+  - clean 门禁（2026-12-15）：`./run.sh test cli-ux-closeout` `result=passed`，
+    digest `fnv1a64:b531b2738adce8bf`（rhetsim `a909053` / platform
+    `8731395`，`platform_dirty=0`），22 步全部通过、13 个 exit criteria
+    （含 `p2_subcommands_and_error_json`）全部 passed；clean A6 回归
+    `./run.sh test a6-closeout` `result=passed`，digest
+    `fnv1a64:0f2fa6f25c265a74`（23 步、11 criteria 全部 passed）。
 - **后续**：P2.C（JSON monitor 事件流、shell completion、QMP wiring）与 A7
   后的 `ip` CLI；当前 `inspect`/`validate`/`evidence show` 已从 P2 提前落地。

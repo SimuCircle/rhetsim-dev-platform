@@ -71,11 +71,35 @@ cargo test -p rhetsim-tests --test cli-subcommands --test cli-test --test cli-te
 python3 scripts/lib/check_cli_ux_p0.py <rhetsim-cli> <src> <commit> <pin>
 ```
 
-以上在实现阶段通过（P0 golden 以当前 HEAD/pin 验证）。
+以上在实现阶段通过。
 
-## 待办
+- 2026-12-15 clean 门禁：`./run.sh test cli-ux-closeout` `result=passed`，
+  digest `fnv1a64:b531b2738adce8bf`，rhetsim
+  `a9090537afcf66d73d0f14ee4e98ef792d5be976`，platform
+  `8731395565cb88986c81affc62ecfe93f6a48bd1`（`platform_dirty=0`），
+  22 步全部 passed；13 个 exit criteria（含
+  `p2_subcommands_and_error_json`）全部 passed。
+- A6 回归：clean `./run.sh test a6-closeout` `result=passed`，digest
+  `fnv1a64:0f2fa6f25c265a74`，23 步全部 passed、11 criteria 全部 passed，
+  `platform_dirty=0`。
+- 环境注意：`x86_smoke` 需要 `HETERO_CC=/tmp/gcc12/root/usr/bin/gcc-12`
+  （同 P2.A，系统 gcc 11 无法编译 6.8 内核模块）。
 
-- 尚未提交、更新 pin 或运行 clean `cli-ux-closeout`；待用户确认提交后再
-  记录 clean digest 与 pin。
+## 提交与分支
+
+- rhetsim：`cli-ux-p2b`（= 本地 `dev`，未推送）`a909053`
+  `feat(cli): add user subcommands and structured errors`。
+- platform `main`：`dd51c30` P2.B 平台门禁/脚本/文档/状态；`8731395`
+  `build: pin rhetsim after the CLI-UX P2.B closeout`；本文件记录 clean
+  digest 的收口提交随后。
+
+## 已知边界 / 后续
+
+- P2.C 与 A7 后续：`conformance`/`component new`/`ip` 子命令、JSON monitor
+  事件流、shell completion、QMP wiring。
+- `inspect` 的 `--json` 仅支持默认总览；legacy inspection flag 仍输出原
+  文本视图。
+- `evidence show` 校验 evidence canonical digest、timeline 与 artifacts；
+  metrics 摘要展示来自 bundle 字段，其文件哈希按 artifacts 列表校验。
 
 相关：[[cli-ux-p2a]]、[[cli-options-table]]、[[test-layout]]。

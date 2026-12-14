@@ -74,8 +74,12 @@
 > timeline / 工件大小与哈希校验）落地；全局 `--error-json` 以
 > `{"error":{"binary","kind","exit_code","message"}}` 写 stderr，退出码保持
 > 0/1/2/3；`cli-subcommands` 测试、P0 golden 与 closeout criterion 已更新。
-> 实现分支 `cli-ux-p2b`，待提交/pin/clean 门禁；详见 [[cli-ux-p2b]]；P2.C
-> （JSON 事件流、completion、QMP wiring）与 A7 ip CLI 后续。
+> clean 门禁 `result=passed`，digest `fnv1a64:b531b2738adce8bf`（rhetsim
+> `a909053` / platform `8731395`，tree clean，22 步全部通过，13 criteria）；
+> clean A6 回归 digest `fnv1a64:0f2fa6f25c265a74`（23 步、11 criteria）。
+> rhetsim 本地 `dev` = `a909053`（未推送），平台 pin 已更新为 `a909053`；
+> 详见 [[cli-ux-p2b]]；P2.C（JSON 事件流、completion、QMP wiring）与 A7 ip
+> CLI 后续。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,
