@@ -92,3 +92,6 @@ metadata:
 5. 选一个垂直（K230 或 DPU）校准性能模型，建立 CHANGELOG+semver。
 
 相关：[[current-plan]]、[[dev-platform-architecture]]、[[licensing]]。
+
+**后续（2026-12-14）：** A1–A5、分层迁移与控制面抽取后，自注册/依赖
+方向/CLI 拆分的结论已变化，见 [[rhetsim-framework-review]]。
