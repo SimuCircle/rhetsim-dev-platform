@@ -11,7 +11,8 @@
 > A0–A5 已完成（A5 为 v1 收口）；此前的设备冻结解除，但新增设备仍以
 > Component API + ModelDesc/conformance 为入口。A6 之前先完成迁移
 > Phase 5A（控制面抽取，见 `docs/simulator-control-flow.md` §6）与
-> Phase 5B（CPU 模块化收口，见 `docs/cpu-design.md` §7）。
+> Phase 5B（CPU 模块化收口，见 `docs/cpu-design.md` §7）；用户可见
+> CLI 改进见 `docs/cli-ux.md`（P0 与 5B 并行）。
 
 ## 0. 目标
 
@@ -37,7 +38,7 @@
 | **A7** | 生态与互操作（动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet） | M/L | 后续 |
 
 > 迁移 Phase 5A（控制面抽取）与 5B（CPU 模块化收口）是 A6 的前置结构
-> 工作，不占 A 编号；顺序见 §6。
+> 工作，不占 A 编号；CLI-UX 是产品面工作流（P0 可与 5B 并行）。顺序见 §6。
 
 ## 2. 阶段详情
 
@@ -332,9 +333,10 @@ A0–A5 已完成（A2 为 v1 验收，A3 为 v1 Component API，A4 为 v1 模�
 A5 为 v1 横切能力收口）；A6 是下一阶段，依赖 A2 的边界/域与 A3/A4 的
 conformance。启动 A6 前先完成迁移 Phase 5A（控制面抽取，让 evidence/
 replay 门禁建立在单一 `execute` 路径上）与 5B（CPU 模块化收口，让 CPU
-type、guest ISA、宿主 ISA 三条轴独立开发）。A2 遗留（产品 lifecycle、
+type、guest ISA、宿主 ISA 三条轴独立开发）；用户可见 CLI 改进
+（CLI-UX，P0 与 5B 并行）见 `docs/cli-ux.md`。A2 遗留（产品 lifecycle、
 PcieFunction 数据面/FLR、DmaPort、真实 Composite）与 A4 限制不阻塞
-5A/5B/A6。
+5A/5B/CLI-UX/A6。
 
 ## 4. 验收与度量
 
@@ -374,8 +376,12 @@ PcieFunction 数据面/FLR、DmaPort、真实 Composite）与 A4 限制不阻塞
    RISC-V/ARM CPU CK 化、boot/DTB 按 arch 分派；让新增 CPU type、
    guest ISA、宿主 ISA 三条轴独立开发。验收见 `docs/cpu-design.md` §7，
    预计 4–8 周。
-3. **A6**（P1）：在单一 `execute` 路径上补验证/可观测/证据门禁
+3. **CLI-UX（P0/P1，与 5B/K230 并行）**：按 `docs/cli-ux.md` 收口用户
+   可见 CLI——help audience/分组、`--version`、`--list-machines`、
+   `-nographic` 文档、错误/退出码；monitor v1 依赖 5A，evidence/logs 随
+   A6。P0 约 1–3 天，MON 2–4 周。
+4. **A6**（P1）：在单一 `execute` 路径上补验证/可观测/证据门禁
    （evidence/replay/coverage/multi-instance/conformance）。
-4. **遗留**（按需并行）：A2 的产品 `run/stop/shutdown` 与证据落盘；
+5. **遗留**（按需并行）：A2 的产品 `run/stop/shutdown` 与证据落盘；
    PcieFunction 数据面/FLR 与 DmaPort；真实 Composite 展开（A5）；
    NPU/GPGPU 异步完成与 CycleAccurate 模型（A5）。

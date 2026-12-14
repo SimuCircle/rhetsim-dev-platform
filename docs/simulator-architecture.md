@@ -15,6 +15,7 @@
 | 总体分层、依赖规则、crate 映射、测试布局、迁移阶段 | `docs/layering.md` |
 | 控制流：argv → Request → Provider → Manifest → execute | `docs/simulator-control-flow.md`（提案） |
 | Monitor / control plane / Session / 命令与事件 | `docs/control-plane.md` |
+| CLI 人机接口、help/version/发现/退出码/monitor 体验 | `docs/cli-ux.md` |
 | CPU 模型、config、执行契约、内存、IRQ/time、backend、debug | `docs/cpu-design.md` |
 | Memory / DMA / IOMMU / fabric / 一致性 | `docs/memory-dma-iommu.md` |
 | x86 / KVM：启动资产、quick/manifest 收敛、machine core、DPU endpoint、GSI 路由 | `docs/x86-kvm.md` |
@@ -105,6 +106,9 @@ foundation/  -> 不依赖 simulator/、components/、entry/
 - **CPU 模块化收口（CPU-MOD）**：宿主后端接缝、profile 泛化、CPU CK 化、
   boot/DTB 按 arch 分派；见 `docs/cpu-design.md` §7，5A 之后、A6/K230
   之前。
+- **CLI / 人机接口（CLI-UX）**：help audience/分组、`--version`、
+  `--list-machines`、退出码、monitor v1；见 `docs/cli-ux.md`，P0 与 5B
+  并行，MON 依赖 5A/A6。
 - **CPU/exec 动态 ABI**：A7 v1 不做，留以后。
 - **release SDK / 下游场景**：见 `docs/sdk-spec.md`/`docs/release.md`；
   不在本索引的架构决策范围。

@@ -45,6 +45,9 @@ metadata:
   泛化、RISC-V/ARM CPU CK 化、boot/DTB 按 arch 分派；让新增 CPU type、
   guest ISA、宿主 ISA 三条轴独立开发。验收见 `docs/cpu-design.md` §7，
   5A 之后、K230 垂直之前，预计 4–8 周。
+- **CLI-UX（产品面，P0 可与 5B 并行）**：help audience/分组、
+  `--version`、`--list-machines`、`-nographic` 文档、错误/退出码、
+  monitor v1（依赖 5A/A6）；见 `docs/cli-ux.md`。
 - **A6（P1）**：组件 conformance、多实例、覆盖矩阵 gate、Domain 树内省、
   metrics/PMU/RAS、确定性 replay/证据。
 - **A7（P2）**：动态插件 ABI（`dlopen` + C ABI v1，加载=注册、选择=实例化）、
@@ -56,7 +59,8 @@ ad-hoc；继续加设备只会放大特例。先把平台骨架和贡献者接�
 设备与拓扑才有稳定挂载点。
 
 **How to apply:** 以 `docs/architecture-work-plan.md` 为执行计划；A0–A5
-已完成（均为 v1 验收）；5A/5B 是 A6 与垂直线之前的结构收口。新组件必须
+已完成（均为 v1 验收）；5A/5B 是 A6 与垂直线之前的结构收口，CLI-UX 是
+并行的产品面工作（`docs/cli-ux.md`）。新组件必须
 走 Component API + ModelDesc + conformance；设备工作以迁移和 conformance
 为入口。
 

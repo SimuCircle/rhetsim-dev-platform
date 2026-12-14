@@ -163,6 +163,7 @@ running ──stop──▶ stopped ──run──▶ running
 | **A3** | Component API + conformance：开发者入口与证据门禁 |
 | **A6** | 可观测/证据：monitor 的 trace/timeline/check 面 |
 | **A7** | IP 安装/分发、动态加载、控制面与开发者 monitor |
+| **CLI-UX** | 用户入口的 help/version/发现/退出码/monitor 体验见 `docs/cli-ux.md` |
 
 ## 8. 评估、分期与试金石
 
@@ -189,6 +190,9 @@ running ──stop──▶ stopped ──run──▶ running
 两条过不了，说明抽象还不合格。用户可见词汇控制在 5 个以内：**场景、
 实例、组件（IP）、monitor、证据**；Domain/Boundary/Registry/ABI 只出现
 在开发者文档和内部设计里。
+
+CLI 侧的落地方案见 `docs/cli-ux.md`：audience/help、`--version`/
+`--list-machines`、退出码与 monitor v1。
 
 ### 8.3 需要收敛的部分
 

@@ -242,6 +242,10 @@ schema 是模拟器契约，数据在 dev-platform；dev-platform 不定义 Rust
 - quick/manifest/scenario 都是 Manifest source，共用 `execute`；
   monitor 的 `run` 只恢复 Session。
 
+### cli-ux
+- CLI 的 help/version/发现/退出码与 monitor 前端体验见
+  `docs/cli-ux.md`；monitor 语义以本文为准。
+
 ## 17. 未定项（实现时再定）
 
 - JSON-lines command/event schema；
@@ -250,7 +254,7 @@ schema 是模拟器契约，数据在 dev-platform；dev-platform 不定义 Rust
 - evidence/日志字段与 A6 对齐细节；
 - QMP 子集接线时间与事件映射细节；
 - 多实例/Web/远程认证（v3）；
-- 命令补全/help 的具体渲染；
+- 命令补全/help 的具体渲染：见 `docs/cli-ux.md` CLI-UX-AUD；
 - `apply_at` timed command 的边界语义。
 
 ## 18. 决策索引
