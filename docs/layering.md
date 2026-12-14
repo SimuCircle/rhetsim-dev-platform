@@ -292,12 +292,13 @@ tests/
    等接口稳定后再抽 `rhetsim-realizer`（P2）。
 6. **Phase 5 — 新 crate**：`rhetsim-control`、`rhetsim-hotplug` 随对应
    功能实现创建，不只是移动。
-   - **Phase 5A — 控制面抽取（进行中）**：把 quick/manifest 的选择、
+   - **Phase 5A — 控制面抽取（完成）**：把 quick/manifest 的选择、
      manifest 构造、realizer 装配和 scheduler 运行收敛到
      `rhetsim-control`；entry 只保留 argv → `Request` 与前端渲染。
      批次与验收见 `docs/simulator-control-flow.md` §6：
-     5A.1 骨架（完成，`5201b6b`）、5A.2 provider/接线（进行中，
-     `7a4dd81`…`b0586dd`）、5A.3 entry 收口（待做）。
+     5A.1 骨架（完成，`5201b6b`）、5A.2 provider/接线（完成，
+     `7a4dd81`…`b0586dd`）、5A.3 entry 收口（完成，`33e9cb4`）、
+     `5a-closeout` 门禁（`./run.sh test 5a-closeout`）。
    - Phase 5 的 hotplug 部分不在 5A 范围，按 A7/H1 计划另立。
    - **Phase 5B — CPU 模块化收口（计划）**：宿主后端接缝
      （`call_conv`/`native_backend`、aarch64 后端）、CPU profile 泛化、

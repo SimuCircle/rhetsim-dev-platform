@@ -6,35 +6,31 @@ initramfs, run isolated instances, and publish the rhetsim-cli and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
-> **Status: Architecture A0–A5 complete; migration Phase 5A in progress.** The
-> architecture track has closed A0–A5: the component object model and manifest
-> expansion (A1), the Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1
-> (A2), the Component Kit API and conformance harness (A3), the
-> ModelDesc/functional-performance model family (A4), and cross-cutting
-> heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary
-> kinds with typed manifest schema and validation, boundary-owned DMA ports,
-> PCIe function-level reset, component-declared composite child domains, an
-> executable typed BootSequencer with SCP-first/release-AP ordering, and the
-> DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane
-> extraction) is in progress; Phase 5B (CPU modularization), CLI-UX (CLI
-> help/version/discovery/monitor) and A6 (validation/observability gates)
+> **Status: Architecture A0–A5 and migration Phase 5A complete; Phase 5B,
+> CLI-UX and A6 next.** The architecture track has closed A0–A5: the component
+> object model and manifest expansion (A1), the Domain/ExecutionScope/Boundary
+> v1 runtime with DC-1/EM-1 (A2), the Component Kit API and conformance
+> harness (A3), the ModelDesc/functional-performance model family (A4), and
+> cross-cutting heterogeneous capabilities (A5):
+> fabric/translation/IRQ/security boundary kinds with typed manifest schema
+> and validation, boundary-owned DMA ports, PCIe function-level reset,
+> component-declared composite child domains, an executable typed
+> BootSequencer with SCP-first/release-AP ordering, and the DC-2/EM-2
+> reference topologies. Migration Phase 5A (control-plane extraction) is
+> complete: Request/MachineProvider/execute, provider-built quick manifests,
+> shared Inspect/run manifest sources, manifest-declared Platform/FirmwareBoot
+> routing, and the 5a-closeout gate. Phase 5B (CPU modularization), CLI-UX
+> (help/version/discovery/monitor) and A6 (validation/observability gates)
 > follow.
 >
-> **Current focus: Phase 5A control-plane extraction in progress; 5B, CLI-UX
-> then A6.** Phase 5A moves quick/manifest selection, manifest construction,
-> platform realization and the scheduler into rhetsim-control so entry only
-> keeps argv → Request. 5A.1 is done; 5A.2 (x86 quick through the manifest
-> path) is in progress; 5A.3 (entry/execute convergence) is next. The 5A
-> batches and closeout are defined in docs/layering.md and
-> docs/simulator-control-flow.md §6. Phase 5B (CPU modularization:
-> host-backend seam, profile generalization, CPU CK migration, boot/DTB
-> dispatch) follows before A6 and the verticals; its closeout is
-> docs/cpu-design.md §7. CLI-UX (help audience/groups, --version,
-> --list-machines, exit codes, monitor v1) starts with P0 alongside 5B;
-> monitor and evidence follow 5A/A6 (docs/cli-ux.md). A6 evidence/replay gates
-> follow once execute is the single run path.
+> **Current focus: Phase 5A complete; Phase 5B CPU modularization and CLI-UX
+> next, then A6.** Phase 5A is closed and pinned. The next structural work is
+> Phase 5B (CPU modularization: host-backend seam, profile generalization, CPU
+> CK migration, boot/DTB dispatch) and CLI-UX (help audience/groups,
+> --version, --list-machines, exit codes, monitor v1). A6 evidence/replay
+> gates follow once the structural work and CLI-UX foundation are in place.
 >
-> Platform release `v0.4.1`; pinned simulator `b0586ddf612e`; status updated
+> Platform release `v0.4.1`; pinned simulator `6dd3e0093034`; status updated
 > 2026-12-14.
 <!-- status:end -->
 

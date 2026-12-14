@@ -7,8 +7,8 @@
 > Boundary 语义见 `docs/domain-execution-boundary-contract.md`。
 >
 > 迁移状态（2026-12-14）：路径已更新为 `docs/layering.md` 的目标布局；
-> 控制面抽取已作为 **迁移 Phase 5A** 正式列入计划（见 §6）：5A.1 完成、
-> 5A.2 进行中、5A.3 待做。x86 的启动/拓扑最终决策见 `docs/x86-kvm.md`。
+> 控制面抽取（**迁移 Phase 5A**，见 §6）已完成：5A.1–5A.3 与
+> `5a-closeout` 门禁落地。x86 的启动/拓扑最终决策见 `docs/x86-kvm.md`。
 
 ## 1. 目标
 
@@ -209,7 +209,7 @@ grep -R 'create_unit' entry/rhetsim-cli/src    # 目标为空
 - quick RISC-V 行为不变；manifest 模式行为不变。
 - 只做接线，不改执行路径。
 
-### 5A.2 — x86 quick 走同一 execute（进行中）
+### 5A.2 — x86 quick 走同一 execute（完成，`12a0124`、`b0586dd`）
 
 - `x86-kvm` 变成 MachineProvider，产出带 `rhetsim-cpu-x86` unit 的 Manifest。
 - quick 的 flat payload / bzImage 启动资产映射为 domain boot；`riscv_soc_*`
@@ -220,9 +220,10 @@ grep -R 'create_unit' entry/rhetsim-cli/src    # 目标为空
   运行入口；现有 x86 测试保持通过。
 
 **状态（2026-12-14）：** provider 与 manifest 路由已落（`12a0124`、
-`b0586dd`），`x86.rs` 已移除；剩余：删除 entry 的 `MachineKind` 分支。
+`b0586dd`），`x86.rs` 已移除；entry 的 `MachineKind` 分支已在 5A.3
+移除（`33e9cb4`）。
 
-### 5A.3 — main/execute 收敛（待做）
+### 5A.3 — main/execute 收敛（完成，`33e9cb4`）
 
 - `main.rs` 只做 argv → Request 和 Inspect/execute 分发。
 - `boot/root.rs` 收敛为 runner；machine 装配和循环拆分。
@@ -238,7 +239,7 @@ grep -R 'create_unit' entry/rhetsim-cli/src    # 目标为空
 - CLINT/PLIC/UART/DRAM/i2c/K230 媒体等迁成 ComponentClass。
 - `execute` 完全由 catalog 驱动。
 
-### 5A closeout — 门禁与验收
+### 5A closeout — 门禁与验收（`scripts/tests/5a-closeout.sh`）
 
 - 把第 5 节的不变量加入 CI/closeout（machine 名字、`create_unit`、
   entry 内 `build_manifest` / `MachineKind` 分支的 grep 检查）。
