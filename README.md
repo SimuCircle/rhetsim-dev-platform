@@ -60,7 +60,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > assets exclude it. The next work is A7 (dynamic plugin ABI, IP packages and
 > ip CLI).
 >
-> Platform release `v0.4.1`; pinned simulator `a9090537afcf`; status updated
+> Platform release `v0.4.1`; pinned simulator `b086331edf6f`; status updated
 > 2026-12-15.
 <!-- status:end -->
 
