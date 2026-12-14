@@ -79,3 +79,28 @@ x86 集成测试中的 `manifest_mode_enumerates_riscv_soc` 需要
 用例会因缺固件失败；这是既有环境要求，与本次解析重构无关。
 
 相关：[[rhetsim-rust-toolchain]]。
+
+## 2026-12-14 更新（CLI-UX P0/P1）
+
+当前选项表位于 `entry/rhetsim-cli/options.toml`（不是旧 `apps/` 路径）。
+`build.rs` 仍是单一来源生成器：
+
+- 选项元数据增加 `audience = "user" | "dev"`、`help_section`、`binary =
+  "rhetsim-cli" | "rhetsim-test" | "both"`；静态段支持 `binary` 过滤。
+  `[usage]` 与 `[usage.rhetsim-test]` 分别提供两套 usage 前导文本。
+- 生成 API 按 binary 过滤：`validate_args_for(binary, args)`、
+  `help_text_for`、`usage_text_for` / `print_usage_for`、
+  `version_text_for`、`is_quick_flag_for`、`option_applies`；旧单参数
+  wrapper 仅 `#[cfg(test)]` 兼容单测。
+- `ParsedArgs::parse_for(Binary, args)` 是运行入口；`parse` 仅测试用。
+  `Binary::{Cli, Test}` 决定错误前缀（`rhetsim-cli:` / `rhetsim-test:`）、
+  version 首行和 `run_cli_for` 入口；`tools/rhetsim-test` 是薄入口。
+- 选项语义：`--run-time` 为规范名（`--time` 别名），`num_checked`/
+  `opt_num_checked` 拒绝非法数字并退出 2；`--report-json`（别名 `--report`）
+  与 `--report-md` 仅 `rhetsim-test` 可用，写出 `report/test_run.rs` 的
+  确定性 JSON/Markdown + FNV-1a64 digest；`audience`/`binary` 过滤保证 CLI
+  help 不泄露测试专用选项。
+- 验证：`cargo test -p rhetsim-cli --lib`、`cargo test -p rhetsim-tests
+  --test cli-cli_ux --test cli-domains --test cli-run --test cli-monitor
+  --test cli-test`；平台门禁 `./run.sh test cli-ux-closeout`（P0 golden +
+  P1 Rust tests）。

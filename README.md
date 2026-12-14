@@ -6,12 +6,12 @@ initramfs, run isolated instances, and publish the rhetsim-cli and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
-> **Status: Architecture A0–A5 and migration Phases 5A/5B complete; CLI-UX P0
-> closed, A6 next.** The architecture track has closed A0–A5: the component
-> object model and manifest expansion (A1), the Domain/ExecutionScope/Boundary
-> v1 runtime with DC-1/EM-1 (A2), the Component Kit API and conformance
-> harness (A3), the ModelDesc/functional-performance model family (A4), and
-> cross-cutting heterogeneous capabilities (A5):
+> **Status: Architecture A0–A5 and migration Phases 5A/5B complete; CLI-UX
+> P0/P1 closed, A6 next.** The architecture track has closed A0–A5: the
+> component object model and manifest expansion (A1), the
+> Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component
+> Kit API and conformance harness (A3), the ModelDesc/functional-performance
+> model family (A4), and cross-cutting heterogeneous capabilities (A5):
 > fabric/translation/IRQ/security boundary kinds with typed manifest schema
 > and validation, boundary-owned DMA ports, PCIe function-level reset,
 > component-declared composite child domains, an executable typed
@@ -23,21 +23,21 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > is complete: host-backend seam (call_conv/native_backend and the aarch64
 > backend), generic per-arch CPU profiles, CPU CK migration with conformance,
 > arch-dispatched boot/DTB construction, and the cpu-mod-closeout gate. The
-> CLI-UX monitor v1 (session command queue, run directory/evidence, stdio user
-> monitor and unix developer monitor) and CLI-UX P0 are complete:
-> audience-aware grouped help and topic help, --version with build commit/pin,
-> --list-machines discovery, stdout/stderr and exit-code contract, documented
-> -nographic semantics with live boot regression, and the cli-ux-closeout
-> gate. Remaining CLI-UX P1 (run path, time budgets, error convergence,
-> rhetsim-test) and A6 validation/observability gates follow.
+> CLI-UX monitor v1 and CLI-UX P0/P1 are complete: audience-aware grouped help
+> and topic help, --version with build commit/pin, --list-machines discovery,
+> stdout/stderr and exit-code contract, documented -nographic semantics, the
+> rhetsim run scenario path, canonical --run-time/--time budgets and CliError
+> convergence, and the shared rhetsim-test test/CI frontend with binary-scoped
+> options, exit codes and deterministic reports, validated by the extended
+> cli-ux-closeout gate. Remaining work is A6 validation/observability/evidence
+> gates and CLI-UX P2.
 >
-> **Current focus: 5A/5B complete, CLI-UX P0 closed; CLI-UX P1 and A6 next.**
-> Migration Phases 5A and 5B are closed and pinned, the CLI-UX monitor v1 is
-> integrated, and CLI-UX P0 (help audience/sections, --version,
-> --list-machines, streams/exit codes and -nographic compatibility) is closed
-> with the cli-ux-closeout gate. The next work is CLI-UX P1 (run scenario
-> path, time budgets, error convergence, rhetsim-test) and A6
-> validation/observability/evidence gates.
+> **Current focus: 5A/5B complete, CLI-UX P0/P1 closed; A6 and CLI-UX P2
+> next.** Migration Phases 5A and 5B are closed and pinned, the CLI-UX monitor
+> v1 is integrated, and CLI-UX P0/P1 are closed with the extended
+> cli-ux-closeout gate (P0 surface plus run path, time budgets, error
+> convergence, monitor lifecycle and rhetsim-test reports). The next work is
+> A6 validation/observability/evidence gates and CLI-UX P2.
 >
 > Platform release `v0.4.1`; pinned simulator `0af36ee54ce4`; status updated
 > 2026-12-14.

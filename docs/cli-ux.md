@@ -1,9 +1,8 @@
 # CLI / 人机接口改进计划（CLI-UX）
 
-> 状态：讨论定稿 · 2026-12-14
+> 状态：P0/P1 已实现并收口 · 2026-12-14
 >
-> 本文是 CLI 人机接口的决策与计划记录，不是实现方案。帮助文本排版、
-> 退出码枚举、JSON 错误字段留到实现时再定。
+> 本文是 CLI 人机接口的决策与计划记录；实现与收口记录见 §9。
 >
 > 范围：`rhetsim-cli` 的用户可见表面——help/version、发现、参数命名、
 > 时间预算、输出流与退出码、交互 monitor（与 `docs/control-plane.md`
@@ -281,3 +280,29 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
 | CLI-UX-PATH | 推荐用户路径：`run` 场景 + QEMU 兼容 quick + inspect/validate/conformance；5 个用户词 |
 | CLI-UX-TEST | `tools/rhetsim-test` 测试前端；共享 control；测试 flag 从 CLI 迁出；不进 SDK |
 | CLI-UX-CMD | 长期：inspect/validate/conformance/component new/evidence show 子命令、JSON events、completion、ip CLI |
+
+## 9. 收口记录（2026-12-14）
+
+- **P1.A（run 主路径 / scenario）**：`rhetsim run <scenario|manifest>`、`[scenario]`/`[scenario.run]`
+  元数据与默认值、scenario 名称解析（`RHETSIM_SCENARIOS`、`./scenarios/`）、TTY/非 TTY
+  默认以及共享 `rhetsim_cli` frontend 库（rhetsim `c5a1a9c`、`edcfa9d`）。
+- **P1.B（时间预算 / 错误收敛）**：规范 `--run-time <ns>`（`--time` 别名）、
+  mode→预算表与默认值文档（manifest/Platform 10 µs 保留、bzImage 10 s、x86
+  `--boot-timeout <s>` 映射）；`CliError` 统一错误与 0/1/2 退出码，boot 路径
+  不再直接 `process::exit`（rhetsim `e45dbd6`）。
+- **P1.C（`rhetsim-test` 前端）**：新增 `tools/rhetsim-test`（workspace 成员、
+  不进 SDK release），共享同一 frontend/control 执行路径；`options.toml`
+  增加 `binary` 元数据，build.rs 生成按 binary 过滤的校验/help/usage/version；
+  `--report-json`（别名 `--report`）与 `--report-md` 输出确定性 JSON/Markdown
+  + FNV-1a64 digest；测试退出码 0 pass / 1 fail/runtime / 2 usage / 3 保留
+  skip/partial；现有测试 flag 在 P1 保持 CLI 兼容（rhetsim `09e6036`）。
+- **P1.D（收口）**：不新增独立 Python P1 golden；由 Rust 集成测试
+  （`cli-cli_ux`、`cli-domains`、`cli-run`、`cli-monitor`、`cli-test`）与扩展后的
+  `./run.sh test cli-ux-closeout` 覆盖 P0+P1（clippy 含 `rhetsim-test`、构建
+  `rhetsim-test`、P1 tests 步骤与 P1 exit criteria），报告写入
+  `workspace/instances/riscv-virt/logs/cli-ux-closeout/cli-ux-closeout.{json,md}`。
+  2026-12-14 初轮验证 `result=passed`（18 步全通过，`--source-ref 09e6036`；
+  该轮平台 P1.D 改动未提交，clean digest 在平台提交后重跑记录）。
+- **后续**：P2 迁移平台脚本测试调用、从 CLI 移除已迁移测试 flag、`--error-json`、
+  QMP wiring、`ip` CLI；A6 落地后将测试报告的 FNV-1a64 摘要接入 SHA-256
+  evidence bundle。

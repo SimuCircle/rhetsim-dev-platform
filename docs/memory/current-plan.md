@@ -3,7 +3,7 @@
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
 > pinned `0af36ee54ce4` · updated 2026-12-14. Current focus: 5A/5B complete,
-> CLI-UX P0 closed; CLI-UX P1 and A6 next.
+> CLI-UX P0/P1 closed; A6 and CLI-UX P2 next.
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
@@ -37,6 +37,13 @@
 > `fnv1a64:8e4e865fe0f50d46`（rhetsim `431857d` / platform `14e69f2`）。
 > 平台 pin 指向本地 `dev`（未推送）。A5/A6 是下一步；限制见
 > [[a4-closeout]]。
+>
+> **2026-12-14 CLI-UX P1 收口：** P1.A run/scenario 主路径、P1.B
+> `--run-time` 时间预算与 `CliError` 退出码收敛、P1.C `tools/rhetsim-test`
+> 前端（binary 选项过滤、确定性 JSON/Markdown 报告 + FNV-1a64 digest）、
+> P1.D 扩展 `cli-ux-closeout` 门禁（P0+P1，无独立 Python P1 golden）已落地；
+> rhetsim 本地 `dev` = `09e6036`（未推送），平台 pin 仍为 `0af36ee`。A6 与
+> CLI-UX P2 是下一步；限制见 [[cli-ux-p1-closeout]]。
 
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,

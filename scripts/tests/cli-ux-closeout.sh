@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# CLI-UX closeout: P0 CLI surface gate.
+# CLI-UX closeout: P0 + P1 CLI surface gate.
 #
 # Runs the P0 golden checks (help streams/sections/audience, --version,
-# --list-machines, streams/exit codes, -nographic regression), unit/integration
-# tests and the platform compatibility regressions, then writes
+# --list-machines, streams/exit codes, -nographic regression), the P1 Rust
+# tests (run path/scenario, time budgets, error convergence, monitor lifecycle
+# and rhetsim-test reports), unit/integration tests and the platform
+# compatibility regressions, then writes
 # <instance>/logs/cli-ux-closeout/cli-ux-closeout.{json,md}.
 set -euo pipefail
 
@@ -109,13 +111,15 @@ run_step source_pin bash -c '
 
 run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-control -p rhetsim-cli -p rhetsim-tests \
+    -p rhetsim-control -p rhetsim-cli -p rhetsim-test -p rhetsim-tests \
     --all-targets --no-deps -- -D warnings
 run_step workspace_tests "$ROOT/run.sh" test sim --instance "$INSTANCE"
 run_step control_tests cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-control
 run_step cli_tests cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-cli
 run_step cli_build cargo build --manifest-path "$src/Cargo.toml" \
     -p rhetsim-cli --bins
+run_step cli_test_build cargo build --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-test --bin rhetsim-test
 
 cli_bin="$CARGO_TARGET_DIR/debug/rhetsim-cli"
 if [ -x "$cli_bin" ]; then
@@ -126,8 +130,14 @@ if [ -x "$cli_bin" ]; then
 else
     record_skipped cli_golden "missing $cli_bin"
 fi
+test_bin="$CARGO_TARGET_DIR/debug/rhetsim-test"
+if [ -x "$test_bin" ]; then
+    export RHETSIM_TEST_BIN="$test_bin"
+fi
 run_step cli_ux_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test cli-cli_ux --test cli-domains
+run_step cli_p1_tests cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-tests --test cli-run --test cli-monitor --test cli-test
 
 if [ "$NO_BUILD" -eq 1 ]; then
     record_skipped build_riscv "--no-build"
@@ -201,6 +211,23 @@ criteria = {
         "x86_smoke",
         "workspace_tests",
     ],
+    "run_path_and_scenario": [
+        "cli_tests",
+        "cli_p1_tests",
+        "cli_build",
+    ],
+    "time_and_error_contracts": [
+        "cli_tests",
+        "cli_p1_tests",
+        "cli_ux_tests",
+    ],
+    "monitor_lifecycle": [
+        "cli_p1_tests",
+    ],
+    "rhetsim_test_frontend": [
+        "cli_test_build",
+        "cli_p1_tests",
+    ],
     "code_quality": [
         "status_check",
         "verify_lock",
@@ -228,7 +255,7 @@ elif int(partial) != 0 or any(status == "partial" for status in exit_criteria.va
 else:
     result = "passed"
 payload = {
-    "closeout": "rhetsim-cli-ux-p0",
+    "closeout": "rhetsim-cli-ux-p1",
     "schema": 1,
     "instance": instance,
     "rhetsim_commit": rhetsim_commit,
@@ -250,7 +277,7 @@ with open(f"{report_dir}/cli-ux-closeout.json", "w") as handle:
     handle.write("\n")
 
 lines = [
-    "# RhetSim CLI-UX P0 closeout",
+    "# RhetSim CLI-UX P0/P1 closeout",
     "",
     f"- instance: `{instance}`",
     f"- rhetsim: `{rhetsim_commit}`",
@@ -271,7 +298,7 @@ for step in steps:
     )
 lines.extend([
     "",
-    "## CLI-UX P0 exit criteria",
+    "## CLI-UX P0+P1 exit criteria",
     "",
     "| Criterion | Evidence | Status |",
     "|---|---|---|",
@@ -285,6 +312,14 @@ lines.extend([
     f"`control_tests`, `cli_golden`, `cli_ux_tests` | {exit_criteria['machine_discovery']} |",
     "| -nographic keeps historical non-interactive semantics; docs name --batch as normative; boot regression passes | "
     f"`cli_tests`, `cli_ux_tests`, `cli_golden`, `nographic_boot` | {exit_criteria['nographic_compatibility']} |",
+    "| P1: `rhetsim run <scenario|manifest>`, scenario defaults and --dry-run share the run path | "
+    f"`cli_tests`, `cli_p1_tests`, `cli_build` | {exit_criteria['run_path_and_scenario']} |",
+    "| P1: canonical --run-time/--time budgets and unified error/exit-code convergence | "
+    f"`cli_tests`, `cli_p1_tests`, `cli_ux_tests` | {exit_criteria['time_and_error_contracts']} |",
+    "| P1: stdio/dev monitor lifecycle and session evidence tests pass | "
+    f"`cli_p1_tests` | {exit_criteria['monitor_lifecycle']} |",
+    "| P1: rhetsim-test builds with binary-scoped options, exit codes and deterministic reports | "
+    f"`cli_test_build`, `cli_p1_tests` | {exit_criteria['rhetsim_test_frontend']} |",
     "| Existing manifest/quick/boot/x86 behavior stays green | "
     f"`build_riscv`, `boot`, `boot_matrix`, `x86_smoke`, `workspace_tests` | {exit_criteria['compatibility']} |",
     "| Status, lock, source pin, fmt and clippy pass | "
@@ -297,16 +332,16 @@ PY
 
 require_file "$report_dir/cli-ux-closeout.json"
 require_file "$report_dir/cli-ux-closeout.md"
-log "CLI-UX P0 closeout report: $report_dir/cli-ux-closeout.md"
+log "CLI-UX P0/P1 closeout report: $report_dir/cli-ux-closeout.md"
 
 result="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["result"])' \
     "$report_dir/cli-ux-closeout.json")"
 if [ "$result" = "passed" ]; then
-    log "CLI-UX P0 closeout passed"
+    log "CLI-UX P0/P1 closeout passed"
     exit 0
 fi
 if [ "$result" = "partial" ] && [ "$ALLOW_PARTIAL" -eq 1 ]; then
-    warn "CLI-UX P0 closeout is partial (--allow-partial); see $report_dir"
+    warn "CLI-UX P0/P1 closeout is partial (--allow-partial); see $report_dir"
     exit 0
 fi
-die "CLI-UX P0 closeout result: $result; see $report_dir"
+die "CLI-UX P0/P1 closeout result: $result; see $report_dir"

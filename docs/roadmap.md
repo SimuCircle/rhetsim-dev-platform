@@ -1,8 +1,8 @@
 # Roadmap
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
-> Current focus: Migration Phases 5A/5B and CLI-UX P0 are complete; remaining
-> CLI-UX P1 and A6 validation/observability gates are next.
+> Current focus: Migration Phases 5A/5B and CLI-UX P0/P1 are complete; A6
+> validation/observability gates and CLI-UX P2 are next.
 >
 > Platform release `v0.4.1`; pinned simulator `0af36ee54ce4`; status updated
 > 2026-12-14.
@@ -17,7 +17,7 @@
 | A5 | Done | 架构：Fabric/Translation/IRQ/Power/安全等横切能力（A5 收口：boundary kinds/capabilities + schema/validator、DmaPort、PCIe FLR、Composite 展开、可执行 BootSequencer、DC-2/EM-2 参考拓扑；SMMU/ITS/vGIC/NoC/MPU/TrustZone 为声明/test double） |
 | 5A | Done | 迁移 Phase 5A：控制面抽取（完成：Request/MachineProvider/execute、entry 收口与 5a-closeout） |
 | 5B | Done | 迁移 Phase 5B：CPU 模块化收口（完成：宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派与 cpu-mod-closeout） |
-| CLI-UX | In progress | CLI/人机接口改进：P0 已收口（monitor v1、audience/help 分组、--version、--list-machines、退出码、-nographic 文档+回归、cli-ux-closeout）；剩余 P1 run 主路径、时间预算、错误收敛与 rhetsim-test |
+| CLI-UX | In progress | CLI/人机接口改进：P0/P1 已收口（monitor v1、audience/help 分组、--version、--list-machines、退出码、-nographic 回归、run 场景主路径、时间预算、错误收敛、rhetsim-test 前端与报告、cli-ux-closeout）；P2 后续 |
 | A6 | Planned | 架构：验证/可观测/证据门禁 |
 | A7 | Planned | 架构：动态插件 ABI、IP 分发、外部模拟器 Domain |
 | P0 | Done | Repository skeleton, instance model, scripts, Claude assets, reuse-existing boot path |
