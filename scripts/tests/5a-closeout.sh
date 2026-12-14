@@ -10,11 +10,11 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # shellcheck source=scripts/lib/common.sh
 source "$ROOT/scripts/lib/common.sh"
 
-INSTANCE="${5A_INSTANCE:-riscv-virt}"
+INSTANCE="${CLOSEOUT_5A_INSTANCE:-riscv-virt}"
 NO_BUILD=0
 ALLOW_PARTIAL=0
 SOURCE_REF=""
-STEP_TIMEOUT="${5A_CLOSEOUT_STEP_TIMEOUT:-3600}"
+STEP_TIMEOUT="${CLOSEOUT_5A_STEP_TIMEOUT:-3600}"
 while [ $# -gt 0 ]; do
     case "$1" in
         --instance) INSTANCE="$2"; shift 2 ;;
