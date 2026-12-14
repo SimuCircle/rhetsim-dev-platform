@@ -5,11 +5,11 @@
     "tag": "v0.4.1"
   },
   "platform": {
-    "headline": "Architecture A0–A5 and migration Phase 5A complete; Phase 5B, CLI-UX and A6 next",
-    "summary": "The architecture track has closed A0–A5: the component object model and manifest expansion (A1), the Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component Kit API and conformance harness (A3), the ModelDesc/functional-performance model family (A4), and cross-cutting heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary kinds with typed manifest schema and validation, boundary-owned DMA ports, PCIe function-level reset, component-declared composite child domains, an executable typed BootSequencer with SCP-first/release-AP ordering, and the DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane extraction) is complete: Request/MachineProvider/execute, provider-built quick manifests, shared Inspect/run manifest sources, manifest-declared Platform/FirmwareBoot routing, and the 5a-closeout gate. Phase 5B (CPU modularization), CLI-UX (help/version/discovery/monitor) and A6 (validation/observability gates) follow.",
-    "focus_title": "Phase 5A complete; Phase 5B CPU modularization and CLI-UX next, then A6",
-    "focus": "Phase 5A is closed and pinned. The next structural work is Phase 5B (CPU modularization: host-backend seam, profile generalization, CPU CK migration, boot/DTB dispatch) and CLI-UX (help audience/groups, --version, --list-machines, exit codes, monitor v1). A6 evidence/replay gates follow once the structural work and CLI-UX foundation are in place.",
-    "roadmap_focus": "Phase 5A control-plane extraction is complete; Phase 5B CPU modularization and CLI-UX follow, then A6 validation/observability gates."
+    "headline": "Architecture A0–A5 and migration Phases 5A/5B complete; CLI-UX and A6 next",
+    "summary": "The architecture track has closed A0–A5: the component object model and manifest expansion (A1), the Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component Kit API and conformance harness (A3), the ModelDesc/functional-performance model family (A4), and cross-cutting heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary kinds with typed manifest schema and validation, boundary-owned DMA ports, PCIe function-level reset, component-declared composite child domains, an executable typed BootSequencer with SCP-first/release-AP ordering, and the DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane extraction) is complete: Request/MachineProvider/execute, provider-built quick manifests, shared Inspect/run manifest sources, manifest-declared Platform/FirmwareBoot routing, and the 5a-closeout gate. Migration Phase 5B (CPU modularization) is complete: host-backend seam (call_conv/native_backend and the aarch64 backend), generic per-arch CPU profiles, CPU CK migration with conformance, arch-dispatched boot/DTB construction, and the cpu-mod-closeout gate. CLI-UX (help/version/discovery/monitor) and A6 (validation/observability gates) follow.",
+    "focus_title": "Phases 5A/5B complete; CLI-UX and A6 next",
+    "focus": "Migration Phases 5A and 5B are closed and pinned. The next work is CLI-UX (help audience/groups, --version, --list-machines, exit codes, monitor v1) and A6 validation/observability/evidence gates; the pending cli-ux-monitor branch remains to be integrated.",
+    "roadmap_focus": "Migration Phases 5A/5B are complete; CLI-UX and A6 validation/observability gates are next."
   },
   "phases": [
     {
@@ -49,8 +49,8 @@
     },
     {
       "id": "5B",
-      "status": "Planned",
-      "goal": "迁移 Phase 5B：CPU 模块化收口（宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派；A6/K230 之前）"
+      "status": "Done",
+      "goal": "迁移 Phase 5B：CPU 模块化收口（完成：宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派与 cpu-mod-closeout）"
     },
     {
       "id": "CLI-UX",
@@ -116,7 +116,7 @@
   "pinned": {
     "linux": "c79441cdbdb3df1e3c7ea86ed58da15178d0e2b0",
     "opensbi": "d0139edf3168bb63df9b2a499e9031a1a8edd65e",
-    "rhetsim": "ec4b345bb08d5a50a8fcb07eacdaea8d70fdebe3",
+    "rhetsim": "cea38af07836983e802500ac1de68a278f574623",
     "rhetsim-initramfs": "46a4e95637b4c40121228dd16006ce4e5a06631e"
   }
 }

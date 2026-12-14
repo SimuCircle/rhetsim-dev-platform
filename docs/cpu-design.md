@@ -254,6 +254,10 @@ HartState  = Running | Wfi | Halted
 
 ## 7. CPU 模块化收口（CPU-MOD，2026-12-14）
 
+> 状态：CPU-MOD 完成（`fdb0d1f`…`cea38af`）；H/P/C/B/T 与
+> `./run.sh test cpu-mod-closeout` 门禁已落地。AArch64 boot/DTB 与 active child
+> 执行机器仍是预留/RISC-V 先行边界。
+>
 > 目标：让 **新增 CPU type**、**新增 guest ISA**、**新增宿主 ISA（JIT 后端）**
 > 三条轴可以独立开发、独立验证，互不阻塞。
 >

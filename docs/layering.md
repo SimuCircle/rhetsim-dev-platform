@@ -301,10 +301,10 @@ tests/
      `boot/root` 拆分（`ec4b345`）、`create_unit` 清理（`512a091`）、
      `5a-closeout` 门禁（`./run.sh test 5a-closeout`）。
    - Phase 5 的 hotplug 部分不在 5A 范围，按 A7/H1 计划另立。
-   - **Phase 5B — CPU 模块化收口（计划）**：宿主后端接缝
+   - **Phase 5B — CPU 模块化收口（完成，`fdb0d1f`…`cea38af`）**：宿主后端接缝
      （`call_conv`/`native_backend`、aarch64 后端）、CPU profile 泛化、
      RISC-V/ARM CPU CK 化、boot/DTB 按 arch 分派；验收见
-     `docs/cpu-design.md` §7。顺序在 5A 之后、K230 垂直之前，预计 4–8 周。
+     `docs/cpu-design.md` §7 与 `./run.sh test cpu-mod-closeout`。
 7. **Phase 6 — tests 布局**：L1/L2/L3 目录、fixtures、target 命名、测试集。
 8. **Phase 7 — dev-platform**：脚本/文档中的路径（`crates/`、`apps/`）同步；
    pin 到迁移后的 rhetsim 提交。

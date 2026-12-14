@@ -1,10 +1,10 @@
 # Roadmap
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
-> Current focus: Phase 5A control-plane extraction is complete; Phase 5B CPU
-> modularization and CLI-UX follow, then A6 validation/observability gates.
+> Current focus: Migration Phases 5A/5B are complete; CLI-UX and A6
+> validation/observability gates are next.
 >
-> Platform release `v0.4.1`; pinned simulator `ec4b345bb08d`; status updated
+> Platform release `v0.4.1`; pinned simulator `cea38af07836`; status updated
 > 2026-12-14.
 
 | Phase | Status | Goal |
@@ -16,7 +16,7 @@
 | A4 | Done | 架构：ModelDesc / 功能-性能模型族（A4 收口：统一 fidelity、per-fidelity 工厂、TimingCoordinator、metrics 契约与跨模型校验；NPU/GPGPU/DRAM 记账式，K230 perf 延迟完成） |
 | A5 | Done | 架构：Fabric/Translation/IRQ/Power/安全等横切能力（A5 收口：boundary kinds/capabilities + schema/validator、DmaPort、PCIe FLR、Composite 展开、可执行 BootSequencer、DC-2/EM-2 参考拓扑；SMMU/ITS/vGIC/NoC/MPU/TrustZone 为声明/test double） |
 | 5A | Done | 迁移 Phase 5A：控制面抽取（完成：Request/MachineProvider/execute、entry 收口与 5a-closeout） |
-| 5B | Planned | 迁移 Phase 5B：CPU 模块化收口（宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派；A6/K230 之前） |
+| 5B | Done | 迁移 Phase 5B：CPU 模块化收口（完成：宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派与 cpu-mod-closeout） |
 | CLI-UX | Planned | CLI/人机接口改进：help audience/分组、--version、--list-machines、-nographic 文档、错误/退出码、monitor v1（P0 与 5B 并行；MON 依赖 5A/A6） |
 | A6 | Planned | 架构：验证/可观测/证据门禁 |
 | A7 | Planned | 架构：动态插件 ABI、IP 分发、外部模拟器 Domain |

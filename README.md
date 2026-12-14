@@ -6,11 +6,11 @@ initramfs, run isolated instances, and publish the rhetsim-cli and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
-> **Status: Architecture A0–A5 and migration Phase 5A complete; Phase 5B,
-> CLI-UX and A6 next.** The architecture track has closed A0–A5: the component
-> object model and manifest expansion (A1), the Domain/ExecutionScope/Boundary
-> v1 runtime with DC-1/EM-1 (A2), the Component Kit API and conformance
-> harness (A3), the ModelDesc/functional-performance model family (A4), and
+> **Status: Architecture A0–A5 and migration Phases 5A/5B complete; CLI-UX and
+> A6 next.** The architecture track has closed A0–A5: the component object
+> model and manifest expansion (A1), the Domain/ExecutionScope/Boundary v1
+> runtime with DC-1/EM-1 (A2), the Component Kit API and conformance harness
+> (A3), the ModelDesc/functional-performance model family (A4), and
 > cross-cutting heterogeneous capabilities (A5):
 > fabric/translation/IRQ/security boundary kinds with typed manifest schema
 > and validation, boundary-owned DMA ports, PCIe function-level reset,
@@ -19,18 +19,20 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > reference topologies. Migration Phase 5A (control-plane extraction) is
 > complete: Request/MachineProvider/execute, provider-built quick manifests,
 > shared Inspect/run manifest sources, manifest-declared Platform/FirmwareBoot
-> routing, and the 5a-closeout gate. Phase 5B (CPU modularization), CLI-UX
+> routing, and the 5a-closeout gate. Migration Phase 5B (CPU modularization)
+> is complete: host-backend seam (call_conv/native_backend and the aarch64
+> backend), generic per-arch CPU profiles, CPU CK migration with conformance,
+> arch-dispatched boot/DTB construction, and the cpu-mod-closeout gate. CLI-UX
 > (help/version/discovery/monitor) and A6 (validation/observability gates)
 > follow.
 >
-> **Current focus: Phase 5A complete; Phase 5B CPU modularization and CLI-UX
-> next, then A6.** Phase 5A is closed and pinned. The next structural work is
-> Phase 5B (CPU modularization: host-backend seam, profile generalization, CPU
-> CK migration, boot/DTB dispatch) and CLI-UX (help audience/groups,
-> --version, --list-machines, exit codes, monitor v1). A6 evidence/replay
-> gates follow once the structural work and CLI-UX foundation are in place.
+> **Current focus: Phases 5A/5B complete; CLI-UX and A6 next.** Migration
+> Phases 5A and 5B are closed and pinned. The next work is CLI-UX (help
+> audience/groups, --version, --list-machines, exit codes, monitor v1) and A6
+> validation/observability/evidence gates; the pending cli-ux-monitor branch
+> remains to be integrated.
 >
-> Platform release `v0.4.1`; pinned simulator `ec4b345bb08d`; status updated
+> Platform release `v0.4.1`; pinned simulator `cea38af07836`; status updated
 > 2026-12-14.
 <!-- status:end -->
 
