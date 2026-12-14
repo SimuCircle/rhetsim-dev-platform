@@ -63,7 +63,10 @@
 > help/topic 按 binary 过滤；`instance-run.sh` 自动选择 test driver，
 > 平台构建安装 `bin/rhetsim-test`，SDK release 校验排除测试二进制；
 > `tests/cli` 拆为 `cli-test`（用户面边界）与 `cli-test_driver`（测试驱动器）。
-> 详见 [[cli-ux-p2a]]；P2.B/C（子命令/JSON/QMP 等）后续。
+> clean 门禁 `result=passed`，digest `fnv1a64:fe376a20901ef609`（rhetsim
+> `daf8500` / platform `dca2c7a`，tree clean）；rhetsim 本地 `dev` = `daf8500`
+> （未推送），平台 pin 已更新为 `daf8500`。详见 [[cli-ux-p2a]]；P2.B/C
+> （子命令/JSON/QMP 等）后续。
 
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,

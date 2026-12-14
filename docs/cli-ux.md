@@ -310,7 +310,9 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
   `instance-run.sh` 检测到测试 flag 时自动选择 `bin/rhetsim-test`；构建脚本
   安装 `rhetsim-test`，SDK release 校验明确禁止该二进制进入资产。测试拆分为
   CLI 用户面边界（`cli-test`）与测试驱动器（`cli-test_driver`），
-  `cli-ux-closeout` 增加 P2.A 步骤与 criterion。
+  `cli-ux-closeout` 增加 P2.A 步骤与 criterion。2026-12-15 clean 门禁
+  `result=passed`，digest `fnv1a64:fe376a20901ef609`（rhetsim `daf8500` /
+  platform `dca2c7a`，`platform_dirty=0`）。
 - **后续**：P2.B/C（`inspect`/`validate`/`evidence show` 等子命令、
   `--error-json`、JSON 事件流、completion、QMP wiring、A7 后的 `ip` CLI）；
   A6 落地后测试报告摘要后续可接入 SHA-256 evidence bundle。

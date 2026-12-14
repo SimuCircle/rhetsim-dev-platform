@@ -42,7 +42,7 @@ metadata:
   `p2_test_flag_migration` criterion；`a6-closeout.sh` 的 CLI evidence step
   同时运行 `cli-test` + `cli-test_driver`。
 
-## 验证（尚未提交时的本地验证）
+## 验证
 
 ```bash
 cargo fmt --all -- --check
@@ -59,8 +59,24 @@ python3 scripts/lib/check_cli_ux_p0.py <rhetsim-cli> <src> <commit> <pin>
 
 以上均通过；`instance-run` 的 test flag 自动选择通过
 `--print-expanded --dump-mem` 验证，release 打包仅含 `rhetsim`/`rhetsim-cli`。
-完整 `cli-ux-closeout` / `a6-closeout` 需在提交（source worktree clean）后重跑
-记录 clean digest。
+
+- 2026-12-15 clean 门禁：`./run.sh test cli-ux-closeout` `result=passed`，
+  digest `fnv1a64:fe376a20901ef609`，rhetsim
+  `daf850015728447a0cd9e7f994da1a238af5a46f`，platform
+  `dca2c7a76e372b33cdd67ff2bf02a98c9aaf6bff`（`platform_dirty=0`），
+  21 步全部通过；12 个 exit criteria（含 `p2_test_flag_migration`）全部 passed。
+- A6 回归：clean `./run.sh test a6-closeout` 同样通过，digest
+  `fnv1a64:ff003d74de5db4ca`，`platform_dirty=0`。
+- 环境注意：本机 `x86_smoke` 的 hetero guest driver 需要
+  `HETERO_CC=/tmp/gcc12/root/usr/bin/gcc-12`（系统 gcc 11 无法编译 6.8 内核模块）。
+
+## 提交与分支
+
+- rhetsim：`cli-ux-p2`（= 本地 `dev`，未推送）`daf8500`
+  `feat(cli): scope test-driver flags to rhetsim-test`。
+- platform `main`：`ff062eb` P2.A 平台门禁/脚本/文档/状态；`dca2c7a`
+  `build: pin rhetsim after the CLI-UX P2.A closeout`；本文件记录 clean
+  digest 的收口提交随后。
 
 ## 已知边界 / 后续
 
