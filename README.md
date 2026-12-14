@@ -30,7 +30,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > --version, --list-machines, exit codes, monitor v1). A6 evidence/replay
 > gates follow once the structural work and CLI-UX foundation are in place.
 >
-> Platform release `v0.4.1`; pinned simulator `b42cde1054f4`; status updated
+> Platform release `v0.4.1`; pinned simulator `ec4b345bb08d`; status updated
 > 2026-12-14.
 <!-- status:end -->
 
