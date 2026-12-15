@@ -5,7 +5,7 @@
 > are complete; A7 is in progress (A7.1 plugin ABI, A7.2 IP packages, A7.3a
 > dynamic topology and A7.3b interop boundaries done).
 >
-> Platform release `v0.4.1`; pinned simulator `9816d52da273`; status updated
+> Platform release `v0.4.1`; pinned simulator `29adb2232882`; status updated
 > 2026-12-15.
 
 | Phase | Status | Goal |
