@@ -16,7 +16,7 @@ description: Set up the RhetSim dev-platform host, fetch pinned component source
    ./run.sh container build
    ./run.sh container
    ```
-   See `docs/container.md`.
+   See `docs/ops/container.md`.
 
 2. Fetch pinned sources into `repos/` and verify the lock:
    ```bash
@@ -39,7 +39,7 @@ description: Set up the RhetSim dev-platform host, fetch pinned component source
    ```
    During migration, link an existing `rhet/` tree instead:
    ```bash
-   ./run.sh build riscv-virt --reuse-existing /home/leo/leo/workspace/rhet
+   ./run.sh build riscv-virt --reuse-existing /path/to/rhet
    ```
 
 5. Verify:
@@ -51,4 +51,5 @@ description: Set up the RhetSim dev-platform host, fetch pinned component source
 Rules:
 - Never edit files under `repos/`; use `env/patches/` or the instance worktree.
 - Never commit `repos/`, `workspace/` or `.claude/settings.local.json`.
-- See `docs/build.md` for host packages and troubleshooting.
+- See `docs/ops/build.md` for host packages, instance lifecycle and troubleshooting;
+  `docs/ops/testing.md` lists test suites and benchmarks.

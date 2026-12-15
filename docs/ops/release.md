@@ -40,11 +40,14 @@ never published. Images and firmware are referenced, never bundled.
 
 ## Versioning
 
-`env/sdk.toml` `[sdk] version` is the single version source. The same version
-is used for the dev-platform tag, the env asset and the rhetsim-cli asset;
-scenario SDKs carry their own `vMAJOR.MINOR.PATCH` together with the env
-version they require. A bundle pins exact component commits; the env version
-identifies the environment contract, not the component versions.
+`env/sdk.toml` `[sdk] version` is the single version source for the release
+gate, dev-platform tag, env asset and rhetsim-cli asset. Scripts read it by
+default; an explicit `--version` must match it. `docs/status/status.json`'s
+`release.tag` is only the generated status display of the latest platform
+release and must be aligned with this version when a release is cut. Scenario
+SDKs carry their own `vMAJOR.MINOR.PATCH` together with the env version they
+require. A bundle pins exact component commits; the env version identifies the
+environment contract, not the component versions.
 
 ## Package gate
 
