@@ -86,6 +86,34 @@ platform plug/unplug/replug 与 guest power off/on 重新枚举，并完成 A7 �
 全部通过。CLI-UX `cli-ux-closeout` 在提交前的 23 个执行步骤均通过（仅
 `source_pin` 因工作树未提交失败，属预期）；clean 结果见下方收口记录。
 
+## clean closeout
+
+- 2026-12-15 clean 门禁：`./run.sh test a7-guest-hotplug` 通过（fmt/clippy、
+  core/hotplug/bus-pci/virtio/virtio-pci 单测、cli lib 单测、manifest-slots/
+  cli-slots/cli-hotplug、`riscv-virt` 实例构建、`rhetsim-test` 两次 guest
+  plug/unplug/replug/power-off/on 端到端与确定性比较、CLI scope/bad-domain
+  负例，日志 `workspace/instances/riscv-virt/logs/a7-guest-hotplug/`）；
+  rhetsim `0917da899e140bc457cbeac88871a3a30ab5951d`，platform
+  `0c578867d26d6755b3d21c7b7baf590872c77a76`。
+- CLI-UX 回归：clean `./run.sh test cli-ux-closeout` `result=passed`，digest
+  `fnv1a64:3bbf55211f2b8f63`（23 步全部通过、14 criteria，
+  `platform_dirty=0`）。
+- A6 回归：clean `./run.sh test a6-closeout` `result=passed`，digest
+  `fnv1a64:2fd8dadfa47008ac`（23 步全部通过、11 criteria，
+  `platform_dirty=0`）。
+- A7 回归：clean `a7-slot-resources`、`a7-dynamic-topology`、
+  `a7-ip-package`、`a7-plugin-abi`、`a7-external-boundaries` 均通过。
+- 环境注意：`cli-ux-closeout` 的 `x86_smoke` 需要
+  `HETERO_CC=/tmp/gcc12/root/usr/bin/gcc-12`。
+
+## 提交与分支
+
+- rhetsim：`a7-guest-hotplug-boot`（= 本地 `dev`，未推送）`0917da8`
+  `feat(hotplug): wire guest-visible PCIe hotplug into RISC-V boot`。
+- platform `main`：`74ffbcf` `test(a7): add guest hotplug gate and A7.4b
+  docs`；`0c57886` `build: pin rhetsim for A7.4b`；本文件记录 clean
+  digest 的收口提交随后。
+
 ## 边界 / 后续
 
 - H1（slot-owned unit）收口；H2 child-domain 热插拔、MSI/MSI-X 中断

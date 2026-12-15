@@ -153,13 +153,19 @@
 > `./run.sh test a7-slot-resources` 通过（rhetsim `29adb22` / platform
 > `8252d4a`、pin `17d2fbf`）。详见 `docs/hotplug-design.md` §13。
 >
-> **2026-12-15 A7.4b（工作树）：** RISC-V 启动路径接入 manifest slot
+> **2026-12-15 A7.4b：** RISC-V 启动路径接入 manifest slot
 > controller/`PciHost`（共享 `BootSlotService`、ECAM/MMIO 映射、root-port
 > INTB 与 endpoint INTx 分离到 PLIC、test-only `--slot-action-at`）、
 > `riscv-virt` 内核 fragment 打开 PCIe/pciehp、guest `pciehp` +
 > virtio-pci/virtio-blk plug/unplug/replug 与 guest power off/on 重枚举、
-> `./run.sh test a7-guest-hotplug` 双跑确定性门禁；提交/pin/clean closeout
-> 待指示，详见 [[a7-guest-hotplug]]。
+> `./run.sh test a7-guest-hotplug` 双跑确定性门禁；clean worktree 通过
+> （rhetsim `0917da8` / platform `0c57886`）；CLI-UX 回归
+> `cli-ux-closeout` digest `fnv1a64:3bbf55211f2b8f63`，A6 回归
+> `a6-closeout` digest `fnv1a64:2fd8dadfa47008ac`；
+> `a7-slot-resources`/`a7-dynamic-topology`/`a7-ip-package`/
+> `a7-plugin-abi`/`a7-external-boundaries` 回归通过。rhetsim 本地 `dev` =
+> `0917da8`（未推送），平台 pin 已更新为 `0917da8`；A7 生态里程碑收口
+> （真实外部进程与 CXL 数据面留后续），详见 [[a7-guest-hotplug]]。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,
