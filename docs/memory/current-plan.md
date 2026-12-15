@@ -98,8 +98,12 @@
 > `ComponentClass` 桥 + MMIO/IRQ/DMA/clock/trace 回调）、`rhetsim-plugin`
 > Rust SDK、`templates/plugin-timer-rs`/`-c`、`tests/fixtures/plugin-timer`
 > static/dynamic conformance parity、CLI `--plugin <path>` 启动加载；门禁
-> `./run.sh test a7-plugin-abi`。分支 `a7-plugin-abi`，待提交/pin/clean
-> 门禁；详见 [[a7-plugin-abi]]；A7.2 IP 包/控制面与 A7.3 动态拓扑后续。
+> `./run.sh test a7-plugin-abi` 在 clean worktree 通过（rhetsim `6f44d21` /
+> platform `9587d53`）；CLI-UX 回归 `cli-ux-closeout` digest
+> `fnv1a64:56b256067bb915d1`，A6 回归 `a6-closeout` digest
+> `fnv1a64:98784c1300206cf1`。rhetsim 本地 `dev` = `6f44d21`（未推送），
+> 平台 pin 已更新为 `6f44d21`；详见 [[a7-plugin-abi]]；A7.2 IP 包/控制面与
+> A7.3 动态拓扑后续。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,

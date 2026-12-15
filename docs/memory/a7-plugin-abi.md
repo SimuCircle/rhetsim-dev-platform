@@ -86,7 +86,27 @@ cargo test -p rhetsim-tests --test plugin-abi --test cli-plugin
 ./run.sh test a7-plugin-abi
 ```
 
-工作树阶段均通过；尚未提交/pin/运行 clean closeout。
+工作树阶段均通过。
+
+- 2026-12-15 clean 门禁：`./run.sh test a7-plugin-abi` 在 clean worktree
+  通过（fmt/clippy/plugin crates tests/`plugin-abi`/`cli-plugin`/fixture、
+  Rust 模板与 C 模板构建及 CLI `--plugin` 加载，日志
+  `workspace/instances/riscv-virt/logs/a7-plugin-abi/`）；rhetsim
+  `6f44d211ece865d9cd3b8f37fbf0a5ae935f3aee`，platform
+  `9587d53a1cdcbf01d7a4650042d11f3214c6993c`。
+- CLI-UX 回归：clean `./run.sh test cli-ux-closeout` `result=passed`，digest
+  `fnv1a64:56b256067bb915d1`（23 步全部通过、14 criteria，`platform_dirty=0`）。
+- A6 回归：clean `./run.sh test a6-closeout` `result=passed`，digest
+  `fnv1a64:98784c1300206cf1`（23 步全部通过、11 criteria，`platform_dirty=0`）。
+- 环境注意：`x86_smoke` 需要 `HETERO_CC=/tmp/gcc12/root/usr/bin/gcc-12`。
+
+## 提交与分支
+
+- rhetsim：`a7-plugin-abi`（= 本地 `dev`，未推送）`6f44d21`
+  `feat(plugin): add dynamic plugin ABI v1 and loader`。
+- platform `main`：`f2418d1` `test(a7): add dynamic plugin ABI v1 gate`；
+  `9587d53` `build: pin rhetsim after the A7.1 plugin ABI closeout`；本文件
+  记录 clean digest 的收口提交随后。
 
 ## ABI v1 边界 / 后续
 
