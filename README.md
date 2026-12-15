@@ -7,90 +7,15 @@ release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status: Architecture A0–A7, migration Phases 5A/5B and CLI-UX P0–P2
-> complete; A7.4b guest-visible PCIe hotplug closes A7.** The architecture
-> track has closed A0–A5: the component object model and manifest expansion
-> (A1), the Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the
-> Component Kit API and conformance harness (A3), the
-> ModelDesc/functional-performance model family (A4), and cross-cutting
-> heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary
-> kinds with typed manifest schema and validation, boundary-owned DMA ports,
-> PCIe function-level reset, component-declared composite child domains, an
-> executable typed BootSequencer with SCP-first/release-AP ordering, and the
-> DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane
-> extraction) is complete: Request/MachineProvider/execute, provider-built
-> quick manifests, shared Inspect/run manifest sources, manifest-declared
-> Platform/FirmwareBoot routing, and the 5a-closeout gate. Migration Phase 5B
-> (CPU modularization) is complete: host-backend seam
-> (call_conv/native_backend and the aarch64 backend), generic per-arch CPU
-> profiles, CPU CK migration with conformance, arch-dispatched boot/DTB
-> construction, and the cpu-mod-closeout gate. The CLI-UX monitor v1 and
-> CLI-UX P0/P1 are complete: audience-aware grouped help and topic help,
-> --version with build commit/pin, --list-machines discovery, stdout/stderr
-> and exit-code contract, documented -nographic semantics, the rhetsim run
-> scenario path, canonical --run-time/--time budgets and CliError convergence,
-> and the shared rhetsim-test test/CI frontend with binary-scoped options,
-> exit codes and deterministic reports, validated by the extended
-> cli-ux-closeout gate. A6 validation, observability and evidence is complete:
-> schema v1 evidence bundles with canonical SHA-256 digests and artifact
-> hashes, metrics/checker/timeline integration, deterministic replay with
-> first-divergence diffs and skip policy, domain-tree introspection and
-> observability declarations/test doubles (PMU/RAS/error injection),
-> independent evidence/replay/coverage/multi-instance/conformance gates, and
-> the a6-closeout gate. CLI-UX P2.A (test-driver migration and CLI cleanup) is
-> complete: test-only flags live on rhetsim-test only, rhetsim-cli rejects
-> them, help/topics and tests are binary-scoped, platform scripts/builds use
-> rhetsim-test, and SDK release assets exclude it. CLI-UX P2.B (user-facing
-> subcommands and structured errors) is complete: rhetsim
-> inspect/validate/evidence show provide deterministic text/JSON output with
-> verified evidence artifacts, legacy inspection flags remain compatible, and
-> global --error-json emits stable usage/runtime/skip errors on stderr for
-> both rhetsim-cli and rhetsim-test while preserving exit codes 0/1/2/3.
-> CLI-UX P2.C (JSON monitor events, shell completion, QMP wiring and pre-A7
-> component authoring commands) is implemented: monitor streams share a
-> schema-v1 JSON-lines envelope with lifecycle events and pure JSON stdout,
-> completion generates bash/zsh/fish from option metadata, local QMP runs over
-> a 0600 unix socket mapped to the Session, and component new/conformance wrap
-> the timer template and crate conformance tests; the A7 ip CLI remains. A7.1
-> (dynamic plugin ABI v1) is implemented: stable C ABI types and header
-> (rhetsim-plugin-abi), dlopen loader converted into ComponentClass
-> (rhetsim-plugin-host), Rust author SDK (rhetsim-plugin), Rust/C plugin
-> templates, static/dynamic conformance parity, panic/version/error isolation
-> tests, and repeatable CLI --plugin startup loading. A7.2 (IP packages and
-> local library) is implemented: ip.toml validation and content digests,
-> conformance-gated local install with generated reports/install
-> metadata/audit log, CLI ip install/list/remove, --ip startup loading,
-> developer-monitor ip list/install/remove/load/unload with canonical
-> ip.loaded/ip.unloaded events and zero-live-instance unload checks, and
-> session evidence IP records. A7.3a (dynamic topology framework) is
-> implemented: container-owned hotplug slots with fixed BDF/INTx/MMIO
-> resources, Unit quiesce/power/shutdown hooks, manifest slots/templates
-> validation, developer-monitor slot commands and component add/del aliases,
-> canonical slot.* events, slots evidence and the endpoint fixture; the
-> runtime load path is unified on conformance-gated ip load/unload. A7.3b
-> (interop boundary declarations/interfaces) is implemented:
-> ExternalDomain/Cxl/Chiplet boundary kinds with COHERENCY capability,
-> manifest blocks and validation (external adapter/endpoint/windows, CXL
-> protocols/HDM/IDE/TSP, chiplet protocol/links/coherency/QoS), deterministic
-> ExternalDomain loopback test double, DC-3 and chiplet die-to-die reference
-> manifests, CLI listing/validation and declaration-only warnings; the DC-3
-> coverage column is marked partial (declarations/test doubles only). A7.4a
-> (slot domain resource binding, PCIe slot/hotplug model and slot-owned
-> virtio-pci endpoint) and A7.4b (RISC-V boot-path slot wiring, guest-visible
-> pciehp/virtio-pci hotplug end-to-end, deterministic test/gate) are
-> implemented; A7 is complete. Remaining ecosystem work covers real external
-> simulator adapters and CXL/coherency data planes.
+> complete.** Closeout evidence, digests and implementation history live in
+> `docs/memory/` and archived plan snapshots; open platform phases are P3 (SDK
+> consumer CI), P4 (release automation/isolation) and P7 (JIT/SMP follow-ups).
 >
-> **Current focus: A0–A7, 5A/5B and CLI-UX P0–P2 complete.** The architecture
-> track, migration Phases 5A/5B and CLI-UX P0–P2 are complete. A7.1 provides
-> the C ABI v1 plugin loader/SDK; A7.2 provides ip.toml IP packages and the
-> conformance-gated local library; A7.3a provides the hotplug slot framework
-> and slot/component dev commands; A7.3b provides ExternalDomain/Cxl/Chiplet
-> boundary declarations, validation, deterministic test doubles and
-> DC-3/chiplet reference manifests; A7.4a/A7.4b provide slot domain resource
-> binding, the PCIe slot/hotplug model, the slot-owned virtio-pci endpoint,
-> RISC-V boot-path wiring and guest-visible pciehp/virtio-pci hotplug
-> end-to-end. Remaining ecosystem work covers real external simulator adapters
-> and CXL/coherency data planes.
+> **Current focus: Post-A7 focus: remaining platform phases and ecosystem.**
+> Complete P3 (published SDK consumer CI) and P4 (release automation and
+> isolation), decide the P7 page-level TB invalidation follow-ups, then pursue
+> real external simulator adapters and CXL/coherency data planes. Details:
+> `docs/status/roadmap.md`, `docs/status/coverage.md` and `docs/memory/`.
 >
 > Platform release `v0.4.1`; pinned simulator `e13b388cf058`; status updated
 > 2026-12-15.
@@ -131,7 +56,7 @@ During migration, reuse an existing build tree instead of rebuilding everything:
 
 ```bash
 ./run.sh create riscv-virt
-./run.sh build riscv-virt --reuse-existing /home/leo/leo/workspace/rhet
+./run.sh build riscv-virt --reuse-existing /path/to/rhet
 ./run.sh start riscv-virt --batch
 ```
 
@@ -246,14 +171,14 @@ workspace/instances/<name>/
   checking the outer `/dev/vdb` data path and the inner service markers.
 - `./run.sh test k230` builds and boots the `canmv-k230` instance through the
   vendor K230 little-core OpenSBI and checks the OpenSBI banner, PLIC 208,
-  `ttyS0`/`ttyS1` and the init markers; see `docs/ops/build.md`.
+  `ttyS0`/`ttyS1` and the init markers; see `docs/ops/testing.md`.
 - `./run.sh bench --runs 3` measures the Linux boot wall time and prints JIT
   counters; pass `--no-jit` for an interpreter baseline.
 - Instance-specific component patches go under
   `env/instances/<name>/patches/<component>/`; they are applied in a temporary
   worktree and included in the component build ID.
 
-Details: [docs/ops/build.md](docs/ops/build.md), [docs/ops/architecture.md](docs/ops/architecture.md).
+Details: [docs/ops/build.md](docs/ops/build.md), [docs/ops/testing.md](docs/ops/testing.md), [docs/ops/architecture.md](docs/ops/architecture.md).
 
 ## SDK release
 
@@ -264,7 +189,7 @@ The release chain publishes two assets:
 - `rhetsim-sdk-env-<version>.tar.gz` (env definitions, build recipes and
   per-instance resource references) to the `rhetsim-dev-platform` release.
 
-`./run.sh test sdk-release --version 0.3.1 --instance riscv-virt --tag` builds
+`./run.sh test sdk-release --version <version> --instance riscv-virt --tag` builds
 and boots the instance, packages both assets deterministically, verifies the
 extracted archives and creates the annotated tag. The script never calls `gh`;
 `--dry-run-publish` on the packaging scripts prints the manual release command.

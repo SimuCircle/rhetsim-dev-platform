@@ -23,7 +23,7 @@ dev-platform tag `v0.3.0` 打在 `9293fc4`；release gate digest
 未登录 gh），打包脚本只做 dry-run。
 
 `rhetsim-software-dev-platform`（本地
-`/home/leo/leo/workspace/rhetsim-software-dev-platform`）消费两个资产：
+`<workspace>/rhetsim-software-dev-platform`）消费两个资产：
 校验并解包 → 用 env 自带脚本构建开发环境（模拟器用下载的二进制，
 `RHETSIM_CLI`）→ 编译并启动 `hello` 场景 → 打包场景 SDK
 `rhetsim-riscv-virt-env0.3.0-sdk-hello-v0.0.1.tar.gz`（sha256
@@ -82,7 +82,7 @@ arch/glibc/runtime deps、artifact checksums、license、source）。
 # dev-platform
 ./run.sh test sdk-release --version 0.3.0 --instance riscv-virt --tag
 # software
-cd /home/leo/leo/workspace/rhetsim-software-dev-platform
+cd <workspace>/rhetsim-software-dev-platform
 ./scripts/tests/local-loop.sh --refresh \
   --rhetsim-tarball .../workspace/dist/releases/rhetsim-cli-0.3.0-x86_64.tar.gz \
   --env-tarball .../workspace/dist/releases/rhetsim-sdk-env-0.3.0.tar.gz

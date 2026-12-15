@@ -22,7 +22,7 @@
 - [Product & business strategy](plans/strategy.md) — 定位/开源边界/商业策略 [parked]
 - [AI chip platform vision](plans/ai-chip-platform-vision.md) — 芯片开发/验证平台愿景 [parked]
 - [New computing platform vision](plans/riscv-8s-dpu-vision.md) — GPGPU+DPU 新计算平台 [parked]
-- [Platform support plan](plans/platform-support-plan.md) — 平台/场景矩阵与 P1 锚点 [active]
+- [Platform support plan](plans/platform-support-plan.md) — 平台/场景矩阵与 P1 锚点 [superseded by status/coverage]
 
 ## 收口与 A7
 
@@ -57,7 +57,7 @@
 ## K230
 
 - [K230 reference](k230-reference.md) — 双 C908、KPU/AI2D/DPU、内存映射与启动链
-- [K230 modeling plan](plans/k230-modeling-plan.md) — K0–K4 模型清单与验收 [active]
+- [K230 modeling plan](plans/k230-modeling-plan.md) — K0–K4 模型清单与验收 [completed; 原文归档]
 - [K230 K0 spike](k230-kpu-spike.md) — GNNE/AI2D 寄存器与 K0 可行路径
 - [K230 IPCM](k230-ipcm.md) — IPCM 区/descriptor、双核命名空间与 mailbox
 - [K230 official RT-Smart](k230-official-rt.md) — UART3、STIMECMP 死循环、官方镜像启动
@@ -105,10 +105,10 @@
 - [SDK release chain](sdk-release-chain.md) — 两仓 SDK 0.3.0 发布链与 tag 校验
 - [M5-E plan archive](plans/m5e-vdpa-iommu.md) — IOMMU/vDPA 原计划与修正 [archived]
 - [New-host bootstrap](plans/new-host-bootstrap.md) — 换机 bootstrap 清单 [archived]
-- [Simulator platform roadmap](plans/simulator-platform-roadmap.md) — P0/P1/P2 早期路线图 [active; P0 only]
+- [Simulator platform roadmap](plans/simulator-platform-roadmap.md) — P0/P1/P2 早期路线图 [archived]
 - [P0 development plan](plans/p0-dev-plan.md) — B1→B2→B3→GPGPU/DRAM 步骤 [completed]
-- [P1 development plan](plans/p1-dev-plan.md) — RISC-V+NPU/DPU SR-IOV/NPU 垂直切片 [active]
-- [NPU ABI](plans/npu-abi.md) — NPU MMIO/descriptor/IRQ/驱动 ABI draft
+- [P1 development plan](plans/p1-dev-plan.md) — RISC-V+NPU/DPU SR-IOV/NPU 垂直切片 [completed]
+- [NPU ABI](plans/npu-abi.md) — NPU MMIO/descriptor/IRQ/驱动 ABI（v0.1 已实现初版）
 - [RVV + Xgpu ISA draft](plans/rvv-gpgpu-isa-draft.md) — VLEN=256 与私有 MMA 编码草案
 
 
@@ -117,6 +117,7 @@
 - [Architecture work plan archive](archive/architecture-work-plan-2026-12.md) — 2026-12 旧架构计划快照
 - [Roadmap archive](archive/roadmap-2026-12.md) — 2026-12 旧 roadmap 快照
 - [Current plan archive](archive/current-plan-2026-12.md) — 2026-12 旧执行流水
+- [K230 modeling plan archive](archive/k230-modeling-plan-2026-12.md) — K230 K0–K8 计划与进展原文快照
 - [Simulator legacy roadmap](archive/sim-legacy/05-roadmap.md) — 模拟器仓库旧 roadmap
 - [CPU modularization plan](archive/sim-legacy/cpu-mod-2026-12.md) — CPU-MOD 收口计划快照（移出模拟器设计文档）
 - [Layering migration record](archive/sim-legacy/layering-migration-2026-12.md) — 分层迁移阶段与重命名记录

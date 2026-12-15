@@ -1,34 +1,34 @@
 # Roadmap and plans
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
-> Current focus: Architecture A0–A7, migration Phases 5A/5B and CLI-UX P0–P2
-> are complete (A7.4b guest-visible PCIe hotplug done).
+> Current focus: A0–A7, 5A/5B and CLI-UX P0–P2 complete; open platform phases
+> P3/P4/P7 and ecosystem follow-ups.
 >
 > Platform release `v0.4.1`; pinned simulator `e13b388cf058`; status updated
 > 2026-12-15.
 
 | Phase | Status | Goal |
 |---|---|---|
-| A0 | Done | 架构：契约与基线（8 条初心、覆盖矩阵、Domain/ExecutionScope/Boundary v1、双层 manifest） |
-| A1 | Done | 架构：组件对象模型 + 自注册 + scoped registry + manifest 展开 |
-| A2 | Done | 架构：Domain/ExecutionScope/Boundary v1 运行时（DC-1/EM-1 验收通过；产品生命周期/FLR/DmaPort/Composite 转后续） |
-| A3 | Done | 架构：CK/Component API + conformance（A3 收口：类型化配置/schema、RegisterBank、资源句柄、UART/PLIC/NPU 迁移、模板与外部 trial） |
-| A4 | Done | 架构：ModelDesc / 功能-性能模型族（A4 收口：统一 fidelity、per-fidelity 工厂、TimingCoordinator、metrics 契约与跨模型校验；NPU/GPGPU/DRAM 记账式，K230 perf 延迟完成） |
-| A5 | Done | 架构：Fabric/Translation/IRQ/Power/安全等横切能力（A5 收口：boundary kinds/capabilities + schema/validator、DmaPort、PCIe FLR、Composite 展开、可执行 BootSequencer、DC-2/EM-2 参考拓扑；SMMU/ITS/vGIC/NoC/MPU/TrustZone 为声明/test double） |
-| 5A | Done | 迁移 Phase 5A：控制面抽取（完成：Request/MachineProvider/execute、entry 收口与 5a-closeout） |
-| 5B | Done | 迁移 Phase 5B：CPU 模块化收口（完成：宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派与 cpu-mod-closeout） |
-| CLI-UX | Done | CLI/人机接口改进：P0/P1/P2.A/P2.B/P2.C 全部实现（audience help/version/发现/退出码；run/scenario/时间预算/rhetsim-test；测试 flag 迁移；inspect/validate/evidence show 与 --error-json；JSON monitor 事件流、bash/zsh/fish completion、本地 QMP 子集、component new/conformance；A7.2 已补齐 ip install/list/remove 与 --ip 启动加载） |
-| A6 | Done | 架构：验证/可观测/证据门禁（A6 收口：evidence schema v1 + canonical SHA-256、timeline/metrics/checker、确定性 replay 与首个分歧 diff、--list-domains --tree、PMU/RAS/错误注入接口与 test double、evidence/replay/coverage/multi-instance/conformance 独立 gate + a6-closeout） |
-| A7 | Done | 架构：动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet（A7.1：C ABI v1、dlopen loader、Rust SDK/模板、--plugin；A7.2：ip.toml/本地库/conformance 门禁/ip CLI 与 dev monitor/证据；A7.3a：hotplug slot 框架/slot manifest/命令/事件与 evidence；A7.3b：ExternalDomain/Cxl/Chiplet 声明/校验/接口/loopback test double/DC-3 与 chiplet 参考 manifest；A7.4a：slot 域资源绑定/PCIe slot 模型/virtio-pci 参考 endpoint；A7.4b：RISC-V 启动路径接线/guest pciehp 与 virtio-pci 热插拔端到端/门禁） |
-| P0 | Done | Repository skeleton, instance model, scripts, Claude assets, reuse-existing boot path |
-| P1 | Done | Fetch + version lock + optional toolchain/rootfs tooling |
-| P2 | Done | Reproducible simulator/OpenSBI/Linux build + prebuilt rootfs |
-| P3 | In progress | SDK release assets done; software-platform local loop done; published consumer CI pending |
-| P4 | In progress | OCI/devcontainer image and smoke gate done; release automation and sandboxed/parallel runs pending |
-| P5 | Done | Simulator CPU profiles M1–M4 + SoC / Board / Machine topology M5 |
-| P6 | Done | QEMU-style quick CLI + generated device trees |
-| P7 | In progress | JIT/SMP performance: tiering, fast TLB, WFI, TB cache merge, MTTCG and 4/8-hart support done; page-level invalidation attempted (not merged) |
-| P8 | Done | x86 KVM backend and heterogeneous RISC-V PCIe SoC (M5-A–E2); `x86-kvm-dpu` full-system instance |
+| A0 | Done | 架构契约与基线：8 条初心、覆盖矩阵、Domain/ExecutionScope/Boundary v1、双层 manifest |
+| A1 | Done | 组件对象模型、自注册、scoped registry 与 manifest 展开 |
+| A2 | Done | Domain/ExecutionScope/Boundary v1 运行时（DC-1/EM-1 验收） |
+| A3 | Done | Component Kit / Component API 与 conformance |
+| A4 | Done | ModelDesc / 功能-性能模型族、fidelity 与 metrics 契约 |
+| A5 | Done | 横切能力：DmaPort、PCIe FLR、Composite、BootSequencer、DC-2/EM-2 参考拓扑 |
+| 5A | Done | 控制面抽取：Request/MachineProvider/execute |
+| 5B | Done | CPU 模块化：host backend、profile 泛化、CPU CK、boot/DTB 分派 |
+| CLI-UX | Done | CLI 人机接口改进：help/audience、run/scenario、rhetsim-test、子命令/JSON/补全/QMP |
+| A6 | Done | 验证、可观测与证据：bundle/digest/timeline/checker/replay/gates |
+| A7 | Done | 动态插件 ABI、IP 包/本地库、hotplug slot、外部边界/CXL/Chiplet 声明及 guest hotplug |
+| P0 | Done | 仓库骨架、实例模型、脚本与 reuse-existing 启动路径 |
+| P1 | Done | Fetch/版本锁与可选 toolchain/rootfs 工具 |
+| P2 | Done | 可复现模拟器/OpenSBI/Linux 构建与预构建 rootfs |
+| P3 | In progress | SDK 发布资产与 software-platform 本地闭环完成；已发布资产的 consumer CI 待补 |
+| P4 | In progress | OCI/devcontainer 镜像与 smoke gate 完成；发布自动化与隔离/资源限制待补 |
+| P5 | Done | 模拟器 CPU profiles M1–M4 与 SoC/Board/Machine 拓扑 M5 |
+| P6 | Done | QEMU 风格 quick CLI 与生成式 DTB |
+| P7 | In progress | JIT/SMP 性能：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 未合并 |
+| P8 | Done | x86 KVM 后端与异构 RISC-V PCIe SoC（M5-A–E2）；x86-kvm-dpu 全系统实例 |
 <!-- status:end -->
 
 > Live status is generated from [`status.json`](status.json). Architecture,

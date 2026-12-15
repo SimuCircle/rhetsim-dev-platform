@@ -1,107 +1,66 @@
-# 异构 SoC 建模覆盖矩阵（v0.1）
+# 异构 SoC 建模覆盖矩阵
 
-> 状态：draft · 2026-12-15（A6 收口）
+> 状态：live 覆盖矩阵 · 2026-12-15（由 `./run.sh test a6-coverage` 校验）
 >
-> 目的：把"模拟器要成为异构 SoC 建模第一选择"拆成可验证的覆盖矩阵。
-> 每个参考拓扑是一列；每个能力是一行。任何 `✗` 是抽象缺口，任何 `◐` 是实现/扩展缺口。
-> 新增拓扑时先填一列，再决定是否改核心抽象。
+> 把 RhetSim 作为异构 SoC 建模平台的能力拆成可验证矩阵：每个参考拓扑一列，
+> 每个能力一行。`✗` 表示抽象缺口，`◐` 表示实现/扩展缺口，`✅` 表示当前抽象
+> 与实现覆盖。新增拓扑先加一列，再判断是否需要改核心抽象。
+>
+> 设计/规范细节在模拟器仓库：
+> `rhetsim:docs/architecture/domain-execution-boundary-contract.md`、
+> `rhetsim:docs/design/`；实现收口与限制在 `docs/memory/`。
 
 ## 1. 参考拓扑
 
 ### DC-1：x86-KVM host + PCIe DPU（内部 RISC-V SoC）
 
-```text
-Domain(host)        x86 vCPU / host DRAM / PCIe RC / IOMMU-VIOT
-  ExecScope         HostDriven (KVM)
-Boundary            PcieFunction: config / BAR / MSI-X / DMA / FLR
-Domain(dpu.soc)     4×RISC-V hart / local DRAM-SRAM / PLIC / CLINT / UART / virtio
-  ExecScope         Local (FreeRunning/Deterministic)
-```
+Domain(host) 运行 x86 KVM（HostDriven），Domain(dpu.soc) 运行 4-hart RISC-V
+SoC（Local scope）；跨域经 composite-owned `pcie_function` boundary。参考实例
+`env/instances/x86-kvm-dpu/`，结构限制见
+[`../memory/dc-1-x86-dpu.md`](../memory/dc-1-x86-dpu.md)。
 
-- 当前实现：`x86-kvm-dpu` 已跑通 virtio/inner/vdpa/sriov。
-- F1.12：DC-1 已用 v2 manifest 表达为 host/dpu 两个 Domain +
-  composite-owned `pcie_function` boundary，DPU 绑定 Local scope 和
-  `RunGate`；boundary 目前是声明式的（config/BAR/MSI/DMA/FLR 数据面仍
-  由 `rhetsim-accel-dpu` 内部承载），见
-  `docs/memory/dc-1-x86-dpu.md`。
+- boundary 的 config/BAR/MSI/DMA/FLR 数据面目前仍由 `rhetsim-accel-dpu`
+  内部承载；`pcie_function` 提供契约与 function-level reset 路由。
 
 ### DC-2：ARM server + SCP + PCIe 加速器
 
-```text
-Domain(ap)          ARM clusters / GIC / SMMU / PCIe RC
-  ExecScope         HostDriven 或 Deterministic
-Domain(scp)         小核 + SCP-firmware + SRAM（always-on）
-  ExecScope         FreeRunning / Local
-Boundary            Channel: MHU doorbell + shared SRAM + SCMI
-Boundary            PowerControl: AP power/clock/reset domains
-Boundary            PcieFunction: GPU/NPU/DPU + SMMU/ATS/PRI/SR-IOV
-```
+Domain(ap) 为 Arm AP，Domain(scp) 为可执行 RISC-V 子域；`mhu0` Channel 承载
+`power_on scp → wait_ready → release root`；SMMU/ITS/Composite NPU 见
+`platforms/reference/server/dc2-ap-scp/manifest.toml`。
 
-- A5 实现：`platforms/reference/server/dc2-ap-scp/manifest.toml` 是该拓扑的
-  结构化参考。root=AP（Arm CPU + GICv3 + DRAM，`initial_power = "off"`），
-  `scp` 是可执行的 RISC-V 子域（always-on），`mhu0` Channel 完成
-  `power_on scp → wait_ready → release root` 时序；`smmu0` 是
-  TranslationDomain test double + boundary-owned DMA port，`its0` 是
-  IrqDomain test double（ITS/vGIC 仅声明），`accel0` 是 Composite NPU
-  （展开出 `accel0` 子域与 composite-owned `accel0.pf`/`accel0.mbox`）。
-- 明确限制：没有 SCP firmware/SCMI/MHU 硬件模型，SMMU 无命令队列/ATS/PRI，
-  ITS 无 LPI/vGIC；DC-2 不做整机启动。
+- 限制：无 SCP firmware/SCMI/MHU 硬件模型；SMMU 无命令队列/ATS/PRI，ITS 无
+  LPI/vGIC；DC-2 不做整机启动。`smmu0`/`its0` 是 manifest 级 test double。
 
 ### DC-3：Host + CXL 内存/加速器
 
-```text
-Domain(host)        CPU + PCIe/CXL host bridge
-Domain(cxl.mem)     CXL-attached memory / HDM decoder
-Domain(cxl.device)  CXL accelerator
-Boundary            CxlBoundary: CXL.io / CXL.mem / CXL.cache
-Domain              CoherencyDomain: home agent / snoop
-```
+Host、CXL memory/device 与 ExternalDomain 的结构声明见
+`platforms/reference/server/dc3-cxl/manifest.toml`；chiplet die-to-die 参考见
+`platforms/reference/server/chiplet-d2d/manifest.toml`（A7.3b 声明、校验与
+确定性 loopback test double）。
 
-- 当前实现（A7.3b）：`cxl` boundary kind 与 CXL.io/mem/cache、HDM decoder、
-  IDE/TSP 声明块，`chiplet` d2d 声明块，以及 `external_domain` 外部模拟器
-  边界声明与确定性 loopback test double；参考
-  `platforms/reference/server/dc3-cxl/manifest.toml` 与
-  `platforms/reference/server/chiplet-d2d/manifest.toml`（仅校验/列出）。
-- 明确限制：CXL.io/mem/cache 数据面、HDM 实际 decode、CoherencyDomain/
-  CXL.cache 一致性协议、IDE/TSP、真实 QEMU/SystemC/RTL 进程与 die-to-die
-  协议均未实现；相关 capability 为声明/接口/test double。
+- 限制：CXL.io/mem/cache 数据面、HDM 实际 decode、CoherencyDomain/CXL.cache
+  一致性协议、IDE/TSP、真实 QEMU/SystemC/RTL 进程与 die-to-die 协议均未实现；
+  对应 capability 为声明/接口/test double，数据面计划为 P2 后续工作。
 
 ### EM-1：K230（Linux 小核 + RT-Smart 大核 + KPU/AI2D）
 
-```text
-Domain(soc)         AXI/APB interconnect / SRAM / PLIC / CLINT / peripherals
-Domain(little)      C908 small core + Linux
-  ExecScope         Deterministic
-Domain(big)         C908-V big core + RT-Smart
-  ExecScope         Local / FreeRunning
-Components          KPU / AI2D / CSI / ISP / VSE / DSI / IPCM
-Boundary            Channel: IPCM / shared memory / mailbox
-Boundary            IrqRoute: PLIC / per-core local view
-Boundary            PowerControl: SYSCTL / PLL / hardlock
-```
+Root=soc，含 little/big 执行域、IPCM Channel、媒体链与 KPU/AI2D；参考
+`platforms/reference/embedded/canmv-k230/`，实现与限制见
+[`../memory/k230-k4-closeout.md`](../memory/k230-k4-closeout.md) 和
+[`../memory/em-1-k230-domains.md`](../memory/em-1-k230-domains.md)。
 
-- 当前实现：K1–K4、K8 已跑通；IPCM、媒体链、AI 流水线、双控制台、电源/PLL 模型存在。F1.13 起该拓扑已用 v2 manifest 表达（root=soc + little/big 执行域 + 声明式 IPCM Channel + little→big power grant），CLI adapter 折叠回现有双核机器，`test em-1` 在无资产参数的情况下从 manifest 启动 Linux 与 RT-Smart（详见 `docs/memory/em-1-k230-domains.md`）。
-- 现状问题：little/big 运行时折叠为 passive（Local scope 只存在于 authored 文档）；IPCM 是声明式边界，数据面仍是 vendor 设备；big 域电源门控未接；root 承担 soc 角色是 v2 root id 约束下的表达。
+- 限制：little/big 运行时折叠为 passive（Local scope 只存在于 authored
+  文档）；IPCM 是声明式边界，数据面仍由 vendor 设备承载；big 域电源门控未接；
+  root 承担 soc 角色是 v2 root id 约束下的表达。
 
 ### EM-2：MCU + NPU（嵌入式异构；VisionFive2 是其单 ISA 子集）
 
-```text
-Domain(mcu)         Cortex-M/R 或 RISC-V MCU + NVIC/PLIC + SRAM
-  ExecScope         Deterministic（BareMetal/RTOS 由 CPU 后端承载）
-Domain(soc)         AXI/NoC / peripherals / shared SRAM
-Component(npu)      NPU: MMIO / IRQ / DMA
-Boundary            Channel: mailbox / shared SRAM
-Boundary            Fabric: AXI/NoC window + QoS
-Boundary            Translation: MPU/MMU
-Boundary            PowerControl: PMU / retention / wake
-```
+Root=SoC（应用核 + NPU + SRAM + DRAM），mcu 为 `initial_power = "off"` 的
+RISC-V 子域，经 `mbox0` Channel 完成 `power_on mcu → wait_ready`；`noc0`
+FabricPort 与 `mpu0` TranslationDomain 见
+`platforms/reference/embedded/em2-mcu-soc/manifest.toml`。
 
-- A5 实现：`platforms/reference/embedded/em2-mcu-soc/manifest.toml` 是结构化
-  参考。root=SoC（应用核 + NPU + SRAM + DRAM），`mcu` 是
-  `initial_power = "off"` 的 RISC-V 子域，root 序列
-  `power_on mcu → wait_ready mbox0`；`noc0` FabricPort 声明窗口/QoS，
-  `mpu0` TranslationDomain + identity DMA port。
-- 明确限制：NoC 无仲裁/QoS 执行，MPU 无页表，MCU 固件不在 A5 交付；
+- 限制：NoC 无仲裁/QoS 执行，MPU 无页表，MCU 固件不在当前交付范围；
   EM-2 不做整机启动。
 
 ## 2. 能力覆盖矩阵
@@ -133,55 +92,43 @@ Boundary            PowerControl: PMU / retention / wake
 | PMU / RAS / 错误注入 | observability interfaces + test doubles | O ◐ | O ◐ | O ◐ | O ◐ | O ◐ |
 | 多实例 / 参数化 | Domain-scoped registry | R ✅ | R ✅ | R ✅ | R ✅ | R ✅ |
 
-说明：A5 v1 后，DC-2/EM-2 的 P1 行已无 `✗`；A6 收口后 P0 的通用 Fabric 行
-也无 `✗`（FabricPort 提供结构性窗口/路由，QoS/NoC 执行与 CXL 数据面仍为计划项）。
-A7.3b 后 DC-3 的 CXL 专项能力标注为 `◐`（声明/接口/test double）：
-`Cxl`/`Chiplet`/`ExternalDomain` boundary 与 manifest 校验、参考拓扑已落地；
-真实 CXL.io/mem/cache 数据面、HDM decode、一致性协议、IDE/TSP 与外部进程
-适配仍未实现（见 §1 DC-3 限制）。
-A6 O1 的 PMU/RAS/error injection 仅提供接口、声明和确定性 test double（`◐`），
-不是完整硬件模型；接口见 core `observability`，CLI 可用 `--list-observability` 查看声明。
-`./run.sh test a6-coverage` 解析本矩阵并强制 P0 无 `✗`、P1 有明确计划及上述 `◐` 标注。
+说明：
 
-说明：DC-1 的 `pcie_function` 数据面仍由 adapter 设备承载（A5 增加了
-function-level reset 路由与 composite-owned 边界）；EM-1 的 IPCM Channel
-数据面仍是 vendor 设备。A5 的 boundary kinds/capabilities、DMA port、
-FLR、Composite 展开与 BootSequencer 见 `docs/memory/a5-closeout.md`；
-`✅`/`◐` 区分“结构性可表达 + test double”与“真实硬件模型”。
+- DC-2/EM-2 的 P1 行与 P0 通用 Fabric 行当前无 `✗`（FabricPort 提供结构性
+  窗口/路由，QoS/NoC 执行与 CXL 数据面仍为计划项）。
+- DC-3 的 CXL/chiplet 专项为 `◐`：声明/接口/loopback test double 已完成，
+  真实 CXL.io/mem/cache 数据面、HDM decode、一致性协议、IDE/TSP 与外部进程
+  适配仍未实现（P2 后续）。
+- PMU/RAS/error injection 仅提供接口、声明和确定性 test double（`◐`），
+  不是完整硬件模型；接口见 core `observability`，CLI 可用
+  `--list-observability` 查看声明。
+- DC-1 的 `pcie_function` 数据面仍由 adapter 设备承载；function-level reset
+  路由与 composite-owned 边界已由契约提供。EM-1 的 IPCM Channel 数据面仍是
+  vendor 设备。见 `docs/memory/a5-closeout.md`。
+- `./run.sh test a6-coverage` 解析本矩阵并强制 P0 无 `✗`、P1 有明确计划及
+  PMU/RAS/error injection 的 `◐` 标注。
 
 ## 3. 缺口与优先级
 
 | 优先级 | 缺口 | 影响拓扑 | 需要的抽象 |
 |---|---|---|---|
 | P0 | 通用 Fabric / Interconnect | DC-1/2/3、EM-1/2 | FabricBoundary：窗口、协议、QoS、firewall |
-| P1 | TranslationDomain（SMMU/MPU/ATS/PRI） | DC-2/3、EM-1/2 | A5 已完成 Iommu-backed TranslationDomain + DMA port；真实 SMMU 命令队列/ATS/PRI 仍缺 |
-| P1 | SCP/BMC 的 Channel + PowerControl 扩展 | DC-2、EM-1/2 | A5 已完成 Channel + 初始电源 + release 时序；MHU/SCMI 硬件与 PowerDomain 层次仍缺 |
-| P1 | BootSequencer 多域 | 全部 | A5 已完成 typed steps、SCP-first、wait-ready、release AP；wake 执行与 reboot 持久化留后续 |
-| P1 | IRQ domain（ITS/vGIC） | DC-2/3 | A5 已完成 IrqRemapTable-backed IrqDomain；ITS/LPI/vGIC 仅声明 |
-| P1 | SecurityDomain | DC-2/3、EM-1/2 | A5 已完成 world/attribute 检查 test double；TrustZone/secure boot/firewall 仍缺 |
-| P2 | CoherencyDomain | DC-2/3、EM-1/2 | ACE/CHI/CXL.cache |
+| P1 | TranslationDomain（SMMU/MPU/ATS/PRI） | DC-2/3、EM-1/2 | 结构性完成 Iommu-backed TranslationDomain + DMA port；真实 SMMU 命令队列/ATS/PRI 仍缺 |
+| P1 | SCP/BMC 的 Channel + PowerControl 扩展 | DC-2、EM-1/2 | 结构性完成 Channel + 初始电源 + release 时序；MHU/SCMI 硬件与 PowerDomain 层次仍缺 |
+| P1 | BootSequencer 多域 | 全部 | 结构性完成 typed steps、SCP-first、wait-ready、release；wake 执行与 reboot 持久化留后续 |
+| P1 | IRQ domain（ITS/vGIC） | DC-2/3 | 结构性完成 IrqRemapTable-backed IrqDomain；ITS/LPI/vGIC 仅声明，仍缺硬件模型 |
+| P1 | SecurityDomain | DC-2/3、EM-1/2 | 结构性完成 world/attribute 检查 test double；TrustZone/secure boot/firewall 仍缺 |
+| P2 | CoherencyDomain | DC-2/3、EM-1/2 | ACE/CHI/CXL.cache 一致性协议 |
 | P2 | QoS / 时序 Boundary | 全部 | 带宽/延迟/队列/仲裁 |
-| P2 | CxlBoundary / Chiplet | DC-3 | A7.3b 已完成声明/接口/test double；真实 CXL.io/mem/cache 数据面、HDM/一致性/IDE/TSP 与 die-to-die 协议后续 |
+| P2 | CxlBoundary / Chiplet | DC-3 | 声明/接口/test double 完成；真实 CXL.io/mem/cache 数据面、HDM/一致性/IDE/TSP 与 die-to-die 协议后续 |
 | P2 | Always-on / retention / wake 细化 | DC-2、EM-1/2 | PowerDomain 层次 |
 | P3 | Automotive（lockstep、safety island、deadline） | 未来 | SafetyDomain + 实时 ExecutionScope |
 
-## 4. 设计结论
+## 4. 维护规则
 
-1. **核心骨架方向正确**：Domain + ExecutionScope + Boundary + Component 能表达全部 5 个拓扑的"域/边界/执行"结构；约 2/3 的能力已有位置。
-2. **缺口集中在横切面**：Fabric、Translation、Coherency、Security、Power、Boot——不是"再补几个设备模型"能解决的。
-3. **数据中心和嵌入式共享大部分能力**：差别在 profile（PCIe/CXL/SMMU/CHI vs AXI/NoC/MPU/mailbox），不是两套核心。
-4. **先冻结核心契约，再补横切能力**：P0 是 Domain/ExecutionScope/Boundary；P1 是 Fabric/Translation/Channel+Power；P2 才是 Coherency/Security/CXL。
-5. **新增拓扑先用矩阵评估**：任何 `✗` 先问"是缺 capability 还是缺模型"，避免把场景特例塞进核心。
-
-## 5. 后续
-
-1. 确认 5 个拓扑与矩阵状态。
-2. ✅ 冻结 Domain / ExecutionScope / Boundary 的第一版契约（A0）。
-3. 为 P0/P1 缺口各写一页设计（Fabric、Translation、Channel+Power）。
-4. ✅ DC-1 和 EM-1 已作为第一批 conformance 拓扑（A2 v1，
-   `./run.sh test a2-closeout`）；DC-2/EM-2 已在 A5 提供结构化参考
-   （`./run.sh test a5-preflight`）；DC-3/chiplet 已在 A7.3b 提供声明/接口
-   参考（`./run.sh test a7-external-boundaries`），真实 CXL 数据面后续。
-5. ✅ A5 收口后，A2 遗留的 PcieFunction FLR、DmaPort、真实 Composite
-   已落地；SMMU/ITS/vGIC/MHU/SCMI/MCU/NoC/TrustZone 明确为
-   声明/test double，不做硬件模型。
+1. 新增参考拓扑：在 §1 加一段定位/限制，在 §2 加一列，并补齐 §3 的影响范围。
+2. 修改能力覆盖：同步更新 §2 的 `✅/◐/✗` 标记；`✗` 必须能在 §3 找到缺口和
+   计划，PMU/RAS/error injection 行保持全 `◐`。
+3. 设计变化先更新模拟器仓库的架构/设计文档，再同步本矩阵与
+   [`roadmap.md`](roadmap.md)；实现证据写入 `docs/memory/`。
+4. 提交前运行 `./run.sh test a6-coverage`（已包含在 closeout 门禁中）。

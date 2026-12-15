@@ -20,7 +20,7 @@ Options:
 
 Examples:
   ./run.sh pin rhetsim 9d4a1dd3b9fb4ac263a68b9285bb197769eccb35
-  ./run.sh pin rhetsim dev --from-local /home/leo/leo/workspace/rhet/rhetsim
+  ./run.sh pin rhetsim dev --from-local /path/to/rhetsim
   ./run.sh pin busybox --file repos/downloads/busybox-1.36.1.tar.bz2
 EOF
 }

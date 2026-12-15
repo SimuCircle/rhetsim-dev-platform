@@ -51,7 +51,7 @@ self-built inner Linux bundle with the M5-D service:
 
 ```toml
 [distro]
-image = "/home/leo/leo/file/img/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
+image = "/path/to/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
 firmware = ".../workspace/shared/firmware/ovmf/OVMF.fd"
 memory = "2G"
 dpu_inner_os = "m5d"   # bin/inner-os/m5d, built by ./run.sh build

@@ -1,14 +1,14 @@
 ---
 name: npu-abi
 description: NPU ABI v0.1 草案：MMIO 寄存器、命令环/描述符、IRQ、Linux firmware/KMD/UMD 接口与 DT 节点
-status: draft
+status: implemented
 metadata:
   type: project
 ---
 
-# NPU ABI v0.1（草案，2026-12-04）
+# NPU ABI v0.1（已实现初版，2026-12-04）
 
-> 状态：**草案**。P1 N1 的冻结目标；确认后版本号升为 v0.1 final，后续只加不改。
+> 状态：**已实现初版**（P1 N1/N2/N3 已落地；文末待定项作为后续兼容扩展）。
 > 形态：`riscv-virt` 上的 MMIO platform device；`k230` 为 NPU 参考板；
 > 固件从 Linux 侧开始，不做裸机/RTOS MCU 固件；P1 不做 PCIe NPU。
 >

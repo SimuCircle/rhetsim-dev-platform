@@ -16,7 +16,7 @@ software/   guest/bare-metal software: endpoint firmware and guest PCI driver
 repos/      canonical component clones and worktree parent (gitignored)
 workspace/  instances, shared build cache/resources, logs and release artifacts
 sdk/        SDK layout contract, consumer examples and SDK-side scripts
-docs/       architecture/build/SDK/release docs and docs/memory/
+docs/       architecture/ops/reference/status docs and docs/memory/
 .claude/    project skills and shared Claude settings
 ```
 

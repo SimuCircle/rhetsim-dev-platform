@@ -8,10 +8,10 @@ metadata:
   modified: 2026-11-26T14:07:17.580Z
 ---
 
-The embedded initramfs source is at `/home/leo/leo/workspace/rhet/rhetsim-initramfs`: `init.sh` (BusyBox-based /init: mounts proc/sysfs, prints the `RHETSIM_INIT_*` markers, then `exec cttyhack /bin/sh -i`), `initramfs.spec`, `build.sh`, `build-busybox.sh`, a prebuilt static `busybox` (rv64ima/lp64 soft-float), and `initramfs.cpio`. `build.sh` compiles `gen_init_cpio.c` with host `gcc` and packages the cpio from the prebuilt busybox; it must never invoke the kernel Makefile without `ARCH=riscv`. The old freestanding `init.c`/`init` were removed.
+The embedded initramfs source is at `/path/to/rhetsim-initramfs`: `init.sh` (BusyBox-based /init: mounts proc/sysfs, prints the `RHETSIM_INIT_*` markers, then `exec cttyhack /bin/sh -i`), `initramfs.spec`, `build.sh`, `build-busybox.sh`, a prebuilt static `busybox` (rv64ima/lp64 soft-float), and `initramfs.cpio`. `build.sh` compiles `gen_init_cpio.c` with host `gcc` and packages the cpio from the prebuilt busybox; it must never invoke the kernel Makefile without `ARCH=riscv`. The old freestanding `init.c`/`init` were removed.
 
-Kernel build state in `/home/leo/leo/workspace/rhet/linux-6.1`:
-- `.config` has `CONFIG_BLK_DEV_INITRD=y`, `CONFIG_INITRAMFS_SOURCE="/home/leo/leo/workspace/rhet/rhetsim-initramfs/initramfs.cpio"`, `CONFIG_RD_GZIP=y`, `CONFIG_INITRAMFS_COMPRESSION_GZIP=y`, `CONFIG_SOC_VIRT=y`, `CONFIG_SIFIVE_PLIC=y`, `CONFIG_SMP=y`, `CONFIG_NR_CPUS=2`.
+Kernel build state in `/path/to/linux-6.1`:
+- `.config` has `CONFIG_BLK_DEV_INITRD=y`, `CONFIG_INITRAMFS_SOURCE="/path/to/rhetsim-initramfs/initramfs.cpio"`, `CONFIG_RD_GZIP=y`, `CONFIG_INITRAMFS_COMPRESSION_GZIP=y`, `CONFIG_SOC_VIRT=y`, `CONFIG_SIFIVE_PLIC=y`, `CONFIG_SMP=y`, `CONFIG_NR_CPUS=2`.
 - Backups: `.config.before-initramfs`, `.config.before-smp`, `arch/riscv/boot/Image.before-initramfs`, `Image.before-smp`, `Image.before-busybox`.
 - The embedded `/init` prints `/proc/interrupts`, sleeps 1s, prints again, then `RHETSIM_INIT_OK` and starts the shell (so a timer failure fails the boot test).
 - Verify embedding via `zcat usr/initramfs_inc_data | cpio -itv`.

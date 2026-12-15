@@ -1,6 +1,6 @@
 # canmv-k230
 
-K1 CanMV-K230 bring-up: the simulator's `canmv-k230` reference machine (the
+CanMV-K230 instance: the simulator's `canmv-k230` reference machine (the
 CanMV-K230 board over the `k230` SoC) with two T-Head C908 harts, 512 MiB
 DRAM at `0x0`, a PLIC at `0xf00000000` with 223 sources (external IDs
 16–223, 208 sources) and four M/S contexts, CLINT at `0xf04000000`, and
@@ -34,9 +34,15 @@ harts for the topology checks.
 `bin/platform.toml`. `start` loads firmware at `0x08000000`, kernel at
 `0x08200000`, DTB at `0x0a000000` and initramfs at `0x0a100000`.
 
-## K1 limitations
+## Scope and limitations
 
-- No PDMA, TF/SD or SRAM models yet (K2); KPU/AI2D are K3.
+- The instance definition covers K1–K8 capabilities (dual-core boot, official
+  image/RT-Smart, IPCM/sharefs, media/KPU/AI2D and performance models) via the
+  scripts under `scripts/build-k230-*` and `scripts/tests/k230*`; details are
+  in `docs/ops/build.md`, `docs/ops/testing.md` and `docs/memory/k230-*.md`.
+- External assets (vendor K230 SDK v2.0, official SD image, kmodel) are not
+  fetched by `./run.sh fetch`; see the prerequisites above and the individual
+  build scripts.
 - `syscon-poweroff` cannot claim `pm_power_off` (SBI SRST owns it); this
   warning is harmless.
 

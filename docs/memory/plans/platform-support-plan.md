@@ -1,12 +1,12 @@
 ---
 name: platform-support-plan
 description: 平台支持矩阵与能力计划：业务场景、当前状态、缺口与 P0–P2 阶段
-status: active
+status: superseded
 metadata:
   type: project
 ---
 
-# 平台支持矩阵与能力计划（2026-12-04）
+# 平台支持矩阵与能力计划（2026-12-04，已被覆盖矩阵取代）
 
 **我的理解**：你要的不是一份功能清单，而是一张**平台支持矩阵**——
 底层是 RISC-V 经典核/虚拟核 + x86 KVM；上层是四类异构组合
@@ -14,8 +14,9 @@ metadata:
 （SR-IOV、vfio-user、virtio-nvme、virtio-GPGPU）。每一格都要有
 “当前状态 + 缺口 + 阶段”，否则无法排期。
 
-**执行约定**：本文件是平台/能力矩阵，不是新的执行队列；当前执行仍按
-[[p0-dev-plan]] 与 [[simulator-platform-roadmap]] 的 P0。
+**状态**：已被 [`docs/status/coverage.md`](../../status/coverage.md) 与
+[`docs/status/roadmap.md`](../../status/roadmap.md) 取代，保留为历史矩阵与
+背景记录；当前执行见 [[current-plan]]。
 
 **状态**：✅ 已支持；🟡 部分支持；❌ 未支持；📋 计划中。
 

@@ -8,14 +8,14 @@ metadata:
   modified: 2026-11-26T15:52:00.000Z
 ---
 
-RhetSim's CPU is rv64ima (no F/D), so userspace needs the lp64 soft-float ABI. Build tree lives outside the repos at `/home/leo/leo/workspace/rhet/softfloat/`:
+RhetSim's CPU is rv64ima (no F/D), so userspace needs the lp64 soft-float ABI. Build tree lives outside the repos at `/path/to/softfloat/`:
 
 - `musl/musl-1.2.5`: built with `CROSS_COMPILE=riscv64-linux-gnu- CFLAGS='-march=rv64ima -mabi=lp64'`, prefix `softfloat/sysroot`.
 - `sysroot/bin/musl-gcc` + `sysroot/lib/musl-gcc.specs`: specs hand-patched to use musl `crt1.o/crti.o/crtn.o` (no gcc crtbegin, which is lp64d) and an absolute `*libgcc` pointing at the soft libgcc.
 - `sysroot/lib/libgcc.a`: merged archive built by `softfloat/tools/build_softfp_libgcc.sh`. Ubuntu's `libgcc.a` is compiled for rv64gc/lp64d: its objects get e_flags float-ABI cleared (`tools/patch_elf_abi.py`) and its TF helpers are replaced by soft-fp objects compiled from `gcc-11.4.0/libgcc/soft-fp`. The distro libgcc has **no** SF/DF helpers at all (hardware F/D assumed), hence the soft-fp build.
-- `busybox/busybox-1.36.1`: built static via `/home/leo/leo/workspace/rhet/rhetsim-initramfs/build-busybox.sh`.
+- `busybox/busybox-1.36.1`: built static via `/path/to/rhetsim-initramfs/build-busybox.sh`.
 
-The initramfs repo (`../rhetsim-initramfs`) now uses `init.sh` + static `busybox`; `build.sh` only regenerates the cpio (requires `busybox` present). The historical embedded setup required a kernel rebuild after changing the cpio; the dev-platform now uses an external initrd, so a rootfs change does not rebuild the kernel. Backup: `/home/leo/leo/workspace/rhet/linux-6.1/arch/riscv/boot/Image.before-busybox`.
+The initramfs repo (`../rhetsim-initramfs`) now uses `init.sh` + static `busybox`; `build.sh` only regenerates the cpio (requires `busybox` present). The historical embedded setup required a kernel rebuild after changing the cpio; the dev-platform now uses an external initrd, so a rootfs change does not rebuild the kernel. Backup: `/path/to/linux-6.1/arch/riscv/boot/Image.before-busybox`.
 
 ## dev-platform toolchain (optional, 2026-11-27)
 

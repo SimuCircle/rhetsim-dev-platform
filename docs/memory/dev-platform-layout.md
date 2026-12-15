@@ -6,7 +6,7 @@ metadata:
   type: project
 ---
 
-As of 2026-11-27 the repository `/home/leo/leo/workspace/rhetsim-dev-platform` uses:
+As of 2026-11-27 the repository (`<repo-root>`) uses:
 
 - `env/` — declarative inputs: `versions.toml` (4 git components), `sdk.toml`,
   `host-deps.toml`, `configs/{linux,opensbi}`, `patches/linux`, and

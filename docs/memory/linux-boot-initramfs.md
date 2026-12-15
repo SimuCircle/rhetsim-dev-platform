@@ -10,7 +10,7 @@ metadata:
 
 As of 2026-11-26, the RISC-V Linux boot is fully working through `/init`:
 
-- The kernel at `../linux-6.1` has `CONFIG_BLK_DEV_INITRD=y` and an embedded initramfs (source at `/home/leo/leo/workspace/rhet/rhetsim-initramfs`).
+- The kernel at `../linux-6.1` has `CONFIG_BLK_DEV_INITRD=y` and an embedded initramfs (source at `/path/to/rhetsim-initramfs`).
 - The DTB has a PLIC node at `0x0c000000` (64 MiB, `riscv,ndev=64`, contexts M=11/S=9); UART IRQ 10 now points at the PLIC.
 - The simulator wires UART IRQ 10 to PLIC source 10, PLIC context 1 to `mip.SEIP`, and CLINT/PLIC lines into the CPU.
 - `/init` prints `/proc/interrupts`, sleeps 1 second, prints again, and prints `RHETSIM_INIT_OK` only after waking. The sleep only works because the CPU implements the Sstc `stimecmp` CSR (OpenSBI detects SSTC and bypasses the CLINT timer).

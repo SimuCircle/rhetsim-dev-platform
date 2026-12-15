@@ -1,7 +1,7 @@
 ---
 name: p1-dev-plan
 description: P1 开发计划（草案）：RISC-V+NPU 全栈锚点、DPU PF/VF+SR-IOV、使能层与证据层
-status: active
+status: completed
 metadata:
   type: project
 ---
@@ -20,8 +20,8 @@ metadata:
 P1 出口标准与平台矩阵见 [[platform-support-plan]]；技术背景见
 [[simulator-platform-roadmap]]；当前状态见 [[current-plan]]。
 
-> 状态：**active**（2026-12-04 决策确认）。执行顺序按 E → N / D → P，
-> N1 的 ABI 可以在 E1 期间并行启动。
+> 状态：**completed**（P1 出口达成，见 [[p1-closeout]]）。执行顺序按
+> E → N / D → P，N1 的 ABI 在 E1 期间并行启动。
 
 ## P1 范围与非目标
 

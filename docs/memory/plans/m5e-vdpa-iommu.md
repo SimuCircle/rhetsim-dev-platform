@@ -152,14 +152,14 @@ M5-D 已把 virtio-blk 数据面移入 M5-B 内层 Linux，但仍使用宿主内
 ## 验证
 
 ```bash
-SIM=/home/leo/leo/workspace/rhetsim-dev-platform/workspace/instances/riscv-virt/src/rhetsim
+SIM=<repo>/workspace/instances/riscv-virt/src/rhetsim
 cd "$SIM"
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 
 # E1
-cd /home/leo/leo/workspace/rhetsim-dev-platform
+cd <repo>
 RHETSIM_SRC="$SIM" scripts/build-simulator.sh
 X86_SMOKE_REQUIRE_DRIVER=1 ./run.sh test x86 --sim <cli> --iommu --keep
 
@@ -169,8 +169,8 @@ X86_SMOKE_M5D_DIR="$M5D" X86_SMOKE_VDPA=1 \
   X86_SMOKE_REQUIRE_DRIVER=1 ./run.sh test x86 --sim <cli> --keep
 
 # 额外
-cd /home/leo/leo/workspace/rhetsim-dev-platform/software/hetero/firmware && ./build.sh --check
-cd /home/leo/leo/workspace/rhetsim-dev-platform && ./run.sh test smoke
+cd <repo>/software/hetero/firmware && ./build.sh --check
+cd <repo> && ./run.sh test smoke
 ```
 
 日志断言：

@@ -23,7 +23,8 @@
 | 文档 | 用途 |
 |---|---|
 | [`ops/architecture.md`](ops/architecture.md) | dev-platform 仓库职责、目录结构、实例模型与构建缓存 |
-| [`ops/build.md`](ops/build.md) | 构建、运行与调试操作手册 |
+| [`ops/build.md`](ops/build.md) | 构建、实例创建/运行/清理与 patch 操作手册 |
+| [`ops/testing.md`](ops/testing.md) | 测试套件、benchmark、CI workflow 与诊断参数 |
 | [`ops/container.md`](ops/container.md) | OCI / devcontainer 镜像 |
 | [`ops/release.md`](ops/release.md) | 发布链、CLI/SDK env 资产与 SDK 布局契约（合并原 release/sdk-spec） |
 | [`reference/vision.md`](reference/vision.md) | 项目初心与设计原则（项目宪章） |

@@ -1,15 +1,15 @@
 ---
 name: simulator-platform-roadmap
 description: 2026-12-03 模拟器平台规划：积木组件 + 建模等级 + AI 验证基础设施
-status: active
+status: archived
 metadata:
   type: project
 ---
 
-# 模拟器平台规划（2026-12-03 存档）
+# 模拟器平台规划（2026-12-03 存档，已归档）
 
-> 执行约定：只有 **P0** 是 active 执行队列；P1/P2 是 backlog，不排期。
-> 状态与当前进度见 [[current-plan]]。Last synced: 2026-12-04.
+> 状态：**archived**（早期 P0/P1/P2 规划）。当前计划与 live 状态见
+> [`docs/status/roadmap.md`](../../status/roadmap.md) 与 [[current-plan]]。
 
 ## 结论
 

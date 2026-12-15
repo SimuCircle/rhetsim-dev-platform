@@ -49,8 +49,10 @@ identifies the environment contract, not the component versions.
 ## Package gate
 
 ```bash
-./run.sh test sdk-release --version 0.3.1 --instance riscv-virt --tag
+./run.sh test sdk-release --version <version> --instance riscv-virt --tag
 ```
+
+`<version>` 必须与 `env/sdk.toml` 的 `[sdk] version` 一致；发布前先对齐该字段。
 
 The gate:
 
@@ -72,15 +74,15 @@ its archives to `workspace/dist/releases/validation-<commit>/`, leaving the
 official release directory untouched.
 
 ```bash
-./run.sh test sdk-release --version 0.3.1 --instance riscv-virt \
+./run.sh test sdk-release --version <version> --instance riscv-virt \
     --allow-existing-tag
 ```
 
 Outputs:
 
 ```text
-workspace/dist/releases/rhetsim-cli-0.3.1-x86_64.tar.gz
-workspace/dist/releases/rhetsim-sdk-env-0.3.1.tar.gz
+workspace/dist/releases/rhetsim-cli-<version>-x86_64.tar.gz
+workspace/dist/releases/rhetsim-sdk-env-<version>.tar.gz
 ```
 
 Both archives contain `manifest.json` and sit next to a `.sha256` file.
@@ -96,9 +98,8 @@ env manifest additionally records `dev_platform_commit`, `components` (a
 mirror of `env/versions.toml`), `instances` and GPL source-availability text.
 The CLI manifest records `commit`, `build_id`, `host` and `source`.
 
-Packaging is deterministic on one host for a fixed `SOURCE_DATE_EPOCH`; the
-`manifest.json` of the env asset is the source of truth for component refs,
-instance digests and resource checksums.
+The `manifest.json` of the env asset records component refs, instance digests
+and resource checksums.
 
 ## SDK development environment
 
@@ -124,8 +125,8 @@ a toolchain.
 Dry run (default, no `gh` required):
 
 ```bash
-./scripts/package-rhetsim-release.sh --version 0.3.1 --dry-run-publish
-./scripts/package-sdk-env.sh --version 0.3.1 --dry-run-publish
+./scripts/package-rhetsim-release.sh --version <version> --dry-run-publish
+./scripts/package-sdk-env.sh --version <version> --dry-run-publish
 ```
 
 Actual publication is a manual step after `gh auth login`; the dry run prints
