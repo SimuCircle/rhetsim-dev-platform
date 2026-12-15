@@ -118,4 +118,4 @@ cargo test -p rhetsim-tests --test plugin-abi --test cli-plugin
   CXL/chiplet 留 A7.3；`ip.toml` 包/本地库/conformance-gated install、Session
   `ip` 命令/evidence 审计已在 A7.2 落地（见 [[a7-ip-package]]）。
 
-相关：[[cli-options-table]]、[[test-layout]]、[[a7-closeout]]（后续）。
+相关：[[cli-options-table]]、[[test-layout]]、[[a7-guest-hotplug]]（后续收口）。

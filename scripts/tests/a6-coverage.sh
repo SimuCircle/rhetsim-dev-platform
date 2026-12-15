@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A6 coverage gate: parse docs/heterogeneous-soc-coverage.md and enforce
+# A6 coverage gate: parse docs/status/coverage.md and enforce
 # P0 without ✗, explicit P1 plans, DC-3/CXL scope notes and the ◐
 # PMU/RAS/error-injection declaration row.
 set -euo pipefail
@@ -8,7 +8,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # shellcheck source=scripts/lib/common.sh
 source "$ROOT/scripts/lib/common.sh"
 
-MATRIX="$ROOT/docs/heterogeneous-soc-coverage.md"
+MATRIX="$ROOT/docs/status/coverage.md"
 while [ $# -gt 0 ]; do
     case "$1" in
         --instance) INSTANCE="$2"; validate_instance_name "$INSTANCE"; shift 2 ;;

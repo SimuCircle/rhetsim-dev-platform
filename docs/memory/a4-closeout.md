@@ -97,4 +97,4 @@ K230 KPU/AI2D 的 `TimingModel` 与 `TimingCoordinator` 驱动、统一
 
 相关：[[architecture-work-plan]]、[[current-plan]]、[[a3-closeout]]、
 [[k230-perf]]、[[k230-ai2d-perf]]、[[ip-model]]、
-[[domain-execution-boundary-contract]]。
+`rhetsim:docs/architecture/domain-execution-boundary-contract.md`。

@@ -77,4 +77,4 @@ rhetsim-cli -machine x86-kvm -kernel payload.bin -nographic --timeline /tmp/kvm.
 - [[platform-support-plan]] — 统一时间/因果能力行
 - [[hetero-riscv-soc]] — DPU 内外层与 SoC 时钟
 - [[mttcg]] — MTTCG 工作时钟
-- [[memory-model]] — E1 内存序（相关但独立）
+- E1 内存序（未单独成文；相关约束见 `rhetsim:docs/design/memory-dma-iommu.md`）

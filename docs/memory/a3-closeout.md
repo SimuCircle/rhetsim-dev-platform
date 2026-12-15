@@ -98,4 +98,4 @@ derive + schema、`ComponentDescriptor`、`RegisterBank`/`regs!`、
 - 真实 Composite 展开仍是 A5（A2/A3 文档已修正为 A5）。
 
 相关：[[architecture-work-plan]]、[[current-plan]]、[[a2-closeout]]、
-[[component-kit-naming]]、[[ip-model]]、[[domain-execution-boundary-contract]]。
+[[component-kit-naming]]、[[ip-model]]、`rhetsim:docs/architecture/domain-execution-boundary-contract.md`。

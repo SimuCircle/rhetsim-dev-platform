@@ -69,9 +69,10 @@ platform plug/unplug/replug 与 guest power off/on 重新枚举，并完成 A7 �
     - 断言 `slot.event`/guest markers/无 FAIL/error，并比较两次运行的
       marker+event 摘要（确定性）；负例覆盖未知 slot action、
       `rhetsim-cli` 选项越界、未知 domain。
-  - 文档：`hotplug-design.md` §14、`architecture-work-plan.md`、
-    `platform-model.md`、`ip-model.md`、`component-kit-abi.md`、
-    `memory/test-layout.md`。
+  - 文档：`rhetsim:docs/design/hotplug.md` §14、`docs/status/roadmap.md`、
+    `rhetsim:docs/architecture/platform-model.md`、
+    `rhetsim:docs/architecture/ip-model.md`、
+    `rhetsim:docs/architecture/component-kit-abi.md`、`docs/memory/test-layout.md`。
 
 ## 已验证（实现工作树）
 

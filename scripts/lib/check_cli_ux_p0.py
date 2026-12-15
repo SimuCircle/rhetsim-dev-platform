@@ -263,8 +263,8 @@ def main():
     for relative in [
         "README.md",
         "README.zh-CN.md",
-        "docs/quick-mode.md",
-        "docs/quick-mode.zh-CN.md",
+        "docs/guides/quick-mode.md",
+        "docs/guides/quick-mode.zh-CN.md",
     ]:
         path = source / relative
         check(path.is_file(), f"missing doc {relative}")

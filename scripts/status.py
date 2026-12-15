@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Single source of truth for repository status and documentation health.
 
-`docs/status.json` is the only hand-edited status document.  `render` writes
-the marked blocks in README.md, docs/roadmap.md, docs/architecture-work-plan.md
-and docs/memory/current-plan.md; `check` fails when a block is stale or when
+`docs/status/status.json` is the only hand-edited status document.  `render`
+writes the marked blocks in README.md, docs/status/roadmap.md and
+docs/memory/current-plan.md; `check` fails when a block is stale or when
 env/versions.toml pins changed since the last status review.  It also checks
-that every top-level docs page is linked from docs/README.md and that relative
-Markdown links resolve.  The check runs in the repository smoke test and in the
-closeout gates, so status and docs cannot drift silently.
+that every non-memory docs page is linked from docs/README.md and that relative
+Markdown links resolve (archived memory snapshots are excluded).  The check
+runs in the repository smoke test and in the closeout gates, so status and
+docs cannot drift silently.
 """
 import argparse
 import difflib
@@ -23,12 +24,11 @@ sys.path.insert(0, str(ROOT / "scripts" / "lib"))
 
 import versions  # noqa: E402  (repo helper, stdlib only)
 
-STATUS_FILE = ROOT / "docs" / "status.json"
+STATUS_FILE = ROOT / "docs" / "status" / "status.json"
 VERSIONS_FILE = ROOT / "env" / "versions.toml"
 TARGETS = [
     Path("README.md"),
-    Path("docs/roadmap.md"),
-    Path("docs/architecture-work-plan.md"),
+    Path("docs/status/roadmap.md"),
     Path("docs/memory/current-plan.md"),
 ]
 DOCS_DIR = ROOT / "docs"
@@ -155,22 +155,6 @@ def render_roadmap(status: dict) -> list:
     return lines
 
 
-def render_work_plan(status: dict) -> list:
-    pinned = status["pinned"]["rhetsim"]
-    lines = wrap_paragraphs([
-        f"**Status snapshot (generated from `docs/status.json`).** Platform "
-        f"release `{status['release']['tag']}` · simulator pinned "
-        f"`{short_ref(pinned)}` · updated {status['updated']}.",
-        f"Current focus: {status['platform']['focus_title']}.",
-    ])
-    lines.append(">")
-    lines.append("> | Phase | Status | Goal |")
-    lines.append("> |---|---|---|")
-    for phase in status["phases"]:
-        lines.append(f"> | {phase['id']} | {phase['status']} | {phase['goal']} |")
-    return lines
-
-
 def render_current_plan(status: dict) -> list:
     pinned = status["pinned"]["rhetsim"]
     return wrap_paragraphs([
@@ -178,16 +162,15 @@ def render_current_plan(status: dict) -> list:
         f"`{status['release']['tag']}` · simulator pinned "
         f"`{short_ref(pinned)}` · updated {status['updated']}. "
         f"Current focus: {status['platform']['focus_title']}.",
-        "Source of truth: `docs/status.json`; rendered by "
-        "`./run.sh status render` into `README.md`, `docs/roadmap.md`, "
-        "`docs/architecture-work-plan.md` and this block.",
+        "Source of truth: `docs/status/status.json`; rendered by "
+        "`./run.sh status render` into `README.md`, "
+        "`docs/status/roadmap.md` and this block.",
     ])
 
 
 RENDERERS = {
     Path("README.md"): render_readme,
-    Path("docs/roadmap.md"): render_roadmap,
-    Path("docs/architecture-work-plan.md"): render_work_plan,
+    Path("docs/status/roadmap.md"): render_roadmap,
     Path("docs/memory/current-plan.md"): render_current_plan,
 }
 
@@ -227,9 +210,9 @@ def check_pins(status: dict) -> list:
     problems = []
     for name in sorted(set(components) | set(reviewed)):
         if name not in reviewed:
-            problems.append(f"{name}: not recorded in docs/status.json")
+            problems.append(f"{name}: not recorded in docs/status/status.json")
         elif name not in components:
-            problems.append(f"{name}: recorded in docs/status.json but no longer pinned")
+            problems.append(f"{name}: recorded in docs/status/status.json but no longer pinned")
         else:
             current = components[name].get("ref", "")
             if current != reviewed[name]:
@@ -274,20 +257,29 @@ def iter_local_links(path: Path):
 
 
 def check_docs() -> tuple:
-    """Check the docs index covers top-level docs and all local links resolve."""
+    """Check the docs index covers authoritative docs and local links resolve."""
     problems = []
     if not DOCS_INDEX.exists():
         return ["docs/README.md: missing documentation index"], 0, 0
     indexed = {resolved for _, resolved in iter_local_links(DOCS_INDEX)}
-    top_level = sorted(DOCS_DIR.glob("*.md"))
-    for doc in top_level:
-        if doc.name == "README.md":
-            continue
+    memory_dir = DOCS_DIR / "memory"
+    authoritative = sorted(
+        doc
+        for doc in DOCS_DIR.rglob("*.md")
+        if doc.resolve() != DOCS_INDEX.resolve()
+        and not doc.resolve().is_relative_to(memory_dir.resolve())
+    )
+    for doc in authoritative:
         if doc.resolve() not in indexed:
             problems.append(
                 f"docs/README.md: missing link to {doc.relative_to(ROOT)}"
             )
-    doc_paths = [ROOT / "README.md"] + sorted(DOCS_DIR.rglob("*.md"))
+    archive_dir = (memory_dir / "archive").resolve()
+    doc_paths = [ROOT / "README.md"] + sorted(
+        path
+        for path in DOCS_DIR.rglob("*.md")
+        if not path.resolve().is_relative_to(archive_dir)
+    )
     link_count = 0
     for path in doc_paths:
         if not path.exists():
@@ -317,7 +309,7 @@ def cmd_check(_args) -> int:
                 current,
                 expected,
                 fromfile=f"{target} (current)",
-                tofile=f"{target} (docs/status.json)",
+                tofile=f"{target} (docs/status/status.json)",
                 lineterm="",
                 n=2,
             )

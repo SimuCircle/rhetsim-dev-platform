@@ -102,4 +102,4 @@ avoid deleting anything still in use.
 The SDK is the release contract between the two repositories. It carries the
 simulator binary, firmware, kernel, DTB, initramfs, optional sysroot, examples and
 a `manifest.json` with component versions, checksums, host requirements and
-license information. See `docs/sdk-spec.md`.
+license information. See `docs/ops/release.md`.

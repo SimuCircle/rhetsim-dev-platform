@@ -5,9 +5,9 @@
 > 目标：异构 SoC 建模的第一选择。
 >
 > 本文件是项目的"宪法"；其他设计文档以此为准。
-> 配套：`docs/heterogeneous-soc-coverage.md`（覆盖矩阵）、
-> `docs/domain-execution-boundary-contract.md`（Domain/ExecutionScope/Boundary 契约）、
-> `docs/ip-model.md`（组件/插件/IP 模型）。
+> 配套：`docs/status/coverage.md`（覆盖矩阵）、
+> `rhetsim:docs/architecture/domain-execution-boundary-contract.md`（Domain/ExecutionScope/Boundary 契约）、
+> `rhetsim:docs/architecture/ip-model.md`（组件/插件/IP 模型）。
 
 ## 定位
 
@@ -18,7 +18,7 @@ RhetSim 是**异构 SoC 虚拟原型（Virtual Prototyping）平台**：用可�
 
 组件、插件、IP 是同一个东西的三种视角：代码对象、加载单元、交付资产。
 内置组件与外部插件没有语义差别，只有链接时刻差别（`=y` / `=m`）；加载
-只是使 IP "可被选择"，显式选择才实例化。详见 `docs/ip-model.md`。
+只是使 IP "可被选择"，显式选择才实例化。详见 `rhetsim:docs/architecture/ip-model.md`。
 
 ## 初心（8 条）
 
@@ -29,7 +29,7 @@ RhetSim 是**异构 SoC 虚拟原型（Virtual Prototyping）平台**：用可�
 
 **组件即插件即 IP**：每个组件都是可独立编译、可配置、可验证、可分发的
 IP；内置组件与外部插件是同一种 ComponentClass，区别只有链接时刻。
-详见 `docs/ip-model.md`。
+详见 `rhetsim:docs/architecture/ip-model.md`。
 
 ### 2. 可插拔
 
@@ -108,10 +108,10 @@ trait 只是底层契约；没有 SDK 的 trait 不算统一接口。
 
 ## 与后续工作的关系
 
-- IP 模型（`docs/ip-model.md`）回答"组件如何成为插件与 IP、如何加载与选择"；
-- 平台模型（`docs/platform-model.md`）回答"两类用户、场景/实例与 monitor 控制面"；
-- IP 保护（`docs/ip-protection.md`）回答"AI 时代如何保护资产并扩展生态"；
+- IP 模型（`rhetsim:docs/architecture/ip-model.md`）回答"组件如何成为插件与 IP、如何加载与选择"；
+- 平台模型（`rhetsim:docs/architecture/platform-model.md`）回答"两类用户、场景/实例与 monitor 控制面"；
+- IP 保护（`docs/reference/ip-protection.md`）回答"AI 时代如何保护资产并扩展生态"；
 - 覆盖矩阵回答"还缺哪些能力"；
 - Domain/ExecutionScope/Boundary 契约回答"核心怎么组合"；
-- 架构工作计划（`docs/architecture-work-plan.md`）回答"先做什么、怎么验收"；
+- 架构工作计划（`docs/status/roadmap.md`）回答"先做什么、怎么验收"；
 - 本文件回答"为什么做、什么算做成"。

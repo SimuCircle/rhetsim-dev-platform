@@ -57,7 +57,7 @@ completion、QMP wiring 留 P2.C/A7。
     `--error-json`/子命令 usage 文本。
   - `scripts/tests/cli-ux-closeout.sh` 增加 `cli_p2b_tests` 与
     `p2_subcommands_and_error_json` criterion。
-  - 文档：`docs/cli-ux.md`、`docs/status.json`（render README/roadmap/
+  - 文档：`rhetsim:docs/design/cli-ux.md`、`docs/status/status.json`（render README/roadmap/
     current-plan）、`docs/memory/cli-options-table.md`、`test-layout.md`。
 
 ## 验证（实现工作树）

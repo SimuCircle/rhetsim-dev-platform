@@ -16,7 +16,7 @@ done < <(find "$ROOT/scripts" "$ROOT/tools" -name '*.sh' -type f; echo "$ROOT/ru
 for f in \
     CLAUDE.md Makefile run.sh .gitignore \
     env/versions.toml env/sdk.toml env/host-deps.toml \
-    docs/status.json scripts/status.py \
+    docs/status/status.json scripts/status.py \
     env/instances/riscv-virt/instance.toml \
     env/instances/riscv-virt/platform.toml \
     env/configs/linux/fragments/smp-8hart.config \

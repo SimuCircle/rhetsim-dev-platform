@@ -40,7 +40,7 @@ Instance selection:
   --print-manifest-only  Write the run manifest and print its path, do not boot
 
 Everything else is passed to rhetsim-cli, e.g. --batch, --steps N, --trace ...,
---no-jit, --log-level debug. Test-driver flags listed in docs/cli-ux.md select
+--no-jit, --log-level debug. Test-driver flags listed in rhetsim:docs/design/cli-ux.md select
 bin/rhetsim-test automatically for platform test runs.
 
 The boot mode comes from config/instance.toml ([run] boot, default "platform");

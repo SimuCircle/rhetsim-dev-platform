@@ -123,8 +123,8 @@ pin 同为 `b0586dd`（平台提交 `a121df1`）。对照基线：`377f697`（v0
 
 - **证据：** `rhetsim-control/src/execute.rs` 顶部仍写 “scheduler/run
   loop stays in the entry crate for now”，实际 `execute()` 已创建
-  `Scheduler`；README 写 8 种 Bus，`docs/01-architecture.md` 写 10 种；
-  `docs/05-roadmap.md` 状态停在 2026-12-01；v0.4.1 落后 dev 22 个提交。
+  `Scheduler`；README 写 8 种 Bus，`rhetsim:docs/archive/legacy/01-architecture.md` 写 10 种；
+  旧 `docs/05-roadmap.md`（现归档为 `rhetsim-dev-platform:docs/memory/archive/sim-legacy/05-roadmap.md`）状态停在 2026-12-01；v0.4.1 落后 dev 22 个提交。
 - **影响：** 不影响架构判断，但会误导评审与新贡献者。
 - **收口：** 收口时做一轮文档同步，并把 roadmap/README 纳入发布检查。
 

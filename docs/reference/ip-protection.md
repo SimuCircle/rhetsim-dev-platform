@@ -5,8 +5,8 @@
 > 本文件记录 RhetSim 的知识产权保护策略选项，**不是法律意见**；具体
 > EULA、专利申请、商标注册和诉讼策略需由熟悉相关法域的律师落地。
 > 配套：`docs/memory/plans/strategy.md`（开源/商业化）、
-> `docs/memory/licensing.md`（当前许可证与归属）、`docs/ip-model.md`、
-> `docs/platform-model.md`。
+> `docs/memory/licensing.md`（当前许可证与归属）、`rhetsim:docs/architecture/ip-model.md`、
+> `rhetsim:docs/architecture/platform-model.md`。
 
 ## 1. 结论
 

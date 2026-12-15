@@ -95,5 +95,3 @@ SEW=64 的 vsll/vsrl/vsra.vi 和该原始字。
 - 保留：`disp_domain power on fail` 属于电源域/时钟建模缺口（另立
   任务）；rootfs 里未执行到的二进制可能还有 XThead 指令，静态扫描受
   .text 中数据噪声影响，后续可用动态 trace + 覆盖率扩展。
-EOF
-grep -c "" /home/leo/leo/workspace/rhetsim-dev-platform/docs/memory/k230-userspace-isa.md

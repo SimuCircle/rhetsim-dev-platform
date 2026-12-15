@@ -48,7 +48,7 @@ metadata:
 
 | 区域 | 地址 | 大小 | 说明 |
 |---|---|---|---|
-| DDRC | `0x0000_0000` | 2GB 窗口；CanMV 512MB | 含 PARAM 0x0、IPCM 0x0010_0000、RT-Smart 0x0020_0000、Linux 0x0800_0000、MMZ 0x1000_0000、AI_MODEL 0x1FC0_0000 |
+| DDRC | `0x0000_0000` | 2GB 窗口；CanMV 512MB | SDK 内存分区（PARAM/IPCM/RT-Smart/Linux/MMZ/AI_MODEL）见 [[k230-reference]] §2 |
 | KPU L2 Cache | `0x8000_0000` | 2MB | KPU 私有 L2 |
 | SRAM | `0x8020_0000` | 2MB | CPU/KPU/decomp 共享 |
 | KPU 配置 | `0x8040_0000` | 2KB | GNNE 寄存器窗口 |
@@ -127,9 +127,12 @@ ID 209–223 被内核拒绝）。
 | `0x190` | `time_out` | 超时 |
 | `0x200` | `clk_gate_switch` | 各子模块时钟门控 |
 
-RT-Smart `gnne_dev.c` 的清中断写：`*(u64 *)(base + 0x128) = 0x4_0000_0004`
-（`GNNE_CTRL_CPU_INTR_CLEAR`）；AI2D 清中断在 `base + 0xCA0`（AI2D
-窗口 `0x8040_0C00 + 0xA0`）。
+`ctrl` 64 位寄存器（`0x120/0x128`）**高 32 位是写掩码**：runtime 写
+`0x0000000900000009` 启动，驱动写 `0x4_0000_0004` 清中断
+（`GNNE_CTRL_CPU_INTR_CLEAR`）。`status`（`0x130/0x138`）的
+work_status[15:14] 为 0 idle/1 run/2 pending/3 error、reset_status[25:24]、
+intr_status bit31、intr_num[63:32]。AI2D 清中断在 `base + 0xCA0`
+（AI2D 窗口 `0x8040_0C00 + 0xA0`）。
 
 ### 4.2 执行接口
 

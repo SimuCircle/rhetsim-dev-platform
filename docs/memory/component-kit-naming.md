@@ -17,7 +17,7 @@ metadata:
 **禁用：**
 
 - **Component SDK** —— `SDK` 已被软件/场景侧占用（`env/sdk.toml`、
-  `docs/sdk-spec.md`、`./run.sh test sdk-release`、`rhetsim-sdk-env-*`、
+  `docs/ops/release.md`、`./run.sh test sdk-release`、`rhetsim-sdk-env-*`、
   `rhetsim-software-dev-platform` 的 scenario SDK）。第二个 SDK 会迫使所有
   文档加限定词（"软件 SDK / 组件 SDK"），命名不合格。
 - **CPK** —— `Component Kit` 的自然缩写是 `CK`，`P` 没有来源；且 `CPK`

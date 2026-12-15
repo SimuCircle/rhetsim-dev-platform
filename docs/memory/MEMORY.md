@@ -1,15 +1,15 @@
 ## 项目、流程与总览
 
 - [User language: Chinese](user-language-chinese.md) — 默认中文回复
-- [Current plan](current-plan.md) — 执行队列与历史收口流水（非规范性；状态见 status.json）
-- [Architecture work plan](architecture-work-plan.md) — 架构阶段入口；状态只读 docs/status.json 生成块
-- [Docs status single source](docs-status-single-source.md) — status.json 渲染 4 个状态块；status check 校验块/索引/链接
-- [Platform model](platform-model.md) — 两类用户、场景/实例、QEMU 式单实例与双通道 monitor
-- [IP model](ip-model.md) — 组件即插件即 IP；load≠select；C ABI/IP 包
-- [Component platform vision](component-platform-vision.md) — 8 条初心与 9 条设计原则
+- [Current plan](current-plan.md) — 当前 active queue（历史流水已归档；状态见 docs/status/status.json）
+- [Architecture work plan](architecture-work-plan.md) — 统一阶段计划/归档入口；状态只读 docs/status/status.json 生成块
+- [Docs status single source](docs-status-single-source.md) — status.json 渲染 3 个状态块；status check 校验块/索引/链接
+- [Platform model](platform-model.md) — 平台模型入口（正文在 rhetsim docs/architecture）
+- [IP model](ip-model.md) — 组件/IP 模型入口（正文在 rhetsim docs/architecture）
+- [Component platform vision](component-platform-vision.md) — 初心/原则入口（正文在 docs/reference/vision.md）
 - [Component Kit naming](component-kit-naming.md) — 正式名 RhetSim Component Kit (RCK)，不要叫 Component SDK
 - [Manifest authoring model](manifest-authoring-model.md) — 作者面 units/buses → 展开为 domains/boundaries/scopes
-- [IP protection](ip-protection.md) — IP 保护组合草案；当前 Apache-2.0
+- [IP protection](ip-protection.md) — IP 保护策略入口（正文在 docs/reference）
 - [Licensing and attribution](licensing.md) — Apache-2.0；OpenFunTech/HetWorld 归属与发布要求
 - [Dev-platform architecture](dev-platform-architecture.md) — 两仓模型：模拟器开发仓 vs SDK 场景分发仓
 - [Dev-platform layout](dev-platform-layout.md) — 仓库目录、instance 模型与 patch 层
@@ -73,7 +73,7 @@
 - [K230 KPU performance device](k230-perf.md) — functional/perf 切换、延迟完成与跨模型计数
 - [K230 AI2D performance device](k230-ai2d-perf.md) — AI2D perf 模型与 TilePlan 计数
 - [K230 dual console](k230-dual-console.md) — RT-Smart big-core firmware、tmux 双控制台与 finisher 地址
-- [K230 pipeline performance](k230-pipeline-perf.md) — schema-1 端到端 pipeline 报告
+- [K230 pipeline performance](archive/k230-pipeline-perf.md) — K7 schema-1 pipeline 报告 [archived; superseded by K8]
 - [K230 pipeline steady state](k230-pipeline-steady-state.md) — schema-2 多帧 pipeline 报告与 checker
 
 ## 参考拓扑、边界与历史工作
@@ -110,3 +110,11 @@
 - [P1 development plan](plans/p1-dev-plan.md) — RISC-V+NPU/DPU SR-IOV/NPU 垂直切片 [active]
 - [NPU ABI](plans/npu-abi.md) — NPU MMIO/descriptor/IRQ/驱动 ABI draft
 - [RVV + Xgpu ISA draft](plans/rvv-gpgpu-isa-draft.md) — VLEN=256 与私有 MMA 编码草案
+
+
+## 归档快照（不参与链接检查）
+
+- [Architecture work plan archive](archive/architecture-work-plan-2026-12.md) — 2026-12 旧架构计划快照
+- [Roadmap archive](archive/roadmap-2026-12.md) — 2026-12 旧 roadmap 快照
+- [Current plan archive](archive/current-plan-2026-12.md) — 2026-12 旧执行流水
+- [Simulator legacy roadmap](archive/sim-legacy/05-roadmap.md) — 模拟器仓库旧 roadmap

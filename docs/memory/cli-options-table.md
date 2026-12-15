@@ -142,7 +142,7 @@ x86 集成测试中的 `manifest_mode_enumerates_riscv_soc` 需要
   `conformance --json` 可生成摘要，其他运行 flag 仍由全局 `--error-json`
   渲染错误。
 - MONITOR JSON schema 与 QMP 映射见 [[cli-ux-p2c]] 与
-  `docs/control-plane.md` §10/§11。
+  `rhetsim:docs/design/control-plane.md` §10/§11。
 
 ## 2026-12-15 更新（A7.1 `--plugin`）
 

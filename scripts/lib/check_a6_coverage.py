@@ -10,7 +10,7 @@ Rules:
   - PMU / RAS / error injection is present as a `◐` declaration/test-double
     row across every topology.
 
-Usage: check_a6_coverage.py <docs/heterogeneous-soc-coverage.md>
+Usage: check_a6_coverage.py <docs/status/coverage.md>
 """
 import pathlib
 import re
@@ -90,7 +90,7 @@ def gap_tokens(gap):
 
 def main():
     if len(sys.argv) != 2:
-        fail("usage: check_a6_coverage.py <docs/heterogeneous-soc-coverage.md>")
+        fail("usage: check_a6_coverage.py <docs/status/coverage.md>")
     path = pathlib.Path(sys.argv[1])
     check(path.is_file(), f"missing coverage matrix {path}")
     text = path.read_text(encoding="utf-8")

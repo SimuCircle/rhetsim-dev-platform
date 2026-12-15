@@ -64,8 +64,8 @@ metadata:
   - `check_cli_ux_p0.py` 纳入新 subcommand 与 `--qmp`/`--dir`；平台
     `cli-ux-closeout.sh` 增加 `cli_qmp_tests` 与
     `p2_monitor_json_completion_qmp` criterion。
-  - 文档：`docs/cli-ux.md`、`docs/control-plane.md` §19 实现记录、
-    `docs/status.json`/render、本文件与 MEMORY/current-plan/options/test-layout。
+  - 文档：`rhetsim:docs/design/cli-ux.md`、`rhetsim:docs/design/control-plane.md` §19 实现记录、
+    `docs/status/status.json`/render、本文件与 MEMORY/current-plan/options/test-layout。
 
 ## 验证（实现工作树）
 

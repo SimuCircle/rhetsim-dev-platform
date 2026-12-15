@@ -9,7 +9,7 @@ metadata:
 # New-host bootstrap checklist
 
 > Archived from the repository root `new.md` on 2026-12-07.
-> Active plan: `docs/architecture-work-plan.md`.
+> Active plan: `docs/status/roadmap.md`.
 
 ## 1. Clone and host check
 
@@ -59,10 +59,10 @@ riscv64-linux-gnu-{gcc,ar,objcopy,nm}、python3、cpio 等。
 
 Design docs:
 
-- `docs/architecture-work-plan.md`（A0–A7）
-- `docs/domain-execution-boundary-contract.md`
-- `docs/heterogeneous-soc-coverage.md`
-- `docs/vision.md`
+- `docs/status/roadmap.md`（A0–A7）
+- `rhetsim:docs/architecture/domain-execution-boundary-contract.md`
+- `docs/status/coverage.md`
+- `docs/reference/vision.md`
 
 模拟器代码在实例 worktree 里改，不要编辑 `repos/`：
 
@@ -98,7 +98,7 @@ git switch -c a1-component-model
 ## 7. First-day order
 
 1. `check-host` → `fetch` → `create` → `build` → `test boot`，确认新主机能跑通默认平台。
-2. 打开 `docs/architecture-work-plan.md`，从 **A1** 开始：
+2. 打开 `docs/status/roadmap.md`，从 **A1** 开始：
    - `Component`/`ComponentClass`；
    - 自注册 + scoped registry；
    - 强类型配置；

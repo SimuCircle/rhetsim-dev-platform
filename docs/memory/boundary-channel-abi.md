@@ -101,4 +101,4 @@ always_on 目标的 off grant 会被 manifest validator 拒绝。
   scope 门控）。
 - 窗口越界/IOMMU 检查未实现。
 
-相关：[[manifest-authoring-model]]、[[domain-execution-boundary-contract]]。
+相关：[[manifest-authoring-model]]、`rhetsim:docs/architecture/domain-execution-boundary-contract.md`。

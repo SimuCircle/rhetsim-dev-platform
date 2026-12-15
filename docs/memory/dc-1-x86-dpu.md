@@ -112,4 +112,4 @@ domain = "dpu"; view = "soc0"
   管理；真实 Composite 展开未实现。
 
 相关：[[hetero-soc-instance]]、[[manifest-authoring-model]]、
-[[domain-execution-boundary-contract]]、[[architecture-work-plan]]。
+`rhetsim:docs/architecture/domain-execution-boundary-contract.md`、[[architecture-work-plan]]。

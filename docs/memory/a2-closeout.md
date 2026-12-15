@@ -77,13 +77,13 @@ Channel（sync+power_control）；big 域 RunGate 未接；DeclarativeBoundary �
 
 ## 文档同步
 
-- `docs/architecture-work-plan.md`：A0–A2 完成、A3 下一步、A2 逐项交付状态与
+- `docs/status/roadmap.md`：A0–A2 完成、A3 下一步、A2 逐项交付状态与
   本证据。
-- `docs/status.json` / `README.md` / `docs/roadmap.md` / `docs/memory/current-plan.md`：
+- `docs/status/status.json` / `README.md` / `docs/status/roadmap.md` / `docs/memory/current-plan.md`：
   架构焦点；`phases[]` 增加 A0–A7（A0–A2 Done、A3 Planned）。
-- `docs/domain-execution-boundary-contract.md` §11、
-  `docs/platform-model.md` 头部：非规范性实现状态说明。
-- `docs/heterogeneous-soc-coverage.md`：EM-1/DC-1 声明式/折叠语义的矩阵注记。
+- `rhetsim:docs/architecture/domain-execution-boundary-contract.md` §11、
+  `rhetsim:docs/architecture/platform-model.md` 头部：非规范性实现状态说明。
+- `docs/status/coverage.md`：EM-1/DC-1 声明式/折叠语义的矩阵注记。
 
 相关：[[architecture-work-plan]]、[[current-plan]]、[[dc-1-x86-dpu]]、
 [[em-1-k230-domains]]、[[manifest-authoring-model]]。

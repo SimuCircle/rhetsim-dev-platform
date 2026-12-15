@@ -1,5 +1,5 @@
 # SDK release contract. Authoritative prose:
-# docs/sdk-spec.md and docs/release.md here; the software platform's
+# docs/ops/release.md here (SDK spec merged into it); the software platform's
 # docs/layout.md describes the assembled SDK.
 
 [sdk]

@@ -31,7 +31,7 @@ Commands:
   pin <component> [ref]        Pin/update a component in env/versions.toml
   verify-lock                  Verify repos/ matches env/versions.toml
   status [check|render|accept-pins]
-                               Check/regenerate status blocks, docs index and links from docs/status.json
+                               Check/regenerate status blocks, docs index and links from docs/status/status.json
 
 Examples:
   ./run.sh fetch

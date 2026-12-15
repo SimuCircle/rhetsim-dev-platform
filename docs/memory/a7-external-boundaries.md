@@ -56,7 +56,7 @@ capability、validator、declarative runtime 与 DC-3/chiplet 参考 manifest；
     `ext0`（external_domain qemu adapter + window）。
   - `platforms/reference/server/chiplet-d2d/manifest.toml`：root + passive
     `die1`，`d2d0` chiplet（ucie、coherency、QoS、link window）。
-  - `docs/heterogeneous-soc-coverage.md`：DC-3 专项行 `✗` → `◐`，写明
+  - `docs/status/coverage.md`：DC-3 专项行 `✗` → `◐`，写明
     declaration/interface/test-double 限制。
 - **测试/门禁**
   - `rhetsim-component` 单测：ExternalDomainBoundary loopback/lifecycle/

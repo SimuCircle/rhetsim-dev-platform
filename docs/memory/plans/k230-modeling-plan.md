@@ -657,7 +657,7 @@ machine 一致）。
 - boot matrix 暂不加 `canmv-k230`（推迟到 K2，见 K1 进展）；K1 用专用的
   `scripts/tests/k230.sh`（双核平台/两路串口/内存 map/init 标记）覆盖，
   `run.sh test k230` 分发。`k230-ai.sh`（kmodel 推理）留给 K3。
-- `docs/build.md`、实例 README、[[platform-support-plan]] 同步。
+- `docs/ops/build.md`、实例 README、[[platform-support-plan]] 同步。
 
 ### 10.2 K0 任务清单
 

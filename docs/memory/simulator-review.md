@@ -54,7 +54,7 @@ metadata:
    强制，但 `.github/workflows/ci.yml` 没有 cargo-deny；实际
    `rhetsim-cpu-x86` → `accel-dpu` + virtio/plic/...，`accel-dpu` →
    一整套内嵌 SoC。分层在虚拟化/加速器路径上倒挂。
-3. **文档漂移。** `docs/05-roadmap.md:20` 状态停在 2026-12-01，
+3. **文档漂移。** 旧 `docs/05-roadmap.md:20`（现归档为 `rhetsim-dev-platform:docs/memory/archive/sim-legacy/05-roadmap.md`）状态停在 2026-12-01，
    第 213 行仍写 "No SR-IOV"，代码已有 D1–D4；README 说 8 种 bus，
    架构文档说 10 种，核心实际实现 8 种。三处知识源（rhetsim docs /
    dev-platform docs/memory / README）已开始分叉。**已用

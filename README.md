@@ -5,7 +5,7 @@ component sources, build the cross toolchain, simulator, firmware, kernel and
 initramfs, run isolated instances, and publish the rhetsim-cli and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
 
-<!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
+<!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status: Architecture A0–A7, migration Phases 5A/5B and CLI-UX P0–P2
 > complete; A7.4b guest-visible PCIe hotplug closes A7.** The architecture
 > track has closed A0–A5: the component object model and manifest expansion
@@ -92,7 +92,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > end-to-end. Remaining ecosystem work covers real external simulator adapters
 > and CXL/coherency data planes.
 >
-> Platform release `v0.4.1`; pinned simulator `0917da899e14`; status updated
+> Platform release `v0.4.1`; pinned simulator `a95b6c9b9954`; status updated
 > 2026-12-15.
 <!-- status:end -->
 
@@ -154,7 +154,7 @@ needed:
 ```
 
 VS Code/Codespaces can use `.devcontainer/devcontainer.json`. See
-[`docs/container.md`](docs/container.md) for KVM, devcontainer and CI details.
+[`docs/ops/container.md`](docs/ops/container.md) for KVM, devcontainer and CI details.
 
 A full-system heterogeneous instance is also available:
 
@@ -246,14 +246,14 @@ workspace/instances/<name>/
   checking the outer `/dev/vdb` data path and the inner service markers.
 - `./run.sh test k230` builds and boots the `canmv-k230` instance through the
   vendor K230 little-core OpenSBI and checks the OpenSBI banner, PLIC 208,
-  `ttyS0`/`ttyS1` and the init markers; see `docs/build.md`.
+  `ttyS0`/`ttyS1` and the init markers; see `docs/ops/build.md`.
 - `./run.sh bench --runs 3` measures the Linux boot wall time and prints JIT
   counters; pass `--no-jit` for an interpreter baseline.
 - Instance-specific component patches go under
   `env/instances/<name>/patches/<component>/`; they are applied in a temporary
   worktree and included in the component build ID.
 
-Details: [docs/build.md](docs/build.md), [docs/architecture.md](docs/architecture.md).
+Details: [docs/ops/build.md](docs/ops/build.md), [docs/ops/architecture.md](docs/ops/architecture.md).
 
 ## SDK release
 
@@ -271,7 +271,7 @@ extracted archives and creates the annotated tag. The script never calls `gh`;
 
 `rhetsim-software-dev-platform` downloads both assets, builds the SDK
 development environment with the same recipes and publishes scenario SDKs. See
-[docs/sdk-spec.md](docs/sdk-spec.md) and [docs/release.md](docs/release.md).
+[`docs/ops/release.md`](docs/ops/release.md) for the release chain and SDK layout contract.
 
 Never commit large binaries to git: release them through GitHub Releases or the
 software platform's download scripts.

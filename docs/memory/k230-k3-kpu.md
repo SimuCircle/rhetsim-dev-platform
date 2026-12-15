@@ -15,22 +15,17 @@ metadata:
   ioctl 和 poll；`/dev/ai_2d_device` 的 ioctl 为空。全部寄存器编程来自
   用户态 nncase runtime：`open("/dev/mem")` + `mmap(物理地址)`（RT-Smart
   `rt_dev_mem.c` 的 `RT_FIOMMAP2`/`lwp_map_user_phy`），然后直接读写。
-- **KPU 窗口** `0x8040_0000`（模型 0xC00）：GNNE 寄存器文件从 `+0xF0`
-  开始；`start/end/bp PC` 在 `0x100/0x104/0x108`；`ctrl` 64 位在
-  `0x120/0x128`，**高 32 位是写掩码**（runtime 写 `0x0000000900000009`
-  启动；驱动写 `0x400000004` 清中断）；`status` 在 `0x130/0x138`
-  （work_status[15:14] 0 idle/1 run/2 pending/3 error、reset_status[25:24]、
-  intr_status bit31、intr_num[63:32]）；`ai2d_pc 0x180`、`time_out 0x190`、
-  clk gate `0x200`。模型必须实现 idle→enable→完成→idle 的握手，否则
-  runtime 的 `gnne_init`（disable + 轮询 reset_status）会挂死。
+- **KPU 窗口** `0x8040_0000`（模型 0xC00）：寄存器表、`ctrl` 写掩码与
+  `status` 位定义见 [[k230-kpu-spike]] §4.1。模型必须实现
+  idle→enable→完成→idle 的握手，否则 runtime 的 `gnne_init`
+  （disable + 轮询 reset_status）会挂死。
 - **AI2D 窗口** `0x8040_0C00`（模型 0x400）：9 个 128 位寄存器，CPU 分
-  四次 32 位从低到高写；`0x8C` bit31 是 `calc_enable` 触发；`0x90`
-  intr_num（0 ok/1 timeout/2 exception）；`0xA0` bit0 写 1 清中断；`0xC0`
-  wcd 超时。IRQ 分别接 PLIC **189（GNNE）/191（AI2D）**（TRM bit 173/175
-  + BSP offset 16）。
-- **内存**：KPU L2 `0x8000_0000`（2 MiB）、共享 SRAM `0x8020_0000`
-  （2 MiB）；runtime 构造时经 `/dev/mem` mmap L2 512B 与 `0x80400000` 528B。
-  硬锁寄存器 `0x9110_40A4` 读 0（mailbox 模型对越界组返回 0）。
+  四次 32 位从低到高写；触发/字段语义见 [[k230-kpu-spike]] §5 与
+  [[k230-kpu-isa]] K3.2。IRQ 分别接 PLIC **189（GNNE）/191（AI2D）**
+  （TRM bit 173/175 + BSP offset 16）。
+- **内存**：KPU L2/SRAM 窗口见 [[k230-kpu-spike]] §2；runtime 构造时经
+  `/dev/mem` mmap L2 512B 与 `0x80400000` 528B。硬锁寄存器
+  `0x9110_40A4` 读 0（mailbox 模型对越界组返回 0）。
 - **demo 不会自己跑推理**：官方 `fastboot_app.elf` 在
   `kd_mpi_vicap_init` 就失败（日志 `k230-official-rt-rt.log`），
   `model.run` 从未调用；K3 需要自建 still-image harness。
