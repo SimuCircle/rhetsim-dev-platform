@@ -118,3 +118,9 @@
 - [Roadmap archive](archive/roadmap-2026-12.md) — 2026-12 旧 roadmap 快照
 - [Current plan archive](archive/current-plan-2026-12.md) — 2026-12 旧执行流水
 - [Simulator legacy roadmap](archive/sim-legacy/05-roadmap.md) — 模拟器仓库旧 roadmap
+- [CPU modularization plan](archive/sim-legacy/cpu-mod-2026-12.md) — CPU-MOD 收口计划快照（移出模拟器设计文档）
+- [Layering migration record](archive/sim-legacy/layering-migration-2026-12.md) — 分层迁移阶段与重命名记录
+- [Control-flow 5A history](archive/sim-legacy/simulator-control-flow-5a-2026-12.md) — 控制流现状与 5A 迁移批次
+- [CLI-UX plan snapshot](archive/sim-legacy/cli-ux-plan-2026-12.md) — CLI-UX 评审/分期/收口记录
+- [Platform-model plan snapshot](archive/sim-legacy/platform-model-plan-2026-12.md) — 平台模型阶段映射与分期
+- [IP model draft snapshot](archive/sim-legacy/ip-model-ip-toml-draft-2026-12.md) — 早期 ip.toml 交付包草案
