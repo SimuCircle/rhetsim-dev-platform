@@ -14,7 +14,7 @@
 > `docs/cpu-design.md` §7）已完成；用户可见 CLI 改进见
 > `docs/cli-ux.md`（P0/P1/P2 已收口）。A7 生态与互操作进行中：A7.1
 > 动态插件 ABI v1 / loader / 模板已实现（见 `docs/component-kit-abi.md`
-> §18），A7.2 与 A7.3a 后续已落地，A7.3b 后续。
+> §18），A7.2、A7.3a、A7.3b 与 A7.4a 已落地，A7.4b 后续。
 
 ## 0. 目标
 
@@ -341,6 +341,12 @@
   标 `◐`；门禁 `./run.sh test a7-external-boundaries`。完整 guest
   `pciehp`/virtio-pci 热插拔与 slot 到域总线映射、真实 CXL 数据面/外部进程
   适配作为后续增强。
+- **A7.4a（完成）**：slot 到域运行时资源绑定（`SlotSpec.domain`、
+  `SlotEndpoint` hooks、动态 `MemBus` 映射、共享 `PciHost` slot 模型）、
+  root port 原生 PCIe hotplug 寄存器/门控/BAR window/INTx/mediated guest
+  requests、slot-owned `rhetsim-misc-hotplug-virtio-pci` 参考 endpoint；
+  门禁 `./run.sh test a7-slot-resources`。A7.4b（CLI 固件启动接线与 guest
+  `pciehp` 端到端）待做。
 
 - **动态插件 ABI v1（设备类组件优先）**：`dlopen` + 稳定 C ABI，入口
   注册 ComponentClass；加载只使 IP "可被选择"，实例化仍由 manifest/

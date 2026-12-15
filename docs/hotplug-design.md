@@ -356,3 +356,40 @@ quiesce guest 可见的 PCIe function
   （`quiesce = ready|pending|busy`）。A7.3a 的 slot child 尚未映射到
   domain MemBus/IRQ/PCIe 资源；guest `pciehp`/virtio-pci 枚举与 H2 child
   domain、BAR/window 路由留后续。
+
+
+## 13. A7.4a 实现状态（2026-12-15，非规范性）
+
+- **slot 资源绑定**：`SlotSpec` 新增可选 `domain`；声明后该 slot 的固定
+  BDF/INTx/MMIO window 绑定到指定域（默认仅根域/单 mem bus 的显式绑定；
+  未声明 `domain` 的 slot 保持 A7.3a 的纯生命周期语义）。`HotplugController`
+  在 attach/detach/power/attention 边界调用 child 的 `SlotEndpoint` hook
+  （`foundation/rhetsim-core` 的 `SlotBinding`/`SlotEndpoint`）；control 层
+  使用共享 `PciHost` 作为 container host，slot 的 ECAM/MMIO target 通过
+  `MemBus::map_dynamic` 挂入域总线。`SlotSnapshot`/evidence 记录 `domain`。
+- **PCIe slot 模型**：`rhetsim-bus-pci` 的 `PciHost` 新增 `declare_slot`、
+  `bind_slot_function`/`detach_slot_function`、`set_slot_presence`/
+  `set_slot_power`/`set_slot_attention`、`slot_state` 与
+  `take_guest_slot_requests`。root port 暴露 PCIe Slot Implemented、
+  Slot Capabilities（HPC/HPS/attention/power indicator/power controller/
+  NCCS）、Slot Control/Status（Presence Detect State/Changed、Power
+  Controller、Attention Indicator、Hot-Plug interrupt enable、W1C change
+  bits）；absent 或 power-off 时 config 读回全 `F`、BAR 不路由；BAR 必须
+  落在 slot window 内；root-port hotplug INTx 通过可安装 handler 输出。
+  guest 写 Slot Control 只产生 mediated `GuestSlotRequest`，由 control
+  在 step 边界转成 `HotplugController::submit_guest` 动作；guest 不能改变
+  物理 presence。
+- **virtio-pci 参考 endpoint**：新 builtin 组件
+  `rhetsim-misc-hotplug-virtio-pci`（`device = blk|net`，复用 `VirtioPci`+
+  `VirtioBlk`/`VirtioNet`）在 `SlotEndpoint::attach` 把 `PciFunction`
+  adapter 绑定到 slot BDF；power cycle 调 `VirtioPci::reset_slot` 清
+  config/BAR/MSI-X 状态。该组件使用槽位声明域总线做 guest DMA 视图。
+- **验证/门禁**：`rhetsim-bus-pci` slot 寄存器/门控/guest request 单测、
+  `rhetsim-hotplug` endpoint hook 顺序与失败回滚单测、
+  `rhetsim-misc-hotplug-virtio-pci` attach/power 单测、
+  `tests/manifest/slots.rs` 的 domain 校验、`tests/cli/hotplug.rs`
+  （`cli-hotplug`）domain-bound virtio-pci 全生命周期 monitor 流程；
+  `./run.sh test a7-slot-resources`。
+- **边界**：仍为 H1 前半；未实现 guest `pciehp`/Linux initramfs 端到端、
+  CLI RISC-V 固件启动路径的 slot controller/PLIC 接线、virtio endpoint
+  INTx/MSI-X 到域中断控制器、H2 child-domain 热插拔。

@@ -100,6 +100,16 @@ A7.3b 互操作边界测试：
   `--list-boundaries`/`--json` 与坏 manifest 拒绝；
 - 门禁 `./run.sh test a7-external-boundaries`。
 
+A7.4a slot 资源测试：
+- `rhetsim-core`/`rhetsim-hotplug`/`rhetsim-bus-pci`/`rhetsim-virtio`/
+  `rhetsim-misc-hotplug-virtio-pci` 单测：动态 MemBus 映射、slot endpoint
+  生命周期 hook、PCIe slot 寄存器/门控/guest request、virtio-pci attach/
+  power reset；
+- `tests/manifest/slots.rs` 增补 slot domain 引用与单 mem bus 校验；
+- `tests/cli/hotplug.rs` → target `cli-hotplug`：domain-bound virtio-pci
+  slot 经 dev monitor 的 plug/power/attention/unplug 全流程；
+- 门禁 `./run.sh test a7-slot-resources`。
+
 `manifest_mode_enumerates_riscv_soc` 仍需要
 `RHETSIM_RISCV_SOC_FIRMWARE=<platform>/software/hetero/firmware/hetero.bin`；
 平台 closeout 脚本会导出。

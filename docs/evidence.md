@@ -262,7 +262,7 @@ A6 v1 落地：
   部分不含 host 时间戳与绝对路径。load/unload 还写 canonical timeline
   `ip.loaded`/`ip.unloaded`。
 - **Slot evidence（A7.3a）**：声明了 hotplug slot 的 Session evidence 增加
-  `slots` 段：`initial`/`current` snapshot（id/template/BDF/INTx/window/
+  `slots` 段：`initial`/`current` snapshot（id/template/domain/BDF/INTx/window/
   presence/power/attention/state/child_kind/pending_action）与 `history`
   completion（request_id/slot/action/outcome/forced/detail/state），canonical
   部分不含 host 时间戳/绝对路径。
