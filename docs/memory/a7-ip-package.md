@@ -99,8 +99,19 @@ python3 scripts/lib/check_cli_ux_p0.py target/debug/rhetsim-cli <src> <head> <pi
 
 工作树阶段全部通过（`a7-ip-package` 门禁通过；`check_cli_ux_p0` ok；
 A7.1 回归 `./run.sh test a7-plugin-abi` 通过；`./run.sh test sim`
-workspace tests 通过）。提交、pin 与 clean closeout（`cli-ux-closeout`/
-`a6-closeout`）待用户指示。
+workspace tests 通过）。
+
+- 2026-12-15 clean 门禁：`./run.sh test a7-ip-package` 通过（fmt/clippy、
+  `rhetsim-ip` 单测、`ip-package`/`cli-ip`、fixture IP 包 CLI 全流程与
+  坏 conformance 拒绝，日志
+  `workspace/instances/riscv-virt/logs/a7-ip-package/`）；rhetsim
+  `ba4079a1ecb7b28646af2c935db2bdfa91a5112b`，platform
+  `6cabf0bc731d831518fe39033cabe7c9315484c4`。
+- CLI-UX 回归：clean `./run.sh test cli-ux-closeout` `result=passed`，digest
+  `fnv1a64:fbaf45a1b900beb1`（23 步全部通过、14 criteria，`platform_dirty=0`）。
+- A6 回归：clean `./run.sh test a6-closeout` `result=passed`，digest
+  `fnv1a64:1b43a85f62848cb2`（23 步全部通过、11 criteria，`platform_dirty=0`）。
+- 环境注意：`x86_smoke` 需要 `HETERO_CC=/tmp/gcc12/root/usr/bin/gcc-12`。
 
 ## 边界 / 后续
 
@@ -111,5 +122,13 @@ workspace tests 通过）。提交、pin 与 clean closeout（`cli-ux-closeout`/
 - 运行时 `ip load` 只注册到 Session registry，尚无 `component add/del`
   实例化路径（A7.3）；scenario 锁 kind+version 与外部 Domain/CXL 后续。
 - 无远程 registry/签名；native plugin 仍为受信任 in-process 代码。
+
+## 提交与分支
+
+- rhetsim：`a7-ip-package`（= 本地 `dev`，未推送）`ba4079a`
+  `feat(ip): add IP package format, local library and ip control commands`。
+- platform `main`：`711eb8f` `test(a7): add IP package library gate and
+  control-plane docs`；`6cabf0b` `build: pin rhetsim after the A7.2 IP
+  package closeout`；本文件记录 clean digest 的收口提交随后。
 
 相关：[[a7-plugin-abi]]、[[cli-options-table]]、[[test-layout]]。

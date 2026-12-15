@@ -105,14 +105,17 @@
 > 平台 pin 已更新为 `6f44d21`；详见 [[a7-plugin-abi]]；A7.2 IP 包/控制面与
 > A7.3 动态拓扑后续。
 >
-> **2026-12-15 A7.2（工作树）：** `rhetsim-ip` 落地 `ip.toml` 包校验/digest、
+> **2026-12-15 A7.2：** `rhetsim-ip` 落地 `ip.toml` 包校验/digest、
 > conformance-gated 本地库（`RHETSIM_IP_DIR`/XDG）、install.json/audit、
 > 报告 digest 校验；CLI `ip install/list/remove`、`--ip <name[@version]>`
 > 启动加载、dev monitor `ip list|install|remove|load|unload`（live busy
 > 拒绝）、canonical `ip.loaded`/`ip.unloaded` 事件与 `ips` evidence；
-> `ip-package`/`cli-ip` 测试与 `./run.sh test a7-ip-package` 门禁通过
-> （工作树）。提交/pin/clean closeout 待指示；详见 [[a7-ip-package]]；
-> A7.3 动态拓扑/外部 Domain 后续。
+> `ip-package`/`cli-ip` 测试与 `./run.sh test a7-ip-package` 门禁在 clean
+> worktree 通过（rhetsim `ba4079a` / platform `6cabf0b`）；CLI-UX 回归
+> `cli-ux-closeout` digest `fnv1a64:fbaf45a1b900beb1`，A6 回归
+> `a6-closeout` digest `fnv1a64:1b43a85f62848cb2`。rhetsim 本地 `dev` =
+> `ba4079a`（未推送），平台 pin 已更新为 `ba4079a`；详见
+> [[a7-ip-package]]；A7.3 动态拓扑/外部 Domain 后续。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,
