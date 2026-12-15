@@ -30,12 +30,12 @@ tools/      optional maintainer tooling (toolchain, initramfs rebuild)
 software/   guest/bare-metal software (endpoint firmware, guest driver)
 repos/      fetched component sources (gitignored; worktree parent)
 workspace/  instances and build artifacts (gitignored)
-docs/       architecture/build/SDK/release docs and docs/memory/
+docs/       ops/reference/status docs and docs/memory/
 .claude/    project skills and shared Claude settings
 ```
 
 Here `tools/` is optional maintainer tooling; the rhetsim repository's
-`tools/` holds the simulator's product entry points instead.
+`tools/` holds its debug/test front-ends and `templates/` holds author templates.
 
 `env/` is the only place where build inputs are defined. `scripts/` turns those
 definitions into artifacts under `workspace/`. Nothing under `repos/` or
@@ -90,12 +90,11 @@ A full-system heterogeneous instance is also available:
 ./run.sh test hetero-soc x86-kvm-dpu
 ```
 
-`x86-kvm-dpu` starts one full system with two consoles: the outer x86 Linux
-shell in the left pane and the inner RISC-V Linux UART in the right pane, with
-keyboard input forwarded to the inner console. Switch panes with
-`C-b Left/Right`. The default `shell` scenario uses the M5-E2 topology and can
-exercise the virtio, inner-service and vDPA flows from a single boot;
-`start --scenario virtio|inner|vdpa|shell` selects one topology explicitly. See
+`x86-kvm-dpu` starts one full system with two consoles: by default the outer
+x86 side boots AlmaLinux through OVMF and the right pane is the inner RISC-V
+Linux UART, with keyboard input forwarded to the inner console. Switch panes
+with `C-b Left/Right`. Use `--platform --scenario shell|virtio|inner|vdpa|sriov|baremetal`
+to boot one of the built BusyBox scenarios instead. See
 [env/instances/x86-kvm-dpu/README.md](env/instances/x86-kvm-dpu/README.md).
 
 ## Instance model

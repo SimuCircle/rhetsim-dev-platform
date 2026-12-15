@@ -119,6 +119,7 @@
 - [Current plan archive](archive/current-plan-2026-12.md) — 2026-12 旧执行流水
 - [K230 modeling plan archive](archive/k230-modeling-plan-2026-12.md) — K230 K0–K8 计划与进展原文快照
 - [Simulator legacy roadmap](archive/sim-legacy/05-roadmap.md) — 模拟器仓库旧 roadmap
+- [Simulator legacy roadmap (zh)](archive/sim-legacy/05-roadmap.zh-CN.md) — 旧 roadmap 中文版
 - [CPU modularization plan](archive/sim-legacy/cpu-mod-2026-12.md) — CPU-MOD 收口计划快照（移出模拟器设计文档）
 - [Layering migration record](archive/sim-legacy/layering-migration-2026-12.md) — 分层迁移阶段与重命名记录
 - [Control-flow 5A history](archive/sim-legacy/simulator-control-flow-5a-2026-12.md) — 控制流现状与 5A 迁移批次
