@@ -288,5 +288,33 @@ Simple memory vtable：
   版本/缺符号/非法 class/panic→错误码负例；CLI `--plugin <path>` 启动加载
   （repeatable、dev audience），`--list-units --json` 标 `source:
   "external"`，manifest 校验/展开/realize 均可见。
-- **尚未实现（A7.2/A7.3）**：`ip.toml`/本地 IP 库、运行时 `plugin
-  load/unload`、`ip` 命令、`component add/del`、外部 Domain 与 CXL。
+- **尚未实现（A7.3）**：通用运行时 `plugin load/unload <path>`、`component
+  add/del`、外部 Domain 与 CXL。
+
+## 19. A7.2 实现状态（2026-12-15，非规范性）
+
+- **`rhetsim-ip`**：`ip.toml`（`schema_version=1`、`name`/`version`/`abi`/
+  `license`/`source`、`[[class]]`、`[[library]]`）解析/校验；包内容
+  canonical SHA-256 digest；本地库默认 `RHETSIM_IP_DIR` 或
+  `${XDG_DATA_HOME:-~/.local/share}/rhetsim/ip`，布局
+  `<name>/<version>/` + `install.json` + 根 `audit.jsonl`。
+- **conformance 门禁**：`install` 加载声明平台动态库、校验插件
+  name/version/ABI/class 集合与 `[[class]]` 一致，逐 class 运行现有
+  `Conformance` harness（可用 `[[class]].config` 指定代表配置），通过后
+  才原子写入库并在 `conformance/generated/` 保存 JSON/Markdown 报告；
+  `load` 校验包 digest、报告 digest/`passed`/kind 后才 dlopen。
+- **控制面**：顶层 CLI `rhetsim ip install <dir> [--json]`、`ip list`、
+  `ip remove <name[@version>]`；dev 选项 `--ip <name[@version]>`（可重复）
+  启动加载；dev monitor 提供 `ip list|install|remove|load|unload`（JSON
+  args `{path}`/`{spec}`，Dev audience，`ip install/remove` 为 Library
+  class、`load/unload` 为 Lifecycle class）。`unload` 基于 realized live
+  unit kind 计数，有活实例时拒绝 `busy`。
+- **事件/证据**：load/unload 写 canonical `ip.loaded`/`ip.unloaded` 事件及
+  Dev SessionEvent（detail 含 name/version/digest/classes；启动预加载
+  `origin=startup`）；Session evidence 增加 `ips` 段（`loaded` 当前、
+  `packages` 会话内加载过的包、`audit` install/remove），canonical 字段
+  不含时间戳/绝对路径。
+- **边界**：install 输入 v1 仅本地目录（tarball 留后续）；无远程
+  registry/签名；`--ip` 预加载的库句柄随进程存活（逻辑 unload 仍做
+  零实例检查）；`component add/del`、通用 plugin unload、外部 Domain/CXL
+  留 A7.3。门禁 `./run.sh test a7-ip-package`。

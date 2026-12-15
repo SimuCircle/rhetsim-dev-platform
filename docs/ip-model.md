@@ -266,8 +266,15 @@ A1 与 A7 共用同一个 `ComponentRegistry` 和同一份 `ComponentDesc`；差
 - 外部 `ip.toml` 的 `[[models]] entry` 动态绑定仍属 A7；A4 的运行时投影
   是描述符 + 静态注册。
 
-## 12. A7.1 实现状态（2026-12-15，非规范性）
+## 12. A7.1/A7.2 实现状态（2026-12-15，非规范性）
 
-- 动态插件 ABI v1、host loader、Rust SDK、Rust/C 模板和启动期
+- A7.1：动态插件 ABI v1、host loader、Rust SDK、Rust/C 模板和启动期
   `--plugin <path>` 已落地；细节与限制见 `docs/component-kit-abi.md` §18。
-- IP 包格式/本地库/控制面命令（A7.2）与动态拓扑/外部 Domain（A7.3）尚未实现。
+- A7.2：`ip.toml` IP 包格式、conformance-gated 本地库（`RHETSIM_IP_DIR` /
+  XDG）、包与 conformance 报告 digest 校验、`rhetsim ip install/list/remove`、
+  `--ip <name[@version]>` 启动加载、dev monitor 的
+  `ip list|install|remove|load|unload`、canonical `ip.loaded`/`ip.unloaded`
+  事件与 `ips` evidence/audit 已实现；细节见 `docs/component-kit-abi.md`
+  §19。
+- 动态拓扑 `component add/del`、通用 `plugin load/unload`、外部 Domain/CXL
+  与 `ip.toml` 的 models `entry` 动态绑定留 A7.3/后续。

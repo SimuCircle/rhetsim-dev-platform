@@ -114,8 +114,8 @@ cargo test -p rhetsim-tests --test plugin-abi --test cli-plugin
   trace/log、JSON config+schema/validator、realize/reset；`MemoryFactory`/
   `HostMemory`、metrics/models 跨 ABI、snapshot、CPU/executable/boundary/
   composite/PCIe 不在 ABI v1；并发声明仅接受 `THREAD_SAFE`/`HOST_LOCKED`。
-- 运行期 `plugin load/unload`、`ip.toml` 包/本地库、conformance-gated install、
-  session evidence 审计、`component add/del`、外部模拟器 Domain、CXL/chiplet
-  留 A7.2/A7.3。
+- 运行期 `plugin load/unload`、`component add/del`、外部模拟器 Domain、
+  CXL/chiplet 留 A7.3；`ip.toml` 包/本地库/conformance-gated install、Session
+  `ip` 命令/evidence 审计已在 A7.2 落地（见 [[a7-ip-package]]）。
 
 相关：[[cli-options-table]]、[[test-layout]]、[[a7-closeout]]（后续）。

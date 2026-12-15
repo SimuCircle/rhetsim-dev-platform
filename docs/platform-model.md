@@ -6,9 +6,11 @@
 > 是 `docs/ip-model.md` 的产品面补充。配套：`docs/vision.md`、
 > `docs/architecture-work-plan.md`。
 >
-> **实现状态（2026-12-09，非规范性）：** 本文件是产品面规格。A2 v1 收口
-> 只实现了 Domain/ExecutionScope/Boundary 运行时；`run/stop/shutdown`
-> 状态机、monitor 与 shutdown 证据落盘尚未实现。dev-platform 的
+> **实现状态（2026-12-15，非规范性）：** 本文件是产品面规格。
+> Domain/ExecutionScope/Boundary 运行时、`run/stop/shutdown`、用户/dev
+> monitor、shutdown evidence、`ip.toml`/本地 IP 库及 dev `ip`
+> `list|install|remove|load|unload` 已实现（A7.2）；`component add/del`
+> 动态拓扑与外部 Domain/CXL 留 A7.3。dev-platform 的
 > `workspace/instances/<name>/run/lock` 是构建实例锁，不等同于这里的
 > 实例生命周期。
 

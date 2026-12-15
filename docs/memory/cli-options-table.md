@@ -159,3 +159,18 @@ x86 集成测试中的 `manifest_mode_enumerates_riscv_soc` 需要
   unload，A7.2）。
 
 相关：[[cli-ux-p2a]]、[[cli-ux-p2b]]、[[cli-ux-p2c]]、[[a7-plugin-abi]]。
+
+
+## 2026-12-15 更新（A7.2 `ip` CLI / `--ip`）
+
+- `options.toml` usage 增加 `rhetsim ip install <dir> [--json]`、
+  `ip remove <name[@version]> [--json]`、`ip list [--json]`（两套 binary
+  usage 同步）；新增 dev 选项 `--ip <name[@version]>`（repeatable，user
+  help 隐藏，只由 `--help-all` 展示）。
+- `args`/`composition/plugins.rs` 在 help/version 后、discovery/命令分发
+  前加载 `--plugin` 与 `--ip`；`--ip` 走本地 IP 库验证并并入 catalog。
+- `completion.rs` 增加 `ip` 子命令与 `install remove list` 补全；
+  `check_cli_ux_p0.py`/`tests/cli/cli_ux.rs` 检查 user help 不泄露 `--ip`
+  且 `--help-all` 包含 `--ip <name[@version]>`。
+- 顶层 `ip load/unload` 是 usage error（提示 dev monitor/`--ip`）；
+  `ip install/remove/list` 支持 `--json` 与 `--error-json`。

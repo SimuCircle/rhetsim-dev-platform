@@ -95,6 +95,12 @@ v1 子集：
   （`domain tree`/`registry`/`irq list`）；
 - `ip/component/bus/trace/timeline/check/metrics/conformance` 留 v2；
 - `component add|del` 先不用，避免和 `slot` 语义重叠。
+- 实现状态（2026-12-15，A7.2）：dev monitor 已支持 `ip list|install|
+  remove|load|unload`（JSON args `{path}`/`{spec}`）；`install/remove` 是
+  `Library` 命令类（不依赖 Session 状态），`load/unload` 是 `Lifecycle`
+  类（Running/Stopped 可用），`unload` 在仍有 live unit 时返回 busy。
+  `ip load/unload` 写 canonical timeline 与 Dev `SessionEvent`
+  `ip.loaded`/`ip.unloaded`；`ips` evidence 段记录 loaded/packages/audit。
 
 ## 6. 前端与传输（CP-F1）
 
@@ -245,7 +251,8 @@ schema 是模拟器契约，数据在 dev-platform；dev-platform 不定义 Rust
 
 ### Component Kit
 - `ip list|install|remove|load|unload` 是 v2 的 dev 命令；install/remove
-  是持久本地库操作，load/unload 是 Session registry 操作。
+  是持久本地库操作，load/unload 是 Session registry 操作。A7.2 已实现
+  （`rhetsim-control/src/ip_commands.rs` + `rhetsim-ip`）。
 
 ### layering
 - 命令引擎/Session 在 `simulator/rhetsim-control`；前端在 `entry/`；

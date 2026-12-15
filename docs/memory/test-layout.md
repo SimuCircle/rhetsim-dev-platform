@@ -76,6 +76,15 @@ A7.1 插件测试：
   cdylib 并返回 `.so` 路径；模板 `templates/plugin-timer-rs`（独立 workspace）
   与 `templates/plugin-timer-c` 由 `./run.sh test a7-plugin-abi` 构建/加载。
 
+A7.2 IP 包测试：
+- `tests/ip/package.rs` → target `ip-package`：IP 包 install/list/load/
+  remove、conformance 报告、幂等、篡改/路径/class 拒绝、session
+  load/unload/busy/冲突/evidence；
+- `tests/cli/ip.rs` → target `cli-ip`：CLI `ip install/list/remove`、
+  `--ip` 启动加载、dev monitor `ip list|install|remove|load|unload`
+  事件/evidence 与预加载 live busy 拒绝；
+- 门禁 `./run.sh test a7-ip-package`。
+
 `manifest_mode_enumerates_riscv_soc` 仍需要
 `RHETSIM_RISCV_SOC_FIRMWARE=<platform>/software/hetero/firmware/hetero.bin`；
 平台 closeout 脚本会导出。

@@ -2,7 +2,8 @@
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > Current focus: Architecture A0–A6, migration Phases 5A/5B and CLI-UX P0–P2
-> are complete; A7 is in progress (A7.1 plugin ABI v1 done).
+> are complete; A7 is in progress (A7.1 plugin ABI v1 and A7.2 IP
+> packages/libraries done).
 >
 > Platform release `v0.4.1`; pinned simulator `6f44d211ece8`; status updated
 > 2026-12-15.
@@ -17,9 +18,9 @@
 | A5 | Done | 架构：Fabric/Translation/IRQ/Power/安全等横切能力（A5 收口：boundary kinds/capabilities + schema/validator、DmaPort、PCIe FLR、Composite 展开、可执行 BootSequencer、DC-2/EM-2 参考拓扑；SMMU/ITS/vGIC/NoC/MPU/TrustZone 为声明/test double） |
 | 5A | Done | 迁移 Phase 5A：控制面抽取（完成：Request/MachineProvider/execute、entry 收口与 5a-closeout） |
 | 5B | Done | 迁移 Phase 5B：CPU 模块化收口（完成：宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派与 cpu-mod-closeout） |
-| CLI-UX | Done | CLI/人机接口改进：P0/P1/P2.A/P2.B/P2.C 全部实现（audience help/version/发现/退出码；run/scenario/时间预算/rhetsim-test；测试 flag 迁移；inspect/validate/evidence show 与 --error-json；JSON monitor 事件流、bash/zsh/fish completion、本地 QMP 子集、component new/conformance；A7 ip CLI 除外） |
+| CLI-UX | Done | CLI/人机接口改进：P0/P1/P2.A/P2.B/P2.C 全部实现（audience help/version/发现/退出码；run/scenario/时间预算/rhetsim-test；测试 flag 迁移；inspect/validate/evidence show 与 --error-json；JSON monitor 事件流、bash/zsh/fish completion、本地 QMP 子集、component new/conformance；A7.2 已补齐 ip install/list/remove 与 --ip 启动加载） |
 | A6 | Done | 架构：验证/可观测/证据门禁（A6 收口：evidence schema v1 + canonical SHA-256、timeline/metrics/checker、确定性 replay 与首个分歧 diff、--list-domains --tree、PMU/RAS/错误注入接口与 test double、evidence/replay/coverage/multi-instance/conformance 独立 gate + a6-closeout） |
-| A7 | In progress | 架构：动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet（A7.1 完成：C ABI v1 + header、dlopen loader/ComponentClass 桥、Rust SDK、Rust/C 模板、static/dynamic conformance parity、--plugin 启动加载；A7.2 IP 包/控制面与 A7.3 动态拓扑/外部 Domain 后续） |
+| A7 | In progress | 架构：动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet（A7.1 完成：C ABI v1 + header、dlopen loader/ComponentClass 桥、Rust SDK、Rust/C 模板、static/dynamic parity、--plugin 启动加载；A7.2 完成：ip.toml 包/本地库/conformance 门禁/ip CLI 与 dev monitor 命令/事件与证据；A7.3 动态拓扑/外部 Domain 后续） |
 | P0 | Done | Repository skeleton, instance model, scripts, Claude assets, reuse-existing boot path |
 | P1 | Done | Fetch + version lock + optional toolchain/rootfs tooling |
 | P2 | Done | Reproducible simulator/OpenSBI/Linux build + prebuilt rootfs |

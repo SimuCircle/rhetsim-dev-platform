@@ -7,10 +7,10 @@ release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status: Architecture A0–A6, migration Phases 5A/5B and CLI-UX P0–P2
-> complete; A7 in progress (A7.1 plugin ABI v1 done).** The architecture track
-> has closed A0–A5: the component object model and manifest expansion (A1),
-> the Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the
-> Component Kit API and conformance harness (A3), the
+> complete; A7 in progress (A7.1 plugin ABI v1 and A7.2 IP packages/libraries
+> done).** The architecture track has closed A0–A5: the component object model
+> and manifest expansion (A1), the Domain/ExecutionScope/Boundary v1 runtime
+> with DC-1/EM-1 (A2), the Component Kit API and conformance harness (A3), the
 > ModelDesc/functional-performance model family (A4), and cross-cutting
 > heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary
 > kinds with typed manifest schema and validation, boundary-owned DMA ports,
@@ -55,18 +55,27 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > (rhetsim-plugin-abi), dlopen loader converted into ComponentClass
 > (rhetsim-plugin-host), Rust author SDK (rhetsim-plugin), Rust/C plugin
 > templates, static/dynamic conformance parity, panic/version/error isolation
-> tests, and repeatable CLI --plugin startup loading. Remaining A7.2/A7.3 work
-> covers ip.toml packages and local IP commands, runtime plugin/component
-> topology, and external Domain/CXL boundaries.
+> tests, and repeatable CLI --plugin startup loading. A7.2 (IP packages and
+> local library) is implemented: ip.toml validation and content digests,
+> conformance-gated local install with generated reports/install
+> metadata/audit log, CLI ip install/list/remove, --ip startup loading,
+> developer-monitor ip list/install/remove/load/unload with canonical
+> ip.loaded/ip.unloaded events and zero-live-instance unload checks, and
+> session evidence IP records. Remaining A7.3 work covers dynamic
+> plugin/component topology and external Domain/CXL boundaries.
 >
 > **Current focus: A0–A6, 5A/5B and CLI-UX P0–P2 complete; A7 in progress
-> (A7.1 done).** The architecture track, migration Phases 5A/5B and CLI-UX
-> P0–P2 are complete. A7.1 is complete: C ABI v1 plugins can be compiled as
-> cdylibs, loaded through the dlopen loader and --plugin CLI startup path,
-> converted to ComponentClass, checked by conformance and exercised through
-> MMIO/IRQ/DMA/clock/trace callbacks, with Rust/C templates and static/dynamic
-> parity. Next are A7.2 IP packages/control-plane commands and A7.3 dynamic
-> topology/external domains.
+> (A7.1/A7.2 done).** The architecture track, migration Phases 5A/5B and
+> CLI-UX P0–P2 are complete. A7.1 is complete: C ABI v1 plugins can be
+> compiled as cdylibs, loaded through the dlopen loader and --plugin CLI
+> startup path, converted to ComponentClass, checked by conformance and
+> exercised through MMIO/IRQ/DMA/clock/trace callbacks, with Rust/C templates
+> and static/dynamic parity. A7.2 is complete: ip.toml IP packages are
+> validated and digest-addressed in a local IP library, install/load are
+> conformance-gated, CLI ip install/list/remove and --ip startup loading work,
+> and the developer monitor exposes ip list/install/remove/load/unload with
+> canonical session events, audit records and evidence. Next is A7.3 dynamic
+> topology and external domains.
 >
 > Platform release `v0.4.1`; pinned simulator `6f44d211ece8`; status updated
 > 2026-12-15.

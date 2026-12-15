@@ -84,6 +84,9 @@ def main():
         "rhetsim completion",
         "rhetsim component new",
         "rhetsim conformance",
+        "rhetsim ip install",
+        "rhetsim ip remove",
+        "rhetsim ip list",
         "--schema",
         "-machine <name>",
         "-nographic",
@@ -100,6 +103,7 @@ def main():
         "--dev-monitor",
         "--qmp",
         "--plugin",
+        "--ip",
     ]:
         check(hidden not in user_text, f"--help leaks developer text {hidden!r}")
     check(
@@ -122,6 +126,7 @@ def main():
         "--dev-monitor",
         "--qmp <unix:path>",
         "--plugin <path>",
+        "--ip <name[@version]>",
         "--dir <path>",
         "Topics: general, boot, devices, debug, fidelity, k230, x86, inspection",
     ]:

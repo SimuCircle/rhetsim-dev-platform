@@ -320,8 +320,11 @@
   作者 SDK（`rhetsim-plugin`）、Rust/C 插件模板、static/dynamic parity、
   ABI 负例与 `--plugin <path>` CLI 启动加载；门禁
   `./run.sh test a7-plugin-abi`。
-- **A7.2（后续）**：`ip.toml` IP 包格式与本地 IP 库、`ip install/remove/
-  list/load/unload`、dev monitor 控制面、conformance 门禁与 evidence/audit。
+- **A7.2（完成）**：`ip.toml` IP 包格式与本地 IP 库、conformance 门禁、
+  包 digest/conformance 报告校验、`ip install/list/remove` CLI、`--ip`
+  启动加载、dev monitor `ip list|install|remove|load|unload`、canonical
+  `ip.loaded`/`ip.unloaded` 事件与 evidence/audit；门禁
+  `./run.sh test a7-ip-package`。
 - **A7.3（后续）**：`plugin load/unload/list`、`component add/del` 动态拓扑
   事件与 replay；外部模拟器 Domain（QEMU/SystemC/RTL）与 CXL/Chiplet
   boundary 声明/接口。

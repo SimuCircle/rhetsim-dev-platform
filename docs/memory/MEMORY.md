@@ -88,3 +88,4 @@
 - [CLI-UX P2.B](cli-ux-p2b.md) — 2026-12-15: inspect/validate/evidence show 子命令、inspect/validate JSON、evidence 工件/摘要校验、全局 --error-json、cli-subcommands 与 P0 golden 更新
 - [CLI-UX P2.C](cli-ux-p2c.md) — 2026-12-15: JSON monitor 事件流 v1（schema_version/audience/lifecycle）、bash/zsh/fish completion、本地 unix QMP 子集、component new/conformance、cli-qmp
 - [A7.1 plugin ABI](a7-plugin-abi.md) — 2026-12-15: C ABI v1/header、dlopen host loader、Rust SDK、Rust/C 模板、static/dynamic parity、--plugin 启动加载与 a7-plugin-abi 门禁
+- [A7.2 IP packages](a7-ip-package.md) — 2026-12-15: ip.toml 包/本地库/conformance 门禁、ip CLI、--ip 启动加载、dev monitor ip 命令、事件与 ips evidence

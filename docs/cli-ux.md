@@ -1,6 +1,6 @@
 # CLI / 人机接口改进计划（CLI-UX）
 
-> 状态：P0/P1 已实现并收口；P2.A（测试前端迁移/CLI 清理）、P2.B（用户子命令 / 结构化错误）与 P2.C（JSON 事件流 / 补全 / QMP / 组件作者子命令）已实现 · 2026-12-15
+> 状态：P0/P1 已实现并收口；P2.A（测试前端迁移/CLI 清理）、P2.B（用户子命令 / 结构化错误）、P2.C（JSON 事件流 / 补全 / QMP / 组件作者子命令）与 A7.2 IP 库 CLI/控制面已实现 · 2026-12-15
 >
 > 本文是 CLI 人机接口的决策与计划记录；实现与收口记录见 §9。
 >
@@ -43,8 +43,8 @@
    `--pci-net-backend`、manifest `config.*` vs CLI flag。
 10. **错误/退出码不统一**：usage exit 2；`boot/root.rs` 多处
     `process::exit(1)`/`error!`；错误输出有 `eprintln` 与 tracing 两种。
-11. **组件作者循环偏重**：A7 前外部组件仍需重建 CLI，`ip install/load`
-    未落地。
+11. **组件作者循环偏重**：A7.2 已落地 `ip install/list/remove`、
+    `--ip` 启动加载与 dev monitor `ip load/unload`。
 
 ## 3. 推荐用户路径（命令形态）
 
@@ -90,7 +90,7 @@ rhetsim units [--json --schema]   # 组件 class、模型、配置 schema
 rhetsim inspect <manifest>        # 域/总线/边界/电源/启动计划
 rhetsim validate <manifest>       # 只校验
 rhetsim conformance <crate>       # 组件 conformance
-rhetsim ip install|list|load ...  # A7 后
+rhetsim ip install|list|remove ... # A7.2 本地 IP 库
 rhetsim evidence show <run-dir>   # 证据摘要
 ```
 
@@ -98,7 +98,7 @@ rhetsim evidence show <run-dir>   # 证据摘要
   `--print-expanded`、`--list-domains` 等）合并：子命令是用户面，原
   flag 保留为兼容/脚本入口。
 - 组件作者：`rhetsim component new <name>`、`rhetsim conformance .`，
-  A7 后 `ip install/load`。
+  A7.2 的 `ip install/list/remove` 与 dev monitor `ip load/unload`。
 
 ### 3.4 交互路径：monitor 是运行中的主界面
 
@@ -241,7 +241,7 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
 |---|---|---|---|
 | P0 | AUD/IO/VER/MACH/QEMU 文档 | 无；与 5A/5B 并行，注意 entry 冲突 | 1–3 天 |
 | P1 | TIME、MON、ERR、PATH（run 主路径）、TEST（骨架 + flag 迁移） | 5A；MON 的 evidence 部分依赖 A6 | 2–5 周（MON/run/TEST 为主） |
-| P2 | CMD（inspect/validate/evidence show、`--error-json`、JSON monitor 事件流、completion、`component new`/`conformance`、本地 QMP wiring 已实现；A7 `ip` CLI 后续）、TEST（脚本迁移/CLI 清理已完成） | A6/A7 | 已完成（ip 留 A7） |
+| P2 | CMD（inspect/validate/evidence show、`--error-json`、JSON monitor 事件流、completion、`component new`/`conformance`、本地 QMP wiring、A7.2 `ip` CLI/dev 控制面已实现）、TEST（脚本迁移/CLI 清理已完成） | A6/A7 | 已完成 |
 
 - 顺序：P0 可在 5A 收口后立即做（或与 5B 并行）；MON/run 在 5A 后启动，
   其 evidence 命令随 A6；QMP 按 `CP-Q1`（v2/v3）。
@@ -279,7 +279,7 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
 | CLI-UX-ERR | 统一错误/退出码；boot 路径不再 process::exit |
 | CLI-UX-PATH | 推荐用户路径：`run` 场景 + QEMU 兼容 quick + inspect/validate/conformance；5 个用户词 |
 | CLI-UX-TEST | `tools/rhetsim-test` 测试前端；共享 control；测试 flag 从 CLI 迁出；不进 SDK |
-| CLI-UX-CMD | 长期：inspect/validate/conformance/component new/evidence show 子命令、JSON events、completion、ip CLI |
+| CLI-UX-CMD | 长期：inspect/validate/conformance/component new/evidence show 子命令、JSON events、completion、ip CLI（A7.2 已实现） |
 
 ## 9. 收口记录（2026-12-14）
 
@@ -371,7 +371,7 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
     crate（重写 package/kind/identifier，计算到 simulator 源码树的 path 依赖，
     拒绝覆盖既有目录）；`rhetsim conformance <path> [--json]` 调用
     `cargo test --manifest-path <path>/Cargo.toml --test conformance`，传递
-    `RHETSIM_CONFORMANCE_DIR` 并汇总 `*-conformance.json` 报告。`ip` CLI 留 A7。
+    `RHETSIM_CONFORMANCE_DIR` 并汇总 `*-conformance.json` 报告；A7.2 已补齐 `ip` CLI。
   - **测试/门禁**：`cli-subcommands` 覆盖 completion/component/conformance；
     `cli-monitor` 增加 JSON schema/生命周期事件/纯 JSON 校验；新增
     `tests/cli/qmp.rs`（target `cli-qmp`）覆盖握手、查询、stop/cont/reset/
@@ -383,4 +383,14 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
     （含 `p2_monitor_json_completion_qmp`）全部 passed；clean A6 回归
     `./run.sh test a6-closeout` `result=passed`，digest
     `fnv1a64:d64c42fb53eed58d`（23 步、11 criteria 全部 passed）。
-  - **后续**：A7（动态插件 ABI / IP 包 / `ip` CLI）。
+  - **后续**：A7.2（IP 包 / 本地库 / `ip` CLI / dev 控制面）与 A7.3（动态拓扑/外部 Domain）。
+
+- **A7.2（IP 包与本地 IP 库，2026-12-15）**：
+  - 顶层 `rhetsim ip install <dir> [--json]`、`ip list [--json]`、
+    `ip remove <name[@version]> [--json]`；dev 选项 `--ip <name[@version]>`
+    （repeatable，隐藏于 user help，`--help-all` 可见）启动加载。
+  - dev monitor 支持 `ip list|install|remove|load|unload`；`load/unload`
+    写 canonical `ip.loaded`/`ip.unloaded` 事件与 Dev SessionEvent，
+    evidence 增加 `ips` 段；install/remove 写本地审计。
+  - 测试：`ip-package`、`cli-ip`；门禁 `./run.sh test a7-ip-package`；
+    `check_cli_ux_p0.py` 与 `cli-cli_ux` 纳入 `--ip`/`ip` usage 检查。

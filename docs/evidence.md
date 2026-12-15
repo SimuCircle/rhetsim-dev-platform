@@ -255,6 +255,12 @@ A6 v1 落地：
   conformance}.sh` 与聚合 `a6-closeout.sh`；解析辅助脚本在
   `scripts/lib/check_a6_*.py`；覆盖矩阵在
   `docs/heterogeneous-soc-coverage.md`。
+- **IP evidence（A7.2）**：Session evidence 在涉及 IP 时增加 `ips` 段：
+  `loaded`（当前加载）、`packages`（会话内加载过的包）、`audit`
+  （Session 内 install/remove）；字段含 name/version/package digest/ABI/
+  license/source/platform/class conformance 报告 digest/passed，canonical
+  部分不含 host 时间戳与绝对路径。load/unload 还写 canonical timeline
+  `ip.loaded`/`ip.unloaded`。
 - **已知限制**：evidence/replay 路径覆盖控制面 monitor Session 与 test
   frontend；legacy batch/firmware-boot 路径尚未统一为 Session evidence。
   multi-instance gate 用参考实例的平台会话（剥离 `[boot]`，不执行

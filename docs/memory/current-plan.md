@@ -3,7 +3,7 @@
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
 > pinned `6f44d211ece8` · updated 2026-12-15. Current focus: A0–A6, 5A/5B and
-> CLI-UX P0–P2 complete; A7 in progress (A7.1 done).
+> CLI-UX P0–P2 complete; A7 in progress (A7.1/A7.2 done).
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
@@ -104,6 +104,15 @@
 > `fnv1a64:98784c1300206cf1`。rhetsim 本地 `dev` = `6f44d21`（未推送），
 > 平台 pin 已更新为 `6f44d21`；详见 [[a7-plugin-abi]]；A7.2 IP 包/控制面与
 > A7.3 动态拓扑后续。
+>
+> **2026-12-15 A7.2（工作树）：** `rhetsim-ip` 落地 `ip.toml` 包校验/digest、
+> conformance-gated 本地库（`RHETSIM_IP_DIR`/XDG）、install.json/audit、
+> 报告 digest 校验；CLI `ip install/list/remove`、`--ip <name[@version]>`
+> 启动加载、dev monitor `ip list|install|remove|load|unload`（live busy
+> 拒绝）、canonical `ip.loaded`/`ip.unloaded` 事件与 `ips` evidence；
+> `ip-package`/`cli-ip` 测试与 `./run.sh test a7-ip-package` 门禁通过
+> （工作树）。提交/pin/clean closeout 待指示；详见 [[a7-ip-package]]；
+> A7.3 动态拓扑/外部 Domain 后续。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,
