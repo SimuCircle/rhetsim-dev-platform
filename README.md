@@ -6,30 +6,30 @@ initramfs, run isolated instances, and publish the rhetsim-cli and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
-> **Status: Architecture A0–A6, migration Phases 5A/5B and CLI-UX P0–P2
-> complete; A7 in progress (A7.1 plugin ABI, A7.2 IP packages, A7.3a dynamic
-> topology and A7.3b interop boundaries done).** The architecture track has
-> closed A0–A5: the component object model and manifest expansion (A1), the
-> Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component
-> Kit API and conformance harness (A3), the ModelDesc/functional-performance
-> model family (A4), and cross-cutting heterogeneous capabilities (A5):
-> fabric/translation/IRQ/security boundary kinds with typed manifest schema
-> and validation, boundary-owned DMA ports, PCIe function-level reset,
-> component-declared composite child domains, an executable typed
-> BootSequencer with SCP-first/release-AP ordering, and the DC-2/EM-2
-> reference topologies. Migration Phase 5A (control-plane extraction) is
-> complete: Request/MachineProvider/execute, provider-built quick manifests,
-> shared Inspect/run manifest sources, manifest-declared Platform/FirmwareBoot
-> routing, and the 5a-closeout gate. Migration Phase 5B (CPU modularization)
-> is complete: host-backend seam (call_conv/native_backend and the aarch64
-> backend), generic per-arch CPU profiles, CPU CK migration with conformance,
-> arch-dispatched boot/DTB construction, and the cpu-mod-closeout gate. The
-> CLI-UX monitor v1 and CLI-UX P0/P1 are complete: audience-aware grouped help
-> and topic help, --version with build commit/pin, --list-machines discovery,
-> stdout/stderr and exit-code contract, documented -nographic semantics, the
-> rhetsim run scenario path, canonical --run-time/--time budgets and CliError
-> convergence, and the shared rhetsim-test test/CI frontend with binary-scoped
-> options, exit codes and deterministic reports, validated by the extended
+> **Status: Architecture A0–A7, migration Phases 5A/5B and CLI-UX P0–P2
+> complete; A7.4b guest-visible PCIe hotplug closes A7.** The architecture
+> track has closed A0–A5: the component object model and manifest expansion
+> (A1), the Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the
+> Component Kit API and conformance harness (A3), the
+> ModelDesc/functional-performance model family (A4), and cross-cutting
+> heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary
+> kinds with typed manifest schema and validation, boundary-owned DMA ports,
+> PCIe function-level reset, component-declared composite child domains, an
+> executable typed BootSequencer with SCP-first/release-AP ordering, and the
+> DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane
+> extraction) is complete: Request/MachineProvider/execute, provider-built
+> quick manifests, shared Inspect/run manifest sources, manifest-declared
+> Platform/FirmwareBoot routing, and the 5a-closeout gate. Migration Phase 5B
+> (CPU modularization) is complete: host-backend seam
+> (call_conv/native_backend and the aarch64 backend), generic per-arch CPU
+> profiles, CPU CK migration with conformance, arch-dispatched boot/DTB
+> construction, and the cpu-mod-closeout gate. The CLI-UX monitor v1 and
+> CLI-UX P0/P1 are complete: audience-aware grouped help and topic help,
+> --version with build commit/pin, --list-machines discovery, stdout/stderr
+> and exit-code contract, documented -nographic semantics, the rhetsim run
+> scenario path, canonical --run-time/--time budgets and CliError convergence,
+> and the shared rhetsim-test test/CI frontend with binary-scoped options,
+> exit codes and deterministic reports, validated by the extended
 > cli-ux-closeout gate. A6 validation, observability and evidence is complete:
 > schema v1 evidence bundles with canonical SHA-256 digests and artifact
 > hashes, metrics/checker/timeline integration, deterministic replay with
@@ -73,19 +73,24 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > protocols/HDM/IDE/TSP, chiplet protocol/links/coherency/QoS), deterministic
 > ExternalDomain loopback test double, DC-3 and chiplet die-to-die reference
 > manifests, CLI listing/validation and declaration-only warnings; the DC-3
-> coverage column is marked partial (declarations/test doubles only).
-> Remaining work covers guest-visible PCIe hotplug, real external simulator
-> adapters, and CXL/coherency data planes.
+> coverage column is marked partial (declarations/test doubles only). A7.4a
+> (slot domain resource binding, PCIe slot/hotplug model and slot-owned
+> virtio-pci endpoint) and A7.4b (RISC-V boot-path slot wiring, guest-visible
+> pciehp/virtio-pci hotplug end-to-end, deterministic test/gate) are
+> implemented; A7 is complete. Remaining ecosystem work covers real external
+> simulator adapters and CXL/coherency data planes.
 >
-> **Current focus: A0–A6, 5A/5B and CLI-UX P0–P2 complete; A7 in progress
-> (A7.1/A7.2/A7.3a/A7.3b done).** The architecture track, migration Phases
-> 5A/5B and CLI-UX P0–P2 are complete. A7.1 provides the C ABI v1 plugin
-> loader/SDK; A7.2 provides ip.toml IP packages and the conformance-gated
-> local library; A7.3a provides the hotplug slot framework and slot/component
-> dev commands; A7.3b provides ExternalDomain/Cxl/Chiplet boundary
-> declarations, validation, deterministic test doubles and DC-3/chiplet
-> reference manifests. Remaining work covers guest-visible PCIe hotplug, real
-> external simulator adapters, and CXL/coherency data planes.
+> **Current focus: A0–A7, 5A/5B and CLI-UX P0–P2 complete.** The architecture
+> track, migration Phases 5A/5B and CLI-UX P0–P2 are complete. A7.1 provides
+> the C ABI v1 plugin loader/SDK; A7.2 provides ip.toml IP packages and the
+> conformance-gated local library; A7.3a provides the hotplug slot framework
+> and slot/component dev commands; A7.3b provides ExternalDomain/Cxl/Chiplet
+> boundary declarations, validation, deterministic test doubles and
+> DC-3/chiplet reference manifests; A7.4a/A7.4b provide slot domain resource
+> binding, the PCIe slot/hotplug model, the slot-owned virtio-pci endpoint,
+> RISC-V boot-path wiring and guest-visible pciehp/virtio-pci hotplug
+> end-to-end. Remaining ecosystem work covers real external simulator adapters
+> and CXL/coherency data planes.
 >
 > Platform release `v0.4.1`; pinned simulator `29adb2232882`; status updated
 > 2026-12-15.

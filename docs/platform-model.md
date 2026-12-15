@@ -13,8 +13,8 @@
 > `component add/del` 动态拓扑框架已实现（A7.3a）；外部 Domain/CXL/
 > Chiplet 声明、接口与 test double 已实现（A7.3b，真实协议/外部进程适配
 > 后续）；A7.4a 的 slot 到域资源绑定、PCIe root-port hotplug 模型与
-> slot-owned virtio-pci 参考 endpoint 已实现（guest `pciehp` 端到端留
-> A7.4b）。dev-platform 的
+> slot-owned virtio-pci 参考 endpoint 已实现；A7.4b 完成 RISC-V 启动路径
+> 接线与 guest `pciehp`/virtio-pci 端到端。dev-platform 的
 > `workspace/instances/<name>/run/lock` 是构建实例锁，不等同于这里的
 > 实例生命周期。
 

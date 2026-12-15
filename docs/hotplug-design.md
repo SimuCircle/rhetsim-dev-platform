@@ -393,3 +393,44 @@ quiesce guest 可见的 PCIe function
 - **边界**：仍为 H1 前半；未实现 guest `pciehp`/Linux initramfs 端到端、
   CLI RISC-V 固件启动路径的 slot controller/PLIC 接线、virtio endpoint
   INTx/MSI-X 到域中断控制器、H2 child-domain 热插拔。
+
+
+## 14. A7.4b 实现状态（2026-12-15，非规范性）
+
+- **启动路径接线**：RISC-V 固件启动 `BootPlan` 携带 expanded
+  `slots`/`slot_templates`；`machine.rs` 在 `PciHost` 中声明 manifest slot
+  并接入共享 `BootSlotService`（`HotplugController` + 域内存总线视图），
+  将 ECAM/MMIO target 映射进启动内存总线，DTB 的 PCI root port 数量覆盖
+  slot bus。boot 路径要求 slot `domain = "root"` 且固定 BDF；无 slot 的
+  启动行为不变。
+- **中断**：root port 槽位广告 INTB（pin 2）让 pciehp 使用独立 PLIC
+  source；endpoint INTA（pin 1）通过 `PciHost` 的 endpoint IRQ sink
+  接到 PLIC（组件 `DeferredMsiSender` 在 attach 时取 sender，固定使用
+  slot 声明的 `intx` 源，避免 Linux 把虚拟 IRQ 号写入 Interrupt Line）。
+  root-port hotplug INTx handler 映射到 pin 2 的 PLIC source。Link Status
+  DLLLA 随 presence/power 门控，unplug 时保持 power controller 状态直到
+  guest pciehp 写入 power off。
+- **测试调度**：test-only `--slot-action-at <ms>:<slot>:<action>` 与既有
+  `--uart-input-at` 一样使用 guest-time ms，经 `BootSlotService` 在 boot
+  loop step 边界提交 controller；guest Slot Control 写继续走 mediated
+  `GuestSlotRequest` -> `submit_guest`。`--slot-action-at` 仅
+  `rhetsim-test` 接受，`rhetsim-cli` 拒绝；动作解析/未知 slot/非法 action
+  有负例单测。
+- **guest 验证**：`env/instances/riscv-virt/kernel.fragment` 打开
+  `CONFIG_PCI`/`PCI_HOST_GENERIC`/`PCIEPORTBUS`/`HOTPLUG_PCI`/
+  `HOTPLUG_PCI_PCIE`/`VIRTIO_PCI`/`VIRTIO_BLK`；`scripts/tests/a7-guest-hotplug.sh`
+  构建实例后两跑相同 manifest（absent slot + virtio-blk 模板，窗口
+  4 MiB）：
+  - platform `plug` → pciehp Card present → guest power-on request →
+    virtio-pci 绑定、virtio-blk `[vda]`；
+  - platform `unplug` → pciehp Link Down/Card not present → driver remove、
+    device 消失；
+  - platform 再次 `plug` → 重新枚举/绑定；
+  - guest 写 `/sys/bus/pci/slots/1/power` 0/1 → mediated power off/on →
+    pciehp 移除并重新枚举；
+  - 断言 simulator `slot.*` 事件、guest markers、无 FAIL/error，比较两次
+    运行的 marker/event 摘要确定性一致。
+- **边界**：仍为 H1（unit-level slot），H2 child-domain 热插拔、MSI/MSI-X
+  中断控制器、x86 KVM、真实外部进程/CXL 数据面未做；平台权威 `power-off`
+  时 Linux pciehp 可能按 presence 重新上电，guest 可见的 power 周期验收
+  通过 pciehp mediated sysfs power 请求完成。

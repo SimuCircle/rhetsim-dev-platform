@@ -293,8 +293,9 @@ Simple memory vtable：
   add|del` 控制面与 `slots` evidence 已实现；A7.3b 新增外部模拟器 Domain/
   CXL/Chiplet 声明/接口与确定性 test double。运行时加载统一走 A7.2 的
   conformance-gated `ip load/unload`，不提供绕过门禁的原始
-  `plugin load/unload <path>`。完整 guest `pciehp`/virtio-pci 热插拔与
-  真实外部进程/CXL 数据面留后续。
+  `plugin load/unload <path>`。A7.4a/A7.4b 完成 slot 到域资源绑定与
+  guest `pciehp`/virtio-pci 启动路径端到端；真实外部进程/CXL 数据面留
+  后续。
 
 ## 19. A7.2 实现状态（2026-12-15，非规范性）
 

@@ -14,7 +14,7 @@
 > `docs/cpu-design.md` §7）已完成；用户可见 CLI 改进见
 > `docs/cli-ux.md`（P0/P1/P2 已收口）。A7 生态与互操作进行中：A7.1
 > 动态插件 ABI v1 / loader / 模板已实现（见 `docs/component-kit-abi.md`
-> §18），A7.2、A7.3a、A7.3b 与 A7.4a 已落地，A7.4b 后续。
+> §18），A7.2、A7.3a、A7.3b、A7.4a 与 A7.4b 已落地，A7 收口待 clean closeout。
 
 ## 0. 目标
 
@@ -37,7 +37,7 @@
 | **A4** | ModelDesc / 功能-性能模型族 | M | 已完成（v1） |
 | **A5** | 异构横切能力（Fabric/Translation/Power/IRQ/Security/Boot） | L | 已完成（v1） |
 | **A6** | 验证/可观测/证据门禁 | M | 已完成（v1） |
-| **A7** | 生态与互操作（动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet） | M/L | 进行中（A7.1 完成） |
+| **A7** | 生态与互操作（动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet） | M/L | 进行中（A7.1–A7.4b 完成，待 closeout） |
 
 > 迁移 Phase 5A（控制面抽取）与 5B（CPU 模块化收口）是 A6 的前置结构
 > 工作，不占 A 编号；CLI-UX 是产品面工作流（P0 可与 5B 并行）。顺序见 §6。
@@ -345,8 +345,14 @@
   `SlotEndpoint` hooks、动态 `MemBus` 映射、共享 `PciHost` slot 模型）、
   root port 原生 PCIe hotplug 寄存器/门控/BAR window/INTx/mediated guest
   requests、slot-owned `rhetsim-misc-hotplug-virtio-pci` 参考 endpoint；
-  门禁 `./run.sh test a7-slot-resources`。A7.4b（CLI 固件启动接线与 guest
-  `pciehp` 端到端）待做。
+  门禁 `./run.sh test a7-slot-resources`。
+- **A7.4b（完成）**：RISC-V 固件启动路径接入 manifest slot controller 与
+  共享 `PciHost`（ECAM/MMIO 映射、root-port INTx 到 PLIC、endpoint INTx
+  sink、mediated guest requests）；test-only `--slot-action-at` 确定性
+  guest-time 调度；`riscv-virt` 内核 fragment 打开 PCIe/pciehp；
+  guest `pciehp` 枚举 + virtio-pci/virtio-blk 绑定、platform
+  plug/unplug/replug 与 guest power off/on 重新枚举；门禁
+  `./run.sh test a7-guest-hotplug`。
 
 - **动态插件 ABI v1（设备类组件优先）**：`dlopen` + 稳定 C ABI，入口
   注册 ComponentClass；加载只使 IP "可被选择"，实例化仍由 manifest/

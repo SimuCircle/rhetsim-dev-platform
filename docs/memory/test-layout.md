@@ -110,6 +110,19 @@ A7.4a slot 资源测试：
   slot 经 dev monitor 的 plug/power/attention/unplug 全流程；
 - 门禁 `./run.sh test a7-slot-resources`。
 
+A7.4b guest 热插拔测试：
+- `rhetsim-cli` lib 单测：`--slot-action-at` 解析/校验与 binary-scoped
+  拒绝；
+- `rhetsim-hotplug`/`rhetsim-bus-pci` 单测补充 root-port Slot Implemented/
+  INTB 分离、link status 随 presence/power 门控、slot endpoint IRQ sink；
+- `tests/cli/hotplug.rs` 保持 A7.4a monitor 流程；
+- 平台 `scripts/tests/a7-guest-hotplug.sh`：构建 `riscv-virt`（内核 fragment
+  启用 PCIe/pciehp），通过 `rhetsim-test` 的 `--slot-action-at` 驱动
+  plug/unplug/replug，guest 脚本验证 `pciehp` 枚举、virtio-pci/virtio-blk
+  绑定/移除/重绑定与 guest sysfs power off/on 重枚举；双跑确定性对比，
+  负例覆盖未知 slot/非法 action/test-only 选项越界/未知 domain；
+- 门禁 `./run.sh test a7-guest-hotplug`。
+
 `manifest_mode_enumerates_riscv_soc` 仍需要
 `RHETSIM_RISCV_SOC_FIRMWARE=<platform>/software/hetero/firmware/hetero.bin`；
 平台 closeout 脚本会导出。

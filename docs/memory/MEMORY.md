@@ -91,3 +91,4 @@
 - [A7.2 IP packages](a7-ip-package.md) — 2026-12-15: ip.toml 包/本地库/conformance 门禁、ip CLI、--ip 启动加载、dev monitor ip 命令、事件与 ips evidence
 - [A7.3a dynamic topology](a7-dynamic-topology.md) — 2026-12-15: hotplug slot/container 框架、Unit quiesce/power/shutdown、manifest slots/templates、slot/component add|del、slot 事件与 slots evidence
 - [A7.3b interop boundaries](a7-external-boundaries.md) — 2026-12-15: ExternalDomain/Cxl/Chiplet boundary kind、manifest 声明/校验、loopback test double、DC-3/chiplet 参考 manifest与 DC-3 ◐ 矩阵
+- [A7.4b guest hotplug](a7-guest-hotplug.md) — 2026-12-15: RISC-V boot slot/PciHost 接线、guest pciehp/virtio-pci plug-unplug-replug 与 power off/on、a7-guest-hotplug 门禁

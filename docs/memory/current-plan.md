@@ -2,8 +2,8 @@
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `29adb2232882` · updated 2026-12-15. Current focus: A0–A6, 5A/5B and
-> CLI-UX P0–P2 complete; A7 in progress (A7.1/A7.2/A7.3a/A7.3b done).
+> pinned `29adb2232882` · updated 2026-12-15. Current focus: A0–A7, 5A/5B and
+> CLI-UX P0–P2 complete.
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
@@ -144,6 +144,22 @@
 > 回归通过。rhetsim 本地 `dev` = `9816d52`（未推送），平台 pin 已更新为
 > `9816d52`；首次 closeout 暴露旧 declarative channel 断言文案，保留原
 > 文案后 re-pin；详见 [[a7-external-boundaries]]。
+>
+> **2026-12-15 A7.4a：** slot 到域资源绑定落地：`SlotSpec.domain`、
+> `SlotEndpoint` hooks、动态 `MemBus::map_dynamic/unmap_dynamic`、共享
+> `PciHost` slot 模型（Slot Capabilities/Control/Status、presence/power
+> 门控、BAR window、root-port INTx、mediated guest requests）与
+> slot-owned `rhetsim-misc-hotplug-virtio-pci` 参考 endpoint；
+> `./run.sh test a7-slot-resources` 通过（rhetsim `29adb22` / platform
+> `8252d4a`、pin `17d2fbf`）。详见 `docs/hotplug-design.md` §13。
+>
+> **2026-12-15 A7.4b（工作树）：** RISC-V 启动路径接入 manifest slot
+> controller/`PciHost`（共享 `BootSlotService`、ECAM/MMIO 映射、root-port
+> INTB 与 endpoint INTx 分离到 PLIC、test-only `--slot-action-at`）、
+> `riscv-virt` 内核 fragment 打开 PCIe/pciehp、guest `pciehp` +
+> virtio-pci/virtio-blk plug/unplug/replug 与 guest power off/on 重枚举、
+> `./run.sh test a7-guest-hotplug` 双跑确定性门禁；提交/pin/clean closeout
+> 待指示，详见 [[a7-guest-hotplug]]。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,

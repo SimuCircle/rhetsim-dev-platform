@@ -283,5 +283,5 @@ A1 与 A7 共用同一个 `ComponentRegistry` 和同一份 `ComponentDesc`；差
 - A7.3b：`ExternalDomain`/`Cxl`/`Chiplet` boundary 声明/接口、HDM/link/
   protocol 校验与确定性 test double、DC-3/chiplet 参考 manifest 已实现
   （真实外部进程与 CXL 协议数据面后续）。
-- 完整 guest `pciehp`/virtio-pci 热插拔与 `ip.toml` 的 models `entry`
-  动态绑定留后续。
+- A7.4b：完整 guest `pciehp`/virtio-pci 热插拔端到端已实现，见
+  `docs/hotplug-design.md` §14；`ip.toml` 的 models `entry` 动态绑定留后续。
