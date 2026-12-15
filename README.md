@@ -82,7 +82,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > evidence, with the minimal endpoint fixture. Next are guest-visible PCIe
 > hotplug and A7.3b external Domain/CXL boundaries.
 >
-> Platform release `v0.4.1`; pinned simulator `ba4079a1ecb7`; status updated
+> Platform release `v0.4.1`; pinned simulator `089f7b70ff83`; status updated
 > 2026-12-15.
 <!-- status:end -->
 
