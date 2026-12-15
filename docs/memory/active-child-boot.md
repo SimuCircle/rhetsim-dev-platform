@@ -38,10 +38,11 @@ metadata:
 
 ## ChildMachine（F1.9.2）
 
-- `apps/rhetsim-cli/src/child_boot.rs` 从子域 `DomainView` 直接构建
-  `ChildMachine`：CPU/DRAM/CLINT/PLIC/UART + 子侧 boundary view。
-  Root 的 `Box<dyn Unit>` CPU 没有 PC/firmware 接口，因此不复用
-  Realizer 的 child runtime。
+- 当前实现：`entry/rhetsim-cli/src/boot/arch/riscv/child.rs` 的
+  `ChildMachine::build` 通过 `Realizer::realize_child_domain_with_views`
+  走通用 ComponentClass/Realizer 路径（子侧 boundary view 直接作为
+  prebuilt binding 传入），再取 RISC-V CPU/CLINT/PLIC/console 句柄接线；
+  不再手工 `new`/`bus.map`。
 - `realize_child_domains_for_boot(booted)`：booted 子域不 realize，
   `BoundarySet` 把 child-side view 交给 `ChildDomains.boot_domains`；
   passive 兄弟仍正常 realize。

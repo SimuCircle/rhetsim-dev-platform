@@ -18,13 +18,13 @@ platform plug/unplug/replug 与 guest power off/on 重新枚举，并完成 A7 �
 - **启动路径**
   - `BootPlan` 携带 expanded `slots`/`slot_templates`；`RootConfig` 保存
     `slot_specs`/`slot_templates`/`slot_actions`。
-  - `boot/arch/riscv/hotplug.rs` 新增 `BootSlotService`：以共享
+  - `boot/hotplug.rs` 新增 `BootSlotService`：以共享
     `PciHost` 作为 host、域内存总线作为子组件 DMA 视图，构造
     `HotplugController`（组件 catalog 工厂）并初始化 initial-present
     slots；boot loop 每轮在 step 边界处理 scheduled actions、drain
     `GuestSlotRequest` 转 `submit_guest`、推进 controller 并打印
     `slot.event kind=...` 日志。
-  - `machine.rs` 在 manifest 声明 slot 时创建 `PciHost`（无 legacy
+  - `machine.rs`/`root.rs` 通过 Realizer 构造的 `PciHost` 单元准备 slot（通用 `boot/hotplug.rs` 服务）（无 legacy
     `pci_devices` 也创建），声明 slot BDF/window/guest_requests，映射
     ECAM/MMIO 到启动内存总线，安装 endpoint IRQ sink 与 root-port INTx
     handler；DTB `pci-host-ecam-generic` 的 root port 数量覆盖 slot bus。

@@ -13,7 +13,7 @@
 - [Licensing and attribution](licensing.md) — Apache-2.0；OpenFunTech/HetWorld 归属与发布要求
 - [Dev-platform architecture](dev-platform-architecture.md) — 两仓模型：模拟器开发仓 vs SDK 场景分发仓
 - [Dev-platform layout](dev-platform-layout.md) — 仓库目录、instance 模型与 patch 层
-- [Machine profiles](machine-profile.md) — reference 目录只放 profile.toml，策略在 CLI handler
+- [Machine profiles](machine-profile.md) — 所有 machine 差异都是声明式配置，通用 runtime 解释，无 per-machine handler
 - [Test layout](test-layout.md) — 集成测试在根 tests/（rhetsim-tests），target 与平台脚本映射
 - [CLI options table](cli-options-table.md) — options.toml 是选项/help/校验单一事实源
 - [Pull latest means platform repo too](pull-latest-platform-repo.md) — fetch 前先拉 dev-platform

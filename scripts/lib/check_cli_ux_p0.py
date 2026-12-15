@@ -59,7 +59,7 @@ def main():
         "Devices and networking:",
         "Debug and trace:",
         "Fidelity and performance:",
-        "K230 platform:",
+        "Platform devices:",
         "x86 and heterogeneous:",
         "Subcommands:",
         "Quick mode:",
@@ -128,7 +128,7 @@ def main():
         "--plugin <path>",
         "--ip <name[@version]>",
         "--dir <path>",
-        "Topics: general, boot, devices, debug, fidelity, k230, x86, inspection",
+        "Topics: general, boot, devices, debug, fidelity, platform, x86, inspection",
     ]:
         check(needle in all_text, f"--help-all missing {needle!r}")
     for hidden in [
@@ -136,7 +136,7 @@ def main():
         "--dump-mem <addr:len>",
         "--child-uart-input-at <domain>:<ms>:<path>",
         "--child-stop-marker <domain>:<marker>",
-        "--k230-media-frames <N>",
+        "--media-frames <N>",
         "--report-json <path>",
     ]:
         check(hidden not in all_text, f"--help-all leaked test-driver flag {hidden!r}")
@@ -199,7 +199,7 @@ def main():
         "riscv-virt-advanced",
         "advanced",
         "rhetsim-rv64-advanced",
-        "k230",
+        "canmv-k230",
         "thead-c908",
         "visionfive2",
         "sifive-u74",

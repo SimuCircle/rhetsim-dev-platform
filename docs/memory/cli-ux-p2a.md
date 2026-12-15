@@ -36,7 +36,7 @@ metadata:
   - `tests/cli/test_driver.rs`（target `cli-test_driver`）：test driver 的
     help/version、binary 选项过滤、确定性报告、replay 与已迁移 flag 接受。
   更新 `cli_ux.rs`、`domains.rs`、`entry/rhetsim-cli/src/lib.rs` 与
-  `profiles/k230.rs` 单元测试解析；`check_cli_ux_p0.py` P0 golden 更新。
+  `profiles/mod.rs` 单元测试解析（2026-12-16 重做后无 per-machine handler）；`check_cli_ux_p0.py` P0 golden 更新。
 - **closeout**：`cli-ux-closeout.sh` 增加 `cli_p2_tests`、
   `test_driver_install`、`test_driver_launch` 步骤与
   `p2_test_flag_migration` criterion；`a6-closeout.sh` 的 CLI evidence step

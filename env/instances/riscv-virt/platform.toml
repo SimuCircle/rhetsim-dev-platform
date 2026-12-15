@@ -27,6 +27,10 @@ id   = "uart0"
 kind = "rhetsim-io-uart"
 
 [[units]]
+id   = "test0"
+kind = "rhetsim-misc-sifive-test"
+
+[[units]]
 id   = "npu0"
 kind = "rhetsim-accel-npu"
 [units.config]
@@ -73,6 +77,11 @@ size = 0x1000
 unit = "uart0"
 base = 0x10000000
 
+[[buses.targets]]
+unit = "test0"
+base = 0x100000
+size = 0x1000
+
 [boot]
 firmware = "../bin/fw_jump.bin"
 kernel = "../bin/Image"
@@ -82,6 +91,12 @@ dtb = "../bin/riscv-virt.dtb"
 [[buses]]
 kind = "irq"
 id   = "plic-irq"
+
+[[buses.connections]]
+from = "uart0"
+to   = "plic0"
+port = "irq"
+irq  = 10
 
 [[buses.connections]]
 from = "npu0"
