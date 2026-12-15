@@ -4,8 +4,8 @@
 > Current focus: A0–A7, 5A/5B and CLI-UX P0–P2 complete; open platform phases
 > P3/P4/P7 and ecosystem follow-ups.
 >
-> Platform release `v0.4.1`; pinned simulator `6d542918a76e`; status updated
-> 2026-12-15.
+> Platform release `v0.4.1`; pinned simulator `71e5ec8e81dd`; status updated
+> 2026-12-16.
 
 | Phase | Status | Goal |
 |---|---|---|
