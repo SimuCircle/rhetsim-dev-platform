@@ -92,7 +92,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > end-to-end. Remaining ecosystem work covers real external simulator adapters
 > and CXL/coherency data planes.
 >
-> Platform release `v0.4.1`; pinned simulator `29adb2232882`; status updated
+> Platform release `v0.4.1`; pinned simulator `0917da899e14`; status updated
 > 2026-12-15.
 <!-- status:end -->
 

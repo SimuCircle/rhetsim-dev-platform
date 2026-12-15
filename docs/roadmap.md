@@ -4,7 +4,7 @@
 > Current focus: Architecture A0–A7, migration Phases 5A/5B and CLI-UX P0–P2
 > are complete (A7.4b guest-visible PCIe hotplug done).
 >
-> Platform release `v0.4.1`; pinned simulator `29adb2232882`; status updated
+> Platform release `v0.4.1`; pinned simulator `0917da899e14`; status updated
 > 2026-12-15.
 
 | Phase | Status | Goal |
