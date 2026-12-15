@@ -92,9 +92,23 @@ cargo clippy -p rhetsim-core -p rhetsim-hotplug -p rhetsim-manifest \
 
 工作树阶段通过（`./run.sh test a7-dynamic-topology`；回归
 `./run.sh test a7-ip-package`、`./run.sh test a7-plugin-abi`、
-`./run.sh test sim` 均通过）。提交、pin 与 clean closeout
-（`a7-dynamic-topology` / `a7-ip-package` / `a7-plugin-abi` /
-`cli-ux-closeout` / `a6-closeout`）待用户指示。
+`./run.sh test sim` 均通过）。
+
+- 2026-12-15 clean 门禁：`./run.sh test a7-dynamic-topology` 通过（fmt/clippy、
+  `rhetsim-hotplug`/endpoint 单测、`manifest-slots`/`cli-slots`、CLI
+  validate/expanded 检查与坏 slot 资源拒绝，日志
+  `workspace/instances/riscv-virt/logs/a7-dynamic-topology/`）；rhetsim
+  `089f7b70ff834ab8c19d51aa2db5b38ecdc9a1b3`，platform
+  `e2b430817ad4ca5b1b67876f43b188b75a914afd`。
+- CLI-UX 回归：clean `./run.sh test cli-ux-closeout` `result=passed`，digest
+  `fnv1a64:ee9b9f7f36c89c38`（23 步全部通过、14 criteria，`platform_dirty=0`）。
+- A6 回归：clean `./run.sh test a6-closeout` `result=passed`，digest
+  `fnv1a64:1550b55de34ae4bf`（23 步全部通过、11 criteria，`platform_dirty=0`）。
+- A7 回归：clean `./run.sh test a7-ip-package` 与
+  `./run.sh test a7-plugin-abi` 均通过。
+- 环境注意：`x86_smoke` 需要 `HETERO_CC=/tmp/gcc12/root/usr/bin/gcc-12`。
+  本轮 closeout 前根分区一度写满（0 MB free），已删除本工作树生成的
+  `src/rhetsim/target` 构建产物后重建完成；共享缓存未动。
 
 ## 边界 / 后续
 
@@ -112,3 +126,12 @@ cargo clippy -p rhetsim-core -p rhetsim-hotplug -p rhetsim-manifest \
   声明/接口。
 
 相关：[[a7-ip-package]]、[[a7-plugin-abi]]、[[test-layout]]。
+
+
+## 提交与分支
+
+- rhetsim：`a7-dynamic-topology`（= 本地 `dev`，未推送）`089f7b7`
+  `feat(hotplug): add slot lifecycle framework and topology commands`。
+- platform `main`：`572ad13` `test(a7): add dynamic topology gate and slot
+  framework docs`；`e2b4308` `build: pin rhetsim after the A7.3a dynamic
+  topology closeout`；本文件记录 clean digest 的收口提交随后。

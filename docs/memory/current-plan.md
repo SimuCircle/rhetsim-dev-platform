@@ -117,14 +117,18 @@
 > `ba4079a`（未推送），平台 pin 已更新为 `ba4079a`；详见
 > [[a7-ip-package]]；A7.3 动态拓扑/外部 Domain 后续。
 >
-> **2026-12-15 A7.3a（工作树）：** 动态拓扑框架落地：`rhetsim-hotplug`
+> **2026-12-15 A7.3a：** 动态拓扑框架落地：`rhetsim-hotplug`
 > （container-owned slot、presence/power/attention、quiesce→unrealize→
 > shutdown、timeout/force、BDF/INTx/window）、Unit 生命周期 hooks、
 > manifest `[[slots]]`/`[[templates]]` 校验、dev monitor
 > `slot list|status|plug|unplug|power|attention` 与 `component add|del`、
 > canonical `slot.*` 事件与 `slots` evidence、endpoint fixture；
-> `./run.sh test a7-dynamic-topology` 工作树通过。提交/pin/clean closeout
-> 待指示；详见 [[a7-dynamic-topology]]；完整 guest 热插拔与 A7.3b 外部
+> `./run.sh test a7-dynamic-topology` 在 clean worktree 通过（rhetsim
+> `089f7b7` / platform `e2b4308`）；CLI-UX 回归 `cli-ux-closeout` digest
+> `fnv1a64:ee9b9f7f36c89c38`，A6 回归 `a6-closeout` digest
+> `fnv1a64:1550b55de34ae4bf`；`a7-ip-package`/`a7-plugin-abi` 回归通过。
+> rhetsim 本地 `dev` = `089f7b7`（未推送），平台 pin 已更新为 `089f7b7`；
+> 详见 [[a7-dynamic-topology]]；完整 guest 热插拔与 A7.3b 外部
 > Domain/CXL 后续。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
