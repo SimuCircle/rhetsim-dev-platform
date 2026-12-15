@@ -263,3 +263,30 @@ Simple memory vtable：
 | CK-CT1 | 复用 conformance + ABI 专项 + static/dynamic parity |
 | CK-SEC1 | native plugin 受信任，无沙箱 |
 | CK-IPM1 | IP 管理是 dev 控制面子系统，v2 |
+
+## 18. A7.1 实现状态（2026-12-15，非规范性）
+
+- **crates**：
+  - `foundation/rhetsim-plugin-abi`：ABI v1 类型与常量、C header
+    `include/rhetsim_plugin.h`、版本/布局/错误 buffer 测试；入口符号
+    `rh_plugin_entry_v1`；ABI 版本 1.0。
+  - `foundation/rhetsim-plugin-host`：`dlopen/dlsym/dlclose` loader（libc）、
+    版本与结构 size 协商、class 元数据校验、`ComponentSource::External`
+    转换、Unit 包装、host API 回调（时钟/trace/log/DMA/IRQ）、动态 config
+    validator（`ComponentClass::validate_config_value`）。
+  - `foundation/rhetsim-plugin`：Rust 作者 SDK（`guard_*` panic 隔离、
+    `HostUnit` safe 句柄、`export_plugin_entry!`）。
+- **ABI v1 边界**：仅 `Unit` factory（设备/可寻址单元）；支持 MMIO
+  read/write/size、IRQ source set（默认端口 `irq`）、DMA initiator
+  `dma_read/dma_write`、clock `now_ns`、trace/log、config JSON+schema/
+  validator、reset/realize。`MemoryFactory`/`HostMemory`、metrics/models
+  跨 ABI、snapshot、executable/CPU/boundary/composite/PCIe 不在 ABI v1；
+  concurrency 仅接受 `THREAD_SAFE`/`HOST_LOCKED`。
+- **模板/测试**：`templates/plugin-timer-rs`、`templates/plugin-timer-c`；
+  `tests/fixtures/plugin-timer` 同时提供静态 `ComponentClass` 与 cdylib，
+  conformance report 字节级 parity；DMA/IRQ/clock/trace 回调测试；
+  版本/缺符号/非法 class/panic→错误码负例；CLI `--plugin <path>` 启动加载
+  （repeatable、dev audience），`--list-units --json` 标 `source:
+  "external"`，manifest 校验/展开/realize 均可见。
+- **尚未实现（A7.2/A7.3）**：`ip.toml`/本地 IP 库、运行时 `plugin
+  load/unload`、`ip` 命令、`component add/del`、外部 Domain 与 CXL。

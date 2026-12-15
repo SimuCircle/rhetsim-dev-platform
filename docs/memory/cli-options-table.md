@@ -144,4 +144,18 @@ x86 集成测试中的 `manifest_mode_enumerates_riscv_soc` 需要
 - MONITOR JSON schema 与 QMP 映射见 [[cli-ux-p2c]] 与
   `docs/control-plane.md` §10/§11。
 
-相关：[[cli-ux-p2a]]、[[cli-ux-p2b]]、[[cli-ux-p2c]]。
+## 2026-12-15 更新（A7.1 `--plugin`）
+
+- `options.toml` 新增 `--plugin <path>`（dev，`binary=both`，可重复）：
+  启动期由 `composition/plugins.rs` 在 help/version 之后、discovery/命令
+  分发之前加载；loaded plugin 的 class 通过 `ComponentCatalog` 注入
+  `catalog_and_registry()`，对 `inspect`/`validate`/`--list-units`/
+  `--print-models`/`run`/realize 全部可见。
+- `--list-units --json` 中外部 class 的 `source` 为 `"external"`；无效
+  plugin path/ABI/class/配置均走稳定 runtime error（exit 1）并支持
+  `--error-json`。
+- 加载库生命周期：class 工厂 closure 与 realized `PluginUnit` 持有
+  `Arc<PluginLibrary>`；CLI 进程级 plugin set 保留到进程结束（无运行时
+  unload，A7.2）。
+
+相关：[[cli-ux-p2a]]、[[cli-ux-p2b]]、[[cli-ux-p2c]]、[[a7-plugin-abi]]。

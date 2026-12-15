@@ -3,7 +3,7 @@
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
 > pinned `b086331edf6f` · updated 2026-12-15. Current focus: A0–A6, 5A/5B and
-> CLI-UX P0–P2 complete; A7 next.
+> CLI-UX P0–P2 complete; A7 in progress (A7.1 done).
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
@@ -92,6 +92,14 @@
 > `fnv1a64:d64c42fb53eed58d`（23 步、11 criteria）。rhetsim 本地 `dev` =
 > `b086331`（未推送），平台 pin 已更新为 `b086331`；详见 [[cli-ux-p2c]]；
 > A7 后续。
+>
+> **2026-12-15 A7.1：** 动态插件 ABI v1 落地：`rhetsim-plugin-abi`（C ABI
+> 1.0 + `rhetsim_plugin.h`）、`rhetsim-plugin-host`（libc `dlopen` loader +
+> `ComponentClass` 桥 + MMIO/IRQ/DMA/clock/trace 回调）、`rhetsim-plugin`
+> Rust SDK、`templates/plugin-timer-rs`/`-c`、`tests/fixtures/plugin-timer`
+> static/dynamic conformance parity、CLI `--plugin <path>` 启动加载；门禁
+> `./run.sh test a7-plugin-abi`。分支 `a7-plugin-abi`，待提交/pin/clean
+> 门禁；详见 [[a7-plugin-abi]]；A7.2 IP 包/控制面与 A7.3 动态拓扑后续。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,

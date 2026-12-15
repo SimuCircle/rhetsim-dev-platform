@@ -66,6 +66,16 @@ CLI-UX P2.B 新增：
   `cli-monitor`（JSON schema/生命周期事件/纯 JSON 输出），并新增
   `tests/cli/qmp.rs` → target `cli-qmp`（本地 QMP 会话接线）。
 
+A7.1 插件测试：
+- `tests/plugin/abi.rs` → target `plugin-abi`：ABI 装载/版本/缺符号/panic、
+  static/dynamic conformance parity（fixture `tests/fixtures/plugin-timer`）、
+  DMA/trace 回调和 C 模板 conformance；
+- `tests/cli/plugin.rs` → target `cli-plugin`：`--plugin` 的 list-units/
+  validate/inspect/run 端到端；
+- `tests/support::build_workspace_cdylib(package, lib_stem)` 构建 fixture
+  cdylib 并返回 `.so` 路径；模板 `templates/plugin-timer-rs`（独立 workspace）
+  与 `templates/plugin-timer-c` 由 `./run.sh test a7-plugin-abi` 构建/加载。
+
 `manifest_mode_enumerates_riscv_soc` 仍需要
 `RHETSIM_RISCV_SOC_FIRMWARE=<platform>/software/hetero/firmware/hetero.bin`；
 平台 closeout 脚本会导出。

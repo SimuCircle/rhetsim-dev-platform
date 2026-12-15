@@ -99,6 +99,7 @@ def main():
         "--print-expanded",
         "--dev-monitor",
         "--qmp",
+        "--plugin",
     ]:
         check(hidden not in user_text, f"--help leaks developer text {hidden!r}")
     check(
@@ -120,6 +121,7 @@ def main():
         "--print-boot-plan",
         "--dev-monitor",
         "--qmp <unix:path>",
+        "--plugin <path>",
         "--dir <path>",
         "Topics: general, boot, devices, debug, fidelity, k230, x86, inspection",
     ]:

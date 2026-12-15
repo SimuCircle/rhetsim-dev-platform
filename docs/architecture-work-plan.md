@@ -12,7 +12,9 @@
 > Component API + ModelDesc/conformance 为入口。迁移 Phase 5A（控制面抽取，
 > 见 `docs/simulator-control-flow.md` §6）与 Phase 5B（CPU 模块化收口，见
 > `docs/cpu-design.md` §7）已完成；用户可见 CLI 改进见
-> `docs/cli-ux.md`（P0/P1/P2.A 已收口，P2.B/C 后续）。
+> `docs/cli-ux.md`（P0/P1/P2 已收口）。A7 生态与互操作进行中：A7.1
+> 动态插件 ABI v1 / loader / 模板已实现（见 `docs/component-kit-abi.md`
+> §18），A7.2/A7.3 后续。
 
 ## 0. 目标
 
@@ -35,7 +37,7 @@
 | **A4** | ModelDesc / 功能-性能模型族 | M | 已完成（v1） |
 | **A5** | 异构横切能力（Fabric/Translation/Power/IRQ/Security/Boot） | L | 已完成（v1） |
 | **A6** | 验证/可观测/证据门禁 | M | 已完成（v1） |
-| **A7** | 生态与互操作（动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet） | M/L | 后续 |
+| **A7** | 生态与互操作（动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet） | M/L | 进行中（A7.1 完成） |
 
 > 迁移 Phase 5A（控制面抽取）与 5B（CPU 模块化收口）是 A6 的前置结构
 > 工作，不占 A 编号；CLI-UX 是产品面工作流（P0 可与 5B 并行）。顺序见 §6。
@@ -308,9 +310,21 @@
   `<instance>/logs/a6-closeout/a6-closeout.{json,md}`；详见
   `docs/memory/a6-closeout.md`。
 
-### A7 — 生态与互操作（后续）
+### A7 — 生态与互操作（进行中）
 
 **目标：** 把组件变成可分发的 IP，并支持运行时动态加载（`docs/ip-model.md`）。
+
+**阶段拆分：**
+- **A7.1（完成）**：稳定 C ABI v1（`rhetsim-plugin-abi` + C header）、
+  `dlopen` loader 与 `ComponentClass` 桥（`rhetsim-plugin-host`）、Rust
+  作者 SDK（`rhetsim-plugin`）、Rust/C 插件模板、static/dynamic parity、
+  ABI 负例与 `--plugin <path>` CLI 启动加载；门禁
+  `./run.sh test a7-plugin-abi`。
+- **A7.2（后续）**：`ip.toml` IP 包格式与本地 IP 库、`ip install/remove/
+  list/load/unload`、dev monitor 控制面、conformance 门禁与 evidence/audit。
+- **A7.3（后续）**：`plugin load/unload/list`、`component add/del` 动态拓扑
+  事件与 replay；外部模拟器 Domain（QEMU/SystemC/RTL）与 CXL/Chiplet
+  boundary 声明/接口。
 
 - **动态插件 ABI v1（设备类组件优先）**：`dlopen` + 稳定 C ABI，入口
   注册 ComponentClass；加载只使 IP "可被选择"，实例化仍由 manifest/

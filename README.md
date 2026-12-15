@@ -7,28 +7,29 @@ release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status: Architecture A0–A6, migration Phases 5A/5B and CLI-UX P0–P2
-> complete; A7 next.** The architecture track has closed A0–A5: the component
-> object model and manifest expansion (A1), the Domain/ExecutionScope/Boundary
-> v1 runtime with DC-1/EM-1 (A2), the Component Kit API and conformance
-> harness (A3), the ModelDesc/functional-performance model family (A4), and
-> cross-cutting heterogeneous capabilities (A5):
-> fabric/translation/IRQ/security boundary kinds with typed manifest schema
-> and validation, boundary-owned DMA ports, PCIe function-level reset,
-> component-declared composite child domains, an executable typed
-> BootSequencer with SCP-first/release-AP ordering, and the DC-2/EM-2
-> reference topologies. Migration Phase 5A (control-plane extraction) is
-> complete: Request/MachineProvider/execute, provider-built quick manifests,
-> shared Inspect/run manifest sources, manifest-declared Platform/FirmwareBoot
-> routing, and the 5a-closeout gate. Migration Phase 5B (CPU modularization)
-> is complete: host-backend seam (call_conv/native_backend and the aarch64
-> backend), generic per-arch CPU profiles, CPU CK migration with conformance,
-> arch-dispatched boot/DTB construction, and the cpu-mod-closeout gate. The
-> CLI-UX monitor v1 and CLI-UX P0/P1 are complete: audience-aware grouped help
-> and topic help, --version with build commit/pin, --list-machines discovery,
-> stdout/stderr and exit-code contract, documented -nographic semantics, the
-> rhetsim run scenario path, canonical --run-time/--time budgets and CliError
-> convergence, and the shared rhetsim-test test/CI frontend with binary-scoped
-> options, exit codes and deterministic reports, validated by the extended
+> complete; A7 in progress (A7.1 plugin ABI v1 done).** The architecture track
+> has closed A0–A5: the component object model and manifest expansion (A1),
+> the Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the
+> Component Kit API and conformance harness (A3), the
+> ModelDesc/functional-performance model family (A4), and cross-cutting
+> heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary
+> kinds with typed manifest schema and validation, boundary-owned DMA ports,
+> PCIe function-level reset, component-declared composite child domains, an
+> executable typed BootSequencer with SCP-first/release-AP ordering, and the
+> DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane
+> extraction) is complete: Request/MachineProvider/execute, provider-built
+> quick manifests, shared Inspect/run manifest sources, manifest-declared
+> Platform/FirmwareBoot routing, and the 5a-closeout gate. Migration Phase 5B
+> (CPU modularization) is complete: host-backend seam
+> (call_conv/native_backend and the aarch64 backend), generic per-arch CPU
+> profiles, CPU CK migration with conformance, arch-dispatched boot/DTB
+> construction, and the cpu-mod-closeout gate. The CLI-UX monitor v1 and
+> CLI-UX P0/P1 are complete: audience-aware grouped help and topic help,
+> --version with build commit/pin, --list-machines discovery, stdout/stderr
+> and exit-code contract, documented -nographic semantics, the rhetsim run
+> scenario path, canonical --run-time/--time budgets and CliError convergence,
+> and the shared rhetsim-test test/CI frontend with binary-scoped options,
+> exit codes and deterministic reports, validated by the extended
 > cli-ux-closeout gate. A6 validation, observability and evidence is complete:
 > schema v1 evidence bundles with canonical SHA-256 digests and artifact
 > hashes, metrics/checker/timeline integration, deterministic replay with
@@ -49,16 +50,23 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > schema-v1 JSON-lines envelope with lifecycle events and pure JSON stdout,
 > completion generates bash/zsh/fish from option metadata, local QMP runs over
 > a 0600 unix socket mapped to the Session, and component new/conformance wrap
-> the timer template and crate conformance tests; the A7 ip CLI remains.
-> Remaining work is A7 (dynamic plugin ABI, IP packages and ip CLI).
+> the timer template and crate conformance tests; the A7 ip CLI remains. A7.1
+> (dynamic plugin ABI v1) is implemented: stable C ABI types and header
+> (rhetsim-plugin-abi), dlopen loader converted into ComponentClass
+> (rhetsim-plugin-host), Rust author SDK (rhetsim-plugin), Rust/C plugin
+> templates, static/dynamic conformance parity, panic/version/error isolation
+> tests, and repeatable CLI --plugin startup loading. Remaining A7.2/A7.3 work
+> covers ip.toml packages and local IP commands, runtime plugin/component
+> topology, and external Domain/CXL boundaries.
 >
-> **Current focus: A0–A6, 5A/5B and CLI-UX P0–P2 complete; A7 next.** The
-> architecture track, migration Phases 5A/5B and CLI-UX P0–P2 are complete:
-> user subcommands, structured errors, JSON monitor events, shell completion,
-> local QMP compatibility and pre-A7 component authoring commands are
-> implemented, while test-only flags remain on rhetsim-test and SDK release
-> assets exclude it. The next work is A7 (dynamic plugin ABI, IP packages and
-> ip CLI).
+> **Current focus: A0–A6, 5A/5B and CLI-UX P0–P2 complete; A7 in progress
+> (A7.1 done).** The architecture track, migration Phases 5A/5B and CLI-UX
+> P0–P2 are complete. A7.1 is complete: C ABI v1 plugins can be compiled as
+> cdylibs, loaded through the dlopen loader and --plugin CLI startup path,
+> converted to ComponentClass, checked by conformance and exercised through
+> MMIO/IRQ/DMA/clock/trace callbacks, with Rust/C templates and static/dynamic
+> parity. Next are A7.2 IP packages/control-plane commands and A7.3 dynamic
+> topology/external domains.
 >
 > Platform release `v0.4.1`; pinned simulator `b086331edf6f`; status updated
 > 2026-12-15.

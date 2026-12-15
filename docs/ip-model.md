@@ -265,3 +265,9 @@ A1 与 A7 共用同一个 `ComponentRegistry` 和同一份 `ComponentDesc`；差
   `cross_model` 比较 invariant 指标并检查延迟保证。
 - 外部 `ip.toml` 的 `[[models]] entry` 动态绑定仍属 A7；A4 的运行时投影
   是描述符 + 静态注册。
+
+## 12. A7.1 实现状态（2026-12-15，非规范性）
+
+- 动态插件 ABI v1、host loader、Rust SDK、Rust/C 模板和启动期
+  `--plugin <path>` 已落地；细节与限制见 `docs/component-kit-abi.md` §18。
+- IP 包格式/本地库/控制面命令（A7.2）与动态拓扑/外部 Domain（A7.3）尚未实现。
