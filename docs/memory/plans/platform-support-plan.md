@@ -174,9 +174,9 @@ firmware → KMD → UMD → runtime → kernel 结果正确。
 
 ## 相关
 
-- [[p0-dev-plan]] — 当前执行计划
+- [[p0-dev-plan]] — P0 历史计划（已完成）
 - [[rvv-gpgpu-isa-draft]] — GPGPU RVV + 私有 opcode 草案
-- [[simulator-platform-roadmap]] — P0/P1/P2 与技术路线
+- [[simulator-platform-roadmap]] — P0/P1/P2 早期路线图（已归档）
 - [[current-plan]] — 当前状态
 - [[strategy]] — parked 产品/商业策略
 - [[hetero-riscv-soc]] — DPU 实现参考

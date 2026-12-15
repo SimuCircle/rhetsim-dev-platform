@@ -161,8 +161,8 @@ os = "baremetal"        # 固件构建
 
 ## 相关
 
-- [[platform-support-plan]] — 场景矩阵、P1 锚点与优先级
-- [[simulator-platform-roadmap]] — P0/P1/P2 阶段
-- [[p0-dev-plan]] — 当前执行计划
+- [[platform-support-plan]] — 场景矩阵、P1 锚点与优先级（历史，已被覆盖矩阵取代）
+- [[simulator-platform-roadmap]] — P0/P1/P2 阶段（已归档）
+- [[p0-dev-plan]] — P0 历史计划（已完成）
 - [[strategy]] — parked 产品/商业策略
 - [[hetero-riscv-soc]] — DPU 场景实现

@@ -8,6 +8,8 @@ metadata:
   modified: 2026-11-26T14:07:17.580Z
 ---
 
+> 历史记录：前半节描述旧 embedded-initramfs 与内核 `.config` 状态；当前 dev-platform 使用 external initrd（见下方 Dev-platform update 与 `docs/ops/build.md`）。
+
 The embedded initramfs source is at `/path/to/rhetsim-initramfs`: `init.sh` (BusyBox-based /init: mounts proc/sysfs, prints the `RHETSIM_INIT_*` markers, then `exec cttyhack /bin/sh -i`), `initramfs.spec`, `build.sh`, `build-busybox.sh`, a prebuilt static `busybox` (rv64ima/lp64 soft-float), and `initramfs.cpio`. `build.sh` compiles `gen_init_cpio.c` with host `gcc` and packages the cpio from the prebuilt busybox; it must never invoke the kernel Makefile without `ARCH=riscv`. The old freestanding `init.c`/`init` were removed.
 
 Kernel build state in `/path/to/linux-6.1`:

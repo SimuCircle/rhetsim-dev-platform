@@ -8,6 +8,8 @@ metadata:
   modified: 2026-11-26T11:08:37.135Z
 ---
 
+> 历史调试里程碑（2026-11-26，旧 embedded-initramfs 时期）；当前 external initrd 流程见 `docs/ops/build.md` 与 `docs/ops/testing.md`。
+
 As of 2026-11-26, the RISC-V Linux boot is fully working through `/init`:
 
 - The kernel at `../linux-6.1` has `CONFIG_BLK_DEV_INITRD=y` and an embedded initramfs (source at `/path/to/rhetsim-initramfs`).

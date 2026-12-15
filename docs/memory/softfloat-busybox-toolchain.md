@@ -8,6 +8,8 @@ metadata:
   modified: 2026-11-26T15:52:00.000Z
 ---
 
+> 历史构建记录；当前可选工具链由 `tools/toolchain/` 维护，使用方式见 `docs/ops/build.md`。
+
 RhetSim's CPU is rv64ima (no F/D), so userspace needs the lp64 soft-float ABI. Build tree lives outside the repos at `/path/to/softfloat/`:
 
 - `musl/musl-1.2.5`: built with `CROSS_COMPILE=riscv64-linux-gnu- CFLAGS='-march=rv64ima -mabi=lp64'`, prefix `softfloat/sysroot`.

@@ -11,7 +11,7 @@ metadata:
 > 状态：**parked**。本文件不进入当前工程排期，只在以下触发条件出现时翻阅：
 > ① 准备对外材料、融资或投资人沟通；② 有设计伙伴/厂商合作或合同谈判；
 > ③ 遇到 fork、商标、许可或 IP 问题；④ 需要为 8S/多租户场景做产品叙事。
-> 日常执行只看 [[current-plan]] 和 [[simulator-platform-roadmap]] 的 P0。
+> 日常执行只看 [[current-plan]]；早期路线图 [[simulator-platform-roadmap]] 已归档。
 
 ## 一、定位与 QEMU 边界
 
@@ -219,8 +219,8 @@ AI 编程的可验证基础设施"**（硅前全栈平台）：异构硬件 + �
 
 - [[ip-protection]] — AI 时代 IP 保护组合（版权/专利/商标/商业秘密/合同/取证）
 - [[ai-chip-platform-vision]] — 对外平台愿景、实际形态与 P0–P3 路线图
-- [[platform-support-plan]] — 场景矩阵与 P1 锚点
-- [[simulator-platform-roadmap]] — active 技术路线图（只执行 P0）
+- [[platform-support-plan]] — 场景矩阵与 P1 锚点（历史，已被覆盖矩阵取代）
+- [[simulator-platform-roadmap]] — 早期技术路线图（已归档）
 - [[current-plan]] — active 执行状态
 - [[riscv-8s-dpu-vision]] — parked 产品设想（8S + 集成 DPU）
 - [[m5e-vdpa-iommu]] — archived M5-E 计划

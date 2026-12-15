@@ -139,41 +139,12 @@ workspace/instances/<name>/
   Pass simulator flags after `--`, e.g. `./run.sh test boot <name> -- --no-jit`.
 - `./run.sh test sim` runs `cargo test --workspace` in the instance's
   `src/rhetsim` worktree.
-- `./run.sh test a2-closeout` runs the A2 acceptance matrix (DC-1/EM-1
-  contract boots, dual-domain mailbox, PowerControl, isolation/checker and
-  the compatibility boot path) and writes
-  `logs/a2-closeout/a2-closeout.{json,md}`. The DC-1 boot needs `/dev/kvm`
-  plus the AlmaLinux image and OVMF firmware; `--skip-dc1` records a
-  partial run.
-- `./run.sh test a3-closeout` runs the Component Kit gate: typed
-  config/schema and descriptor output, RegisterBank/regs! and the
-  IrqOutput/DmaClient/Clock/Trace handles, the UART/PLIC/NPU conformance
-  suites, the external-author template trial, the components-only-CK
-  dependency rule and the compatibility boots. Reports land under
-  `logs/a3-closeout/`.
-- `./run.sh test a4-closeout` runs the model-family gate: ModelDesc
-  guarantees/metrics, per-fidelity factories, the fidelity selector and
-  deprecated aliases, the K230 functional-vs-performance cross-model checks,
-  the extended conformance suites and the compatibility boots. Reports land
-  under `logs/a4-closeout/`.
-- `./run.sh test x86` boots a minimal ext4 rootfs on the x86 KVM backend and
-  asserts virtio-blk, virtio-console output/stdin, virtio-rng and ACPI
-  poweroff in quick and manifest modes. With `qemu-img` available it also
-  converts the rootfs to qcow2, boots it twice through a COW overlay, and
-  checks that the base image checksum is unchanged. It needs `/dev/kvm` and a
-  host bzImage (taken from `/boot` or the installed `linux-image` package and
-  cached under `workspace/shared/resources/x86`). `--iommu` also boots the
-  heterogeneous endpoint behind virtio-iommu; `--vdpa` hands it to the host
-  vDPA subsystem (requires an M5-D bundle via `--m5d`/`--build-m5d`, the host
-  vDPA modules, `/usr/sbin/vdpa` and `X86_SMOKE_VDPA=1`).
-- `./run.sh test hetero-soc [name]` builds the `x86-kvm-dpu` instance and
-  runs the full-system `virtio`, `inner` and `vdpa` scenarios in batch mode,
-  checking the outer `/dev/vdb` data path and the inner service markers.
-- `./run.sh test k230` builds and boots the `canmv-k230` instance through the
-  vendor K230 little-core OpenSBI and checks the OpenSBI banner, PLIC 208,
-  `ttyS0`/`ttyS1` and the init markers; see `docs/ops/testing.md`.
-- `./run.sh bench --runs 3` measures the Linux boot wall time and prints JIT
-  counters; pass `--no-jit` for an interpreter baseline.
+- Further suites include `x86`, `hetero-soc`, `k230`, `boot-matrix`, `isa`,
+  `difftest`, `smp`, `evidence`, the closeout/gate suites (`a2-closeout` …
+  `a7-guest-hotplug`, `cli-ux-closeout`, `sdk-release`) and benchmarks
+  (`bench --runs N`, `--compute`, `--compute-smp`, `--intbench`). Full
+  commands, flags, CI workflows and diagnostics are in
+  [docs/ops/testing.md](docs/ops/testing.md).
 - Instance-specific component patches go under
   `env/instances/<name>/patches/<component>/`; they are applied in a temporary
   worktree and included in the component build ID.

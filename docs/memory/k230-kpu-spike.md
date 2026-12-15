@@ -1,7 +1,7 @@
 ---
 name: k230-kpu-spike
 description: "K0 可行性结论：K230 GNNE/KPU 指令集与寄存器、AI2D 寄存器、启动镜像和 IPCM 均可从公开 SDK/TRM 获得，KPU 路线 A/C 可行；RVV 是官方 RT-Smart/AI demo 的关键缺口"
-status: active
+status: completed
 metadata:
   type: project
 ---

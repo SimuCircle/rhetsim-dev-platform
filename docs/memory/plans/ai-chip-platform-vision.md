@@ -8,8 +8,9 @@ metadata:
 
 # AI 原生硅前芯片开发与验证平台（愿景备忘）
 
-> 状态：**parked 愿景**，不是当前执行计划。当前执行见 [[p0-dev-plan]] 与
-> [[simulator-platform-roadmap]]。2026-12-04 根据讨论整理。
+> 状态：**parked 愿景**，不是当前执行计划。当前执行见 [[current-plan]]；
+> 早期 P0/P1/P2 路线见已归档的 [[simulator-platform-roadmap]]。2026-12-04
+> 根据讨论整理。
 
 ## 一句话
 
@@ -233,8 +234,8 @@ P0 引擎底座
 ## 相关
 
 - [[strategy]] — 产品/开源/商业策略
-- [[platform-support-plan]] — 场景矩阵与 P1 锚点
+- [[platform-support-plan]] — 场景矩阵与 P1 锚点（历史，已被覆盖矩阵取代）
 - [[dev-platform-architecture]] — 双仓库、场景/domain、OBS/Yocto 后端
-- [[simulator-platform-roadmap]] — 技术路线
-- [[p0-dev-plan]] — 当前执行计划
+- [[simulator-platform-roadmap]] — 早期技术路线（已归档）
+- [[p0-dev-plan]] — P0 历史计划（已完成）
 - [[rvv-gpgpu-isa-draft]] — GPGPU 规范草案
