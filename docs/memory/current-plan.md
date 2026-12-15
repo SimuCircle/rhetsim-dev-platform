@@ -131,14 +131,19 @@
 > 详见 [[a7-dynamic-topology]]；完整 guest 热插拔与 A7.3b 外部
 > Domain/CXL 后续。
 >
-> **2026-12-15 A7.3b（工作树）：** `ExternalDomain`/`Cxl`/`Chiplet`
+> **2026-12-15 A7.3b：** `ExternalDomain`/`Cxl`/`Chiplet`
 > boundary kind + `COHERENCY` capability、external/CXL/Chiplet manifest
 > 声明块与 validator（adapter/endpoint/windows、protocols/HDM/IDE/TSP、
 > protocol/links/coherency/QoS）、`ExternalTransport`/`LoopbackTransport`
 > 确定性 test double、DC-3/chiplet 参考 manifest、CLI listing/validate、
-> 覆盖矩阵 DC-3 `◐`；`./run.sh test a7-external-boundaries` 工作树待验证后
-> 记录。提交/pin/clean closeout 待指示；详见
-> [[a7-external-boundaries]]。
+> 覆盖矩阵 DC-3 `◐`；`./run.sh test a7-external-boundaries` 在 clean
+> worktree 通过（rhetsim `9816d52` / platform `43b9411`）；CLI-UX 回归
+> `cli-ux-closeout` digest `fnv1a64:76dc930a0344b9d7`，A6 回归
+> `a6-closeout` digest `fnv1a64:c9293f34a24d73e9`；
+> `a6-coverage`/`a7-dynamic-topology`/`a7-ip-package`/`a7-plugin-abi`
+> 回归通过。rhetsim 本地 `dev` = `9816d52`（未推送），平台 pin 已更新为
+> `9816d52`；首次 closeout 暴露旧 declarative channel 断言文案，保留原
+> 文案后 re-pin；详见 [[a7-external-boundaries]]。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,

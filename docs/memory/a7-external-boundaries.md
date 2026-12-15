@@ -81,9 +81,23 @@ cargo test -p rhetsim-tests --test manifest-interop --test cli-interop
 
 工作树阶段通过（`./run.sh test a7-external-boundaries`；回归
 `a6-coverage`、`a7-dynamic-topology`、`a7-ip-package`、`a7-plugin-abi`
-均通过）。提交、pin 与 clean closeout（`a7-external-boundaries` /
-`a7-dynamic-topology` / `a7-ip-package` / `a7-plugin-abi` /
-`cli-ux-closeout` / `a6-closeout`）待用户指示。
+均通过）。
+
+- 2026-12-15 clean 门禁：`./run.sh test a7-external-boundaries` 通过
+  （fmt/clippy、`rhetsim-component` 单测、`manifest-interop`/`cli-interop`、
+  CLI validate/inspect 两个参考 manifest 与坏 external manifest 拒绝，日志
+  `workspace/instances/riscv-virt/logs/a7-external-boundaries/`）；rhetsim
+  `9816d52da273db5bddd7b82043bf8b00d2393dbe`，platform
+  `43b9411e36edf253a8898be8853dcb01c17e0865`。
+- 首次 clean closeout 暴露 `manifest-boundaries` 旧测试断言 declarative
+  channel 错误文本；保留原错误文案（fix `9816d52`，re-pin `43b9411`）后重跑
+  通过。
+- CLI-UX 回归：clean `./run.sh test cli-ux-closeout` `result=passed`，digest
+  `fnv1a64:76dc930a0344b9d7`（23 步全部通过、14 criteria，`platform_dirty=0`）。
+- A6 回归：clean `./run.sh test a6-closeout` `result=passed`，digest
+  `fnv1a64:c9293f34a24d73e9`（23 步全部通过、11 criteria，`platform_dirty=0`）。
+- A7 回归：clean `a6-coverage`、`a7-dynamic-topology`、`a7-ip-package`、
+  `a7-plugin-abi` 均通过。
 
 ## 边界 / 后续
 
@@ -96,3 +110,14 @@ cargo test -p rhetsim-tests --test manifest-interop --test cli-interop
 - 完整 guest `pciehp`/virtio-pci 热插拔与 slot 到域总线映射仍留后续。
 
 相关：[[a7-dynamic-topology]]、[[a7-ip-package]]、[[architecture-work-plan]]。
+
+
+## 提交与分支
+
+- rhetsim：`a7-external-boundaries`（= 本地 `dev`，未推送）`2990658`
+  `feat(boundary): add external-domain, CXL and chiplet boundary declarations`；
+  `9816d52` `fix(boundary): preserve declarative channel rejection message`。
+- platform `main`：`1450bd4` `test(a7): add external boundary interop gate and
+  docs`；`012ba94` `build: pin rhetsim after the A7.3b external boundaries
+  closeout`；`43b9411` `build: re-pin rhetsim after the A7.3b closeout fix`；
+  本文件记录 clean digest 的收口提交随后。
