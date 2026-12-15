@@ -280,5 +280,8 @@ A1 与 A7 共用同一个 `ComponentRegistry` 和同一份 `ComponentDesc`；差
   canonical `slot.*` 事件与 `slots` evidence）已实现，见
   `docs/hotplug-design.md` §12；运行时加载统一走 conformance-gated `ip
   load/unload`，不提供绕过门禁的原始 `plugin load/unload <path>`。
-- 完整 guest `pciehp`/virtio-pci 热插拔、外部 Domain/CXL 与 `ip.toml` 的
-  models `entry` 动态绑定留 A7.3b/后续。
+- A7.3b：`ExternalDomain`/`Cxl`/`Chiplet` boundary 声明/接口、HDM/link/
+  protocol 校验与确定性 test double、DC-3/chiplet 参考 manifest 已实现
+  （真实外部进程与 CXL 协议数据面后续）。
+- 完整 guest `pciehp`/virtio-pci 热插拔与 `ip.toml` 的 models `entry`
+  动态绑定留后续。

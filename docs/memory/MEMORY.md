@@ -90,3 +90,4 @@
 - [A7.1 plugin ABI](a7-plugin-abi.md) — 2026-12-15: C ABI v1/header、dlopen host loader、Rust SDK、Rust/C 模板、static/dynamic parity、--plugin 启动加载与 a7-plugin-abi 门禁
 - [A7.2 IP packages](a7-ip-package.md) — 2026-12-15: ip.toml 包/本地库/conformance 门禁、ip CLI、--ip 启动加载、dev monitor ip 命令、事件与 ips evidence
 - [A7.3a dynamic topology](a7-dynamic-topology.md) — 2026-12-15: hotplug slot/container 框架、Unit quiesce/power/shutdown、manifest slots/templates、slot/component add|del、slot 事件与 slots evidence
+- [A7.3b interop boundaries](a7-external-boundaries.md) — 2026-12-15: ExternalDomain/Cxl/Chiplet boundary kind、manifest 声明/校验、loopback test double、DC-3/chiplet 参考 manifest与 DC-3 ◐ 矩阵

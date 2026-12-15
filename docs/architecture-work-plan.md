@@ -334,9 +334,13 @@
   `rhetsim-misc-hotplug-endpoint`；门禁 `./run.sh test a7-dynamic-topology`。
   运行时加载统一走 A7.2 的 `ip load/unload`，不再提供绕过 conformance 的
   原始 `plugin load/unload <path>`。
-- **A7.3b（后续）**：外部模拟器 Domain（QEMU/SystemC/RTL）与 CXL/Chiplet
-  boundary 声明/接口；完整 guest `pciehp`/virtio-pci 热插拔与 slot 到域总线
-  的映射作为后续增强。
+- **A7.3b（完成）**：`ExternalDomain`（QEMU/SystemC/RTL adapter 声明/
+  endpoint/windows + `ExternalTransport`/`LoopbackTransport` test double）、
+  `Cxl`/`Chiplet` boundary kind 与 `COHERENCY` capability、CXL HDM/协议
+  声明与 chiplet d2d link 声明、DC-3/chiplet 参考 manifest、覆盖矩阵 DC-3
+  标 `◐`；门禁 `./run.sh test a7-external-boundaries`。完整 guest
+  `pciehp`/virtio-pci 热插拔与 slot 到域总线映射、真实 CXL 数据面/外部进程
+  适配作为后续增强。
 
 - **动态插件 ABI v1（设备类组件优先）**：`dlopen` + 稳定 C ABI，入口
   注册 ComponentClass；加载只使 IP "可被选择"，实例化仍由 manifest/

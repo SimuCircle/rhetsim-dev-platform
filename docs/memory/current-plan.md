@@ -3,7 +3,7 @@
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
 > pinned `089f7b70ff83` · updated 2026-12-15. Current focus: A0–A6, 5A/5B and
-> CLI-UX P0–P2 complete; A7 in progress (A7.1/A7.2/A7.3a done).
+> CLI-UX P0–P2 complete; A7 in progress (A7.1/A7.2/A7.3a/A7.3b done).
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
@@ -130,6 +130,15 @@
 > rhetsim 本地 `dev` = `089f7b7`（未推送），平台 pin 已更新为 `089f7b7`；
 > 详见 [[a7-dynamic-topology]]；完整 guest 热插拔与 A7.3b 外部
 > Domain/CXL 后续。
+>
+> **2026-12-15 A7.3b（工作树）：** `ExternalDomain`/`Cxl`/`Chiplet`
+> boundary kind + `COHERENCY` capability、external/CXL/Chiplet manifest
+> 声明块与 validator（adapter/endpoint/windows、protocols/HDM/IDE/TSP、
+> protocol/links/coherency/QoS）、`ExternalTransport`/`LoopbackTransport`
+> 确定性 test double、DC-3/chiplet 参考 manifest、CLI listing/validate、
+> 覆盖矩阵 DC-3 `◐`；`./run.sh test a7-external-boundaries` 工作树待验证后
+> 记录。提交/pin/clean closeout 待指示；详见
+> [[a7-external-boundaries]]。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,

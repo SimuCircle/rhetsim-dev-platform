@@ -92,6 +92,14 @@ A7.3a 动态拓扑测试：
   dev monitor `slot`/`component add|del` 全流程与 events/evidence/timeline；
 - 门禁 `./run.sh test a7-dynamic-topology`。
 
+A7.3b 互操作边界测试：
+- `tests/manifest/interop.rs` → target `manifest-interop`：DC-3/chiplet
+  参考 manifest 校验与 caps、external/cxl/chiplet 负例、Realizer test
+  double 实例化；
+- `tests/cli/interop.rs` → target `cli-interop`：validate/inspect
+  `--list-boundaries`/`--json` 与坏 manifest 拒绝；
+- 门禁 `./run.sh test a7-external-boundaries`。
+
 `manifest_mode_enumerates_riscv_soc` 仍需要
 `RHETSIM_RISCV_SOC_FIRMWARE=<platform>/software/hetero/firmware/hetero.bin`；
 平台 closeout 脚本会导出。

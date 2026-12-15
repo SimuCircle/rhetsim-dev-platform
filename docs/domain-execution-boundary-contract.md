@@ -196,7 +196,9 @@ v1 允许的 kind（可增量扩展）：
 - `PcieFunction`：config/BAR/MSI-X/DMA/FLR。
 - `Channel`：MMIO/共享状态 + 双端 IRQ + 可选共享窗口。
 - `FabricPort`：多端口 Fabric 的单个端口；Fabric 本身是 Domain，每个端口一个 Boundary。
-- 未来：`Cxl`、`Chiplet`、`DebugRas`、`MemoryWindow`、`IrqLink`。
+- A7.3b 新增声明/接口 kind：`ExternalDomain`、`Cxl`、`Chiplet`（含
+  `COHERENCY` capability；运行时为声明/loopback test double）。
+- 未来：`DebugRas`、`MemoryWindow`、`IrqLink`。
 
 新增 kind MUST NOT 改变 §2 的核心不变量；只添加 capability/协议。
 

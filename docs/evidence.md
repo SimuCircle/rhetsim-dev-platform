@@ -266,6 +266,11 @@ A6 v1 落地：
   presence/power/attention/state/child_kind/pending_action）与 `history`
   completion（request_id/slot/action/outcome/forced/detail/state），canonical
   部分不含 host 时间戳/绝对路径。
+- **边界声明证据（A7.3b）**：`inspect`/`--list-boundaries` 展示
+  external_domain/cxl/chiplet kind、adapter/windows、CXL protocols/HDM、
+  chiplet protocol/links 与 capability（含 coherency/qos）；参考 manifest
+  与校验结果在 `a7-external-boundaries` 门禁中记录。声明边界不产生运行时
+  数据面证据。
 - **已知限制**：evidence/replay 路径覆盖控制面 monitor Session 与 test
   frontend；legacy batch/firmware-boot 路径尚未统一为 Session evidence。
   multi-instance gate 用参考实例的平台会话（剥离 `[boot]`，不执行

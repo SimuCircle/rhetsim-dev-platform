@@ -7,9 +7,9 @@ release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status: Architecture A0–A6, migration Phases 5A/5B and CLI-UX P0–P2
-> complete; A7 in progress (A7.1 plugin ABI, A7.2 IP packages and A7.3a
-> dynamic topology done).** The architecture track has closed A0–A5: the
-> component object model and manifest expansion (A1), the
+> complete; A7 in progress (A7.1 plugin ABI, A7.2 IP packages, A7.3a dynamic
+> topology and A7.3b interop boundaries done).** The architecture track has
+> closed A0–A5: the component object model and manifest expansion (A1), the
 > Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component
 > Kit API and conformance harness (A3), the ModelDesc/functional-performance
 > model family (A4), and cross-cutting heterogeneous capabilities (A5):
@@ -66,21 +66,26 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > resources, Unit quiesce/power/shutdown hooks, manifest slots/templates
 > validation, developer-monitor slot commands and component add/del aliases,
 > canonical slot.* events, slots evidence and the endpoint fixture; the
-> runtime load path is unified on conformance-gated ip load/unload. Remaining
-> A7.3b work covers guest-visible PCIe hotplug and external Domain/CXL
-> boundaries.
+> runtime load path is unified on conformance-gated ip load/unload. A7.3b
+> (interop boundary declarations/interfaces) is implemented:
+> ExternalDomain/Cxl/Chiplet boundary kinds with COHERENCY capability,
+> manifest blocks and validation (external adapter/endpoint/windows, CXL
+> protocols/HDM/IDE/TSP, chiplet protocol/links/coherency/QoS), deterministic
+> ExternalDomain loopback test double, DC-3 and chiplet die-to-die reference
+> manifests, CLI listing/validation and declaration-only warnings; the DC-3
+> coverage column is marked partial (declarations/test doubles only).
+> Remaining work covers guest-visible PCIe hotplug, real external simulator
+> adapters, and CXL/coherency data planes.
 >
 > **Current focus: A0–A6, 5A/5B and CLI-UX P0–P2 complete; A7 in progress
-> (A7.1/A7.2/A7.3a done).** The architecture track, migration Phases 5A/5B and
-> CLI-UX P0–P2 are complete. A7.1 is complete: C ABI v1 plugins, dlopen
-> loader, Rust SDK, templates, parity and --plugin startup loading. A7.2 is
-> complete: ip.toml IP packages, conformance-gated local IP library, ip
-> CLI/--ip loading and developer-monitor ip load/unload with events and
-> evidence. A7.3a is complete: container-owned hotplug slot framework, Unit
-> lifecycle hooks, manifest-declared slots/templates validation, slot and
-> component add/del developer commands, canonical slot events and slots
-> evidence, with the minimal endpoint fixture. Next are guest-visible PCIe
-> hotplug and A7.3b external Domain/CXL boundaries.
+> (A7.1/A7.2/A7.3a/A7.3b done).** The architecture track, migration Phases
+> 5A/5B and CLI-UX P0–P2 are complete. A7.1 provides the C ABI v1 plugin
+> loader/SDK; A7.2 provides ip.toml IP packages and the conformance-gated
+> local library; A7.3a provides the hotplug slot framework and slot/component
+> dev commands; A7.3b provides ExternalDomain/Cxl/Chiplet boundary
+> declarations, validation, deterministic test doubles and DC-3/chiplet
+> reference manifests. Remaining work covers guest-visible PCIe hotplug, real
+> external simulator adapters, and CXL/coherency data planes.
 >
 > Platform release `v0.4.1`; pinned simulator `089f7b70ff83`; status updated
 > 2026-12-15.

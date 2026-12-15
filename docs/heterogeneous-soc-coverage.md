@@ -57,8 +57,14 @@ Boundary            CxlBoundary: CXL.io / CXL.mem / CXL.cache
 Domain              CoherencyDomain: home agent / snoop
 ```
 
-- 当前实现：无 CXL；cache 仅有占位。
-- 关键缺口：CxlBoundary、CoherencyDomain、HDM/decode、IDE/TSP。
+- 当前实现（A7.3b）：`cxl` boundary kind 与 CXL.io/mem/cache、HDM decoder、
+  IDE/TSP 声明块，`chiplet` d2d 声明块，以及 `external_domain` 外部模拟器
+  边界声明与确定性 loopback test double；参考
+  `platforms/reference/server/dc3-cxl/manifest.toml` 与
+  `platforms/reference/server/chiplet-d2d/manifest.toml`（仅校验/列出）。
+- 明确限制：CXL.io/mem/cache 数据面、HDM 实际 decode、CoherencyDomain/
+  CXL.cache 一致性协议、IDE/TSP、真实 QEMU/SystemC/RTL 进程与 die-to-die
+  协议均未实现；相关 capability 为声明/接口/test double。
 
 ### EM-1：K230（Linux 小核 + RT-Smart 大核 + KPU/AI2D）
 
@@ -110,18 +116,18 @@ Boundary            PowerControl: PMU / retention / wake
 | 多 ISA / 多执行域 | Domain + ExecutionScope | R ✅ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 多 OS / 裸机 / RTOS | CPU backend + BootSequencer | R ✅ | R ◐ | R ◐ | R ✅ | R ◐ |
 | 管理 / 常驻域 | PowerControl + always-on | O ◐ | R ◐ | O – | R ◐ | R ◐ |
-| 加速器 + 本地 SoC | Component + Container | R ✅ | R ◐ | R ✗ | R ✅ | R ◐ |
-| 宿主可见设备边界 | PcieFunction / CxlBoundary | R ◐ | R ✅ | R ✗ | – | – |
+| 加速器 + 本地 SoC | Component + Container | R ✅ | R ◐ | R ◐ | R ✅ | R ◐ |
+| 宿主可见设备边界 | PcieFunction / CxlBoundary | R ◐ | R ✅ | R ◐ | – | – |
 | Fabric / Interconnect / NoC | FabricBoundary | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 地址翻译 | TranslationDomain | R ✅ | R ◐ | R ◐ | R ◐ | R ◐ |
-| 一致性 | CoherencyDomain | R ◐ | R ◐ | R ✗ | R ◐ | R ◐ |
+| 一致性 | CoherencyDomain | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 中断域 | IrqDomain | R ✅ | R ◐ | R ◐ | R ✅ | R ◐ |
 | 跨域通道 | ChannelBoundary | R ◐ | R ✅ | R ◐ | R ✅ | R ✅ |
 | DMA | DmaPort | R ✅ | R ✅ | R ◐ | R ✅ | R ✅ |
 | 电源 / 时钟 / 复位 | PowerControl + Clock/Reset 域 | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
-| 安全 / 信任域 | SecurityDomain | R ◐ | R ◐ | R ✗ | R ◐ | R ◐ |
+| 安全 / 信任域 | SecurityDomain | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 启动时序 | BootSequencer | R ✅ | R ✅ | R ◐ | R ✅ | R ✅ |
-| 时序 / QoS / 保真 | Boundary QoS + ModelDesc | R ◐ | R ◐ | R ✗ | R ✅ | R ◐ |
+| 时序 / QoS / 保真 | Boundary QoS + ModelDesc | R ◐ | R ◐ | R ◐ | R ✅ | R ◐ |
 | 确定性 / replay | Timeline + Coordinator | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 可观测性 / checker / evidence | Checker + trace + metrics | R ✅ | R ◐ | R ◐ | R ✅ | R ◐ |
 | PMU / RAS / 错误注入 | observability interfaces + test doubles | O ◐ | O ◐ | O ◐ | O ◐ | O ◐ |
@@ -129,8 +135,10 @@ Boundary            PowerControl: PMU / retention / wake
 
 说明：A5 v1 后，DC-2/EM-2 的 P1 行已无 `✗`；A6 收口后 P0 的通用 Fabric 行
 也无 `✗`（FabricPort 提供结构性窗口/路由，QoS/NoC 执行与 CXL 数据面仍为计划项）。
-矩阵中剩余的 `✗` 全部属于 DC-3 的 CXL 专项能力（CXL 加速器/宿主设备、一致性、
-安全、QoS/时序），列入 A7/P2，不属于 A5/A6 范围。
+A7.3b 后 DC-3 的 CXL 专项能力标注为 `◐`（声明/接口/test double）：
+`Cxl`/`Chiplet`/`ExternalDomain` boundary 与 manifest 校验、参考拓扑已落地；
+真实 CXL.io/mem/cache 数据面、HDM decode、一致性协议、IDE/TSP 与外部进程
+适配仍未实现（见 §1 DC-3 限制）。
 A6 O1 的 PMU/RAS/error injection 仅提供接口、声明和确定性 test double（`◐`），
 不是完整硬件模型；接口见 core `observability`，CLI 可用 `--list-observability` 查看声明。
 `./run.sh test a6-coverage` 解析本矩阵并强制 P0 无 `✗`、P1 有明确计划及上述 `◐` 标注。
@@ -153,7 +161,7 @@ FLR、Composite 展开与 BootSequencer 见 `docs/memory/a5-closeout.md`；
 | P1 | SecurityDomain | DC-2/3、EM-1/2 | A5 已完成 world/attribute 检查 test double；TrustZone/secure boot/firewall 仍缺 |
 | P2 | CoherencyDomain | DC-2/3、EM-1/2 | ACE/CHI/CXL.cache |
 | P2 | QoS / 时序 Boundary | 全部 | 带宽/延迟/队列/仲裁 |
-| P2 | CxlBoundary / Chiplet | DC-3 | CXL.io/mem/cache、die-to-die |
+| P2 | CxlBoundary / Chiplet | DC-3 | A7.3b 已完成声明/接口/test double；真实 CXL.io/mem/cache 数据面、HDM/一致性/IDE/TSP 与 die-to-die 协议后续 |
 | P2 | Always-on / retention / wake 细化 | DC-2、EM-1/2 | PowerDomain 层次 |
 | P3 | Automotive（lockstep、safety island、deadline） | 未来 | SafetyDomain + 实时 ExecutionScope |
 
@@ -172,7 +180,8 @@ FLR、Composite 展开与 BootSequencer 见 `docs/memory/a5-closeout.md`；
 3. 为 P0/P1 缺口各写一页设计（Fabric、Translation、Channel+Power）。
 4. ✅ DC-1 和 EM-1 已作为第一批 conformance 拓扑（A2 v1，
    `./run.sh test a2-closeout`）；DC-2/EM-2 已在 A5 提供结构化参考
-   （`./run.sh test a5-preflight`）；DC-3 仍待 CXL 能力。
+   （`./run.sh test a5-preflight`）；DC-3/chiplet 已在 A7.3b 提供声明/接口
+   参考（`./run.sh test a7-external-boundaries`），真实 CXL 数据面后续。
 5. ✅ A5 收口后，A2 遗留的 PcieFunction FLR、DmaPort、真实 Composite
    已落地；SMMU/ITS/vGIC/MHU/SCMI/MCU/NoC/TrustZone 明确为
    声明/test double，不做硬件模型。

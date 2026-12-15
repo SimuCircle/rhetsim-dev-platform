@@ -289,11 +289,12 @@ Simple memory vtable：
   版本/缺符号/非法 class/panic→错误码负例；CLI `--plugin <path>` 启动加载
   （repeatable、dev audience），`--list-units --json` 标 `source:
   "external"`，manifest 校验/展开/realize 均可见。
-- **A7.3a**：动态拓扑框架、slot manifest 校验、`slot`/`component add|del`
-  控制面与 `slots` evidence 已实现；运行时加载统一走 A7.2 的
+- **A7.3a/A7.3b**：动态拓扑框架、slot manifest 校验、`slot`/`component
+  add|del` 控制面与 `slots` evidence 已实现；A7.3b 新增外部模拟器 Domain/
+  CXL/Chiplet 声明/接口与确定性 test double。运行时加载统一走 A7.2 的
   conformance-gated `ip load/unload`，不提供绕过门禁的原始
-  `plugin load/unload <path>`。完整 guest `pciehp`/virtio-pci 热插拔、
-  外部 Domain 与 CXL 留 A7.3b/后续。
+  `plugin load/unload <path>`。完整 guest `pciehp`/virtio-pci 热插拔与
+  真实外部进程/CXL 数据面留后续。
 
 ## 19. A7.2 实现状态（2026-12-15，非规范性）
 
