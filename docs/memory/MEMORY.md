@@ -81,7 +81,7 @@
 - [Heterogeneous RISC-V SoC](hetero-riscv-soc.md) — PCIe 4-hart RISC-V SoC、DMA/IOMMU/vDPA 全栈
 - [Hetero SoC instance](hetero-soc-instance.md) — x86-kvm-dpu instance 与内外 Linux 场景
 - [x86 KVM](x86-kvm.md) — bzImage/ACPI/SMP、OVMF/fw_cfg、virtio-iommu/PCI、qcow2/slirp
-- [DC-1 x86+DPU](dc-1-x86-dpu.md) — host/dpu 双 Domain、composite boundary、RunGate
+- [DC-1 x86+DPU](dc-1-x86-dpu.md) — composite PCIe endpoint 组件、展开 child domain/boundary、RunGate
 - [EM-1 K230 domains](em-1-k230-domains.md) — soc/little/big 域、IPCM Channel 与限制
 - [Boundary Channel ABI](boundary-channel-abi.md) — guest Channel DTB/寄存器/PowerControl
 - [Active child boot](active-child-boot.md) — 每域 boot 资产、child DTB、guest PowerControl

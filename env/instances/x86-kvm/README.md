@@ -80,8 +80,9 @@ ls /sys/kernel/iommu_groups/*/devices   # rng and net, not the boot disk
 ```
 
 Set `iommu = "false"` (or remove the key) to boot without it. Custom manifests
-use `virtio_iommu = true`; bzImage boots also need `acpi = true` because the
-VIOT is how Linux discovers the IOMMU.
+declare a `rhetsim-io-virtio-iommu-pci` unit and point later device units at it
+with `iommu = "virtio-iommu0"`; bzImage boots also need `[boot] acpi = true`
+because the VIOT is how Linux discovers the IOMMU.
 
 ## Built platform (`--platform`)
 
@@ -142,8 +143,10 @@ distro mode the same applies while `init=/bin/bash` is set.
 
 ## Customizing
 
-Edit the manifests (memory, `vcpus`, additional `virtio_blk` disks,
-`virtio_net = true` with `net_backend = "user"`, ...) and rebuild the platform:
+Edit the manifests (`[boot]` memory/kernel/boot options, `units.config.harts`,
+additional `rhetsim-io-virtio-blk-pci` units, a
+`rhetsim-io-virtio-net-pci` unit with `backend = "user"`, plus explicit
+`[[buses]] kind = "irq"` routes to `cpu0`) and rebuild the platform:
 
 ```bash
 ./run.sh update x86-kvm   # after editing env/instances/x86-kvm

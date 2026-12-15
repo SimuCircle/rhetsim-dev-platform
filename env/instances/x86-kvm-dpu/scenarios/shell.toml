@@ -1,20 +1,82 @@
 name = "x86-kvm-dpu-shell"
 
+[boot]
+route = "platform"
+append = "console=ttyS0 earlycon=uart8250,io,0x3f8,115200n8 nokaslr root=/dev/vda rw rootwait rootfstype=ext4 init=/init rhetsim.scenario=shell"
+memory = { size = 536870912 }
+kernel = "../vmlinuz"
+console = true
+
 [[units]]
 id = "cpu0"
 kind = "rhetsim-cpu-x86"
 backend = "kvm"
 
 [units.config]
-cmdline = "console=ttyS0 earlycon=uart8250,io,0x3f8,115200n8 nokaslr root=/dev/vda rw rootwait rootfstype=ext4 init=/init rhetsim.scenario=shell"
-memory_size = 536870912
-payload = "../vmlinuz"
-virtio_blk = ["../rootfs.img"]
-virtio_console = true
-virtio_rng = true
-riscv_soc = true
-console = true
-riscv_soc_inner_os = "../inner-os/m5d"
-riscv_soc_inner_uart_log = "../../logs/inner-uart.log"
-riscv_soc_inner_uart_input = "../../run/inner-uart.in"
-riscv_soc_vdpa = true
+harts = 1
+
+[[units]]
+id = "virtio-blk0"
+kind = "rhetsim-io-virtio-blk-pci"
+
+[units.config]
+host = "cpu0"
+backend = "file"
+path = "../rootfs.img"
+
+[[units]]
+id = "virtio-iommu0"
+kind = "rhetsim-io-virtio-iommu-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "virtio-console0"
+kind = "rhetsim-io-virtio-console-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "virtio-rng0"
+kind = "rhetsim-io-virtio-rng-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "dpu"
+kind = "rhetsim-accel-dpu"
+
+[units.config]
+host = "cpu0"
+inner_os = "../inner-os/m5d"
+inner_uart_log = "../../logs/inner-uart.log"
+inner_uart_input = "../../run/inner-uart.in"
+vdpa = true
+iommu = "virtio-iommu0"
+
+[[buses]]
+kind = "irq"
+id = "pci-irq"
+[[buses.connections]]
+from = "virtio-blk0"
+to = "cpu0"
+port = "irq"
+irq = 16
+[[buses.connections]]
+from = "virtio-iommu0"
+to = "cpu0"
+port = "irq"
+irq = 17
+[[buses.connections]]
+from = "virtio-console0"
+to = "cpu0"
+port = "irq"
+irq = 18
+[[buses.connections]]
+from = "virtio-rng0"
+to = "cpu0"
+port = "irq"
+irq = 19

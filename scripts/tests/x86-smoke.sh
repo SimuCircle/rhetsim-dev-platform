@@ -904,21 +904,70 @@ MANIFEST_RISCV_VIRTIO="$WORK/riscv-virtio.toml"
 cat > "$MANIFEST_RISCV_VIRTIO" <<EOF
 name = "x86-smoke-riscv-virtio"
 
+[boot]
+route = "platform"
+memory = { size = 536870912 }
+kernel = "$KERNEL"
+append = "$CMDLINE rhetsim.riscv_virtio=1"
+console = true
+
 [[units]]
 id = "cpu0"
 kind = "rhetsim-cpu-x86"
 backend = "kvm"
 
 [units.config]
-memory_size = 536870912
-payload = "$KERNEL"
-cmdline = "$CMDLINE rhetsim.riscv_virtio=1"
-virtio_blk = ["$IMG"]
-virtio_console = true
-virtio_rng = true
-riscv_soc = true
-riscv_soc_virtio_blk = true
-console = true
+harts = 1
+
+[[units]]
+id = "virtio-blk0"
+kind = "rhetsim-io-virtio-blk-pci"
+
+[units.config]
+host = "cpu0"
+backend = "file"
+path = "$IMG"
+
+[[units]]
+id = "virtio-console0"
+kind = "rhetsim-io-virtio-console-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "virtio-rng0"
+kind = "rhetsim-io-virtio-rng-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "dpu"
+kind = "rhetsim-accel-dpu"
+
+[units.config]
+host = "cpu0"
+virtio_blk = true
+
+[[buses]]
+kind = "irq"
+id = "pci-irq"
+[[buses.connections]]
+from = "virtio-blk0"
+to = "cpu0"
+port = "irq"
+irq = 16
+[[buses.connections]]
+from = "virtio-console0"
+to = "cpu0"
+port = "irq"
+irq = 17
+[[buses.connections]]
+from = "virtio-rng0"
+to = "cpu0"
+port = "irq"
+irq = 18
 EOF
 boot_with_input riscv-virtio-manifest "$BOOT_INPUT_RISCV_VIRTIO" \
     "$SIM" "$MANIFEST_RISCV_VIRTIO" -nographic --time 30000000000
@@ -948,22 +997,83 @@ if [ "$IOMMU" -eq 1 ]; then
     cat > "$MANIFEST_IOMMU" <<EOF
 name = "x86-smoke-iommu"
 
+[boot]
+route = "platform"
+memory = { size = 536870912 }
+kernel = "$KERNEL"
+append = "$CMDLINE rhetsim.riscv_iommu=1"
+console = true
+
 [[units]]
 id = "cpu0"
 kind = "rhetsim-cpu-x86"
 backend = "kvm"
 
 [units.config]
-memory_size = 536870912
-payload = "$KERNEL"
-cmdline = "$CMDLINE rhetsim.riscv_iommu=1"
-virtio_blk = ["$IMG"]
-virtio_console = true
-virtio_rng = true
-riscv_soc = true
-riscv_soc_virtio_blk = true
-riscv_soc_iommu = true
-console = true
+harts = 1
+
+[[units]]
+id = "virtio-blk0"
+kind = "rhetsim-io-virtio-blk-pci"
+
+[units.config]
+host = "cpu0"
+backend = "file"
+path = "$IMG"
+
+[[units]]
+id = "virtio-iommu0"
+kind = "rhetsim-io-virtio-iommu-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "virtio-console0"
+kind = "rhetsim-io-virtio-console-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "virtio-rng0"
+kind = "rhetsim-io-virtio-rng-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "dpu"
+kind = "rhetsim-accel-dpu"
+
+[units.config]
+host = "cpu0"
+virtio_blk = true
+iommu = "virtio-iommu0"
+
+[[buses]]
+kind = "irq"
+id = "pci-irq"
+[[buses.connections]]
+from = "virtio-blk0"
+to = "cpu0"
+port = "irq"
+irq = 16
+[[buses.connections]]
+from = "virtio-iommu0"
+to = "cpu0"
+port = "irq"
+irq = 17
+[[buses.connections]]
+from = "virtio-console0"
+to = "cpu0"
+port = "irq"
+irq = 18
+[[buses.connections]]
+from = "virtio-rng0"
+to = "cpu0"
+port = "irq"
+irq = 19
 EOF
     boot_with_input iommu-manifest "$BOOT_INPUT_IOMMU" \
         "$SIM" "$MANIFEST_IOMMU" -nographic --time 30000000000
@@ -1016,23 +1126,72 @@ if [ "$HAVE_M5D" -eq 1 ]; then
     cat > "$MANIFEST_M5D" <<EOF
 name = "x86-smoke-m5d"
 
+[boot]
+route = "platform"
+memory = { size = 536870912 }
+kernel = "$KERNEL"
+append = "$CMDLINE rhetsim.riscv_virtio=1 rhetsim.riscv_virtio_inner=1"
+console = true
+
 [[units]]
 id = "cpu0"
 kind = "rhetsim-cpu-x86"
 backend = "kvm"
 
 [units.config]
-memory_size = 536870912
-payload = "$KERNEL"
-cmdline = "$CMDLINE rhetsim.riscv_virtio=1 rhetsim.riscv_virtio_inner=1"
-virtio_blk = ["$IMG"]
-virtio_console = true
-virtio_rng = true
-riscv_soc = true
-riscv_soc_inner_os = "$M5D_DIR"
-riscv_soc_inner_uart_log = "$M5D_MANIFEST_LOG"
-riscv_soc_virtio_inner = true
-console = true
+harts = 1
+
+[[units]]
+id = "virtio-blk0"
+kind = "rhetsim-io-virtio-blk-pci"
+
+[units.config]
+host = "cpu0"
+backend = "file"
+path = "$IMG"
+
+[[units]]
+id = "virtio-console0"
+kind = "rhetsim-io-virtio-console-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "virtio-rng0"
+kind = "rhetsim-io-virtio-rng-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "dpu"
+kind = "rhetsim-accel-dpu"
+
+[units.config]
+host = "cpu0"
+inner_os = "$M5D_DIR"
+inner_uart_log = "$M5D_MANIFEST_LOG"
+virtio_inner = true
+
+[[buses]]
+kind = "irq"
+id = "pci-irq"
+[[buses.connections]]
+from = "virtio-blk0"
+to = "cpu0"
+port = "irq"
+irq = 16
+[[buses.connections]]
+from = "virtio-console0"
+to = "cpu0"
+port = "irq"
+irq = 17
+[[buses.connections]]
+from = "virtio-rng0"
+to = "cpu0"
+port = "irq"
+irq = 18
 EOF
     rm -f "$M5D_MANIFEST_LOG"
     boot_with_input m5d-manifest "$BOOT_INPUT_M5D" \
@@ -1079,23 +1238,85 @@ if [ "$VDPA" -eq 1 ] && [ "$HAVE_VDPA" -eq 1 ] && [ "$HAVE_M5D" -eq 1 ]; then
     cat > "$MANIFEST_VDPA" <<EOF
 name = "x86-smoke-vdpa"
 
+[boot]
+route = "platform"
+memory = { size = 536870912 }
+kernel = "$KERNEL"
+append = "$CMDLINE rhetsim.riscv_vdpa=1"
+console = true
+
 [[units]]
 id = "cpu0"
 kind = "rhetsim-cpu-x86"
 backend = "kvm"
 
 [units.config]
-memory_size = 536870912
-payload = "$KERNEL"
-cmdline = "$CMDLINE rhetsim.riscv_vdpa=1"
-virtio_blk = ["$IMG"]
-virtio_console = true
-virtio_rng = true
-riscv_soc = true
-riscv_soc_inner_os = "$M5D_DIR"
-riscv_soc_inner_uart_log = "$VDPA_MANIFEST_LOG"
-riscv_soc_vdpa = true
-console = true
+harts = 1
+
+[[units]]
+id = "virtio-blk0"
+kind = "rhetsim-io-virtio-blk-pci"
+
+[units.config]
+host = "cpu0"
+backend = "file"
+path = "$IMG"
+
+[[units]]
+id = "virtio-iommu0"
+kind = "rhetsim-io-virtio-iommu-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "virtio-console0"
+kind = "rhetsim-io-virtio-console-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "virtio-rng0"
+kind = "rhetsim-io-virtio-rng-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "dpu"
+kind = "rhetsim-accel-dpu"
+
+[units.config]
+host = "cpu0"
+inner_os = "$M5D_DIR"
+inner_uart_log = "$VDPA_MANIFEST_LOG"
+vdpa = true
+iommu = "virtio-iommu0"
+
+[[buses]]
+kind = "irq"
+id = "pci-irq"
+[[buses.connections]]
+from = "virtio-blk0"
+to = "cpu0"
+port = "irq"
+irq = 16
+[[buses.connections]]
+from = "virtio-iommu0"
+to = "cpu0"
+port = "irq"
+irq = 17
+[[buses.connections]]
+from = "virtio-console0"
+to = "cpu0"
+port = "irq"
+irq = 18
+[[buses.connections]]
+from = "virtio-rng0"
+to = "cpu0"
+port = "irq"
+irq = 19
 EOF
     rm -f "$VDPA_MANIFEST_LOG"
     boot_with_input vdpa-manifest "$BOOT_INPUT_VDPA" \
@@ -1133,22 +1354,71 @@ if [ "$HAVE_INNER_OS" -eq 1 ]; then
     cat > "$MANIFEST_INNER_OS" <<EOF
 name = "x86-smoke-inner-os"
 
+[boot]
+route = "platform"
+memory = { size = 536870912 }
+kernel = "$KERNEL"
+append = "$CMDLINE rhetsim.inner_os=1"
+console = true
+
 [[units]]
 id = "cpu0"
 kind = "rhetsim-cpu-x86"
 backend = "kvm"
 
 [units.config]
-memory_size = 536870912
-payload = "$KERNEL"
-cmdline = "$CMDLINE rhetsim.inner_os=1"
-virtio_blk = ["$IMG"]
-virtio_console = true
-virtio_rng = true
-riscv_soc = true
-riscv_soc_inner_os = "$INNER_OS_DIR"
-riscv_soc_inner_uart_log = "$WORK/inner-os-manifest-uart.log"
-console = true
+harts = 1
+
+[[units]]
+id = "virtio-blk0"
+kind = "rhetsim-io-virtio-blk-pci"
+
+[units.config]
+host = "cpu0"
+backend = "file"
+path = "$IMG"
+
+[[units]]
+id = "virtio-console0"
+kind = "rhetsim-io-virtio-console-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "virtio-rng0"
+kind = "rhetsim-io-virtio-rng-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "dpu"
+kind = "rhetsim-accel-dpu"
+
+[units.config]
+host = "cpu0"
+inner_os = "$INNER_OS_DIR"
+inner_uart_log = "$WORK/inner-os-manifest-uart.log"
+
+[[buses]]
+kind = "irq"
+id = "pci-irq"
+[[buses.connections]]
+from = "virtio-blk0"
+to = "cpu0"
+port = "irq"
+irq = 16
+[[buses.connections]]
+from = "virtio-console0"
+to = "cpu0"
+port = "irq"
+irq = 17
+[[buses.connections]]
+from = "virtio-rng0"
+to = "cpu0"
+port = "irq"
+irq = 18
 EOF
     rm -f "$WORK/inner-os-manifest-uart.log"
     boot_with_input inner-os-manifest "$BOOT_INPUT_INNER_OS" \
@@ -1177,20 +1447,83 @@ MANIFEST="$WORK/x86-smoke.toml"
 cat > "$MANIFEST" <<EOF
 name = "x86-smoke"
 
+[boot]
+route = "platform"
+memory = { size = 536870912 }
+kernel = "$KERNEL"
+append = "$CMDLINE rhetsim.hetero=1"
+console = true
+
 [[units]]
 id = "cpu0"
 kind = "rhetsim-cpu-x86"
 backend = "kvm"
 
 [units.config]
-memory_size = 536870912
-payload = "$KERNEL"
-cmdline = "$CMDLINE rhetsim.hetero=1"
-virtio_blk = ["$IMG", "$SCRATCH"]
-virtio_console = true
-virtio_rng = true
-riscv_soc = true
-console = true
+harts = 1
+
+[[units]]
+id = "virtio-blk0"
+kind = "rhetsim-io-virtio-blk-pci"
+
+[units.config]
+host = "cpu0"
+backend = "file"
+path = "$IMG"
+
+[[units]]
+id = "virtio-blk1"
+kind = "rhetsim-io-virtio-blk-pci"
+
+[units.config]
+host = "cpu0"
+backend = "file"
+path = "$SCRATCH"
+
+[[units]]
+id = "virtio-console0"
+kind = "rhetsim-io-virtio-console-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "virtio-rng0"
+kind = "rhetsim-io-virtio-rng-pci"
+
+[units.config]
+host = "cpu0"
+
+[[units]]
+id = "dpu"
+kind = "rhetsim-accel-dpu"
+
+[units.config]
+host = "cpu0"
+
+[[buses]]
+kind = "irq"
+id = "pci-irq"
+[[buses.connections]]
+from = "virtio-blk0"
+to = "cpu0"
+port = "irq"
+irq = 16
+[[buses.connections]]
+from = "virtio-blk1"
+to = "cpu0"
+port = "irq"
+irq = 17
+[[buses.connections]]
+from = "virtio-console0"
+to = "cpu0"
+port = "irq"
+irq = 18
+[[buses.connections]]
+from = "virtio-rng0"
+to = "cpu0"
+port = "irq"
+irq = 19
 EOF
 
 log "booting manifest mode"

@@ -7,6 +7,13 @@ metadata:
 
 # Heterogeneous PCIe RISC-V SoC (M1-M5E2)
 
+> 现状（x86 Phase 3 后）：quick 旗标名保持 `--riscv-soc-*`，但 manifest 中
+> endpoint 是 composite `rhetsim-accel-dpu` unit（config：`host`、`firmware`、
+> `inner_os`、`inner_uart_log/input`、`virtio_blk`、`virtio_inner`、`vdpa`、
+> `iommu = "<virtio-iommu unit>"`、`vf_net`）；旧 `riscv_soc_*` CPU config 键
+> 已由 validator 拒绝。下文保留的历史记录中出现的 `riscv_soc_*` 名称对应
+> 这些 quick 旗标/旧 manifest 键。
+
 Implemented on rhetsim `dev` (M1 `f08fcef`, M2 `aef102b`, M3 `2bef7d7`;
 M4 `9e24483` device and `7def98e` driver package, pushed; M5-A `5de78da`
 device/firmware and `ea405f8` UAPI/driver, pushed; M5-B `7391aca` inner

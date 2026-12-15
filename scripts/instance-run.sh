@@ -424,9 +424,13 @@ dpu_mode = dpu_virtio.strip().lower()
 if dpu_mode not in ("", "none", "inner", "blk", "virtio_blk"):
     raise SystemExit(f"invalid [distro] dpu_virtio: {dpu_virtio!r}")
 
-config = [f"memory_size = {memory_size}"]
+boot = [
+    'route = "platform"',
+    f"memory = {{ size = {memory_size} }}",
+    "console = true",
+]
 if firmware:
-    config.extend(
+    boot.extend(
         [
             f"firmware = {json.dumps(firmware)}",
             # Firmware boot makes many I/O exits; the run budget bounds it.
@@ -434,113 +438,144 @@ if firmware:
         ]
     )
 else:
-    config.extend(
+    boot.extend(
         [
-            f"cmdline = {json.dumps(append)}",
-            f"payload = {json.dumps(kernel)}",
+            f"append = {json.dumps(append)}",
+            f"kernel = {json.dumps(kernel)}",
         ]
     )
     if initrd:
-        config.append(f"initrd = {json.dumps(initrd)}")
-config.append(f"virtio_blk = [{json.dumps(image)}]")
-config.append("virtio_rng = true")
-if iommu.strip().lower() in ("1", "true", "yes", "on"):
-    config.append("virtio_iommu = true")
-if not firmware:
-    # The built platform shell relocates to hvc0; UEFI guests use COM1.
-    config.append("virtio_console = true")
-if net:
-    config.extend(["virtio_net = true", f"net_backend = {json.dumps(net)}"])
+        boot.append(f"initrd = {json.dumps(initrd)}")
+iommu_on = iommu.strip().lower() in ("1", "true", "yes", "on")
+device_units = []
+connections = []
+next_gsi = 16
 
-if dc1 != "1":
-    if dpu_inner_os:
-        config.extend(
+def add_device(uid, kind, extra=()):
+    global next_gsi
+    device_units.append((uid, kind, [("host", "cpu0")] + list(extra)))
+    connections.append((uid, next_gsi))
+    next_gsi += 1
+
+def device_lines(prefix, trailing_units=()):
+    lines = []
+    for uid, kind, config in device_units:
+        lines.extend(
             [
-                "riscv_soc = true",
-                f"riscv_soc_inner_os = {json.dumps(dpu_inner_os)}",
-                f"riscv_soc_inner_uart_log = {json.dumps(dpu_uart_log)}",
-                f"riscv_soc_inner_uart_input = {json.dumps(dpu_uart_input)}",
+                "",
+                f"[[{prefix}units]]",
+                f'id = "{uid}"',
+                f'kind = "{kind}"',
+                "",
+                f"[{prefix}units.config]",
             ]
         )
-        if dpu_mode == "inner":
-            config.append("riscv_soc_virtio_inner = true")
-        elif dpu_mode in ("blk", "virtio_blk"):
-            config.append("riscv_soc_virtio_blk = true")
-    config.append("console = true")
+        for key, value in config:
+            lines.append(f"{key} = {json.dumps(value)}")
+    lines.extend(trailing_units)
+    if connections:
+        lines.extend(["", f"[[{prefix}buses]]", 'kind = "irq"', 'id = "pci-irq"'])
+        for uid, irq in connections:
+            lines.extend(
+                [
+                    f"[[{prefix}buses.connections]]",
+                    f'from = "{uid}"',
+                    'to = "cpu0"',
+                    'port = "irq"',
+                    f"irq = {irq}",
+                ]
+            )
+    return lines
+
+def dpu_unit_lines(prefix):
+    if not dpu_inner_os:
+        return []
+    config = [
+        ("host", "cpu0"),
+        ("inner_os", dpu_inner_os),
+        ("inner_uart_log", dpu_uart_log),
+        ("inner_uart_input", dpu_uart_input),
+    ]
+    if dpu_mode == "inner":
+        config.append(("virtio_inner", True))
+    elif dpu_mode in ("blk", "virtio_blk"):
+        config.append(("virtio_blk", True))
+    lines = [
+        "",
+        f"[[{prefix}units]]",
+        'id = "dpu"',
+        'kind = "rhetsim-accel-dpu"',
+        "",
+        f"[{prefix}units.config]",
+    ]
+    for key, value in config:
+        lines.append(f"{key} = {json.dumps(value)}")
+    return lines
+
+add_device("virtio-blk0", "rhetsim-io-virtio-blk-pci", [("backend", "file"), ("path", image)])
+if iommu_on:
+    add_device("virtio-iommu0", "rhetsim-io-virtio-iommu-pci")
+iommu_binding = [("iommu", "virtio-iommu0")] if iommu_on else []
+if not firmware:
+    # The built platform shell relocates to hvc0; UEFI guests use COM1.
+    add_device("virtio-console0", "rhetsim-io-virtio-console-pci", iommu_binding)
+add_device("virtio-rng0", "rhetsim-io-virtio-rng-pci", iommu_binding)
+if net:
+    add_device(
+        "virtio-net0",
+        "rhetsim-io-virtio-net-pci",
+        [("backend", net)] + iommu_binding,
+    )
+
+cpu_config = ["harts = 1"]
+
+if dc1 != "1":
     lines = [
         'name = "x86-kvm-distro"',
         "",
-        "[[units]]",
-        'id = "cpu0"',
-        'kind = "rhetsim-cpu-x86"',
-        'backend = "kvm"',
-        "",
-        "[units.config]",
+        "[boot]",
     ]
-    lines.extend(config)
+    lines.extend(boot)
+    lines.extend(
+        [
+            "",
+            "[[units]]",
+            'id = "cpu0"',
+            'kind = "rhetsim-cpu-x86"',
+            'backend = "kvm"',
+            "",
+            "[units.config]",
+        ]
+    )
+    lines.extend(cpu_config)
+    lines.extend(device_lines("", dpu_unit_lines("")))
 else:
     if not dpu_inner_os:
         raise SystemExit("--dc1 requires [distro] dpu_inner_os (the inner Linux bundle)")
-    config.append("console = true")
-    dpu_line = None
-    if dpu_mode == "inner":
-        dpu_line = "virtio_inner = true"
-    elif dpu_mode in ("blk", "virtio_blk"):
-        dpu_line = "virtio_blk = true"
     lines = [
         "schema_version = 2",
         'name = "x86-kvm-dpu-dc1"',
         "",
-        "[[domains]]",
-        'id = "root"',
-        'execution = { local = "host_driven" }',
-        "",
-        "[[domains.units]]",
-        'id = "cpu0"',
-        'kind = "rhetsim-cpu-x86"',
-        'backend = "kvm"',
-        "",
-        "[domains.units.config]",
+        "[boot]",
     ]
-    lines.extend(config)
+    lines.extend(boot)
     lines.extend(
         [
             "",
             "[[domains]]",
-            'id = "dpu"',
-            'parent = "root"',
-            'execution = { local = "free_running" }',
+            'id = "root"',
+            'execution = { local = "host_driven" }',
             "",
             "[[domains.units]]",
-            'id = "soc0"',
-            'kind = "rhetsim-accel-dpu"',
+            'id = "cpu0"',
+            'kind = "rhetsim-cpu-x86"',
+            'backend = "kvm"',
             "",
             "[domains.units.config]",
-            f"inner_os = {json.dumps(dpu_inner_os)}",
-            f"inner_uart_log = {json.dumps(dpu_uart_log)}",
-            f"inner_uart_input = {json.dumps(dpu_uart_input)}",
         ]
     )
-    if dpu_line:
-        lines.append(dpu_line)
-    lines.extend(
-        [
-            "",
-            "[[boundaries]]",
-            'id = "dpu-pf"',
-            'kind = "pcie_function"',
-            'owner = "composite"',
-            "",
-            "[[boundaries.sides]]",
-            'domain = "root"',
-            'view = "cpu0"',
-            "",
-            "[[boundaries.sides]]",
-            'domain = "dpu"',
-            'view = "soc0"',
-            "",
-        ]
-    )
+    lines.extend(cpu_config)
+    lines.extend(device_lines("domains.", dpu_unit_lines("domains.")))
 with open(path, "w", encoding="utf-8") as handle:
     handle.write("\n".join(lines))
 PY

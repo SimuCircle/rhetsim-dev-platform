@@ -40,7 +40,7 @@ for arg in "$@"; do
 done
 use_inner=0
 if [ "$platform_args" -eq 1 ]; then
-    if [ -f "$manifest" ] && grep -q 'riscv_soc_inner_uart_input' "$manifest"; then
+    if [ -f "$manifest" ] && grep -q 'inner_uart_input' "$manifest"; then
         use_inner=1
     fi
 elif [ "$boot_mode" = "distro" ] && [ -n "$(instance_distro_get "$INSTANCE" dpu_inner_os)" ]; then

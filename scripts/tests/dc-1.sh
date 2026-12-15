@@ -4,8 +4,9 @@
 # Phase 1 (no KVM or disk images needed) generates the DC-1 manifest and
 # checks the domain tree and composite PcieFunction boundary through the CLI.
 # Phase 2 boots the AlmaLinux distro with the inner M5-D Linux and asserts the
-# outer Linux boot, the inner service and the adapter/scope wiring. The host
-# reboot lifecycle is covered by Rust tests; this script exercises one boot.
+# outer Linux boot, the inner service and the composite-endpoint/scope wiring.
+# The host reboot lifecycle is covered by Rust tests; this script exercises
+# one boot.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -80,9 +81,9 @@ grep -q 'execution=local(host_driven)' "$evidence/domains.log" \
     || die "DC-1 root domain is not host_driven"
 grep -q 'dpu  parent=root  execution=local(free_running)' "$evidence/domains.log" \
     || die "DC-1 dpu domain is not a local child"
-grep -q 'dpu-pf  kind=pcie_function  owner=composite' "$evidence/boundaries.log" \
+grep -q 'dpu.pf  kind=pcie_function  owner=composite' "$evidence/boundaries.log" \
     || die "DC-1 pcie_function boundary is missing"
-grep -q 'side a  domain=root  view=cpu0' "$evidence/boundaries.log" \
+grep -q 'side a  domain=root  view=dpu' "$evidence/boundaries.log" \
     || die "DC-1 boundary host side is missing"
 grep -q 'side b  domain=dpu  view=soc0' "$evidence/boundaries.log" \
     || die "DC-1 boundary device side is missing"
@@ -128,7 +129,7 @@ markers_ready() {
     grep -aqF 'BdsDxe' "$uart" || return 1
     grep -aqF 'M5D_SERVICE_READY' "$inner_log" || return 1
     grep -aqF 'Execution scopes: 2' "$sim" || return 1
-    grep -aqF 'DC-1 adapter: domain' "$sim" || return 1
+    grep -aqF "bound run gate for domain 'dpu'" "$sim" || return 1
     return 0
 }
 
@@ -170,7 +171,7 @@ expect_file "$sim" 'Execution scopes: 2'
 expect_file "$sim" 'mode=host_driven'
 expect_file "$sim" 'mode=free_running'
 expect_file "$sim" 'Boundaries: 1'
-expect_file "$sim" "DC-1 adapter: domain 'dpu'"
+expect_file "$sim" "bound run gate for domain 'dpu'"
 expect_file "$inner_log" 'M5D_SERVICE_READY'
 if [ -f "$sim" ] && grep -aq 'Error building platform' "$sim"; then
     echo "platform build error"

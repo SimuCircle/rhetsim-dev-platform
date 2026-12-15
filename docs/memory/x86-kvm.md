@@ -107,8 +107,8 @@ the `x86-kvm` task branch is merged into `dev`. Quick mode is
   topology, ECAM and ACPI S5/reset. Verified with OVMF -> GRUB -> AlmaLinux
   9.9 systemd login, cloud-init `poweroff` (exit 0) and `reboot` (reset
   honored, second boot).
-- An optional generic virtio-iommu (`virtio_iommu = true`; `[distro] iommu`
-  for x86-kvm) adds a `1af4:1057` function and a VIOT table via boot_params
+- An optional generic virtio-iommu (`rhetsim-io-virtio-iommu-pci` unit;
+  `[distro] iommu` for x86-kvm) adds a `1af4:1057` function and a VIOT table via boot_params
   or fw_cfg. The boot disk is attached before the IOMMU and stays outside the
   VIOT range; virtio-rng/net are attached after it with ACCESS_PLATFORM and
   translated per endpoint/domain. Verified with OVMF: VIOT installed, rng and

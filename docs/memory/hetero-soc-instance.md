@@ -58,12 +58,12 @@ dpu_inner_os = "m5d"   # bin/inner-os/m5d, built by ./run.sh build
 dpu_virtio = "inner"   # M5-D inner service
 ```
 
-`instance-run.sh` emits `riscv_soc`, `riscv_soc_inner_os`,
-`riscv_soc_inner_uart_log/input` and `riscv_soc_virtio_inner` into the
-generated manifest. `x86_manifest.rs` now shares the `riscv_soc*` parsing and
-attach path between bzImage and firmware boots (rhetsim `6cfeb90`); with
-`riscv_soc_iommu` the firmware path republishes the fw_cfg ACPI tables with a
-VIOT entry. The boot disk is attached before the endpoint, so the DPU stays
+`instance-run.sh` emits a composite `rhetsim-accel-dpu` unit whose config
+carries `host`, `inner_os`, `inner_uart_log/input` and `virtio_inner`; composite
+expansion creates the `dpu` child domain and `dpu.pf` `pcie_function` boundary.
+The endpoint attaches through `VirtioPciHost::attach_pcie_endpoint`; with an
+explicit `iommu = "virtio-iommu0"` binding the host VIOT/ACPI tables cover the
+endpoint. The boot disk is attached before the endpoint, so the DPU stays
 outside any IOMMU scope.
 
 Verified with the cleaned split view: outer AlmaLinux 9.9 login; `04:00.0`
@@ -102,7 +102,7 @@ The inner UART was output-only. The current path is:
    `logs/inner-uart.log`, and reads raw keyboard bytes;
 2. the relay writes the bytes to `run/inner-uart.in` (a FIFO);
 3. the simulator option `--inner-uart-input <fifo>` (manifest
-   `riscv_soc_inner_uart_input`) starts a thread that opens the FIFO with
+   `inner_uart_input`) starts a thread that opens the FIFO with
    `O_NONBLOCK` and calls the inner 16550's `push_input`;
 4. the UART raises its PLIC line and wakes parked harts, so the inner
    Linux console executes the command and writes its output to the UART
@@ -166,9 +166,9 @@ not part of the suite because it is not a full-system environment.
 ## DC-1 域表达（F1.12，2026-12-09）
 
 `./run.sh start x86-kvm-dpu --distro --dc1 --batch` 生成 v2 manifest：
-root host 域 + `dpu` 子域 + composite `pcie_function` boundary；adapter
-把子域配置折叠回现有 `riscv_soc*` 附着路径，并把 DPU 的 `RunGate`
-绑定到子域，电源动作经 `Platform::set_power` 门控内层执行。
+root host 域声明 composite `rhetsim-accel-dpu` unit；展开生成 `dpu` 子域与
+`dpu.pf` `pcie_function` boundary，Realizer 把 endpoint 的 `RunGate` 绑定到
+子域，电源动作经 `Platform::set_power` 门控内层执行。
 `./run.sh test dc-1 x86-kvm-dpu`（`scripts/tests/dc-1.sh`）先做无 KVM
 的契约预检，再在本机有 KVM/AlmaLinux/OVMF 时启动 distro，断言 outer
 Linux、inner `M5D_SERVICE_READY` 与 scope/boundary 日志；缺前置时 skip。

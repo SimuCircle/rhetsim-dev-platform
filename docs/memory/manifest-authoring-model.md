@@ -142,14 +142,13 @@ Manifest 会从"平台描述"变成"对象模型编程"，普通平台配置成�
   <domain>:<ms>:<path>` 定时驱动 child 控制台，`--child-stop-marker
   <domain>:<marker>` 让 batch 以 child 输出行成功停止。详见
   [[active-child-boot]]。
-- F1.12 起 DC-1 可用 v2 manifest 表达：root host 域 + `dpu` 子域
-  （`execution = { local = ... }`）+ composite-owned
-  `kind = "pcie_function"` boundary；dpu 域用一个 adapter unit 声明
-  inner OS/UART/virtio 选项，CLI 将其折叠为现有 x86 unit 的
-  `riscv_soc*` 配置，并把该域作为 reserved domain 保留在域树/scope/
-  PowerManager 中。`pcie_function` 是声明式 boundary：side 以 unit 为
-  锚点，不接受 bus/irq/window；config/BAR/MSI/DMA 数据面仍在设备内部。
-  DPU 执行受绑定到该域的 `RunGate` 门控。详见 [[dc-1-x86-dpu]]。
+- DC-1 用 `rhetsim-accel-dpu` composite unit 表达（Phase 3）：root host
+  域声明 endpoint unit，composite 展开生成 `dpu` 子域
+  （`execution = { local = "free_running" }`，`soc0` passive anchor）与
+  `dpu.pf` `pcie_function` boundary。`pcie_function` 是声明式 boundary：
+  side 以 unit 为锚点，不接受 bus/irq/window；数据面经通用 host 接口。
+  Realizer 按 composite owner 的 `run_gate()` 自动绑定子域电源门控；不再有
+  CLI fold adapter 或 reserved domain。详见 [[dc-1-x86-dpu]]。
 - F1.13 起 EM-1 用 v2 manifest 表达 K230：root 承担契约的 `soc`
   （全部 K230 units/buses），`little`/`big` 是
   `execution = { local = "deterministic" }` 的空执行域，各自用

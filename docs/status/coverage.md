@@ -19,8 +19,10 @@ SoC（Local scope）；跨域经 composite-owned `pcie_function` boundary。参�
 `env/instances/x86-kvm-dpu/`，结构限制见
 [`../memory/dc-1-x86-dpu.md`](../memory/dc-1-x86-dpu.md)。
 
-- boundary 的 config/BAR/MSI/DMA/FLR 数据面目前仍由 `rhetsim-accel-dpu`
-  内部承载；`pcie_function` 提供契约与 function-level reset 路由。
+- `rhetsim-accel-dpu` 是 composite PCIe endpoint ComponentClass（展开 `dpu`
+  子域与 `dpu.pf` `pcie_function` boundary）；config/BAR/MSI/DMA/FLR 数据面
+  经通用 host attach 接口由 `RiscvSocDevice` 承载，boundary 提供契约与
+  function-level reset 路由及 child domain `RunGate` 绑定。
 
 ### DC-2：ARM server + SCP + PCIe 加速器
 
