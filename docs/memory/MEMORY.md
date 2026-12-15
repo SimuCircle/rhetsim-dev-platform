@@ -1,94 +1,112 @@
-- [User language: Chinese](user-language-chinese.md) — reply in Chinese by default
-- [Linux boot to /init](linux-boot-initramfs.md) — embedded initramfs, PLIC UART IRQ, SSTC timer, all tests green
-- [2-hart SMP boot](linux-boot-smp.md) — SMP kernel, per-hart PLIC/CLINT, 2 CPUs online
-- [AIA false detection](aia-false-detect.md) — trap MTOPI/STOPI or OpenSBI's MSIP path breaks
-- [PLIC/SSTC wiring details](plic-sstc-timer.md) — context mapping, level semantics, stimecmp discovery
-- [Initramfs setup](initramfs-setup.md) — BusyBox init.sh source path and kernel config/backup state
-- [Soft-float BusyBox toolchain](softfloat-busybox-toolchain.md) — rv64ima lp64 musl sysroot, patched specs/libgcc, build script
-- [Dev-platform architecture](dev-platform-architecture.md) — two-repo model: simulator development vs scenario SDK distribution; scenario/domain model, OBS/Yocto/firmware backend router, contracts and activation triggers
-- [Dev-platform layout](dev-platform-layout.md) — final repo layout (incl. the platform `software/` tree), instance model, patch layering and build conventions
-- [JIT performance tuning](jit-perf-tuning.md) — tiering 24.2s→3.1s, fast TLB, negative chaining/opt/tier-up/page-level experiments
-- [JIT experiment branches](jit-branches.md) — live page-level branch; lost chaining/opt/tier-up refs; merged task branches
-- [MTTCG](mttcg.md) — free-running hart threads, div work clock, safe/fast DRAM, 4/8-hart scaling, integer benchmark; engine moved to rhetsim-runtime behind MttcgHart/MttcgPlatform (2026-12-10)
-- [CPU topology sockets](cpu-topology.md) — optional cpu-map socket grouping, Linux package/cluster mapping, no die level
-- [Spike difftest](spike-difftest.md) — p-test trace comparison, ISA string and skip reasons
-- [Current plan](current-plan.md) — 2026-12-04: released v0.2.0 (rhetsim 16e0f4a / platform 6faaabf), validated riscv-virt + x86-kvm-dpu + boot matrix + SMP; no SDK bundle; A1/A2 Realizer landed (75fa424) + IRQ/PCIe wiring (1074e4c) + PLIC sink/reference IRQ bus (c98f904) + A4 addressable-unit bus injection (e86c15f) + GICv3 sink (bc1cfdd) + PCIe root complex (dc6a15c) + A5 composition tests (38cc63d) + B1 fidelity (ac6634b) + B2 transaction/completion (0845df9) + B3 timing/SyncBus (2a9f6ea) + B1 presets (230888c) + GPGPU+DRAM vertical slice (fdeed13) + C3 checker/E1 baseline (7e589dc); P0 complete and closeout-validated, next P1 planning; 2026-12-01 baseline: P0/P1/P2/M4/M5-A + quick CLI + tiered JIT + fast TLB + MTTCG + 4/8-hart/bench + NR_CPUS=64 + socket cpu-map + x86 KVM done; M5-B/C/D/E1 IOMMU/E2 vDPA pushed; 2026-12-10: A1–A4 v1 已收口（test a2/a3/a4-closeout），A4 模型族收口，pin 431857d 未推送，A5/A6 下一步 [active]
-- [x86 KVM](x86-kvm.md) — KVM backend, bzImage/ACPI/SMP, OVMF/UEFI firmware boot with fw_cfg ACPI injection (distro qcow2 → GRUB → AlmaLinux), configurable virtio-iommu (VIOT, per-endpoint domains), terminal screen-clear/resize filtering, PCI virtio-blk/net/console/rng with MCFG/ECAM, 64-bit BARs and INTx fallback, guest reboot loop via --max-reboots, multiple virtio-blk disks (NoCloud seed), raw/qcow2 (incl. compressed) rootfs, libslirp user-mode networking, scripted smoke boot, manifest construction as a `rhetsim-cpu-x86` ComponentClass (2026-12-10), and the non-obvious fixes behind each
-- [Heterogeneous RISC-V SoC](hetero-riscv-soc.md) — PCIe endpoint with a 4-hart RISC-V SoC: bare-metal job queues, DMA + whitelist, /dev/hetero driver package, the opt-in inner OpenSBI/Linux, virtio-blk, inner-service, virtio-iommu/VIOT and host-vDPA endpoint modes (M1-M5E2), and the x86-kvm-dpu dev-platform instance
-- [Hetero SoC instance](hetero-soc-instance.md) — x86-kvm-dpu instance: default AlmaLinux + RISC-V DPU distro boot with the self-built inner Linux and M5-D service, plus the built M5 scenarios, tmux outer/inner consoles, inner UART keyboard FIFO, validation and commit map
-- [M5-E plan archive](plans/m5e-vdpa-iommu.md) — original IOMMU/vDPA plan with outcome and corrections (type 23/1af4:1057, split request chain) [archived]
-- [New-host bootstrap](plans/new-host-bootstrap.md) — archived checklist for switching physical hosts: check-host/fetch/build/boot, simulator worktree branch, A1 start [archived]
-- [Simulator platform roadmap](plans/simulator-platform-roadmap.md) — 2026-12-03: composable component contracts + fidelity levels + AI validation infrastructure; P0/P1/P2 backlog [active; P0 only]
-- [P0 development plan](plans/p0-dev-plan.md) — 2026-12-04: four sequential steps (B1 -> B2 -> B3 -> GPGPU/DRAM demo); C3/E1 are follow-ups; one acceptance per step [completed]
-- [P1 development plan](plans/p1-dev-plan.md) — 2026-12-04: RISC-V+NPU full-stack anchor (MMIO on riscv-virt, k230 reference board, INT8 GEMM+softmax, Linux firmware), DPU PF/VF+SR-IOV (host VF, virtio-net first), enablement/evidence; E1 memory model (1277bb7), E2 unified time/timeline (a62048d), E3 IOMMU domains + IR remap + FLR (a98c3d2), D1 SR-IOV PF/VF config + FLR + mailbox + guest VF creation (a6a0adf), D2 per-VF IOMMU/IRQ + VF DMA isolation (8da9fbd), D3 virtio-net VF data plane + in-tree virtio-pci/virtio-net + DHCP/ping (f1bdd9c), D4 VF data-plane benchmark + isolation/FLR evidence (ed2f96e), checker v1 (DMA/timing rules) + benchmark v0 evidence gate (7ac51b5), P1 closeout matrix all green (P1 exit), NPU functional model (3b5586e), NPU platform/DT + KMD (1db94e8), module-enabled guest kernel/initramfs (e7e00b9), N3 DMA buffers + UMD GEMM/softmax guest test, N4 analytical timing + metrics + deterministic benchmark (a928a73) landed; ABI v0.1; 22–24 weeks [active]
-- [E2 unified time](e2-unified-time.md) — clock domains, `--timeline/--seed` JSONL, canonical/observed events, SyncBus/Scheduler determinism, KVM/MTTCG/DPU inner-outer bridge
-- [E3 IOMMU and IR remap](e3-iommu-irq.md) — per-device domains, permissions/default-deny, checker violations, MSI-X remap table and FLR invalidation
-- [D1 SR-IOV](d1-sriov.md) — PF/VF config space, VF routing, FLR, PF/VF mailbox, guest VF creation on the DPU
-- [D2 per-VF IOMMU](d2-vf-iommu.md) — per-VF domains, VF DMA isolation + checker violations, per-VF MSI-X remap, VF FLR cleanup
-- [D3 virtio-net VF](d3-virtio-net.md) — per-VF VirtioPci, VF BAR aperture routing, PF vendor 1af4 + VF DID 0x1041, in-tree virtio-pci/virtio-net, DHCP/ping data plane, PF mailbox query
-- [D4 DPU benchmark](d4-dpu-benchmark.md) — VF counters, NetTiming (10 Gb/s, overhead/kick, overlap/serial), queue-depth/latency/bandwidth matrix, per-VF IOMMU/FLR evidence, `test dpu-bench` JSON+Markdown
-- [P1 checker v1 + benchmark v0](p1-checker-benchmark.md) — DMA/timing rules, ViolationSummary, `test evidence` unified gate (checker + NPU N4 + DPU D4 + optional Spike/workspace), merged JSON/Markdown with digest
-- [P1 closeout](p1-closeout.md) — 13-step matrix all green (clippy/fmt/tests, riscv-virt + advanced, boot matrix, x86 smoke, hetero, NPU, evidence), NPU initramfs marker fix, P1 exit evidence, crate renamed to rhetsim-accel-dpu (9971c00) and matrix revalidated 13/13 after rename
-- [NPU ABI](plans/npu-abi.md) — v0.1 draft: MMIO registers, 64 B descriptors/queue, IRQ, Linux firmware/KMD/UMD interface, DT node; k230 reference [draft]
-- [Platform support plan](plans/platform-support-plan.md) — 2026-12-04: platform/scenario matrix with statuses; decisions: VisionFive2+K230 boards, DPU PF/VF + SR-IOV P1, virtio-nvme deferred (2026-12-05), GPGPU customized RVV + private opcodes, ARM retained low-priority; P1 anchor: RISC-V+NPU full-stack demo; GPGPU/RVV parked; horizontal gaps: RVV, memory coherency, unified time, software stack, verification, isolation, RAS/security, BSP/interconnect, productization [active]
-- [RVV + Xgpu ISA draft](plans/rvv-gpgpu-isa-draft.md) — v0.1 decisions: VLEN=256, private MMA for INT8/FP16/BF16 with FP32 accumulate, hart-array, custom-0/1/2/3 allocation; first-batch encoding table [draft]
-- [New computing platform vision](plans/riscv-8s-dpu-vision.md) — 2026-12-04: new computing platform fusing GPGPU parallelism into the CPU (8S as scale-out) + integrated DPU; execution model, hardware-offload trend, constraints, staged path and launch conditions [parked]
-- [Product & business strategy](plans/strategy.md) — 2026-12-02: positioning/QEMU boundary, open-core boundary, four-stage business and financing, valuation scenarios (service/niche/category); parked, read on triggers [parked]
-- [AI chip platform vision](plans/ai-chip-platform-vision.md) — parked: AI-native pre-silicon chip development/verification platform; LLM front-end + simulator/evidence backend + scenario SDK; P0-P3 roadmap aligned with the P1 NPU anchor; actual form: workspace/CI/scenario-SDK surfaces, private-deploy first [parked]
-- [Pull latest means platform repo too](pull-latest-platform-repo.md) — fetch/pull rhetsim-dev-platform before ./run.sh fetch; remote may already contain the pin/rename
-- [K230 reference](k230-reference.md) — dual C908 (CPU0 800MHz rv64gcb, CPU1 1.6GHz RVV1.0 128-bit), KPU/AI2D/DPU, DRAM base 0x0 512MB map, BootROM/SPL/OpenSBI + Linux(small core)/RT-Smart(big core), SDK v2.0/nncase v2.10.0 runtime, RVV gap; K0 resolved the KPU ABI
-- [K230 modeling plan](plans/k230-modeling-plan.md) — machine=board=canmv-k230, soc=k230; model inventory (CPU0/CPU1, PLIC 223, KPU/AI2D, PDMA, DRAM 512MB, TF), KPU route A/C after K0, K0-K4 and acceptance [active; K1 boots Linux on CPU0; K2a official Linux login; K2b self-built RT-Smart + IPCM/sharefs; K2c official RT-Smart kernel to msh (RVV demo app = K3b)]
-- [K230 K0 spike](k230-kpu-spike.md) — K0 结论：GNNE 寄存器/指令集与 AI2D 寄存器公开，KPU A/C + AI2D A 可行；DRAM 0x0、PLIC source=TRM bit+16、UART0/3、SD 镜像布局、IPCM/PDMA；RVV 是官方 RT-Smart/AI demo 的关键缺口 [active]
-- [K230 IPCM](k230-ipcm.md) — IPCM zones 0x100000/0x180000 + descriptor 0x1fd000, test finisher collision at 0x100000, dual core hart-id namespaces + local CLINT/PLIC view, auto-completing claims, mailbox register/IRQ semantics, sharefs test
-- [K230 official RT-Smart](k230-official-rt.md) — p1 firmware extraction (gzip method byte 9→8), UART3 console, K230 CLINT S-mode STIMECMP/SSIP window and the dead-tick idle hang it caused, official firmware booting to msh as-is, fastboot_app nncase demo now runs; the official rootfs regenerates SSH host keys on every boot (in-memory SD), so the login tests boot a derived image with pre-seeded keys from scripts/k230-sd-ssh-keys.sh
-- [K230 media chain](k230-media.md) — K4.3: DW I2C/OV5647+LT9611, GPIO/SYSCTL, CSI/ISP MI frame injection into VB buffers, DSI PHY status stubs (B0/B8 poll deadlock), VSE frame source, `test k230-media` (frames=3, 31 KPU jobs, deterministic checksum); the stop waits for the pinned kmodel's KPU job count after the frame limit (before Linux init) instead of the Linux login or a release counter, and that media target is the run's success criterion, so the dump timeout is fatal again
-- [K230 RVV subset](k230-rvv.md) — RVV 1.0 VLEN=128 state/CSRs, mstatus.VS lazy-enable contract (illegal traps must carry the instruction bits), load/store lumop encodings (0x10 = fault-only-first), mask logic/vcpop/vfirst, vsetvl bit30 discriminator, segment loads, nncase load_model fix; K4 adds per-CPU profile/DTB consistency (thead-c908-v), the RVV encoding census + decode hardening (no silent mis-decodes) and whole-register/zext/gather/slide/div/indexed/strided-segment/widening coverage; K4.4 removes the remaining legal-encoding traps: single-width/widening vector FP, conversions and vfrec7/vfrsqrt7, VXRM/VXSAT fixed-point, vwmulsu/high multiply/slide-one (SEW=64 widening stays architecturally reserved); the tail adds indexed EEW/EMUL group addressing and alignment, indexed segments, vrgatherei16, masked gather/slide, the ALU vstart trap and the undisturbed vta/vma policy
-- [K4 closeout gate](k230-k4-closeout.md) — `./run.sh test k230-k4`: verify-lock/fmt/clippy/RVV unit tests + five canmv-k230 platform tests + frozen census baselines; JSON/Markdown report under `<instance>/logs/k230-k4/`; needs PKG_CONFIG_PATH (libslirp) and uses a private cargo target
-- [K230 media accelerators](k230-media-accelerators.md) — K4 investigation: the official image and acceptance workloads never touch DPU(Depth)/GC8000UL GPU/VPU codec/audio codec (DTS + driver + mmio-trace evidence), so no models were built; active unmapped MMIO is VO/crypto/USB/ADC/WDT/tsensor/NOC/PDMA
-- [K230 userspace ISA gaps](k230-userspace-isa.md) — official rootfs ssh-keygen/sshd SIGILL traced to th.srriw (now modelled); vsll.vv/.vi/.vx were wrongly rejected and shift-immediate amounts must be zero-extended zimm5; after the fix the first boot really generates host keys (slow; the login tests use a pre-seeded derived image, while k230-ai keeps the original image); k230-ai and official-rt now fail on any user-mode "unhandled signal 4"
-- [K230 power/PLL/hardlock](k230-power.md) — SYSCTL power page 0x91103000 ctl/state/repair semantics (disp_domain power-on failures gone), sysctl_boot PLL lock bits at 0x200C/0x201C/0x202C/0x203C plus boot dividers (pll0/3 1.6 GHz, pll1 2.376 GHz, pll2 2.664 GHz) so derived clock rates match the TRM (K230_CLK unlock errors gone), and the mailbox 0xA0 hardlock read-to-acquire array; the Linux hardlock driver's missing +0xA0 base keeps its benign unlock warning
-- [K230 register map](k230-register-map.md) — VO/PDMA/WDT/tsensor/timer/PUF/RSA/NOC/ADC/USB windows are explicitly mapped by `rhetsim-misc-k230-regs` (read-zero by default, optional write latch), and the existing TRNG model is now mapped in the boot path too, so `--trace mmio` has no unmapped accesses; both the `boot_riscv_linux` manual assembly and the Realizer must map the unit
-- [K230 K3 KPU/AI2D](k230-k3-kpu.md) — K3.0 register handshake models (KPU ctrl value+mask/status, AI2D trigger/ack), IRQ 189/191, L2/SRAM windows, /dev/mem user-mode programming path, guest probe + romfs packaging, user link.lds/medany requirements, 1-hart manifest surgery
-- [K230 KPU ISA](k230-kpu-isa.md) — K3.1 encoding closure: 16/32-bit mix, 7-bit opcode, LSB-first fields, 97 classes, selector enums, pseudo-instruction expansion, kpu-disasm + golden .sc validation, vendor C-model semantics (PC widths, branch bases, bank/MMU, CCR no-op) and the scalar/control VM
-- [K230 KPU performance device](k230-perf.md) — build-time choice of functional vs pure-performance KPU via `[units.config] model` (same MMIO/IRQ contract), delayed completion armed on a CLINT deadline and polled by the boot loop, schema-2 report with `source=performance`, and the cross-model `jobs`/`kpu_steps` gate (media and AI both 31 jobs / 43,547 steps); the replay MAC total still differs 1.66% from the retired embedded counter
-- [K230 AI2D performance device](k230-ai2d-perf.md) — build-time choice of functional vs pure-performance AI2D behind the same MMIO/IRQ 191 contract, 0x8C bit31 trigger with a CLINT deadline and delayed completion, shared TilePlan work counters cross-checked against the functional loops (15 tiles / 172,800 pixels / 691,200 taps / 1,371,600 source bytes), and a separate schema-1 k230-ai2d-perf report; media has no AI2D, so the AI workload is the acceptance path
-- [CLI options table](cli-options-table.md) — rhetsim-cli option names/aliases/args/help live in `options.toml`; `build.rs` generates OPTIONS/help/quick detection/validation, `ParsedArgs` provides typed accessors (phase 2, rhetsim ba31144)
-- [K230 dual console](k230-dual-console.md) — canmv-k230 build stages the self-built RT-Smart big-core firmware; start auto-loads CPU1 and opens a tmux split (UART0 Linux interactive, UART3 RT-Smart interactive via a FIFO relay; `./run.sh test k230-console` gates it); the SiFive finisher is relocated to 0x91200000 when 0x100000 is the IPCM window, so guest poweroff/reboot works; --no-big-core keeps the K1 stub
-- [Dev container image](dev-container-image.md) — P4 OCI/devcontainer image: Ubuntu 22.04 + Rust 1.100.1 + libslirp/dtc/cross toolchain; `./run.sh container build|run`, `./run.sh test container`; CI-validated (container run 47679113365), local host has no docker/podman
-- [SDK release chain](sdk-release-chain.md) — SDK 0.3.0 two-repo chain: dev-platform publishes `rhetsim-cli-0.3.0-x86_64` (sha 098fa71a…) to hetworld/rhetsim and `rhetsim-sdk-env-0.3.0` (sha 11a25ca9…) to its own release, tags v0.3.0 @ 9293fc4; software-dev-platform consumes both, builds the env with RHETSIM_CLI and publishes `rhetsim-riscv-virt-env0.3.0-sdk-hello-v0.0.1`; the gate supports `--allow-existing-tag` validation reruns
-- [K230 pipeline performance](k230-pipeline-perf.md) — a CLI-composed schema-1 `k230-pipeline-perf` report summing the AI2D and KPU stage accounts for one inference (balanced 5,866,738 ns / 170.452 FPS, accurate 6,785,686 ns / 147.369 FPS), with a checker that recomputes both decompositions and cross-checks the stage reports, k230-ai.sh integration, a repeat-deterministic k230-perf-bench, and a K4 step; superseded by the K8 schema-2 multi-frame report
-- [K230 pipeline steady state](k230-pipeline-steady-state.md) — schema-2 pipeline report over N=3 inferences per boot (aggregate and per-frame stage rows, per-frame latency, ideal serialized/overlapped bounds: 5,866,738/170,452 vs 5,652,388/176,916 mFPS balanced), AI_FRAME harness loop, AI_DONE stop hook, checker/bench/K4 at 45/93 aggregate and 15/31 per frame
-- [Licensing and attribution](licensing.md) — Apache-2.0; OpenFunTech is the umbrella community and copyright holder, HetWorld is the development community; LICENSE/NOTICE ship in every repo and release asset
-- [IP protection](ip-protection.md) — 2026-12-08 AI 时代组合拳：版权/专利/商标/商业秘密/合同/技术取证；开放接口 + 认证扩生态，闭源运行时为待决定略
-- [Simulator review](simulator-review.md) — 2026-12-07 assessment of pinned rhet-sim 377f697: real boots/strong verification vs self-registration and component-independence gaps, silent test skips, doc drift, bus factor 1; positioning vs QEMU
-- [RhetSim framework review](rhetsim-framework-review.md) — 2026-12-14 评审 b0586dd 新框架：分层/CK/控制面方向合理，R1 双路径+双拓扑源、R2 foundation 边界、R4 组件链接缺口为收口重点
-- [Docs status single source](docs-status-single-source.md) — docs/status.json renders README/roadmap/current-plan status blocks; `./run.sh status check` runs in smoke + p1-closeout and fails on stale blocks or unreviewed pin changes
-- [Component Kit naming](component-kit-naming.md) — 组件开发套件命名：正式名 RhetSim Component Kit (RCK)，日常 CK，接口 Component API，crate `rhetsim-component`；SDK 保留给软件/场景侧，禁用 Component SDK / CPK
-- [Component platform vision](component-platform-vision.md) — 2026-12-07 初心定稿 8 条：积木化/可插拔/统一接口/原生异构/功能性能切换/验证证据/可观测调试/贡献者优先；含 9 条设计原则与达成标准；2026-12-08 补充组件即插件即 IP
-- [Manifest authoring model](manifest-authoring-model.md) — 双层 Manifest：作者面 units/buses/channels/attach 保持简单，Realizer 展开为 domains/boundaries/scopes；Domain 是推导概念，不是用户必填项
-- [Boundary Channel ABI](boundary-channel-abi.md) — Guest Channel ABI：DTB compatible/reg/interrupts、DATA/DOORBELL、F1.10 POWER_REQ/STATUS/ACK/STATE 与 devmem 验证；无内核驱动
-- [Active child boot](active-child-boot.md) — F1.9–F1.11：`[domains.boot]` 每域资产、单/多 hart bare-metal/Linux active 子域、生成的 child DTB、guest PowerControl、child console/stop marker 与 active-child(-linux) 测试
-- [DC-1 x86+DPU](dc-1-x86-dpu.md) — F1.12：host/dpu 双 Domain、composite `pcie_function` boundary、`riscv_soc*` adapter 折叠、RunGate 电源门控与 distro 测试
-- [EM-1 K230 domains](em-1-k230-domains.md) — F1.13：soc/little/big 域契约、声明式 IPCM Channel、EM-1 adapter 折叠、双 UART batch 测试与限制
-- [A2 closeout](a2-closeout.md) — 2026-12-09：Domain/ExecutionScope/Boundary v1 验收通过（test a2-closeout，digest c6a8de0d），pin 645497d 未推送，四项遗留转 A5/A6
-- [A3 closeout](a3-closeout.md) — 2026-12-09：Component API/类型化配置+schema/RegisterBank/句柄/conformance/模板落地（test a3-closeout，digest 1a24a370），pin f34477c 未推送
-- [A4 closeout](a4-closeout.md) — 2026-12-10：ModelDesc/guarantees/metrics、per-fidelity 工厂、统一 fidelity、TimingCoordinator、跨模型 metrics（test a4-closeout，digest 8e4e865f），pin 431857d 未推送
-- [Architecture work plan](architecture-work-plan.md) — 2026-12-07 从增加设备转向搭建架构：A0–A4 完成（A2/A3/A4 为 v1 验收，a2/a3/a4-closeout），A5 横切能力、A6 验证门禁、A7 动态插件 ABI + IP 分发
-- [IP model](ip-model.md) — 2026-12-08 组件即插件即 IP：load=注册"可被选择"、select=实例化、插件 C ABI、IP 交付包；虚拟原型定位，与 EDA RTL 互补
-- [Platform model](platform-model.md) — 2026-12-08 两类用户（软件/组件开发者）、IP 库→场景→实例、QEMU 式单实例 + 双通道 monitor（audience 标签）、run/stop/shutdown；两个试金石与 v1/v2/v3 分期
-- [A5 closeout](a5-closeout.md) — 2026-12-10: 横切 boundary kinds/caps、DmaPort、PCIe FLR、Composite 展开、可执行 BootSequencer、DC-2/EM-2 参考拓扑；a5-closeout 门禁 [active]
-- [Machine profiles](machine-profile.md) — 2026-12-10: reference 目录只放声明式 profile.toml，平台策略在 `apps/rhetsim-cli/src/profiles/<handler>.rs`；pin/构建边界与 A7 插件迁移 [active]
-- [Test layout](test-layout.md) — 2026-12-10: 集成测试统一在根 `tests/`（`rhetsim-tests`），单元测试内联；target 命名、CLI 二进制定位与平台脚本映射 [active]
-- [Boundary DMA ports](dma-port.md) — A5: core lookup + component DmaPort/registry/client, target-bus binding, NPU dma_port routing
-- [Composite expansion](composite-expansion.md) — A5: child domain template + ports, composite-owned boundaries, SRAM class, CLI/realizer expansion
-- [Boot sequencer](boot-sequencer.md) — A5: typed steps, initial power, SCP-first wait-ready, release AP; 2-hart root layout required
-- [CLI-UX P1 closeout](cli-ux-p1-closeout.md) — 2026-12-14: P1.A run/scenario、P1.B --run-time/错误退出码、P1.C rhetsim-test/报告、P1.D gate（Rust 测试，无 Python golden）；clean digest fnv1a64:2e4428d924c78f49
-- [A6 closeout](a6-closeout.md) — 2026-12-15: evidence schema v1/SHA-256、timeline/metrics/checker、replay、--list-domains --tree、PMU/RAS/错误注入 test double；a6-evidence/replay/coverage/multi-instance/conformance + a6-closeout 门禁
-- [CLI-UX P2.A](cli-ux-p2a.md) — 2026-12-15: 测试 flag 立即移出 rhetsim-cli、help/topic 按 binary 过滤、instance-run/build 迁移到 rhetsim-test、SDK release 排除测试二进制、cli-test/cli-test_driver 拆分
-- [CLI-UX P2.B](cli-ux-p2b.md) — 2026-12-15: inspect/validate/evidence show 子命令、inspect/validate JSON、evidence 工件/摘要校验、全局 --error-json、cli-subcommands 与 P0 golden 更新
-- [CLI-UX P2.C](cli-ux-p2c.md) — 2026-12-15: JSON monitor 事件流 v1（schema_version/audience/lifecycle）、bash/zsh/fish completion、本地 unix QMP 子集、component new/conformance、cli-qmp
-- [A7.1 plugin ABI](a7-plugin-abi.md) — 2026-12-15: C ABI v1/header、dlopen host loader、Rust SDK、Rust/C 模板、static/dynamic parity、--plugin 启动加载与 a7-plugin-abi 门禁
-- [A7.2 IP packages](a7-ip-package.md) — 2026-12-15: ip.toml 包/本地库/conformance 门禁、ip CLI、--ip 启动加载、dev monitor ip 命令、事件与 ips evidence
-- [A7.3a dynamic topology](a7-dynamic-topology.md) — 2026-12-15: hotplug slot/container 框架、Unit quiesce/power/shutdown、manifest slots/templates、slot/component add|del、slot 事件与 slots evidence
-- [A7.3b interop boundaries](a7-external-boundaries.md) — 2026-12-15: ExternalDomain/Cxl/Chiplet boundary kind、manifest 声明/校验、loopback test double、DC-3/chiplet 参考 manifest与 DC-3 ◐ 矩阵
-- [A7.4b guest hotplug](a7-guest-hotplug.md) — 2026-12-15: RISC-V boot slot/PciHost 接线、guest pciehp/virtio-pci plug-unplug-replug 与 power off/on、a7-guest-hotplug 门禁
+## 项目、流程与总览
+
+- [User language: Chinese](user-language-chinese.md) — 默认中文回复
+- [Current plan](current-plan.md) — 执行队列与历史收口流水（非规范性；状态见 status.json）
+- [Architecture work plan](architecture-work-plan.md) — 架构阶段入口；状态只读 docs/status.json 生成块
+- [Docs status single source](docs-status-single-source.md) — status.json 渲染 4 个状态块；status check 校验块/索引/链接
+- [Platform model](platform-model.md) — 两类用户、场景/实例、QEMU 式单实例与双通道 monitor
+- [IP model](ip-model.md) — 组件即插件即 IP；load≠select；C ABI/IP 包
+- [Component platform vision](component-platform-vision.md) — 8 条初心与 9 条设计原则
+- [Component Kit naming](component-kit-naming.md) — 正式名 RhetSim Component Kit (RCK)，不要叫 Component SDK
+- [Manifest authoring model](manifest-authoring-model.md) — 作者面 units/buses → 展开为 domains/boundaries/scopes
+- [IP protection](ip-protection.md) — IP 保护组合草案；当前 Apache-2.0
+- [Licensing and attribution](licensing.md) — Apache-2.0；OpenFunTech/HetWorld 归属与发布要求
+- [Dev-platform architecture](dev-platform-architecture.md) — 两仓模型：模拟器开发仓 vs SDK 场景分发仓
+- [Dev-platform layout](dev-platform-layout.md) — 仓库目录、instance 模型与 patch 层
+- [Machine profiles](machine-profile.md) — reference 目录只放 profile.toml，策略在 CLI handler
+- [Test layout](test-layout.md) — 集成测试在根 tests/（rhetsim-tests），target 与平台脚本映射
+- [CLI options table](cli-options-table.md) — options.toml 是选项/help/校验单一事实源
+- [Pull latest means platform repo too](pull-latest-platform-repo.md) — fetch 前先拉 dev-platform
+- [Simulator review](simulator-review.md) — 2026-12-07 评估：真实启动强，但自注册/独立性/静默 skip 有缺口
+- [RhetSim framework review](rhetsim-framework-review.md) — 2026-12-14 框架评审：双路径/双拓扑源/foundation 边界/组件链接
+- [Product & business strategy](plans/strategy.md) — 定位/开源边界/商业策略 [parked]
+- [AI chip platform vision](plans/ai-chip-platform-vision.md) — 芯片开发/验证平台愿景 [parked]
+- [New computing platform vision](plans/riscv-8s-dpu-vision.md) — GPGPU+DPU 新计算平台 [parked]
+- [Platform support plan](plans/platform-support-plan.md) — 平台/场景矩阵与 P1 锚点 [active]
+
+## 收口与 A7
+
+- [A2 closeout](a2-closeout.md) — A2 v1 验收 digest c6a8de0d；四项遗留转 A5/A6
+- [A3 closeout](a3-closeout.md) — Component API/配置/RegisterBank/conformance digest 1a24a370
+- [A4 closeout](a4-closeout.md) — ModelDesc/模型族/metrics digest 8e4e865f
+- [A5 closeout](a5-closeout.md) — boundary/DmaPort/FLR/Composite/BootSequencer/DC-2/EM-2
+- [A6 closeout](a6-closeout.md) — evidence/replay/checker/observability 与 5 个 gate
+- [CLI-UX P1 closeout](cli-ux-p1-closeout.md) — run/scenario、--run-time、rhetsim-test、P1 gate
+- [CLI-UX P2.A](cli-ux-p2a.md) — 测试 flag 迁到 rhetsim-test，CLI 拒绝测试 flag
+- [CLI-UX P2.B](cli-ux-p2b.md) — inspect/validate/evidence show、--error-json
+- [CLI-UX P2.C](cli-ux-p2c.md) — JSON monitor 事件流、completion、QMP、component 子命令
+- [A7.1 plugin ABI](a7-plugin-abi.md) — C ABI v1/dlopen loader/SDK/模板/--plugin
+- [A7.2 IP packages](a7-ip-package.md) — ip.toml/本地库/conformance 门禁/ip CLI/证据
+- [A7.3a dynamic topology](a7-dynamic-topology.md) — hotplug slot 框架、生命周期 hooks、slot 命令与 evidence
+- [A7.3b interop boundaries](a7-external-boundaries.md) — ExternalDomain/Cxl/Chiplet 声明/校验/loopback test double
+- [A7.4a slot resources](a7-slot-resources.md) — slot 域绑定、PciHost slot 模型、hotplug virtio-pci endpoint
+- [A7.4b guest hotplug](a7-guest-hotplug.md) — RISC-V 启动路径接线与 guest pciehp/virtio-pci 端到端
+
+## 启动、CPU 与 JIT
+
+- [Linux boot to /init](linux-boot-initramfs.md) — initramfs、PLIC UART IRQ、SSTC timer
+- [2-hart SMP boot](linux-boot-smp.md) — SMP kernel、per-hart PLIC/CLINT
+- [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
+- [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp
+- [JIT performance tuning](jit-perf-tuning.md) — tiering/fast TLB/负链优化/page-level 实验
+- [JIT experiment branches](jit-branches.md) — page-level 分支现状与已合并/丢失分支
+- [MTTCG](mttcg.md) — 空闲 hart 线程、work clock、4/8-hart 扩展；MttcgHart/MttcgPlatform
+- [CPU topology sockets](cpu-topology.md) — cpu-map socket 分组、Linux package/cluster
+- [Spike difftest](spike-difftest.md) — p-test trace 比较、ISA/skip 原因
+
+## K230
+
+- [K230 reference](k230-reference.md) — 双 C908、KPU/AI2D/DPU、内存映射与启动链
+- [K230 modeling plan](plans/k230-modeling-plan.md) — K0–K4 模型清单与验收 [active]
+- [K230 K0 spike](k230-kpu-spike.md) — GNNE/AI2D 寄存器与 K0 可行路径
+- [K230 IPCM](k230-ipcm.md) — IPCM 区/descriptor、双核命名空间与 mailbox
+- [K230 official RT-Smart](k230-official-rt.md) — UART3、STIMECMP 死循环、官方镜像启动
+- [K230 media chain](k230-media.md) — I2C/CSI/ISP/DSI/VSE 与 k230-media 检查
+- [K230 RVV subset](k230-rvv.md) — RVV 1.0 状态/CSR/指令覆盖与 trap 约束
+- [K4 closeout gate](k230-k4-closeout.md) — k230-k4 门禁、baseline 与环境
+- [K230 media accelerators](k230-media-accelerators.md) — DPU/GPU/VPU 未被工作负载使用，无模型
+- [K230 userspace ISA gaps](k230-userspace-isa.md) — th.srriw/向量指令缺口与 SIGILL 检查
+- [K230 power/PLL/hardlock](k230-power.md) — SYSCTL 电源/PLL lock 与 mailbox 0xA0 语义
+- [K230 register map](k230-register-map.md) — VO/PDMA/WDT 等窗口映射与 read-zero
+- [K230 K3 KPU/AI2D](k230-k3-kpu.md) — 寄存器握手、IRQ 189/191、/dev/mem 编程
+- [K230 KPU ISA](k230-kpu-isa.md) — 指令编码闭环、97 classes、反汇编与 C-model
+- [K230 KPU performance device](k230-perf.md) — functional/perf 切换、延迟完成与跨模型计数
+- [K230 AI2D performance device](k230-ai2d-perf.md) — AI2D perf 模型与 TilePlan 计数
+- [K230 dual console](k230-dual-console.md) — RT-Smart big-core firmware、tmux 双控制台与 finisher 地址
+- [K230 pipeline performance](k230-pipeline-perf.md) — schema-1 端到端 pipeline 报告
+- [K230 pipeline steady state](k230-pipeline-steady-state.md) — schema-2 多帧 pipeline 报告与 checker
+
+## 参考拓扑、边界与历史工作
+
+- [Heterogeneous RISC-V SoC](hetero-riscv-soc.md) — PCIe 4-hart RISC-V SoC、DMA/IOMMU/vDPA 全栈
+- [Hetero SoC instance](hetero-soc-instance.md) — x86-kvm-dpu instance 与内外 Linux 场景
+- [x86 KVM](x86-kvm.md) — bzImage/ACPI/SMP、OVMF/fw_cfg、virtio-iommu/PCI、qcow2/slirp
+- [DC-1 x86+DPU](dc-1-x86-dpu.md) — host/dpu 双 Domain、composite boundary、RunGate
+- [EM-1 K230 domains](em-1-k230-domains.md) — soc/little/big 域、IPCM Channel 与限制
+- [Boundary Channel ABI](boundary-channel-abi.md) — guest Channel DTB/寄存器/PowerControl
+- [Active child boot](active-child-boot.md) — 每域 boot 资产、child DTB、guest PowerControl
+- [E2 unified time](e2-unified-time.md) — clock domain、timeline、SyncBus/Scheduler 确定性
+- [E3 IOMMU and IR remap](e3-iommu-irq.md) — per-device domain、权限、MSI-X remap、FLR
+- [D1 SR-IOV](d1-sriov.md) — PF/VF config、VF 路由、FLR、mailbox
+- [D2 per-VF IOMMU](d2-vf-iommu.md) — per-VF domain、DMA 隔离、MSI-X remap
+- [D3 virtio-net VF](d3-virtio-net.md) — VirtioPci VF BAR、virtio-net 数据面
+- [D4 DPU benchmark](d4-dpu-benchmark.md) — VF 计数、NetTiming、矩阵与 JSON/Markdown
+- [P1 checker v1 + benchmark v0](p1-checker-benchmark.md) — DMA/timing 规则与统一 evidence gate
+- [P1 closeout](p1-closeout.md) — 13 步全绿与 NPU initramfs 修复
+- [Boundary DMA ports](dma-port.md) — DmaPort/registry/client 与 NPU dma_port 路由
+- [Composite expansion](composite-expansion.md) — child domain template、composite-owned boundary
+- [Boot sequencer](boot-sequencer.md) — typed steps、SCP-first wait-ready、release AP
+
+## 构建、发布与归档计划
+
+- [Initramfs setup](initramfs-setup.md) — BusyBox init.sh 路径与内核配置状态
+- [Soft-float BusyBox toolchain](softfloat-busybox-toolchain.md) — rv64ima lp64 musl sysroot 构建
+- [Dev container image](dev-container-image.md) — P4 OCI/devcontainer 镜像与 smoke
+- [SDK release chain](sdk-release-chain.md) — 两仓 SDK 0.3.0 发布链与 tag 校验
+- [M5-E plan archive](plans/m5e-vdpa-iommu.md) — IOMMU/vDPA 原计划与修正 [archived]
+- [New-host bootstrap](plans/new-host-bootstrap.md) — 换机 bootstrap 清单 [archived]
+- [Simulator platform roadmap](plans/simulator-platform-roadmap.md) — P0/P1/P2 早期路线图 [active; P0 only]
+- [P0 development plan](plans/p0-dev-plan.md) — B1→B2→B3→GPGPU/DRAM 步骤 [completed]
+- [P1 development plan](plans/p1-dev-plan.md) — RISC-V+NPU/DPU SR-IOV/NPU 垂直切片 [active]
+- [NPU ABI](plans/npu-abi.md) — NPU MMIO/descriptor/IRQ/驱动 ABI draft
+- [RVV + Xgpu ISA draft](plans/rvv-gpgpu-isa-draft.md) — VLEN=256 与私有 MMA 编码草案

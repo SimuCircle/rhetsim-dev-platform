@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Single source of truth for repository status.
+"""Single source of truth for repository status and documentation health.
 
 `docs/status.json` is the only hand-edited status document.  `render` writes
-the marked blocks in README.md, docs/roadmap.md and docs/memory/current-plan.md;
-`check` fails when a block is stale or when env/versions.toml pins changed since
-the last status review.  The check runs in the repository smoke test and in the
-P1 closeout gate, so status cannot drift silently.
+the marked blocks in README.md, docs/roadmap.md, docs/architecture-work-plan.md
+and docs/memory/current-plan.md; `check` fails when a block is stale or when
+env/versions.toml pins changed since the last status review.  It also checks
+that every top-level docs page is linked from docs/README.md and that relative
+Markdown links resolve.  The check runs in the repository smoke test and in the
+closeout gates, so status and docs cannot drift silently.
 """
 import argparse
 import difflib
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
@@ -24,8 +28,14 @@ VERSIONS_FILE = ROOT / "env" / "versions.toml"
 TARGETS = [
     Path("README.md"),
     Path("docs/roadmap.md"),
+    Path("docs/architecture-work-plan.md"),
     Path("docs/memory/current-plan.md"),
 ]
+DOCS_DIR = ROOT / "docs"
+DOCS_INDEX = DOCS_DIR / "README.md"
+LINK_RE = re.compile(
+    r"\[[^\]]*\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+[\"'][^)]*[\"'])?\s*\)"
+)
 BEGIN_PREFIX = "<!-- status:begin"
 END_PREFIX = "<!-- status:end"
 ALLOWED_PHASE_STATUS = {"Done", "In progress", "Partial", "Planned"}
@@ -145,6 +155,22 @@ def render_roadmap(status: dict) -> list:
     return lines
 
 
+def render_work_plan(status: dict) -> list:
+    pinned = status["pinned"]["rhetsim"]
+    lines = wrap_paragraphs([
+        f"**Status snapshot (generated from `docs/status.json`).** Platform "
+        f"release `{status['release']['tag']}` · simulator pinned "
+        f"`{short_ref(pinned)}` · updated {status['updated']}.",
+        f"Current focus: {status['platform']['focus_title']}.",
+    ])
+    lines.append(">")
+    lines.append("> | Phase | Status | Goal |")
+    lines.append("> |---|---|---|")
+    for phase in status["phases"]:
+        lines.append(f"> | {phase['id']} | {phase['status']} | {phase['goal']} |")
+    return lines
+
+
 def render_current_plan(status: dict) -> list:
     pinned = status["pinned"]["rhetsim"]
     return wrap_paragraphs([
@@ -153,13 +179,15 @@ def render_current_plan(status: dict) -> list:
         f"`{short_ref(pinned)}` · updated {status['updated']}. "
         f"Current focus: {status['platform']['focus_title']}.",
         "Source of truth: `docs/status.json`; rendered by "
-        "`./run.sh status render` into `README.md` and `docs/roadmap.md`.",
+        "`./run.sh status render` into `README.md`, `docs/roadmap.md`, "
+        "`docs/architecture-work-plan.md` and this block.",
     ])
 
 
 RENDERERS = {
     Path("README.md"): render_readme,
     Path("docs/roadmap.md"): render_roadmap,
+    Path("docs/architecture-work-plan.md"): render_work_plan,
     Path("docs/memory/current-plan.md"): render_current_plan,
 }
 
@@ -219,6 +247,60 @@ def check_pins(status: dict) -> list:
     return sorted(components)
 
 
+def _strip_code(text: str) -> str:
+    """Remove fenced and inline code so examples do not look like links."""
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+    return re.sub(r"`[^`]*`", "", text)
+
+
+def iter_local_links(path: Path):
+    text = _strip_code(path.read_text(encoding="utf-8"))
+    for match in LINK_RE.finditer(text):
+        target = match.group(1)
+        if target.startswith("<") and target.endswith(">"):
+            target = target[1:-1]
+        if not target or target.startswith("#") or target.startswith("//"):
+            continue
+        if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
+            continue
+        clean = unquote(target.split("#", 1)[0].split("?", 1)[0])
+        if not clean:
+            continue
+        if clean.startswith("/"):
+            resolved = ROOT / clean.lstrip("/")
+        else:
+            resolved = (path.parent / clean).resolve()
+        yield target, resolved
+
+
+def check_docs() -> tuple:
+    """Check the docs index covers top-level docs and all local links resolve."""
+    problems = []
+    if not DOCS_INDEX.exists():
+        return ["docs/README.md: missing documentation index"], 0, 0
+    indexed = {resolved for _, resolved in iter_local_links(DOCS_INDEX)}
+    top_level = sorted(DOCS_DIR.glob("*.md"))
+    for doc in top_level:
+        if doc.name == "README.md":
+            continue
+        if doc.resolve() not in indexed:
+            problems.append(
+                f"docs/README.md: missing link to {doc.relative_to(ROOT)}"
+            )
+    doc_paths = [ROOT / "README.md"] + sorted(DOCS_DIR.rglob("*.md"))
+    link_count = 0
+    for path in doc_paths:
+        if not path.exists():
+            continue
+        for target, resolved in iter_local_links(path):
+            link_count += 1
+            if not resolved.exists():
+                problems.append(
+                    f"{path.relative_to(ROOT)}: broken link {target}"
+                )
+    return problems, len(doc_paths), link_count
+
+
 def cmd_check(_args) -> int:
     status = load_status()
     components = check_pins(status)
@@ -246,9 +328,16 @@ def cmd_check(_args) -> int:
             print(item, file=sys.stderr)
         print("run `./run.sh status render` to regenerate them", file=sys.stderr)
         return 1
+    doc_problems, doc_count, link_count = check_docs()
+    if doc_problems:
+        print("status: documentation checks failed:", file=sys.stderr)
+        for problem in doc_problems:
+            print(f"  {problem}", file=sys.stderr)
+        return 1
     print(
         f"status: ok ({len(TARGETS)} generated blocks, "
-        f"{len(components)} reviewed pins, {status['release']['tag']})"
+        f"{len(components)} reviewed pins, {status['release']['tag']}; "
+        f"{doc_count} docs, {link_count} links)"
     )
     return 0
 

@@ -4,19 +4,7 @@
 >
 > 本文件定义 RhetSim 作为**平台产品**的用户模型、对象模型和控制面，
 > 是 `docs/ip-model.md` 的产品面补充。配套：`docs/vision.md`、
-> `docs/architecture-work-plan.md`。
->
-> **实现状态（2026-12-15，非规范性）：** 本文件是产品面规格。
-> Domain/ExecutionScope/Boundary 运行时、`run/stop/shutdown`、用户/dev
-> monitor、shutdown evidence、`ip.toml`/本地 IP 库及 dev `ip`
-> `list|install|remove|load|unload` 已实现（A7.2）；`slot` 家族与
-> `component add/del` 动态拓扑框架已实现（A7.3a）；外部 Domain/CXL/
-> Chiplet 声明、接口与 test double 已实现（A7.3b，真实协议/外部进程适配
-> 后续）；A7.4a 的 slot 到域资源绑定、PCIe root-port hotplug 模型与
-> slot-owned virtio-pci 参考 endpoint 已实现；A7.4b 完成 RISC-V 启动路径
-> 接线与 guest `pciehp`/virtio-pci 端到端。dev-platform 的
-> `workspace/instances/<name>/run/lock` 是构建实例锁，不等同于这里的
-> 实例生命周期。
+> `docs/architecture-work-plan.md`。实现与收口记录见 §9。
 
 ## 1. 两类用户
 
@@ -227,3 +215,20 @@ IP 的前提是平台已经有用户。只能靠参考 IP + demo 场景 + 外部
   agent API。
 
 分期不是砍功能；愿景保留，用 §6 的非目标和本节试金石保护焦点。
+
+## 9. 实现记录（非规范性）
+
+本文的实现、门禁、digest 与限制记录在 memory：
+
+- A2 Domain/ExecutionScope/Boundary 运行时：[a2-closeout](memory/a2-closeout.md)
+- A5 横切能力 / A6 证据门禁：[a5-closeout](memory/a5-closeout.md)、
+  [a6-closeout](memory/a6-closeout.md)
+- A7.2 IP 库与控制面：[a7-ip-package](memory/a7-ip-package.md)
+- A7.3a 动态拓扑：[a7-dynamic-topology](memory/a7-dynamic-topology.md)
+- A7.3b 外部边界：[a7-external-boundaries](memory/a7-external-boundaries.md)
+- A7.4a/A7.4b slot 资源绑定与 guest hotplug：
+  [a7-slot-resources](memory/a7-slot-resources.md)、
+  [a7-guest-hotplug](memory/a7-guest-hotplug.md)
+
+注：dev-platform 的 `workspace/instances/<name>/run/lock` 是构建实例锁，
+不等同于这里的实例生命周期。

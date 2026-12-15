@@ -1,5 +1,9 @@
 # 架构工作计划（2026-12-07）
 
+> **文档性质：** 计划与范围定义（历史决策记录）。阶段状态由
+> `docs/status.json` 生成（见 §1）；live 状态与后续焦点以
+> `docs/status.json` 为准，总文档入口见 `docs/README.md`。
+>
 > **方向调整：从"增加设备"转向"搭建架构"。**
 >
 > 依据：`docs/vision.md`（8 条初心）、`docs/heterogeneous-soc-coverage.md`
@@ -8,13 +12,15 @@
 > `docs/platform-model.md`（用户/场景/实例与控制面）、
 > `docs/memory/manifest-authoring-model.md`（作者面/展开面）。
 >
-> A0–A6 已完成（A5/A6 为 v1 收口）；此前的设备冻结解除，但新增设备仍以
-> Component API + ModelDesc/conformance 为入口。迁移 Phase 5A（控制面抽取，
-> 见 `docs/simulator-control-flow.md` §6）与 Phase 5B（CPU 模块化收口，见
-> `docs/cpu-design.md` §7）已完成；用户可见 CLI 改进见
-> `docs/cli-ux.md`（P0/P1/P2 已收口）。A7 生态与互操作进行中：A7.1
-> 动态插件 ABI v1 / loader / 模板已实现（见 `docs/component-kit-abi.md`
-> §18），A7.2、A7.3a、A7.3b、A7.4a 与 A7.4b 已落地，A7 收口待 clean closeout。
+> A0–A7 均已完成（A5/A6/A7 为 v1 收口）；此前的设备冻结解除，但新增设备
+> 仍以 Component API + ModelDesc/conformance 为入口。迁移 Phase 5A（控制面
+> 抽取，见 `docs/simulator-control-flow.md` §6）与 Phase 5B（CPU 模块化
+> 收口，见 `docs/cpu-design.md` §7）已完成；用户可见 CLI 改进见
+> `docs/cli-ux.md`（P0/P1/P2 已收口）。A7 的 A7.1–A7.4b 全部落地，收口
+> 记录见 `docs/memory/a7-plugin-abi.md`、`a7-ip-package.md`、
+> `a7-dynamic-topology.md`、`a7-external-boundaries.md` 与
+> `a7-guest-hotplug.md`。后续增强方向是真实外部模拟器适配器与
+> CXL/coherency 数据面。
 
 ## 0. 目标
 
@@ -28,16 +34,35 @@
 
 ## 1. 阶段总览
 
-| 阶段 | 主题 | 规模 | 状态 |
-|---|---|---|---|
-| **A0** | 契约与基线 | S | 已完成 |
-| **A1** | 组件对象模型 + 自注册 + Manifest 展开 | L | 已完成 |
-| **A2** | Domain / ExecutionScope / Boundary 运行时 | L | 已完成（v1 验收；遗留转后续） |
-| **A3** | CK / Component API + conformance | L | 已完成 |
-| **A4** | ModelDesc / 功能-性能模型族 | M | 已完成（v1） |
-| **A5** | 异构横切能力（Fabric/Translation/Power/IRQ/Security/Boot） | L | 已完成（v1） |
-| **A6** | 验证/可观测/证据门禁 | M | 已完成（v1） |
-| **A7** | 生态与互操作（动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet） | M/L | 进行中（A7.1–A7.4b 完成，待 closeout） |
+<!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
+> **Status snapshot (generated from `docs/status.json`).** Platform release
+> `v0.4.1` · simulator pinned `0917da899e14` · updated 2026-12-15.
+>
+> Current focus: A0–A7, 5A/5B and CLI-UX P0–P2 complete.
+>
+> | Phase | Status | Goal |
+> |---|---|---|
+> | A0 | Done | 架构：契约与基线（8 条初心、覆盖矩阵、Domain/ExecutionScope/Boundary v1、双层 manifest） |
+> | A1 | Done | 架构：组件对象模型 + 自注册 + scoped registry + manifest 展开 |
+> | A2 | Done | 架构：Domain/ExecutionScope/Boundary v1 运行时（DC-1/EM-1 验收通过；产品生命周期/FLR/DmaPort/Composite 转后续） |
+> | A3 | Done | 架构：CK/Component API + conformance（A3 收口：类型化配置/schema、RegisterBank、资源句柄、UART/PLIC/NPU 迁移、模板与外部 trial） |
+> | A4 | Done | 架构：ModelDesc / 功能-性能模型族（A4 收口：统一 fidelity、per-fidelity 工厂、TimingCoordinator、metrics 契约与跨模型校验；NPU/GPGPU/DRAM 记账式，K230 perf 延迟完成） |
+> | A5 | Done | 架构：Fabric/Translation/IRQ/Power/安全等横切能力（A5 收口：boundary kinds/capabilities + schema/validator、DmaPort、PCIe FLR、Composite 展开、可执行 BootSequencer、DC-2/EM-2 参考拓扑；SMMU/ITS/vGIC/NoC/MPU/TrustZone 为声明/test double） |
+> | 5A | Done | 迁移 Phase 5A：控制面抽取（完成：Request/MachineProvider/execute、entry 收口与 5a-closeout） |
+> | 5B | Done | 迁移 Phase 5B：CPU 模块化收口（完成：宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派与 cpu-mod-closeout） |
+> | CLI-UX | Done | CLI/人机接口改进：P0/P1/P2.A/P2.B/P2.C 全部实现（audience help/version/发现/退出码；run/scenario/时间预算/rhetsim-test；测试 flag 迁移；inspect/validate/evidence show 与 --error-json；JSON monitor 事件流、bash/zsh/fish completion、本地 QMP 子集、component new/conformance；A7.2 已补齐 ip install/list/remove 与 --ip 启动加载） |
+> | A6 | Done | 架构：验证/可观测/证据门禁（A6 收口：evidence schema v1 + canonical SHA-256、timeline/metrics/checker、确定性 replay 与首个分歧 diff、--list-domains --tree、PMU/RAS/错误注入接口与 test double、evidence/replay/coverage/multi-instance/conformance 独立 gate + a6-closeout） |
+> | A7 | Done | 架构：动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet（A7.1：C ABI v1、dlopen loader、Rust SDK/模板、--plugin；A7.2：ip.toml/本地库/conformance 门禁/ip CLI 与 dev monitor/证据；A7.3a：hotplug slot 框架/slot manifest/命令/事件与 evidence；A7.3b：ExternalDomain/Cxl/Chiplet 声明/校验/接口/loopback test double/DC-3 与 chiplet 参考 manifest；A7.4a：slot 域资源绑定/PCIe slot 模型/virtio-pci 参考 endpoint；A7.4b：RISC-V 启动路径接线/guest pciehp 与 virtio-pci 热插拔端到端/门禁） |
+> | P0 | Done | Repository skeleton, instance model, scripts, Claude assets, reuse-existing boot path |
+> | P1 | Done | Fetch + version lock + optional toolchain/rootfs tooling |
+> | P2 | Done | Reproducible simulator/OpenSBI/Linux build + prebuilt rootfs |
+> | P3 | In progress | SDK release assets done; software-platform local loop done; published consumer CI pending |
+> | P4 | In progress | OCI/devcontainer image and smoke gate done; release automation and sandboxed/parallel runs pending |
+> | P5 | Done | Simulator CPU profiles M1–M4 + SoC / Board / Machine topology M5 |
+> | P6 | Done | QEMU-style quick CLI + generated device trees |
+> | P7 | In progress | JIT/SMP performance: tiering, fast TLB, WFI, TB cache merge, MTTCG and 4/8-hart support done; page-level invalidation attempted (not merged) |
+> | P8 | Done | x86 KVM backend and heterogeneous RISC-V PCIe SoC (M5-A–E2); `x86-kvm-dpu` full-system instance |
+<!-- status:end -->
 
 > 迁移 Phase 5A（控制面抽取）与 5B（CPU 模块化收口）是 A6 的前置结构
 > 工作，不占 A 编号；CLI-UX 是产品面工作流（P0 可与 5B 并行）。顺序见 §6。
@@ -310,7 +335,7 @@
   `<instance>/logs/a6-closeout/a6-closeout.{json,md}`；详见
   `docs/memory/a6-closeout.md`。
 
-### A7 — 生态与互操作（进行中）
+### A7 — 生态与互操作（已完成）
 
 **目标：** 把组件变成可分发的 IP，并支持运行时动态加载（`docs/ip-model.md`）。
 
@@ -383,14 +408,14 @@ A7 依赖 A3/A5
 - **P2**：A7。
 - **P3**：Automotive。
 
-A0–A6 已完成（A2 为 v1 验收，A3 为 v1 Component API，A4 为 v1 模型族，
-A5 为 v1 横切能力收口，A6 为 v1 验证/可观测/证据门禁收口）；A7 是下一
-阶段，依赖 A2 的边界/域与 A3/A4 的 conformance。A6 建立在迁移 Phase 5A
-（控制面抽取，让 evidence/replay 门禁建立在单一 `execute` 路径上）与 5B（CPU 模块化收口，让 CPU
-type、guest ISA、宿主 ISA 三条轴独立开发）；用户可见 CLI 改进
-（CLI-UX，P0 与 5B 并行）见 `docs/cli-ux.md`。A2 遗留（产品 lifecycle、
-PcieFunction 数据面/FLR、DmaPort、真实 Composite）与 A4 限制不阻塞
-5A/5B/CLI-UX/A6。
+A0–A7 均已完成（A2 为 v1 验收，A3 为 v1 Component API，A4 为 v1 模型族，
+A5 为 v1 横切能力收口，A6 为 v1 验证/可观测/证据门禁收口，A7 为生态与
+互操作收口）。A6 建立在迁移 Phase 5A（控制面抽取，让 evidence/replay
+门禁建立在单一 `execute` 路径上）与 5B（CPU 模块化收口，让 CPU type、
+guest ISA、宿主 ISA 三条轴独立开发）；用户可见 CLI 改进（CLI-UX，P0 与
+5B 并行）见 `docs/cli-ux.md`。A2 遗留项与 A4 限制已分别由 A5/A6/A7 承接，
+剩余增强方向（真实外部模拟器适配器、CXL/coherency 数据面）见
+`docs/status.json` 的 focus。
 
 ## 4. 验收与度量
 
@@ -419,6 +444,9 @@ PcieFunction 数据面/FLR、DmaPort、真实 Composite）与 A4 限制不阻塞
 | 推导/默认值变魔法 | `--print-expanded`；preset 文档化；可覆盖 |
 
 ## 6. 立即启动
+
+> 注：本节是 2026-12-07 启动时的清单，保留为历史记录；当前阶段状态见 §1
+> 生成块与 `docs/status.json`。
 
 1. **5A 控制面收口（P0，A6 之前）**：完成迁移 Phase 5A——RISC-V quick
    也走 `provider.build`，删除 entry 的 `build_manifest` 与 `MachineKind`

@@ -332,105 +332,17 @@ quiesce guest 可见的 PCIe function
 | RELEASE-R2/R1 | Release 后置条件；R1 为默认路径 |
 
 
-## 12. A7.3a 实现状态（2026-12-15，非规范性）
+## 12. 实现记录：A7.3a（非规范性）
 
-- 已落地通用 slot/container 框架（`simulator/rhetsim-hotplug`）：
-  `HotplugController` 拥有 container-owned child，维护
-  presence/power/attention/lifecycle，固定 BDF/INTx/MMIO window；unplug
-  走 `quiesce → unrealize → shutdown → drop`，`quiesce_timeout_steps = 4`
-  确定性超时，`force` 可绕过卡住的 quiesce 并在 completion 记录
-  `forced=true`。`Unit` 新增默认实现的 `quiesce`/`set_power`/`shutdown`。
-- manifest 声明：A7.3a 采用顶层 `[[slots]]` + `[[templates]]`（对应
-  D1 的 manifest 单一事实源；暂未使用 root complex typed config 和
-  `[[domain_templates]]`，H2 child-domain 模板留后续）。validator 检查
-  slot/template 引用、重复 slot/BDF/INTx、MMIO window 零长/重叠/溢出、
-  absent+power-on、未引用 template，并在 catalog 校验阶段检查模板 kind/
-  config。
-- dev 控制面：`slot list|status|plug|unplug|power|attention` 与
-  `component add`/`component del`（预声明 slot/template 的拓扑别名）；
-  mutating 请求返回 `accepted`/`reason` 与 request_id，随后由 step 处理并
-  产生 `slot.plug.completed`/`slot.unplug.completed`/`slot.power.completed`/
-  `slot.attention.completed`/`slot.error` canonical timeline 事件、Dev
-  SessionEvent 与 evidence `slots` 段。
-- 最小 endpoint fixture：`components/misc/rhetsim-misc-hotplug-endpoint`
-  （`quiesce = ready|pending|busy`）。A7.3a 的 slot child 尚未映射到
-  domain MemBus/IRQ/PCIe 资源；guest `pciehp`/virtio-pci 枚举与 H2 child
-  domain、BAR/window 路由留后续。
+A7.3a 动态拓扑实现、门禁、digest 与限制见
+[a7-dynamic-topology](memory/a7-dynamic-topology.md)。
 
+## 13. 实现记录：A7.4a（非规范性）
 
-## 13. A7.4a 实现状态（2026-12-15，非规范性）
+A7.4a slot 资源绑定实现、门禁、digest 与限制见
+[a7-slot-resources](memory/a7-slot-resources.md)。
 
-- **slot 资源绑定**：`SlotSpec` 新增可选 `domain`；声明后该 slot 的固定
-  BDF/INTx/MMIO window 绑定到指定域（默认仅根域/单 mem bus 的显式绑定；
-  未声明 `domain` 的 slot 保持 A7.3a 的纯生命周期语义）。`HotplugController`
-  在 attach/detach/power/attention 边界调用 child 的 `SlotEndpoint` hook
-  （`foundation/rhetsim-core` 的 `SlotBinding`/`SlotEndpoint`）；control 层
-  使用共享 `PciHost` 作为 container host，slot 的 ECAM/MMIO target 通过
-  `MemBus::map_dynamic` 挂入域总线。`SlotSnapshot`/evidence 记录 `domain`。
-- **PCIe slot 模型**：`rhetsim-bus-pci` 的 `PciHost` 新增 `declare_slot`、
-  `bind_slot_function`/`detach_slot_function`、`set_slot_presence`/
-  `set_slot_power`/`set_slot_attention`、`slot_state` 与
-  `take_guest_slot_requests`。root port 暴露 PCIe Slot Implemented、
-  Slot Capabilities（HPC/HPS/attention/power indicator/power controller/
-  NCCS）、Slot Control/Status（Presence Detect State/Changed、Power
-  Controller、Attention Indicator、Hot-Plug interrupt enable、W1C change
-  bits）；absent 或 power-off 时 config 读回全 `F`、BAR 不路由；BAR 必须
-  落在 slot window 内；root-port hotplug INTx 通过可安装 handler 输出。
-  guest 写 Slot Control 只产生 mediated `GuestSlotRequest`，由 control
-  在 step 边界转成 `HotplugController::submit_guest` 动作；guest 不能改变
-  物理 presence。
-- **virtio-pci 参考 endpoint**：新 builtin 组件
-  `rhetsim-misc-hotplug-virtio-pci`（`device = blk|net`，复用 `VirtioPci`+
-  `VirtioBlk`/`VirtioNet`）在 `SlotEndpoint::attach` 把 `PciFunction`
-  adapter 绑定到 slot BDF；power cycle 调 `VirtioPci::reset_slot` 清
-  config/BAR/MSI-X 状态。该组件使用槽位声明域总线做 guest DMA 视图。
-- **验证/门禁**：`rhetsim-bus-pci` slot 寄存器/门控/guest request 单测、
-  `rhetsim-hotplug` endpoint hook 顺序与失败回滚单测、
-  `rhetsim-misc-hotplug-virtio-pci` attach/power 单测、
-  `tests/manifest/slots.rs` 的 domain 校验、`tests/cli/hotplug.rs`
-  （`cli-hotplug`）domain-bound virtio-pci 全生命周期 monitor 流程；
-  `./run.sh test a7-slot-resources`。
-- **边界**：仍为 H1 前半；未实现 guest `pciehp`/Linux initramfs 端到端、
-  CLI RISC-V 固件启动路径的 slot controller/PLIC 接线、virtio endpoint
-  INTx/MSI-X 到域中断控制器、H2 child-domain 热插拔。
+## 14. 实现记录：A7.4b（非规范性）
 
-
-## 14. A7.4b 实现状态（2026-12-15，非规范性）
-
-- **启动路径接线**：RISC-V 固件启动 `BootPlan` 携带 expanded
-  `slots`/`slot_templates`；`machine.rs` 在 `PciHost` 中声明 manifest slot
-  并接入共享 `BootSlotService`（`HotplugController` + 域内存总线视图），
-  将 ECAM/MMIO target 映射进启动内存总线，DTB 的 PCI root port 数量覆盖
-  slot bus。boot 路径要求 slot `domain = "root"` 且固定 BDF；无 slot 的
-  启动行为不变。
-- **中断**：root port 槽位广告 INTB（pin 2）让 pciehp 使用独立 PLIC
-  source；endpoint INTA（pin 1）通过 `PciHost` 的 endpoint IRQ sink
-  接到 PLIC（组件 `DeferredMsiSender` 在 attach 时取 sender，固定使用
-  slot 声明的 `intx` 源，避免 Linux 把虚拟 IRQ 号写入 Interrupt Line）。
-  root-port hotplug INTx handler 映射到 pin 2 的 PLIC source。Link Status
-  DLLLA 随 presence/power 门控，unplug 时保持 power controller 状态直到
-  guest pciehp 写入 power off。
-- **测试调度**：test-only `--slot-action-at <ms>:<slot>:<action>` 与既有
-  `--uart-input-at` 一样使用 guest-time ms，经 `BootSlotService` 在 boot
-  loop step 边界提交 controller；guest Slot Control 写继续走 mediated
-  `GuestSlotRequest` -> `submit_guest`。`--slot-action-at` 仅
-  `rhetsim-test` 接受，`rhetsim-cli` 拒绝；动作解析/未知 slot/非法 action
-  有负例单测。
-- **guest 验证**：`env/instances/riscv-virt/kernel.fragment` 打开
-  `CONFIG_PCI`/`PCI_HOST_GENERIC`/`PCIEPORTBUS`/`HOTPLUG_PCI`/
-  `HOTPLUG_PCI_PCIE`/`VIRTIO_PCI`/`VIRTIO_BLK`；`scripts/tests/a7-guest-hotplug.sh`
-  构建实例后两跑相同 manifest（absent slot + virtio-blk 模板，窗口
-  4 MiB）：
-  - platform `plug` → pciehp Card present → guest power-on request →
-    virtio-pci 绑定、virtio-blk `[vda]`；
-  - platform `unplug` → pciehp Link Down/Card not present → driver remove、
-    device 消失；
-  - platform 再次 `plug` → 重新枚举/绑定；
-  - guest 写 `/sys/bus/pci/slots/1/power` 0/1 → mediated power off/on →
-    pciehp 移除并重新枚举；
-  - 断言 simulator `slot.*` 事件、guest markers、无 FAIL/error，比较两次
-    运行的 marker/event 摘要确定性一致。
-- **边界**：仍为 H1（unit-level slot），H2 child-domain 热插拔、MSI/MSI-X
-  中断控制器、x86 KVM、真实外部进程/CXL 数据面未做；平台权威 `power-off`
-  时 Linux pciehp 可能按 presence 重新上电，guest 可见的 power 周期验收
-  通过 pciehp mediated sysfs power 请求完成。
+A7.4b guest hotplug 启动路径、门禁、digest 与限制见
+[a7-guest-hotplug](memory/a7-guest-hotplug.md)。

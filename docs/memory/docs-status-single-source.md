@@ -1,38 +1,39 @@
 ---
 name: docs-status-single-source
-description: docs/status.json is the single source of repository status; scripts/status.py renders README/roadmap/current-plan blocks and enforces a pin-review latch
+description: docs/status.json is the single source of repository status; status.py renders four blocks and checks docs index/links/pins
 metadata:
   type: project
 ---
 
-# 文档状态单一事实源（2026-12-07）
+# 文档状态单一事实源（2026-12-07；2026-12-15 文档收敛）
 
 `docs/status.json` 是仓库状态的唯一手写来源。`scripts/status.py` 把它渲染
-到三个带标记的块：`README.md`、`docs/roadmap.md`、
-`docs/memory/current-plan.md`。机器可读字段：`release.tag`、
-`platform.headline/summary/focus`、`phases[]`、`pinned{}`、`updated`。
+到四个带标记的块：`README.md`、`docs/roadmap.md`、
+`docs/architecture-work-plan.md`、`docs/memory/current-plan.md`。机器可读
+字段：`release.tag`、`platform.headline/summary/focus`、`phases[]`、
+`pinned{}`、`updated`。
 
 命令（`run.sh`）：
 
-- `./run.sh status render` — 重新生成三个块。
-- `./run.sh status check` — 块过期则失败并打印 diff；`pinned` 快照与
-  `env/versions.toml` 不一致也失败（pin-review latch）。
+- `./run.sh status render` — 重新生成四个块。
+- `./run.sh status check` — 校验四块是否过期、pin-review latch、`docs/README.md`
+  是否链接全部顶层 `docs/*.md`，以及 `README.md` / `docs/**/*.md` 的内部
+  相对链接是否可解析。
 - `./run.sh status accept-pins` — 审阅状态后记录当前 pin 并把 `updated`
   设为当天，然后自动渲染。
 
-`status check` 已接入 `scripts/tests/smoke.sh`（CI `build.yml` 每个
-push/PR 都跑）和收口门禁（`scripts/tests/p1-closeout.sh`、
-`scripts/tests/a2-closeout.sh`、`scripts/tests/a3-closeout.sh`、
-`scripts/tests/a4-closeout.sh`），因此 README/roadmap/记忆三方不会再静默分叉。
+`status check` 已接入 `scripts/tests/smoke.sh`（CI 每个 push/PR 跑）和
+各 closeout 门禁（p1、a2–a7、cli-ux 等），因此状态块、文档索引与链接
+不会静默分叉。文档分层与权威性规则见 `docs/README.md`。
 
-**Why:** 2026-12-07 的模拟器评审发现三处状态源开始漂移：
-rhetsim 的 `docs/05-roadmap.md` 停在 2026-12-01、README 声称组件自注册
-但实现不是、dev-platform 的 current-plan 也另记一份 "Last synced"。
-手工维护多份状态在高速迭代下必然过期；pin 变化是最容易触发漂移的动作。
+**Why:** 2026-12-07 评审发现三处状态源漂移；2026-12-15 又出现
+`architecture-work-plan.md` 手写阶段状态与 `status.json` 不一致，以及
+设计文档头部/正文重复“实现状态”段落。手工维护多份状态必然过期，所以
+把状态统一为生成块，设计文档只链接 `docs/memory/*` 收口记录。
 
-**How to apply:** 只编辑 `docs/status.json`，不要手改三个生成块；改完跑
+**How to apply:** 只编辑 `docs/status.json`，不要手改生成块；改完跑
 `./run.sh status render`。升级任何组件 pin 后，先复核 README/roadmap 的
-状态描述，再跑 `./run.sh status accept-pins`；不要绕过 latch 直接改
-`pinned`。新增组件时 `pinned` 缺项会让 check 失败，按提示补审。
+状态描述，再跑 `./run.sh status accept-pins`；不要绕过 latch。新增顶层
+文档时在 `docs/README.md` 登记；实现/收口细节写 memory，不写回设计文档。
 
 相关：[[simulator-review]]、[[current-plan]]、[[dev-platform-layout]]。

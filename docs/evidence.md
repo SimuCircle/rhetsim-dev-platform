@@ -1,8 +1,8 @@
 # Evidence / 可观测 / 门禁（A6）
 
-> 状态：已实现（A6 收口）· 2026-12-15
+> 状态：设计决策与实现契约（A6 收口）· 2026-12-15
 >
-> 本文记录 A6 的决策与实现契约；落地文件与门禁见 §14。
+> 本文记录 A6 的决策与实现契约；实现记录与限制见 §14。
 >
 > 相关文档：`docs/cpu-design.md`、`docs/hotplug-design.md`、
 > `docs/layering.md`、`docs/simulator-control-flow.md`、
@@ -236,44 +236,10 @@ A6 v1 落地：
 | A6-O1 | domain tree/metrics/causal trace 落地；PMU/RAS/error injection 声明 `◐` |
 | A6-EXIT | 第 11 节 exit criteria |
 
-## 14. 实现记录（2026-12-15，A6 收口）
+## 14. 实现记录（非规范性）
 
-- **Evidence / digest**：core `digest.rs` 纯 Rust SHA-256；control
-  `evidence.rs` schema v1（manifest/replay/session/commands/artifacts/
-  digest/observed）、canonical JSON（sorted keys、compact UTF-8）与
-  `report.md`；`run_dir.rs` 原子落盘与 artifact 收集。
-- **Metrics / checker**：control `metrics.rs` 逐组件采样、canonical 标记由
-  `ModelGuarantees.deterministic` 推导、observed 不进入 digest；`checker.rs`
-  Off/Warn/Fail 门禁与 violation summary。
-- **Timeline / replay**：core `time.rs` canonical/observed 事件与
-  correlation id；control `replay.rs` 加载、完整性与首个分歧比较；CLI
-  `rhetsim-test run --replay`（exit 0 匹配 / 1 不匹配或损坏 / 3 skip）。
-- **Observability**：`--list-domains --tree`；core `observability.rs` 的 PMU
-  / RAS / error-injection 接口与确定性 test double（`--list-observability`
-  可见）；它们是声明/test double，不是完整硬件模型。
-- **Gates**：`scripts/tests/a6-{evidence,replay,coverage,multi-instance,
-  conformance}.sh` 与聚合 `a6-closeout.sh`；解析辅助脚本在
-  `scripts/lib/check_a6_*.py`；覆盖矩阵在
-  `docs/heterogeneous-soc-coverage.md`。
-- **IP evidence（A7.2）**：Session evidence 在涉及 IP 时增加 `ips` 段：
-  `loaded`（当前加载）、`packages`（会话内加载过的包）、`audit`
-  （Session 内 install/remove）；字段含 name/version/package digest/ABI/
-  license/source/platform/class conformance 报告 digest/passed，canonical
-  部分不含 host 时间戳与绝对路径。load/unload 还写 canonical timeline
-  `ip.loaded`/`ip.unloaded`。
-- **Slot evidence（A7.3a）**：声明了 hotplug slot 的 Session evidence 增加
-  `slots` 段：`initial`/`current` snapshot（id/template/domain/BDF/INTx/window/
-  presence/power/attention/state/child_kind/pending_action）与 `history`
-  completion（request_id/slot/action/outcome/forced/detail/state），canonical
-  部分不含 host 时间戳/绝对路径。
-- **边界声明证据（A7.3b）**：`inspect`/`--list-boundaries` 展示
-  external_domain/cxl/chiplet kind、adapter/windows、CXL protocols/HDM、
-  chiplet protocol/links 与 capability（含 coherency/qos）；参考 manifest
-  与校验结果在 `a7-external-boundaries` 门禁中记录。声明边界不产生运行时
-  数据面证据。
-- **已知限制**：evidence/replay 路径覆盖控制面 monitor Session 与 test
-  frontend；legacy batch/firmware-boot 路径尚未统一为 Session evidence。
-  multi-instance gate 用参考实例的平台会话（剥离 `[boot]`，不执行
-  固件启动）检查启动与 evidence，平台整机回归仍由 boot/em-1/dc-1/k230
-  步骤覆盖。PMU/RAS/error injection 仅声明/test double；NPU/GPGPU 异步
-  完成与 CycleAccurate 模型未纳入 A6。
+A6 的实现、门禁、digest 与已知限制见
+[a6-closeout](memory/a6-closeout.md)。A7.2/A7.3a/A7.3b 追加的 IP / slot /
+边界声明证据分别见 [a7-ip-package](memory/a7-ip-package.md)、
+[a7-dynamic-topology](memory/a7-dynamic-topology.md) 与
+[a7-external-boundaries](memory/a7-external-boundaries.md)。

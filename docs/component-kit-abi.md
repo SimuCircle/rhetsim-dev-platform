@@ -265,62 +265,12 @@ Simple memory vtable：
 | CK-SEC1 | native plugin 受信任，无沙箱 |
 | CK-IPM1 | IP 管理是 dev 控制面子系统，v2 |
 
-## 18. A7.1 实现状态（2026-12-15，非规范性）
+## 18. 实现记录（非规范性）
 
-- **crates**：
-  - `foundation/rhetsim-plugin-abi`：ABI v1 类型与常量、C header
-    `include/rhetsim_plugin.h`、版本/布局/错误 buffer 测试；入口符号
-    `rh_plugin_entry_v1`；ABI 版本 1.0。
-  - `foundation/rhetsim-plugin-host`：`dlopen/dlsym/dlclose` loader（libc）、
-    版本与结构 size 协商、class 元数据校验、`ComponentSource::External`
-    转换、Unit 包装、host API 回调（时钟/trace/log/DMA/IRQ）、动态 config
-    validator（`ComponentClass::validate_config_value`）。
-  - `foundation/rhetsim-plugin`：Rust 作者 SDK（`guard_*` panic 隔离、
-    `HostUnit` safe 句柄、`export_plugin_entry!`）。
-- **ABI v1 边界**：仅 `Unit` factory（设备/可寻址单元）；支持 MMIO
-  read/write/size、IRQ source set（默认端口 `irq`）、DMA initiator
-  `dma_read/dma_write`、clock `now_ns`、trace/log、config JSON+schema/
-  validator、reset/realize。`MemoryFactory`/`HostMemory`、metrics/models
-  跨 ABI、snapshot、executable/CPU/boundary/composite/PCIe 不在 ABI v1；
-  concurrency 仅接受 `THREAD_SAFE`/`HOST_LOCKED`。
-- **模板/测试**：`templates/plugin-timer-rs`、`templates/plugin-timer-c`；
-  `tests/fixtures/plugin-timer` 同时提供静态 `ComponentClass` 与 cdylib，
-  conformance report 字节级 parity；DMA/IRQ/clock/trace 回调测试；
-  版本/缺符号/非法 class/panic→错误码负例；CLI `--plugin <path>` 启动加载
-  （repeatable、dev audience），`--list-units --json` 标 `source:
-  "external"`，manifest 校验/展开/realize 均可见。
-- **A7.3a/A7.3b**：动态拓扑框架、slot manifest 校验、`slot`/`component
-  add|del` 控制面与 `slots` evidence 已实现；A7.3b 新增外部模拟器 Domain/
-  CXL/Chiplet 声明/接口与确定性 test double。运行时加载统一走 A7.2 的
-  conformance-gated `ip load/unload`，不提供绕过门禁的原始
-  `plugin load/unload <path>`。A7.4a/A7.4b 完成 slot 到域资源绑定与
-  guest `pciehp`/virtio-pci 启动路径端到端；真实外部进程/CXL 数据面留
-  后续。
-
-## 19. A7.2 实现状态（2026-12-15，非规范性）
-
-- **`rhetsim-ip`**：`ip.toml`（`schema_version=1`、`name`/`version`/`abi`/
-  `license`/`source`、`[[class]]`、`[[library]]`）解析/校验；包内容
-  canonical SHA-256 digest；本地库默认 `RHETSIM_IP_DIR` 或
-  `${XDG_DATA_HOME:-~/.local/share}/rhetsim/ip`，布局
-  `<name>/<version>/` + `install.json` + 根 `audit.jsonl`。
-- **conformance 门禁**：`install` 加载声明平台动态库、校验插件
-  name/version/ABI/class 集合与 `[[class]]` 一致，逐 class 运行现有
-  `Conformance` harness（可用 `[[class]].config` 指定代表配置），通过后
-  才原子写入库并在 `conformance/generated/` 保存 JSON/Markdown 报告；
-  `load` 校验包 digest、报告 digest/`passed`/kind 后才 dlopen。
-- **控制面**：顶层 CLI `rhetsim ip install <dir> [--json]`、`ip list`、
-  `ip remove <name[@version>]`；dev 选项 `--ip <name[@version]>`（可重复）
-  启动加载；dev monitor 提供 `ip list|install|remove|load|unload`（JSON
-  args `{path}`/`{spec}`，Dev audience，`ip install/remove` 为 Library
-  class、`load/unload` 为 Lifecycle class）。`unload` 基于 realized live
-  unit kind 计数，有活实例时拒绝 `busy`。
-- **事件/证据**：load/unload 写 canonical `ip.loaded`/`ip.unloaded` 事件及
-  Dev SessionEvent（detail 含 name/version/digest/classes；启动预加载
-  `origin=startup`）；Session evidence 增加 `ips` 段（`loaded` 当前、
-  `packages` 会话内加载过的包、`audit` install/remove），canonical 字段
-  不含时间戳/绝对路径。
-- **边界**：install 输入 v1 仅本地目录（tarball 留后续）；无远程
-  registry/签名；`--ip` 预加载的库句柄随进程存活（逻辑 unload 仍做
-  零实例检查）；`component add/del`、通用 plugin unload、外部 Domain/CXL
-  留 A7.3。门禁 `./run.sh test a7-ip-package`。
+A7.1 动态插件 ABI/loader/SDK 与 A7.2 IP 包/本地库的实现、门禁、digest
+和限制分别记录在 [a7-plugin-abi](memory/a7-plugin-abi.md) 与
+[a7-ip-package](memory/a7-ip-package.md)。A7.3/A7.4 的动态拓扑、外部边界
+与 guest hotplug 记录见 [a7-dynamic-topology](memory/a7-dynamic-topology.md)、
+[a7-external-boundaries](memory/a7-external-boundaries.md)、
+[a7-slot-resources](memory/a7-slot-resources.md) 与
+[a7-guest-hotplug](memory/a7-guest-hotplug.md)。

@@ -1,8 +1,8 @@
 # CLI / 人机接口改进计划（CLI-UX）
 
-> 状态：P0/P1 已实现并收口；P2.A（测试前端迁移/CLI 清理）、P2.B（用户子命令 / 结构化错误）、P2.C（JSON 事件流 / 补全 / QMP / 组件作者子命令）与 A7.2 IP 库 CLI/控制面已实现 · 2026-12-15
+> 状态：决策与计划记录 · 2026-12-15
 >
-> 本文是 CLI 人机接口的决策与计划记录；实现与收口记录见 §9。
+> 本文是 CLI 人机接口的决策与计划记录；实现、门禁与 digest 记录见 §9。
 >
 > 范围：`rhetsim-cli` 的用户可见表面——help/version、发现、参数命名、
 > 时间预算、输出流与退出码、交互 monitor（与 `docs/control-plane.md`
@@ -281,116 +281,15 @@ rhetsim-test run ./manifest.toml --stop-marker ... \
 | CLI-UX-TEST | `tools/rhetsim-test` 测试前端；共享 control；测试 flag 从 CLI 迁出；不进 SDK |
 | CLI-UX-CMD | 长期：inspect/validate/conformance/component new/evidence show 子命令、JSON events、completion、ip CLI（A7.2 已实现） |
 
-## 9. 收口记录（2026-12-14）
+## 9. 实现记录（非规范性）
 
-- **P1.A（run 主路径 / scenario）**：`rhetsim run <scenario|manifest>`、`[scenario]`/`[scenario.run]`
-  元数据与默认值、scenario 名称解析（`RHETSIM_SCENARIOS`、`./scenarios/`）、TTY/非 TTY
-  默认以及共享 `rhetsim_cli` frontend 库（rhetsim `c5a1a9c`、`edcfa9d`）。
-- **P1.B（时间预算 / 错误收敛）**：规范 `--run-time <ns>`（`--time` 别名）、
-  mode→预算表与默认值文档（manifest/Platform 10 µs 保留、bzImage 10 s、x86
-  `--boot-timeout <s>` 映射）；`CliError` 统一错误与 0/1/2 退出码，boot 路径
-  不再直接 `process::exit`（rhetsim `e45dbd6`）。
-- **P1.C（`rhetsim-test` 前端）**：新增 `tools/rhetsim-test`（workspace 成员、
-  不进 SDK release），共享同一 frontend/control 执行路径；`options.toml`
-  增加 `binary` 元数据，build.rs 生成按 binary 过滤的校验/help/usage/version；
-  `--report-json`（别名 `--report`）与 `--report-md` 输出确定性 JSON/Markdown
-  + FNV-1a64 digest；测试退出码 0 pass / 1 fail/runtime / 2 usage / 3 保留
-  skip/partial；现有测试 flag 在 P1 保持 CLI 兼容（rhetsim `09e6036`）。
-- **P1.D（收口）**：不新增独立 Python P1 golden；由 Rust 集成测试
-  （`cli-cli_ux`、`cli-domains`、`cli-run`、`cli-monitor`、`cli-test`）与扩展后的
-  `./run.sh test cli-ux-closeout` 覆盖 P0+P1（clippy 含 `rhetsim-test`、构建
-  `rhetsim-test`、P1 tests 步骤与 P1 exit criteria），报告写入
-  `workspace/instances/riscv-virt/logs/cli-ux-closeout/cli-ux-closeout.{json,md}`。
-  2026-12-14 clean 验证 `result=passed`（18 步全通过，digest
-  `fnv1a64:2e4428d924c78f49`，rhetsim `387e335` / platform `afe15be`，树干净）。
-- **P2.A（测试前端迁移 / CLI 清理，2026-12-15）**：24 个测试/性能报告 flag
-  （Test hooks 全部 + K230 perf report/label）从 `both` 收敛为 `rhetsim-test`；
-  CLI 立即拒绝已迁移 flag（usage exit 2），CLI `--help`/`--help-all` 不再显示
-  `Test hooks`，help topic 按 binary 过滤（CLI 的 `test` topic 不再存在）。
-  `instance-run.sh` 检测到测试 flag 时自动选择 `bin/rhetsim-test`；构建脚本
-  安装 `rhetsim-test`，SDK release 校验明确禁止该二进制进入资产。测试拆分为
-  CLI 用户面边界（`cli-test`）与测试驱动器（`cli-test_driver`），
-  `cli-ux-closeout` 增加 P2.A 步骤与 criterion。2026-12-15 clean 门禁
-  `result=passed`，digest `fnv1a64:fe376a20901ef609`（rhetsim `daf8500` /
-  platform `dca2c7a`，`platform_dirty=0`）。
-- **P2.B（用户子命令 / 结构化错误，2026-12-15）**：新增三个用户面子命令：
-  - `rhetsim inspect <source> [--json] [existing inspection flags]`：默认输出
-    domains/scopes/boundaries/power/boot plan 总览；`--json` 输出确定性 JSON
-    （domains/scopes/boundaries/power_grants/boot_plan/warnings）；原有检查 flag
-    （`--print-manifest`、`--print-expanded`、`--list-domains/scopes/boundaries/
-    power`、`--print-boot-plan`、`--flatten`、`--tree` 等）仍选择原有视图并
-    与 legacy 入口字节级兼容，`--json` 仅用于默认总览。
-  - `rhetsim validate <source> [--json]`：共用 manifest/scenario 加载、展开与
-    catalog 校验；成功文本 `valid: <name> (...)`，JSON
-    `{name, valid, domains, boundaries, warnings}`；无效 manifest 统一 runtime
-    exit 1，usage exit 2。
-  - `rhetsim evidence show <run-dir> [--json]`：加载 A6 evidence bundle，校验
-    schema v1、canonical SHA-256、timeline digest/seed，并按 bundle 内 artifacts
-    （含 observed 混合工件）重算大小与 SHA-256；文本/JSON 摘要包含
-    complete/replayable、digest、manifest/replay/session/checker/metrics/
-    timeline 与已验证工件数。
-  - 全局 `--error-json`（`rhetsim-cli` 与 `rhetsim-test` 均可用）：错误写
-    stderr，格式
-    `{"error":{"binary":"rhetsim-cli","kind":"usage|runtime|skip","exit_code":2,"message":"..."}}`；
-    退出码保持 0 success / 1 runtime / 2 usage / 3 skip；成功输出不受影响。
-  - `rhetsim run` 与 legacy manifest/quick 入口不变；新子命令拒绝
-    `--dry-run`/`--replay`/`--report-json`/`--report-md`。
-  - 测试：`tests/cli/subcommands.rs`（target `cli-subcommands`）覆盖 inspect
-    总览/JSON/legacy 兼容、validate 有效/无效/scenario、evidence 摘要/工件
-    篡改/摘要篡改、`--error-json` usage/runtime 与双二进制；`cli-ux-closeout`
-    增加 `cli_p2b_tests` 步骤与 `p2_subcommands_and_error_json` criterion，
-    `check_cli_ux_p0.py` golden 纳入 `Subcommands` 段与 `--error-json`。
-  - clean 门禁（2026-12-15）：`./run.sh test cli-ux-closeout` `result=passed`，
-    digest `fnv1a64:b531b2738adce8bf`（rhetsim `a909053` / platform
-    `8731395`，`platform_dirty=0`），22 步全部通过、13 个 exit criteria
-    （含 `p2_subcommands_and_error_json`）全部 passed；clean A6 回归
-    `./run.sh test a6-closeout` `result=passed`，digest
-    `fnv1a64:0f2fa6f25c265a74`（23 步、11 criteria 全部 passed）。
-- **P2.C（JSON 事件流 / completion / QMP / 组件作者子命令，2026-12-15）**：
-  - **JSON monitor 事件流 v1**：stdio `--monitor-json`、dev unix monitor 与
-    QMP 共享同一 SessionEvent 源；`Session` 新增生命周期事件
-    `session.started/resumed/stopped/destroyed/evidence` 与 event detail。
-    JSON-lines envelope 带 `schema_version: 1`：响应为
-    `{schema_version,request_id,name,result|error}`（dev monitor 另带 `id`），
-    事件为 `{schema_version,event,seq,step,audience,request_id,detail}`；
-    `--monitor-json` stdout 保持纯 JSON 行，guest console 仅写
-    `logs/console.log`（x86 KVM 通过 `set_property("console","off")` 静音，
-    文本 monitor 行为不变）。
-  - **Shell completion**：新增 `rhetsim completion <bash|zsh|fish>`，由
-    `options.toml` 元数据（按 binary/user audience 过滤）、子命令和 machine
-    registry 生成确定性脚本；未知 shell 为 usage exit 2，兼容 `--error-json`。
-  - **QMP 本地接线**：dev 选项 `--qmp unix:<path>`（0600 unix socket），与
-    `--monitor`/`--dev-monitor` 共用同一 Session/SchedulerRuntime；复用
-    `rhetsim-qemu-adapter` 协议类型，映射
-    `qmp_capabilities/query-status/query-version/query-commands/stop/cont/
-    system_powerdown/system_reset/quit` 到 Session typed commands 与事件；
-    `SessionEvent` 映射 `STOP/RESUME/SHUTDOWN`，`system_powerdown` 另发
-    `POWERDOWN`，`system_reset` 接受并返回 `RESET`（不新增 guest 重启）。
-  - **组件作者子命令（A7 前薄封装）**：
-    `rhetsim component new <name> [--dir <path>]` 从嵌入的 timer 模板生成独立
-    crate（重写 package/kind/identifier，计算到 simulator 源码树的 path 依赖，
-    拒绝覆盖既有目录）；`rhetsim conformance <path> [--json]` 调用
-    `cargo test --manifest-path <path>/Cargo.toml --test conformance`，传递
-    `RHETSIM_CONFORMANCE_DIR` 并汇总 `*-conformance.json` 报告；A7.2 已补齐 `ip` CLI。
-  - **测试/门禁**：`cli-subcommands` 覆盖 completion/component/conformance；
-    `cli-monitor` 增加 JSON schema/生命周期事件/纯 JSON 校验；新增
-    `tests/cli/qmp.rs`（target `cli-qmp`）覆盖握手、查询、stop/cont/reset/
-    powerdown/quit、事件与 socket 清理；`check_cli_ux_p0.py` 与
-    `cli-ux-closeout.sh` 增加 P2.C 检查/步骤/criterion。
-  - clean 门禁（2026-12-15）：`./run.sh test cli-ux-closeout` `result=passed`，
-    digest `fnv1a64:5860d68a97682068`（rhetsim `b086331` / platform
-    `2d2d630`，`platform_dirty=0`），23 步全部通过、14 个 exit criteria
-    （含 `p2_monitor_json_completion_qmp`）全部 passed；clean A6 回归
-    `./run.sh test a6-closeout` `result=passed`，digest
-    `fnv1a64:d64c42fb53eed58d`（23 步、11 criteria 全部 passed）。
-  - **后续**：A7.2（IP 包 / 本地库 / `ip` CLI / dev 控制面）与 A7.3（动态拓扑/外部 Domain）。
+CLI-UX P0–P2 与 A7.2 的实现、门禁、clean digest 和限制记录在 memory：
 
-- **A7.2（IP 包与本地 IP 库，2026-12-15）**：
-  - 顶层 `rhetsim ip install <dir> [--json]`、`ip list [--json]`、
-    `ip remove <name[@version]> [--json]`；dev 选项 `--ip <name[@version]>`
-    （repeatable，隐藏于 user help，`--help-all` 可见）启动加载。
-  - dev monitor 支持 `ip list|install|remove|load|unload`；`load/unload`
-    写 canonical `ip.loaded`/`ip.unloaded` 事件与 Dev SessionEvent，
-    evidence 增加 `ips` 段；install/remove 写本地审计。
-  - 测试：`ip-package`、`cli-ip`；门禁 `./run.sh test a7-ip-package`；
-    `check_cli_ux_p0.py` 与 `cli-cli_ux` 纳入 `--ip`/`ip` usage 检查。
+- P0/P1：[cli-ux-p1-closeout](memory/cli-ux-p1-closeout.md)
+- P2.A：[cli-ux-p2a](memory/cli-ux-p2a.md)
+- P2.B：[cli-ux-p2b](memory/cli-ux-p2b.md)
+- P2.C：[cli-ux-p2c](memory/cli-ux-p2c.md)
+- A7.2 IP CLI / 控制面：[a7-ip-package](memory/a7-ip-package.md)
+
+门禁：`./run.sh test cli-ux-closeout`，报告写入
+`workspace/instances/riscv-virt/logs/cli-ux-closeout/`。

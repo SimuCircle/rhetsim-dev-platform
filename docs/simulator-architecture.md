@@ -95,20 +95,13 @@ foundation/  -> 不依赖 simulator/、components/、entry/
   memory security 接入、同步 DMA、functional fabric。见
   `docs/memory-dma-iommu.md`（MEM-*）。
 
-## 4. 尚未成文 / 未收口
+## 4. 尚未成文 / 后续项
 
 - **Timing / performance**：CPI、cache coherence、async DMA、clock
   gating 等明确延后。
-- **迁移 Phase 1–7**：Phase 1–3 已完成；Phase 4 模块化已落
-  （`rhetsim-realizer` 待抽）；Phase 5A 控制面抽取进行中，Phase 5
-  hotplug 未启动；Phase 6 已集中到 `tests/`；Phase 7 平台路径已同步。
-  详见 `docs/layering.md` 与 `docs/simulator-control-flow.md` §6。
-- **CPU 模块化收口（CPU-MOD）**：宿主后端接缝、profile 泛化、CPU CK 化、
-  boot/DTB 按 arch 分派；见 `docs/cpu-design.md` §7，5A 之后、A6/K230
-  之前。
-- **CLI / 人机接口（CLI-UX）**：help audience/分组、`--version`、
-  `--list-machines`、退出码、monitor v1；见 `docs/cli-ux.md`，P0 与 5B
-  并行，MON 依赖 5A/A6。
+- **历史迁移阶段**：Phase 1–7 的历史迁移计划见 `docs/layering.md` 与
+  `docs/simulator-control-flow.md` §6；5A/5B、CPU-MOD、CLI-UX 与 A0–A7
+  均已完成，当前阶段状态与后续焦点只读 `docs/status.json`。
 - **CPU/exec 动态 ABI**：A7 v1 不做，留以后。
 - **release SDK / 下游场景**：见 `docs/sdk-spec.md`/`docs/release.md`；
   不在本索引的架构决策范围。

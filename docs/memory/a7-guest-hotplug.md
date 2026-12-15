@@ -120,7 +120,7 @@ platform plug/unplug/replug 与 guest power off/on 重新枚举，并完成 A7 �
   控制器、x86 KVM、真实外部进程适配器、CXL/coherency 数据面未做。
 - guest 可见的 power off/on 重新枚举通过 guest 写 pciehp sysfs power
   触发 mediated `GuestSlotRequest`；平台权威 power-off 时 Linux pciehp
-  可能按 presence 重新上电，具体语义记录在 `hotplug-design.md` §14。
+  可能按 presence 重新上电。
 - RISC-V guest 仍使用 INTx；MSI/MSI-X 路径未接入 PLIC/ITS。
 - A7 生态里程碑收口：A7.1–A7.4b 已完成；真实外部进程适配器与 CXL
   数据面继续作为后续生态工作。

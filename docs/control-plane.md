@@ -12,6 +12,7 @@
 > 相关文档：`docs/platform-model.md`、`docs/layering.md`、
 > `docs/hotplug-design.md`、`docs/evidence.md`、
 > `docs/component-kit-abi.md`、`docs/simulator-control-flow.md`。
+> 实现记录见 §19。
 
 ## 1. 范围与目标
 
@@ -95,20 +96,6 @@ v1 子集：
   （`domain tree`/`registry`/`irq list`）；
 - `ip/component/bus/trace/timeline/check/metrics/conformance` 留 v2；
 - `component add|del` 先不用，避免和 `slot` 语义重叠。
-- 实现状态（2026-12-15，A7.2）：dev monitor 已支持 `ip list|install|
-  remove|load|unload`（JSON args `{path}`/`{spec}`）；`install/remove` 是
-  `Library` 命令类（不依赖 Session 状态），`load/unload` 是 `Lifecycle`
-  类（Running/Stopped 可用），`unload` 在仍有 live unit 时返回 busy。
-  `ip load/unload` 写 canonical timeline 与 Dev `SessionEvent`
-  `ip.loaded`/`ip.unloaded`；`ips` evidence 段记录 loaded/packages/audit。
-- 实现状态（2026-12-15，A7.3a）：dev monitor 支持 `slot list|status|plug|
-  unplug|power|attention` 与 `component add|del`（predeclared slot/template
-  的 plug/unplug 别名）；query 同步返回 snapshot，mutating 立即返回
-  `{"accepted", "request_id", "reason"}` 并在 step 边界完成，产生 canonical
-  `slot.plug.completed`/`slot.unplug.completed`/`slot.power.completed`/
-  `slot.attention.completed`/`slot.error`、Dev SessionEvent 和 evidence
-  `slots` 段（initial/current/history，`forced` 写入 completion）。运行时
-  加载统一走 `ip`，不再提供原始 `plugin load/unload <path>`。
 
 ## 6. 前端与传输（CP-F1）
 
@@ -167,12 +154,6 @@ schema 是模拟器契约，数据在 dev-platform；dev-platform 不定义 Rust
 
 ## 10. Session 事件流（CP-E1）
 
-> 实现状态（2026-12-15）：`SessionEvent { seq, step, audience, request_id, kind, detail }`；
-> stdio `--monitor-json` 与 dev unix monitor 输出统一 schema v1 envelope：
-> 事件 `{schema_version:1,event,seq,step,audience,request_id,detail}`，响应
-> `{schema_version:1,request_id,name,result|error}`（dev 另带 `id`）；
-> `--monitor-json` stdout 保持纯 JSON 行，guest console 仅写日志。
-
 - `SessionEvent { seq, step, audience, request_id?, kind }`。
 - 事件在 step 边界广播给订阅的 frontends（user/dev/QMP）。
 - canonical 事件（生命周期、热插拔、拓扑变更）同时写进 timeline，
@@ -191,13 +172,6 @@ schema 是模拟器契约，数据在 dev-platform；dev-platform 不定义 Rust
   `DEVICE_DELETED` 等，来源是同一个 `SessionEvent`。
 - QMP 客户端按 dev audience 处理。
 - v1 不接线，保留 `rhetsim-qemu-adapter`；v2/v3 再开 `--qmp`。
-- 实现状态（2026-12-15）：`rhetsim --qmp unix:<path>` 以 0600 本地 unix
-  socket 接入同一 Session（仅 Platform/manifest 会话路径），复用
-  `rhetsim-qemu-adapter` 协议类型；映射 `qmp_capabilities`、`query-status`、
-  `query-version`、`query-commands`、`stop`、`cont`、`system_powerdown`、
-  `system_reset`、`quit`。Session 事件映射 `STOP`/`RESUME`/`SHUTDOWN`；
-  `system_powerdown` 额外发 `POWERDOWN`，`system_reset` 返回 `RESET`（不新增
-  guest 重启）；不开 TCP/远程。
 
 ## 12. 产品 run dir（CP-RD1）
 
@@ -259,8 +233,7 @@ schema 是模拟器契约，数据在 dev-platform；dev-platform 不定义 Rust
 
 ### Component Kit
 - `ip list|install|remove|load|unload` 是 v2 的 dev 命令；install/remove
-  是持久本地库操作，load/unload 是 Session registry 操作。A7.2 已实现
-  （`rhetsim-control/src/ip_commands.rs` + `rhetsim-ip`）。
+  是持久本地库操作，load/unload 是 Session registry 操作。
 
 ### layering
 - 命令引擎/Session 在 `simulator/rhetsim-control`；前端在 `entry/`；
@@ -304,3 +277,12 @@ schema 是模拟器契约，数据在 dev-platform；dev-platform 不定义 Rust
 | CP-PH1 | v1/v2/v3 范围 |
 | CP-A1 | 显式命令准入矩阵；状态/幂等/Abort |
 | CP-SEC1 | local-only + OS 权限；Session 强制 audience |
+
+## 19. 实现记录（非规范性）
+
+控制面实现、门禁、digest 与限制记录在 memory：
+
+- A7.2 IP 控制面 / 事件与 evidence：[a7-ip-package](memory/a7-ip-package.md)
+- A7.3a 动态拓扑与 slot 命令：[a7-dynamic-topology](memory/a7-dynamic-topology.md)
+- CLI-UX P2.B 子命令与结构化错误：[cli-ux-p2b](memory/cli-ux-p2b.md)
+- CLI-UX P2.C JSON 事件流 / completion / QMP：[cli-ux-p2c](memory/cli-ux-p2c.md)

@@ -268,19 +268,17 @@ Platform MUST：
 - 新增 capability/kind 是 minor；改变所有权/生命周期/确定性语义是 major。
 - 实现可以分阶段；契约冻结不要求所有 capability 立即实现。
 
-## 11. 实现状态（非规范性，2026-12-09）
+## 11. 实现记录（非规范性）
 
-本节记录 A2 v1 收口时的实现范围，不改变上面的契约语义。
+本节不改变上面的契约语义；逐阶段实现、门禁、digest 与限制记录在 memory：
 
-- 已实现：Domain/ExecutionScope/Boundary 运行时；Channel 的 AddressWindow/
-  IrqRoute/SharedState/Sync/PowerControl；PowerManager/always-on/授权/
-  RunGate 映射；声明式 `pcie_function` 与声明式 Channel。
-- 预留：DmaPort、Security；PcieFunction 的 config/BAR/MSI-X/DMA/FLR 数据面
-  仍由 adapter 设备承载。
-- 未实现：产品实例生命周期（`run/stop/shutdown`、monitor、shutdown 证据
-  落盘），见 `docs/platform-model.md` 的实现状态说明。
-- A3 追加（不改变本契约语义）：Component API 的类型化配置/schema、
-  `RegisterBank`/`regs!`、资源句柄与 conformance harness；见
-  `docs/memory/a3-closeout.md`。
-- 验收证据：`./run.sh test a2-closeout`、`./run.sh test a3-closeout`；记录
-  见 `docs/memory/a2-closeout.md`、`docs/memory/a3-closeout.md`。
+- A2 v1：[a2-closeout](memory/a2-closeout.md)（`./run.sh test a2-closeout`）
+- A3 Component API：[a3-closeout](memory/a3-closeout.md)
+- A4 模型族：[a4-closeout](memory/a4-closeout.md)
+- A5 横切能力 / A6 证据门禁：[a5-closeout](memory/a5-closeout.md)、
+  [a6-closeout](memory/a6-closeout.md)
+- A7 生态与互操作：[a7-plugin-abi](memory/a7-plugin-abi.md)、
+  [a7-ip-package](memory/a7-ip-package.md)、
+  [a7-dynamic-topology](memory/a7-dynamic-topology.md)、
+  [a7-external-boundaries](memory/a7-external-boundaries.md)、
+  [a7-guest-hotplug](memory/a7-guest-hotplug.md)

@@ -233,55 +233,17 @@ A1 与 A7 共用同一个 `ComponentRegistry` 和同一份 `ComponentDesc`；差
 注册发生在链接期还是加载期。A3 的运行时投影是 `ComponentDescriptor` +
 `rhetsim-component`；A7 应复用同一份描述符。
 
-## 10. A3 实现状态（2026-12-09，非规范性）
+## 10. 实现记录（非规范性）
 
-- `ComponentDescriptor`（kind/version/category/roles/caps `u32`/fidelities/
-  models/singleton/source/config_type/schema/registers）是 `ip.toml` 的
-  运行时投影；`rhetsim-cli --list-units --json [--schema]` 可直接导出。
-- `RegisterBank`/`regs!` 的 `RegisterMap`（标量 + 数组）是 `regs.json`
-  的来源；UART/PLIC 已发布，NPU 以 descriptor 发布状态型寄存器映射。
-- 资源句柄映射到 A7 host API：`IrqOutput` → `irq_set(line, level)`、
-  `DmaClient` → `dma_read/dma_write`、`Clock` → `now_ns`、
-  `Trace` → `trace_emit`。所有句柄是对象安全、`Clone + Send + Sync`，
-  无泛型/闭包进入契约。
-- `rhetsim-component-test` 提供 realize/MMIO/IRQ/DMA/reset/fidelity/
-  error/多实例的 IP conformance 与确定性 JSON/Markdown 证据；外部作者
-  模板在 `templates/component-timer`。
-- 外部 crate 目前通过独立 test binary 的 catalog + Realizer 装载；CLI
-  动态加载外部 kind 仍是 A7。
+逐阶段实现、门禁、digest 与限制记录在 memory：
 
-## 11. A4 实现状态（2026-12-10，非规范性）
+- A3 Component API / 描述符 / conformance：[a3-closeout](memory/a3-closeout.md)
+- A4 ModelDesc 与模型族：[a4-closeout](memory/a4-closeout.md)
+- A7.1 动态插件 ABI：[a7-plugin-abi](memory/a7-plugin-abi.md)
+- A7.2 IP 包与本地库：[a7-ip-package](memory/a7-ip-package.md)
+- A7.3a 动态拓扑：[a7-dynamic-topology](memory/a7-dynamic-topology.md)
+- A7.3b 外部边界：[a7-external-boundaries](memory/a7-external-boundaries.md)
+- A7.4a/A7.4b slot 与 guest hotplug：[a7-slot-resources](memory/a7-slot-resources.md)、
+  [a7-guest-hotplug](memory/a7-guest-hotplug.md)
 
-- `ModelDesc` = name/fidelity/`ModelGuarantees`/`MetricDesc[]`；per-fidelity
-  factory 在 `ComponentClass.model_factories`，`factory_for(level)` 选择。
-  `--list-units --json` 与 `--print-models [--json]` 导出声明。
-- 统一选择器是 `fidelity`：显式等级严格，预设（fast/balanced/accurate）
-  降级并告警；`--fidelity-for kind=level` 按 kind 覆盖。旧的
-  `config.model`/`timing_profile` 与 `--k230-*-model` 仍可用但告警。
-- K230 KPU/AI2D 是单 class 的两个模型（functional + 延迟完成的 perf）；
-  `TimingCoordinator`（薄封装 SyncBus）驱动 boot 循环，Scheduler 路径继续
-  使用 SyncBus；NPU/GPGPU/DRAM 为记账式（同步完成）。
-- `MetricsSource`/`MetricDesc` 是统一 metrics 契约；conformance
-  `cross_model` 比较 invariant 指标并检查延迟保证。
-- 外部 `ip.toml` 的 `[[models]] entry` 动态绑定仍属 A7；A4 的运行时投影
-  是描述符 + 静态注册。
-
-## 12. A7.1/A7.2 实现状态（2026-12-15，非规范性）
-
-- A7.1：动态插件 ABI v1、host loader、Rust SDK、Rust/C 模板和启动期
-  `--plugin <path>` 已落地；细节与限制见 `docs/component-kit-abi.md` §18。
-- A7.2：`ip.toml` IP 包格式、conformance-gated 本地库（`RHETSIM_IP_DIR` /
-  XDG）、包与 conformance 报告 digest 校验、`rhetsim ip install/list/remove`、
-  `--ip <name[@version]>` 启动加载、dev monitor 的
-  `ip list|install|remove|load|unload`、canonical `ip.loaded`/`ip.unloaded`
-  事件与 `ips` evidence/audit 已实现；细节见 `docs/component-kit-abi.md`
-  §19。
-- A7.3a：动态拓扑框架（slot/container、`component add/del`、slot 命令、
-  canonical `slot.*` 事件与 `slots` evidence）已实现，见
-  `docs/hotplug-design.md` §12；运行时加载统一走 conformance-gated `ip
-  load/unload`，不提供绕过门禁的原始 `plugin load/unload <path>`。
-- A7.3b：`ExternalDomain`/`Cxl`/`Chiplet` boundary 声明/接口、HDM/link/
-  protocol 校验与确定性 test double、DC-3/chiplet 参考 manifest 已实现
-  （真实外部进程与 CXL 协议数据面后续）。
-- A7.4b：完整 guest `pciehp`/virtio-pci 热插拔端到端已实现，见
-  `docs/hotplug-design.md` §14；`ip.toml` 的 models `entry` 动态绑定留后续。
+`ip.toml` 的 `[[models]] entry` 动态绑定仍留后续增强。

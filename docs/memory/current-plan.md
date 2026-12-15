@@ -6,7 +6,8 @@
 > CLI-UX P0–P2 complete.
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
-> into `README.md` and `docs/roadmap.md`.
+> into `README.md`, `docs/roadmap.md`, `docs/architecture-work-plan.md` and
+> this block.
 <!-- status:end -->
 
 > This file is the execution queue; the detailed backlog lives in
