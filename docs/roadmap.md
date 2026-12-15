@@ -4,7 +4,7 @@
 > Current focus: Architecture A0–A6, migration Phases 5A/5B and CLI-UX P0–P2
 > are complete; A7 is in progress (A7.1 plugin ABI v1 done).
 >
-> Platform release `v0.4.1`; pinned simulator `b086331edf6f`; status updated
+> Platform release `v0.4.1`; pinned simulator `6f44d211ece8`; status updated
 > 2026-12-15.
 
 | Phase | Status | Goal |

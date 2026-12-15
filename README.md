@@ -68,7 +68,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > parity. Next are A7.2 IP packages/control-plane commands and A7.3 dynamic
 > topology/external domains.
 >
-> Platform release `v0.4.1`; pinned simulator `b086331edf6f`; status updated
+> Platform release `v0.4.1`; pinned simulator `6f44d211ece8`; status updated
 > 2026-12-15.
 <!-- status:end -->
 
