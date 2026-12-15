@@ -101,6 +101,14 @@ v1 子集：
   类（Running/Stopped 可用），`unload` 在仍有 live unit 时返回 busy。
   `ip load/unload` 写 canonical timeline 与 Dev `SessionEvent`
   `ip.loaded`/`ip.unloaded`；`ips` evidence 段记录 loaded/packages/audit。
+- 实现状态（2026-12-15，A7.3a）：dev monitor 支持 `slot list|status|plug|
+  unplug|power|attention` 与 `component add|del`（predeclared slot/template
+  的 plug/unplug 别名）；query 同步返回 snapshot，mutating 立即返回
+  `{"accepted", "request_id", "reason"}` 并在 step 边界完成，产生 canonical
+  `slot.plug.completed`/`slot.unplug.completed`/`slot.power.completed`/
+  `slot.attention.completed`/`slot.error`、Dev SessionEvent 和 evidence
+  `slots` 段（initial/current/history，`forced` 写入 completion）。运行时
+  加载统一走 `ip`，不再提供原始 `plugin load/unload <path>`。
 
 ## 6. 前端与传输（CP-F1）
 

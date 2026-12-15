@@ -3,7 +3,7 @@
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
 > pinned `ba4079a1ecb7` · updated 2026-12-15. Current focus: A0–A6, 5A/5B and
-> CLI-UX P0–P2 complete; A7 in progress (A7.1/A7.2 done).
+> CLI-UX P0–P2 complete; A7 in progress (A7.1/A7.2/A7.3a done).
 >
 > Source of truth: `docs/status.json`; rendered by `./run.sh status render`
 > into `README.md` and `docs/roadmap.md`.
@@ -116,6 +116,16 @@
 > `a6-closeout` digest `fnv1a64:1b43a85f62848cb2`。rhetsim 本地 `dev` =
 > `ba4079a`（未推送），平台 pin 已更新为 `ba4079a`；详见
 > [[a7-ip-package]]；A7.3 动态拓扑/外部 Domain 后续。
+>
+> **2026-12-15 A7.3a（工作树）：** 动态拓扑框架落地：`rhetsim-hotplug`
+> （container-owned slot、presence/power/attention、quiesce→unrealize→
+> shutdown、timeout/force、BDF/INTx/window）、Unit 生命周期 hooks、
+> manifest `[[slots]]`/`[[templates]]` 校验、dev monitor
+> `slot list|status|plug|unplug|power|attention` 与 `component add|del`、
+> canonical `slot.*` 事件与 `slots` evidence、endpoint fixture；
+> `./run.sh test a7-dynamic-topology` 工作树通过。提交/pin/clean closeout
+> 待指示；详见 [[a7-dynamic-topology]]；完整 guest 热插拔与 A7.3b 外部
+> Domain/CXL 后续。
 >
 > 2026-12-04 update: released `v0.2.0` — rhetsim `16e0f4a`, platform `6faaabf`.
 > Validated: `riscv-virt`, `x86-kvm-dpu` (virtio/inner/vdpa), workspace tests,

@@ -7,29 +7,29 @@ release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status.json; run ./run.sh status render -->
 > **Status: Architecture A0–A6, migration Phases 5A/5B and CLI-UX P0–P2
-> complete; A7 in progress (A7.1 plugin ABI v1 and A7.2 IP packages/libraries
-> done).** The architecture track has closed A0–A5: the component object model
-> and manifest expansion (A1), the Domain/ExecutionScope/Boundary v1 runtime
-> with DC-1/EM-1 (A2), the Component Kit API and conformance harness (A3), the
-> ModelDesc/functional-performance model family (A4), and cross-cutting
-> heterogeneous capabilities (A5): fabric/translation/IRQ/security boundary
-> kinds with typed manifest schema and validation, boundary-owned DMA ports,
-> PCIe function-level reset, component-declared composite child domains, an
-> executable typed BootSequencer with SCP-first/release-AP ordering, and the
-> DC-2/EM-2 reference topologies. Migration Phase 5A (control-plane
-> extraction) is complete: Request/MachineProvider/execute, provider-built
-> quick manifests, shared Inspect/run manifest sources, manifest-declared
-> Platform/FirmwareBoot routing, and the 5a-closeout gate. Migration Phase 5B
-> (CPU modularization) is complete: host-backend seam
-> (call_conv/native_backend and the aarch64 backend), generic per-arch CPU
-> profiles, CPU CK migration with conformance, arch-dispatched boot/DTB
-> construction, and the cpu-mod-closeout gate. The CLI-UX monitor v1 and
-> CLI-UX P0/P1 are complete: audience-aware grouped help and topic help,
-> --version with build commit/pin, --list-machines discovery, stdout/stderr
-> and exit-code contract, documented -nographic semantics, the rhetsim run
-> scenario path, canonical --run-time/--time budgets and CliError convergence,
-> and the shared rhetsim-test test/CI frontend with binary-scoped options,
-> exit codes and deterministic reports, validated by the extended
+> complete; A7 in progress (A7.1 plugin ABI, A7.2 IP packages and A7.3a
+> dynamic topology done).** The architecture track has closed A0–A5: the
+> component object model and manifest expansion (A1), the
+> Domain/ExecutionScope/Boundary v1 runtime with DC-1/EM-1 (A2), the Component
+> Kit API and conformance harness (A3), the ModelDesc/functional-performance
+> model family (A4), and cross-cutting heterogeneous capabilities (A5):
+> fabric/translation/IRQ/security boundary kinds with typed manifest schema
+> and validation, boundary-owned DMA ports, PCIe function-level reset,
+> component-declared composite child domains, an executable typed
+> BootSequencer with SCP-first/release-AP ordering, and the DC-2/EM-2
+> reference topologies. Migration Phase 5A (control-plane extraction) is
+> complete: Request/MachineProvider/execute, provider-built quick manifests,
+> shared Inspect/run manifest sources, manifest-declared Platform/FirmwareBoot
+> routing, and the 5a-closeout gate. Migration Phase 5B (CPU modularization)
+> is complete: host-backend seam (call_conv/native_backend and the aarch64
+> backend), generic per-arch CPU profiles, CPU CK migration with conformance,
+> arch-dispatched boot/DTB construction, and the cpu-mod-closeout gate. The
+> CLI-UX monitor v1 and CLI-UX P0/P1 are complete: audience-aware grouped help
+> and topic help, --version with build commit/pin, --list-machines discovery,
+> stdout/stderr and exit-code contract, documented -nographic semantics, the
+> rhetsim run scenario path, canonical --run-time/--time budgets and CliError
+> convergence, and the shared rhetsim-test test/CI frontend with binary-scoped
+> options, exit codes and deterministic reports, validated by the extended
 > cli-ux-closeout gate. A6 validation, observability and evidence is complete:
 > schema v1 evidence bundles with canonical SHA-256 digests and artifact
 > hashes, metrics/checker/timeline integration, deterministic replay with
@@ -61,21 +61,26 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > metadata/audit log, CLI ip install/list/remove, --ip startup loading,
 > developer-monitor ip list/install/remove/load/unload with canonical
 > ip.loaded/ip.unloaded events and zero-live-instance unload checks, and
-> session evidence IP records. Remaining A7.3 work covers dynamic
-> plugin/component topology and external Domain/CXL boundaries.
+> session evidence IP records. A7.3a (dynamic topology framework) is
+> implemented: container-owned hotplug slots with fixed BDF/INTx/MMIO
+> resources, Unit quiesce/power/shutdown hooks, manifest slots/templates
+> validation, developer-monitor slot commands and component add/del aliases,
+> canonical slot.* events, slots evidence and the endpoint fixture; the
+> runtime load path is unified on conformance-gated ip load/unload. Remaining
+> A7.3b work covers guest-visible PCIe hotplug and external Domain/CXL
+> boundaries.
 >
 > **Current focus: A0–A6, 5A/5B and CLI-UX P0–P2 complete; A7 in progress
-> (A7.1/A7.2 done).** The architecture track, migration Phases 5A/5B and
-> CLI-UX P0–P2 are complete. A7.1 is complete: C ABI v1 plugins can be
-> compiled as cdylibs, loaded through the dlopen loader and --plugin CLI
-> startup path, converted to ComponentClass, checked by conformance and
-> exercised through MMIO/IRQ/DMA/clock/trace callbacks, with Rust/C templates
-> and static/dynamic parity. A7.2 is complete: ip.toml IP packages are
-> validated and digest-addressed in a local IP library, install/load are
-> conformance-gated, CLI ip install/list/remove and --ip startup loading work,
-> and the developer monitor exposes ip list/install/remove/load/unload with
-> canonical session events, audit records and evidence. Next is A7.3 dynamic
-> topology and external domains.
+> (A7.1/A7.2/A7.3a done).** The architecture track, migration Phases 5A/5B and
+> CLI-UX P0–P2 are complete. A7.1 is complete: C ABI v1 plugins, dlopen
+> loader, Rust SDK, templates, parity and --plugin startup loading. A7.2 is
+> complete: ip.toml IP packages, conformance-gated local IP library, ip
+> CLI/--ip loading and developer-monitor ip load/unload with events and
+> evidence. A7.3a is complete: container-owned hotplug slot framework, Unit
+> lifecycle hooks, manifest-declared slots/templates validation, slot and
+> component add/del developer commands, canonical slot events and slots
+> evidence, with the minimal endpoint fixture. Next are guest-visible PCIe
+> hotplug and A7.3b external Domain/CXL boundaries.
 >
 > Platform release `v0.4.1`; pinned simulator `ba4079a1ecb7`; status updated
 > 2026-12-15.

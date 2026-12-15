@@ -85,6 +85,13 @@ A7.2 IP 包测试：
   事件/evidence 与预加载 live busy 拒绝；
 - 门禁 `./run.sh test a7-ip-package`。
 
+A7.3a 动态拓扑测试：
+- `tests/manifest/slots.rs` → target `manifest-slots`：slot/template 展开、
+  资源冲突/BDF/INTx/window/初始电源/模板 kind+config 校验；
+- `tests/cli/slots.rs` → target `cli-slots`：validate/expanded slots 展示、
+  dev monitor `slot`/`component add|del` 全流程与 events/evidence/timeline；
+- 门禁 `./run.sh test a7-dynamic-topology`。
+
 `manifest_mode_enumerates_riscv_soc` 仍需要
 `RHETSIM_RISCV_SOC_FIRMWARE=<platform>/software/hetero/firmware/hetero.bin`；
 平台 closeout 脚本会导出。

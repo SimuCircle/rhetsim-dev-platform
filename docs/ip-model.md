@@ -115,12 +115,12 @@ load（注册） → select（选择） → instantiate（实例化） → unloa
 对应的控制面命令（演进中）：
 
 ```text
---plugin <path>            启动时加载插件（可多次）
-plugin load <path>         运行时加载
-plugin unload <name>       运行时卸载（busy 拒绝）
-list-kinds                 列出所有可选 IP 及来源
-add <kind> <id> [config]   选择并实例化
-del <id>                   销毁实例
+--plugin <path>                      启动时加载原始动态库（作者/调试）
+--ip <name[@version]>                启动时从本地 IP 库加载（可重复）
+ip list|install|remove               本地 IP 库管理（A7.2）
+ip load|unload                       当前 Session 加载/卸载（dev monitor，A7.2）
+slot list|status|plug|unplug|power|attention  预声明 slot 生命周期（A7.3a）
+component add|del                    预声明 slot/template 的拓扑别名（A7.3a）
 ```
 
 启动顺序：先加载插件/内置注册表，再解析并校验 manifest——因此 manifest
@@ -276,5 +276,9 @@ A1 与 A7 共用同一个 `ComponentRegistry` 和同一份 `ComponentDesc`；差
   `ip list|install|remove|load|unload`、canonical `ip.loaded`/`ip.unloaded`
   事件与 `ips` evidence/audit 已实现；细节见 `docs/component-kit-abi.md`
   §19。
-- 动态拓扑 `component add/del`、通用 `plugin load/unload`、外部 Domain/CXL
-  与 `ip.toml` 的 models `entry` 动态绑定留 A7.3/后续。
+- A7.3a：动态拓扑框架（slot/container、`component add/del`、slot 命令、
+  canonical `slot.*` 事件与 `slots` evidence）已实现，见
+  `docs/hotplug-design.md` §12；运行时加载统一走 conformance-gated `ip
+  load/unload`，不提供绕过门禁的原始 `plugin load/unload <path>`。
+- 完整 guest `pciehp`/virtio-pci 热插拔、外部 Domain/CXL 与 `ip.toml` 的
+  models `entry` 动态绑定留 A7.3b/后续。

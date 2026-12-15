@@ -14,7 +14,7 @@
 > `docs/cpu-design.md` §7）已完成；用户可见 CLI 改进见
 > `docs/cli-ux.md`（P0/P1/P2 已收口）。A7 生态与互操作进行中：A7.1
 > 动态插件 ABI v1 / loader / 模板已实现（见 `docs/component-kit-abi.md`
-> §18），A7.2/A7.3 后续。
+> §18），A7.2 与 A7.3a 后续已落地，A7.3b 后续。
 
 ## 0. 目标
 
@@ -325,9 +325,18 @@
   启动加载、dev monitor `ip list|install|remove|load|unload`、canonical
   `ip.loaded`/`ip.unloaded` 事件与 evidence/audit；门禁
   `./run.sh test a7-ip-package`。
-- **A7.3（后续）**：`plugin load/unload/list`、`component add/del` 动态拓扑
-  事件与 replay；外部模拟器 Domain（QEMU/SystemC/RTL）与 CXL/Chiplet
-  boundary 声明/接口。
+- **A7.3a（完成）**：动态拓扑框架（`rhetsim-hotplug`：container-owned slot、
+  presence/power/attention/lifecycle、quiesce→detach→unrealize、timeout/force、
+  固定 BDF/INTx/MMIO window）、`Unit` 生命周期 hooks（`quiesce`/`set_power`/
+  `shutdown`）、manifest `[[slots]]`/`[[templates]]` 校验、dev monitor
+  `slot list|status|plug|unplug|power|attention` 与 `component add|del`、
+  canonical `slot.*` 事件与 `slots` evidence；最小 endpoint fixture
+  `rhetsim-misc-hotplug-endpoint`；门禁 `./run.sh test a7-dynamic-topology`。
+  运行时加载统一走 A7.2 的 `ip load/unload`，不再提供绕过 conformance 的
+  原始 `plugin load/unload <path>`。
+- **A7.3b（后续）**：外部模拟器 Domain（QEMU/SystemC/RTL）与 CXL/Chiplet
+  boundary 声明/接口；完整 guest `pciehp`/virtio-pci 热插拔与 slot 到域总线
+  的映射作为后续增强。
 
 - **动态插件 ABI v1（设备类组件优先）**：`dlopen` + 稳定 C ABI，入口
   注册 ComponentClass；加载只使 IP "可被选择"，实例化仍由 manifest/

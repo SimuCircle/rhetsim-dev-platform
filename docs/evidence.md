@@ -261,6 +261,11 @@ A6 v1 落地：
   license/source/platform/class conformance 报告 digest/passed，canonical
   部分不含 host 时间戳与绝对路径。load/unload 还写 canonical timeline
   `ip.loaded`/`ip.unloaded`。
+- **Slot evidence（A7.3a）**：声明了 hotplug slot 的 Session evidence 增加
+  `slots` 段：`initial`/`current` snapshot（id/template/BDF/INTx/window/
+  presence/power/attention/state/child_kind/pending_action）与 `history`
+  completion（request_id/slot/action/outcome/forced/detail/state），canonical
+  部分不含 host 时间戳/绝对路径。
 - **已知限制**：evidence/replay 路径覆盖控制面 monitor Session 与 test
   frontend；legacy batch/firmware-boot 路径尚未统一为 Session evidence。
   multi-instance gate 用参考实例的平台会话（剥离 `[boot]`，不执行

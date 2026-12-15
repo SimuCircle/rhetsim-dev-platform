@@ -215,7 +215,8 @@ Simple memory vtable：
     记录 digest/source/audit；
   - `ip load/unload` 只改变当前 Session 的 registry；unload 要求零 live
     instance；
-  - `component add/del` 是实例化/拓扑变更，和 load 分开；v2/v3 再上；
+  - `component add/del` 是实例化/拓扑变更，和 load 分开；A7.3a 映射到
+    预声明 manifest slot 的 plug/unplug；
 - 准入：install/remove 不依赖 Session 状态；load 在 Running/Stopped
   可用；unload 有实例时拒绝；
 - load/unload 是 canonical Session event；install/remove 进
@@ -288,8 +289,11 @@ Simple memory vtable：
   版本/缺符号/非法 class/panic→错误码负例；CLI `--plugin <path>` 启动加载
   （repeatable、dev audience），`--list-units --json` 标 `source:
   "external"`，manifest 校验/展开/realize 均可见。
-- **尚未实现（A7.3）**：通用运行时 `plugin load/unload <path>`、`component
-  add/del`、外部 Domain 与 CXL。
+- **A7.3a**：动态拓扑框架、slot manifest 校验、`slot`/`component add|del`
+  控制面与 `slots` evidence 已实现；运行时加载统一走 A7.2 的
+  conformance-gated `ip load/unload`，不提供绕过门禁的原始
+  `plugin load/unload <path>`。完整 guest `pciehp`/virtio-pci 热插拔、
+  外部 Domain 与 CXL 留 A7.3b/后续。
 
 ## 19. A7.2 实现状态（2026-12-15，非规范性）
 

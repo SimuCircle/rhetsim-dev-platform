@@ -9,8 +9,9 @@
 > **实现状态（2026-12-15，非规范性）：** 本文件是产品面规格。
 > Domain/ExecutionScope/Boundary 运行时、`run/stop/shutdown`、用户/dev
 > monitor、shutdown evidence、`ip.toml`/本地 IP 库及 dev `ip`
-> `list|install|remove|load|unload` 已实现（A7.2）；`component add/del`
-> 动态拓扑与外部 Domain/CXL 留 A7.3。dev-platform 的
+> `list|install|remove|load|unload` 已实现（A7.2）；`slot` 家族与
+> `component add/del` 动态拓扑框架已实现（A7.3a）；完整 guest 热插拔与
+> 外部 Domain/CXL 留 A7.3b。dev-platform 的
 > `workspace/instances/<name>/run/lock` 是构建实例锁，不等同于这里的
 > 实例生命周期。
 

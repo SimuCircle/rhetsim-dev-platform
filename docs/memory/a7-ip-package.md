@@ -119,8 +119,9 @@ workspace tests 通过）。
 - `--ip` 预加载的库由进程级 `STATE` 持有到进程结束（逻辑 unload 仍做
   零 live 检查）；运行时 `ip load` 的库由 `IpSession` 持有，`unload` 后
   无 live 引用时释放。
-- 运行时 `ip load` 只注册到 Session registry，尚无 `component add/del`
-  实例化路径（A7.3）；scenario 锁 kind+version 与外部 Domain/CXL 后续。
+- 运行时 `ip load` 只注册到 Session registry；`component add/del` 在 A7.3a
+  落地为预声明 manifest slot/template 的拓扑命令（不是任意 kind 实例化），
+  scenario 锁 kind+version 与外部 Domain/CXL 后续。
 - 无远程 registry/签名；native plugin 仍为受信任 in-process 代码。
 
 ## 提交与分支

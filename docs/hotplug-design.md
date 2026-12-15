@@ -330,3 +330,29 @@ quiesce guest 可见的 PCIe function
 | GATE-L1 | ready 是 level，平台按 generation latch |
 | GATE-M1 | 一个 domain 一个 ready 条件 |
 | RELEASE-R2/R1 | Release 后置条件；R1 为默认路径 |
+
+
+## 12. A7.3a 实现状态（2026-12-15，非规范性）
+
+- 已落地通用 slot/container 框架（`simulator/rhetsim-hotplug`）：
+  `HotplugController` 拥有 container-owned child，维护
+  presence/power/attention/lifecycle，固定 BDF/INTx/MMIO window；unplug
+  走 `quiesce → unrealize → shutdown → drop`，`quiesce_timeout_steps = 4`
+  确定性超时，`force` 可绕过卡住的 quiesce 并在 completion 记录
+  `forced=true`。`Unit` 新增默认实现的 `quiesce`/`set_power`/`shutdown`。
+- manifest 声明：A7.3a 采用顶层 `[[slots]]` + `[[templates]]`（对应
+  D1 的 manifest 单一事实源；暂未使用 root complex typed config 和
+  `[[domain_templates]]`，H2 child-domain 模板留后续）。validator 检查
+  slot/template 引用、重复 slot/BDF/INTx、MMIO window 零长/重叠/溢出、
+  absent+power-on、未引用 template，并在 catalog 校验阶段检查模板 kind/
+  config。
+- dev 控制面：`slot list|status|plug|unplug|power|attention` 与
+  `component add`/`component del`（预声明 slot/template 的拓扑别名）；
+  mutating 请求返回 `accepted`/`reason` 与 request_id，随后由 step 处理并
+  产生 `slot.plug.completed`/`slot.unplug.completed`/`slot.power.completed`/
+  `slot.attention.completed`/`slot.error` canonical timeline 事件、Dev
+  SessionEvent 与 evidence `slots` 段。
+- 最小 endpoint fixture：`components/misc/rhetsim-misc-hotplug-endpoint`
+  （`quiesce = ready|pending|busy`）。A7.3a 的 slot child 尚未映射到
+  domain MemBus/IRQ/PCIe 资源；guest `pciehp`/virtio-pci 枚举与 H2 child
+  domain、BAR/window 路由留后续。
