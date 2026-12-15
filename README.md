@@ -87,7 +87,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > reference manifests. Remaining work covers guest-visible PCIe hotplug, real
 > external simulator adapters, and CXL/coherency data planes.
 >
-> Platform release `v0.4.1`; pinned simulator `089f7b70ff83`; status updated
+> Platform release `v0.4.1`; pinned simulator `29906583314f`; status updated
 > 2026-12-15.
 <!-- status:end -->
 
