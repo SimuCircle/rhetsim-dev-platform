@@ -77,7 +77,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > canonical session events, audit records and evidence. Next is A7.3 dynamic
 > topology and external domains.
 >
-> Platform release `v0.4.1`; pinned simulator `6f44d211ece8`; status updated
+> Platform release `v0.4.1`; pinned simulator `ba4079a1ecb7`; status updated
 > 2026-12-15.
 <!-- status:end -->
 
