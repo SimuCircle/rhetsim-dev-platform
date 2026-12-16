@@ -85,15 +85,24 @@ metadata:
      产物（含已删除的 `handler`/旧 `initrd_addr`），重跑 `./run.sh build
      canmv-k230` 生成新 manifest。
 
-## 剩余工作（按序）
+5. ✅ 第 5 步（组件依赖规则，rhetsim `6bbbbd6`）：新增 foundation
+   `rhetsim-pci`（PCI 契约/root complex 机制；bus-pci 保留 class/unit）、
+   `rhetsim-virtio-api`（virtio backend/host/IOMMU 契约 + transport provider
+   注册；virtio 组件保留 transport、设备 crate 仅依赖 API）、
+   `rhetsim-riscv-isa`（cpu-riscv 与 gpgpu 共用解码器）、
+   `rhetsim-arm-intc-api`（GIC trait）；所有组件去直接 core/兄弟依赖（DPU
+   inner-SoC 依赖冻结在门禁例外表，留待 step 6）。KPU/AI2D 共享语义迁入
+   `*-model-api`，类/功能模型留在 accel class crate；perf crate 独立，经
+   `register_model_provider!` 接入（`ComponentCatalog::builtin()` 合并）。
+   `rhetsim-misc-hotplug-virtio-pci` 移到 `tests/fixtures/`，只由
+   `hotplug-fixture-cli` harness 通过 CLI 新增的 `register_extra_component_class`
+   hook 注册；`scripts/check-component-deps.sh` 自动覆盖全部 class/model crate
+   （删 `component-deps-migrated.txt`）。详见
+   [[component-dependencies]]；验证：fmt/check、门禁、clippy `-D warnings`、
+   workspace lib 测试与相关集成测试（hotplug/perf conformance/x86-kvm/
+   ARM/PCI/GPGPU/DPU/CLI）全通过；本地 dev 已快进 `6bbbbd6`（未推送）。
 
-**5 组件依赖规则**：IP class crate 只依赖 `rhetsim-component` façade + allowlist
-foundation（架构基础如 tcg/cpu-profile/fdt 可放行），不得直接依赖 core 或兄弟组件；
-新增 foundation 契约 crate `rhetsim-pci`、`rhetsim-virtio-api`（host/transport 实现留组件）；
-**模型 crate 保持独立**（性能模型将来可能用 SystemC/SystemVerilog），只依赖
-foundation/模型 API/自有技术栈，经 model-provider 契约接入；`rhetsim-disk-image` =
-共享支持库；`rhetsim-misc-hotplug-virtio-pci` 降级为测试 fixture（移出 components/
-与 `rhetsim-builtin`，只由 hotplug 测试注册）；门禁全量覆盖所有 class/model crate。
+## 剩余工作（按序）
 
 **6 DPU 子域真实单元**：`rhetsim-accel-dpu` 子域含真实单元（cpu0..3、DRAM、CLINT、
 PLIC、UART、virtio SRAM、service/bridge），FreeRunning scope 由统一 Scheduler 驱动；
@@ -129,12 +138,13 @@ layering.md 的 realizer 不再是 future；quick-mode/x86-kvm/覆盖矩阵口�
 
 ## 会话起点（供下一会话）
 
-- 分支 `declarative-convergence`；本地 dev = `f67ba81`（4d 通用 profile hook
-  与 quick provider 分类，未推送）；dev-platform pin 仍在 `efd3b73`
-  （origin/main = `97d4705`；pin/推送由用户指示）。
-  本批 dev-platform 提交包含 `b6e4a05 fix(npu)`、4c-4 与 4d 的 memory 更新。
-- 下一步按序做 **5**（组件依赖规则：foundation 契约 crate、model 独立、
-  fixture 降级与门禁覆盖）。
+- 分支 `declarative-convergence`；本地 dev = `6bbbbd6`（step 5 组件依赖
+  契约/model provider/fixture 降级与门禁，未推送）；dev-platform pin 仍在
+  `efd3b73`（origin/main = `97d4705`；pin/推送由用户指示）。
+  本批 dev-platform 提交包含 step 5 的 memory 更新（含
+  `docs/memory/component-dependencies.md`）。
+- 下一步按序做 **6**（DPU 子域真实单元；先删 `COMPOSITE_INNER_SOC_DEPS`
+  冻结例外与 DPU 的 inner-SoC 兄弟依赖）。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。
 - 与 [[component-platform-vision]]、[[mttcg]]、[[boot-sequencer]] 相关。
