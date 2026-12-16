@@ -19,7 +19,7 @@
 - [Pull latest means platform repo too](pull-latest-platform-repo.md) — fetch 前先拉 dev-platform
 - [Simulator review](simulator-review.md) — 2026-12-07 评估：真实启动强，但自注册/独立性/静默 skip 有缺口
 - [RhetSim framework review](rhetsim-framework-review.md) — 2026-12-14 框架评审：双路径/双拓扑源/foundation 边界/组件链接
-- [Declarative convergence](declarative-convergence.md) — 审计修复 11 步序列：1–3 步与 4a–4c-4 完成，剩余 4d/5–11 步的已定决策与起点
+- [Declarative convergence](declarative-convergence.md) — 审计修复 11 步序列：1–4 步（含 4d）完成，剩余 5–11 步的已定决策与起点
 - [Product & business strategy](plans/strategy.md) — 定位/开源边界/商业策略 [parked]
 - [AI chip platform vision](plans/ai-chip-platform-vision.md) — 芯片开发/验证平台愿景 [parked]
 - [New computing platform vision](plans/riscv-8s-dpu-vision.md) — GPGPU+DPU 新计算平台 [parked]

@@ -60,12 +60,32 @@ metadata:
      guest NPU KMD lost-wakeup 竞态同步修复在 dev-platform main `b6e4a05`
      （`software/npu/kmd/npu.c`：`atomic_t pending`；SUBMIT 置位、IRQ 清零、
      WAIT 等 `pending == 0`），并用重建 overlay 的 initramfs 验证 NPU 标记。
+   - 4d（rhetsim `f67ba81`）：`rhetsim-core::profile` 定义 `ProfileHook`/
+     `ProfileComposer`；KPU/AI2D 功能与性能模型实现 hook（自身 summary 字段、
+     stage 报告写盘、detached snapshot），经 `Unit::profile_hook` 暴露；CLI
+     通过 `ProfileDevice` 通用发现 hook 并注册 timing，删除 `KpuUnit`/
+     `Ai2dUnit` 包装；`ProfilePerfDesc` 改为 `labels` map（`ProfileDesc` 驱动
+     任意 hook/composer key）；pipeline 报告 composer 移入 `rhetsim-builtin`，
+     CLI 删除对 `rhetsim-accel-kpu/ai2d`、`rhetsim-perf-kpu/ai2d` 的直接依赖。
+     quick.rs 去掉 RISC-V/x86 架构特判：provider 增加 `prepares_dtb`/
+     `validate_quick_boot`，x86 provider 读取 payload 分类 bzImage 并决定
+     memory/vcpus/flat 默认值（缺失文件返回 `OmniError::Io` 以保持 runtime
+     退出码）；`ComponentClass::boots_linux` 分类器由 x86 class 注册，CLI
+     `document_boots_linux` 经 catalog 查询，CLI 删除对 `rhetsim-cpu-x86`
+     的直接依赖（`kvm` feature 挂在 `rhetsim-builtin`）。
+     验证：workspace `cargo check --all-targets`、fmt、变更 crate clippy
+     `-D warnings`、单测（core/component/manifest/builtin 22/control 67/
+     accel-kpu/ai2d/perf-kpu/ai2d/realizer/cli 67 等）与集成测试
+     （manifest-profile/boot_plan/expanded/expanded_load、cli-cli_ux/
+     subcommands/domains/test_driver/run/test/x86_kvm、runtime-k3_accel_platform/
+     boot_sequence/hello_riscv/scoped_scheduling、perf-kpu/ai2d conformance）
+     全通过；用 debug 二进制跑 canmv-k230 短 boot（1e6 steps，perf 双模型）
+     端到端验证 banner 顺序、`k230-kpu`/`k230-ai2d`/`k230-pipeline` 日志字段
+     与三份报告文件生成。workspace `canmv-k230/bin/platform.toml` 仍是旧构建
+     产物（含已删除的 `handler`/旧 `initrd_addr`），重跑 `./run.sh build
+     canmv-k230` 生成新 manifest。
 
 ## 剩余工作（按序）
-
-**4d**：KPU/AI2D 通用 hook（`ProfileDesc` 驱动，删除 `KpuUnit`/`Ai2dUnit` 具体包装，
-报告格式走 component/profile 接口）；quick.rs 去架构特判（删除 CLI 对
-`rhetsim-cpu-x86` 的直接依赖，bzImage 判定由 x86 BootProtocol/provider 负责）。
 
 **5 组件依赖规则**：IP class crate 只依赖 `rhetsim-component` façade + allowlist
 foundation（架构基础如 tcg/cpu-profile/fdt 可放行），不得直接依赖 core 或兄弟组件；
@@ -109,10 +129,12 @@ layering.md 的 realizer 不再是 future；quick-mode/x86-kvm/覆盖矩阵口�
 
 ## 会话起点（供下一会话）
 
-- 分支 `declarative-convergence`；本地 dev = `a83ff41`（4c-4 统一启动，未推送）；
-  dev-platform pin 仍在 `efd3b73`（origin/main = `97d4705`；pin/推送由用户指示）。
-  本批 dev-platform 另有 `b6e4a05 fix(npu)` 与本 memory 更新。
-- 下一步按序做 **4d**（KPU/AI2D 通用 hook、quick.rs 去架构特判）。
+- 分支 `declarative-convergence`；本地 dev = `f67ba81`（4d 通用 profile hook
+  与 quick provider 分类，未推送）；dev-platform pin 仍在 `efd3b73`
+  （origin/main = `97d4705`；pin/推送由用户指示）。
+  本批 dev-platform 提交包含 `b6e4a05 fix(npu)`、4c-4 与 4d 的 memory 更新。
+- 下一步按序做 **5**（组件依赖规则：foundation 契约 crate、model 独立、
+  fixture 降级与门禁覆盖）。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。
 - 与 [[component-platform-vision]]、[[mttcg]]、[[boot-sequencer]] 相关。

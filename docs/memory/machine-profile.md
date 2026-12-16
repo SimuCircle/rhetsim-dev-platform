@@ -39,12 +39,19 @@ entry/rhetsim-cli/src/profiles/
 - 机器差异（地址表、CPU profile、firmware/hart/big-core 配置、console/aux
   UART、stop markers、perf labels、媒体/加速设备）全部来自配置；generic
   runtime 通过通用接口读取：`ConsoleIo`、`HostMemory`、`MetricsSource`、
-  `TimingModel`、`BootLimit`、`IrqSink`、`StreamControl`、`shared_handle`。
+  `TimingModel`、`BootLimit`、`IrqSink`、`StreamControl`、`shared_handle`、
+  `ProfileHook`（组件 summary/报告 hook，经 `Unit::profile_hook` 暴露）。
 - quick preset 的参考 DTB 是机器配置的一部分（provider `boot_dtb()`
   返回内嵌字节）；仅在 CPU/内存/SMP 覆盖时由 `DtbBuilder` 按 manifest
-  重新生成。
+  重新生成。provider 以 `prepares_dtb()`/`validate_quick_boot()` 表达
+  quick DTB/资产要求；x86 payload 的 bzImage 分类与 memory/vcpus/flat
+  默认值归 x86 provider，CLI 不直接依赖 `rhetsim-cpu-x86`。
 - 旧 `ProfileDesc.handler` 字段已删除；旧的 `--k230-*` 请求参数只作为
   canonical generic 参数的 CLI alias 保留。
+- 4d（rhetsim `f67ba81`）：`ProfileDesc.perf` 改为按 hook/composer key
+  的 labels map；KPU/AI2D 功能/性能模型自行输出 summary 与 stage 报告，
+  pipeline 组合报告由 `rhetsim-builtin` composer 实现（见
+  [[declarative-convergence]]）。
 
 ## Manifest 流动
 
@@ -59,8 +66,10 @@ entry/rhetsim-cli/src/profiles/
   `ProfileDesc` 数据。
 - `BootHooks`：`begin_boot`、`frame_limit`、`before_exec`、`after_uart`
   （AI_DONE latch）、`finish`（汇总与 perf 报告）、
-  `completed_without_init`。默认前缀/label 来自 profile name，
-  markers/labels 可由 `profile.toml` 或 canonical CLI 参数覆盖。
+  `completed_without_init`。`finish` 只遍历通用 `ProfileDevice`（组件
+  `ProfileHook`）并调用 hook 自己的 summary/`write_report`；组合报告交给
+  `ProfileComposer`。默认前缀/label 来自 profile name，markers/labels 可由
+  `profile.toml`（`[perf]` key→label）或 canonical CLI 参数覆盖。
 - 设备模型仍是 `components/` 的通用组件，由 manifest unit kind + config
   选择和配置；profile 不拥有设备。
 
