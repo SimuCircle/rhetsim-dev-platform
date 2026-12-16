@@ -7,6 +7,7 @@
  * the doorbell. The NPU model processes the ring and raises the completion
  * IRQ.
  */
+#include <linux/atomic.h>
 #include <linux/dma-mapping.h>
 #include <linux/fs.h>
 #include <linux/interrupt.h>
@@ -33,7 +34,7 @@ struct npu_dev {
 	void *queue;
 	dma_addr_t queue_dma;
 	u32 queue_size;
-	u32 done_count;
+	atomic_t pending;
 	void *dma;
 	dma_addr_t dma_dma;
 	u32 slots_used;
@@ -59,7 +60,10 @@ static irqreturn_t npu_irq(int irq, void *data)
 
 	/* RW1C: acknowledge the bits we observed. */
 	npu_write(npu, NPU_REG_IRQ_STATUS, status);
-	npu->done_count++;
+	/* A doorbell batch may complete before userspace enters WAIT; clear
+	 * every outstanding submission instead of comparing a counter snapshot
+	 * taken in WAIT (which would miss completions that already happened). */
+	atomic_set(&npu->pending, 0);
 	wake_up_interruptible(&npu->wq);
 	return IRQ_HANDLED;
 }
@@ -135,6 +139,7 @@ static long npu_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 			}
 		}
 		wmb();
+		atomic_inc(&npu->pending);
 		npu_write(npu, NPU_REG_QUEUE_TAIL, tail + submit.count);
 		npu_write(npu, NPU_REG_DOORBELL, 1);
 		mutex_unlock(&npu->submit_lock);
@@ -142,14 +147,12 @@ static long npu_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 	}
 	case NPU_IOC_WAIT: {
 		struct npu_wait wait;
-		u32 before;
 		long rc;
 
 		if (copy_from_user(&wait, user, sizeof(wait)))
 			return -EFAULT;
-		before = npu->done_count;
 		rc = wait_event_interruptible_timeout(
-			npu->wq, npu->done_count != before,
+			npu->wq, atomic_read(&npu->pending) == 0,
 			msecs_to_jiffies(wait.timeout_ms ? wait.timeout_ms : 1000));
 		if (rc < 0)
 			return rc;
@@ -216,6 +219,7 @@ static long npu_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 	case NPU_IOC_RESET:
 		mutex_lock(&npu->submit_lock);
 		npu->slots_used = 0;
+		atomic_set(&npu->pending, 0);
 		npu_write(npu, NPU_REG_CONTROL, 2);
 		npu_write(npu, NPU_REG_CONTROL, 1);
 		npu_write(npu, NPU_REG_IRQ_ENABLE, NPU_IRQ_DONE | NPU_IRQ_ERROR);
@@ -283,6 +287,7 @@ static int npu_probe(struct platform_device *pdev)
 
 	init_waitqueue_head(&npu->wq);
 	mutex_init(&npu->submit_lock);
+	atomic_set(&npu->pending, 0);
 
 	npu_write(npu, NPU_REG_CONTROL, 0);
 	npu_write(npu, NPU_REG_QUEUE_BASE_LO, lower_32_bits(npu->queue_dma));
