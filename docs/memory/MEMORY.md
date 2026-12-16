@@ -23,6 +23,7 @@
 - [Component dependencies](component-dependencies.md) — step 5 契约 crate/model-provider/门禁；DPU 过渡例外已在 step 6 删除
 - [DPU child domain](dpu-child-domain.md) — step 6 real child units、composite factory、SharedServices、Scheduler lifecycle 电源语义
 - [DMA/IOMMU boundary security](dma-iommu-security.md) — step 7 DmaPortGuestMem、TranslationDomain programming API、HostMemory target、iommu sugar
+- [Architecture plan review](architecture-plan-review.md) — 2026-12-16 规划评审+源码核查：核心契约冻结正确；fidelity 证据义务/交叉校验/QoS/时钟粒度 A 组；依赖方向/双注册表/em1 adapter 源码对照
 - [Product & business strategy](plans/strategy.md) — 定位/开源边界/商业策略 [parked]
 - [AI chip platform vision](plans/ai-chip-platform-vision.md) — 芯片开发/验证平台愿景 [parked]
 - [New computing platform vision](plans/riscv-8s-dpu-vision.md) — GPGPU+DPU 新计算平台 [parked]
