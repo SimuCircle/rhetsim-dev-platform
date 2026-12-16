@@ -33,14 +33,23 @@ requested.
 BOOT_MATRIX_MTTCG=1 ./run.sh test boot-matrix --no-shell               # five-profile MTTCG matrix
 ```
 
-Default (no `--mttcg`) is the original deterministic sequential loop, byte for
-byte. `--trace exec|cpu` falls back to the sequential loop; `--no-jit` is
-allowed. `--mttcg` with one hart falls back to the sequential loop.
+Boot documents (including active children and scripted inputs) now always run
+through the Scheduler free-running scopes with `PlatformHooks`; there is no
+separate sequential boot loop. Default boot uses safe mode (bus memory, 1024
+instruction engine slices) and `--mttcg` enables fast-mode eligibility (raw
+DRAM + host atomics) and clock/slice tuning; `--trace exec|cpu` disables the
+JIT and fast mode, `--no-jit` remains allowed. Non-boot platform documents
+keep the deterministic quantum loop.
 
 ## Runtime architecture
 
 - One host thread per hart; each owns its `RiscvCpu` and per-hart `JitEngine`.
-  No generic Scheduler/UnitThread changes.
+  Boot documents attach one free-running scope per executable RISC-V domain on
+  the generic Scheduler; each scheduler quantum runs one bounded engine slice
+  (100k instructions, or an idle/hook deadline), returns `MttcgStats.paused`
+  to continue, and lets `PlatformHooks` service console/input/power/slots
+  between quanta. Child scripted inputs are timed by the child domain's own
+  CLINT. A WFI with no enabled wake source resumes as a NOP.
 - **Work-driven shared clock**: the CLINT `mtime` atomic is the platform clock.
   Each worker adds retired instructions after every slice; the main idle
   manager adds idle jumps when every non-halted hart is parked. The CPU's
@@ -114,9 +123,9 @@ deterministic `-icount` mode requires single-threaded TCG.
 
 RhetSim keeps `--mttcg` explicit because:
 
-1. the sequential loop is the test oracle: ISA JIT/interpreter parity, the
-   Spike commit replay, exact runtime counts, golden boot signatures and the
-   interactive shell probes all assume lock-step ordering;
+1. boot defaults to safe free-running slices; `--mttcg` opts into fast mode
+   and tuning, while deterministic non-boot documents keep lock-step ordering
+   for ISA/JIT parity, Spike replay and exact counts;
 2. fast mode is still a QEMU-style experimental contract (raw shared DRAM +
    host atomics, validated on x86-64 with the boot device set and 2/4/8 harts);
 3. the Linux boot is single-hart, so default MTTCG adds host threads and
@@ -124,7 +133,8 @@ RhetSim keeps `--mttcg` explicit because:
    parallel-guest throughput;
 4. MTTCG changes guest-visible time (shared CLINT `mtime` instead of per-hart
    instruction counts) and WFI/interrupt/UART ordering;
-5. `--trace exec|cpu` and deterministic runs need the sequential engine.
+5. `--trace exec|cpu` disables the JIT and fast mode; deterministic non-boot
+   documents still use the quantum loop.
 
 The switch is analogous to QEMU's `thread=multi`, not to `-smp`: it selects the
 runtime, while `-smp`/manifest CPU units select the guest hart count.

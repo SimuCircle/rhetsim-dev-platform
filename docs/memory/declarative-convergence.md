@@ -24,7 +24,7 @@ metadata:
    `timebase_from_dtb`）；`BootProtocol` 契约 + `ComponentRole::BootProtocol` +
    `Unit::as_boot_protocol`；realizer 统一在 factory 后调 `prepare_boot`；x86 组件零文件 I/O；
    RISC-V/x86/CLI 全部走公共加载器。
-4. ◐ 第 4 步（启动统一），已完成：
+4. ✅ 第 4 步（启动统一）：
    - 4a：Scheduler 支持 free-running scope（MTTCG 引擎改为 `Box<dyn MttcgHart>`+
      `Arc<dyn MttcgPlatform>`，`MttcgHart::into_any(self: Box<Self>)` 归还具体 hart）。
    - 4b：`RealizeCtx.hart_id`（realizer 按域内可执行单元声明序编号）；
@@ -38,15 +38,30 @@ metadata:
    - 4c-3：根机器 MTTCG 启动改走 Scheduler free-running scope（`attach_free_running`+
      `take_free_running`+`FreeRunningScope.last_stats`），CLI 只做 hart/platform 构建与
      'static 轮询钩子（poll_units 克隆、TimingCoordinator 改 `Arc`）。
+   - 4c-4（rhetsim `a83ff41`）：删除 `DocumentRoute::FirmwareBoot` 双路径、非 MTTCG
+     顺序启动循环、`ChildMachine` 运行循环、`CliBootBackend`、`boot/arch` 分发器；
+     root 与 active child 都走 Realizer 域 + Scheduler free-running scopes，由
+     `PlatformHooks` 在 quantum 间服务 console/脚本输入/slots/power/boot sequence/
+     profile hooks/dump；monitor/QMP/replay 统一到 `RunPreparation`+
+     `SchedulerRuntime`；DTB 补丁（bootargs/initrd/memory/virtio/boundary/PCI/test
+     finisher 与 child DTB 生成）迁入 realizer `boot_prepare`；删除 `RootConfig`/
+     `BootAssets`/重复 DTB/旧 helper 与 dead-code warnings。
+     关键修复：engine free-running slice 100k 指令并加 `MttcgStats.paused`（idle/hook
+     deadline 返回下一 quantum，不被当作机器结束）；root 的 hook deadline 合入
+     `device_next_event`；idle slice cap 与脚本输入按 guest tick 推进；child 输入使用
+     child CLINT 时钟；无可用唤醒源的 WFI 按 NOP 继续执行；halt/结束时最终 UART drain；
+     SiFive test finisher 可选（boot-sequence 最小 manifest）；realizer `apply_power`
+     在 `power.finish` 之后才 publish boundary POWER_STATE（修复 off/on/reset 后 guest
+     读到 Transitioning）；child cold boot 重载资产并记录 entry 日志、child halt 日志。
+     验证：boot-matrix（custom/u74/c908-full/advanced）、active-child / -irq /
+     -linux / -linux-smp、power-control、boot-sequence、集成测试 90 项、单测
+     （cli 74、realizer 57、control 66、runtime 4、cpu-riscv 208）、fmt 与变更 crate
+     clippy `-D warnings` 全通过。
+     guest NPU KMD lost-wakeup 竞态同步修复在 dev-platform main `b6e4a05`
+     （`software/npu/kmd/npu.c`：`atomic_t pending`；SUBMIT 置位、IRQ 清零、
+     WAIT 等 `pending == 0`），并用重建 overlay 的 initramfs 验证 NPU 标记。
 
 ## 剩余工作（按序）
-
-**4c-4 删除 `DocumentRoute::FirmwareBoot` 双路径**：非 MTTCG 顺序启动循环、
-`ChildMachine` 运行循环、`CliBootBackend`、`boot/arch` 分发器全部拆除；active child
-走 realizer 域 + free-running scope（子域并发需给 Scheduler 增加跨 scope 的 stop
-传播/线程化引擎调用）；monitor/QMP 统一到 `SchedulerRuntime`；**DTB 补丁（bootargs/
-initrd/virtio/boundary 节点）迁入平台**——当前 CLI 在 realize 后覆写补丁 DTB，realizer
-读到的是原始文件；`RootConfig`/`BootAssets` 遗留字段随循环删除。
 
 **4d**：KPU/AI2D 通用 hook（`ProfileDesc` 驱动，删除 `KpuUnit`/`Ai2dUnit` 具体包装，
 报告格式走 component/profile 接口）；quick.rs 去架构特判（删除 CLI 对
@@ -94,9 +109,10 @@ layering.md 的 realizer 不再是 future；quick-mode/x86-kvm/覆盖矩阵口�
 
 ## 会话起点（供下一会话）
 
-- 分支 `declarative-convergence`；本地 dev = `8a8f3bd`（未推送）；origin/dev 落后两个
-  提交（`5cd77ee`、`8a8f3bd`）；dev-platform pin 仍在 `efd3b73`（origin/main = `39ac0d2`）。
-  下一批完成后按用户指示 pin/推送。
+- 分支 `declarative-convergence`；本地 dev = `a83ff41`（4c-4 统一启动，未推送）；
+  dev-platform pin 仍在 `efd3b73`（origin/main = `97d4705`；pin/推送由用户指示）。
+  本批 dev-platform 另有 `b6e4a05 fix(npu)` 与本 memory 更新。
+- 下一步按序做 **4d**（KPU/AI2D 通用 hook、quick.rs 去架构特判）。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。
 - 与 [[component-platform-vision]]、[[mttcg]]、[[boot-sequencer]] 相关。
