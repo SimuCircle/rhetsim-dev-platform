@@ -35,6 +35,10 @@ require_dir "$src"
 require_file "$src/Cargo.toml"
 require_cmd cargo
 
+if [ -x "$src/scripts/check-layer-deps.sh" ]; then
+    log "layer dependency rule in $src"
+    "$src/scripts/check-layer-deps.sh"
+fi
 log "cargo test --workspace in $src"
 log "note: the rhetsim linux_boot test may skip without sibling artifacts; use ./run.sh test boot for the platform boot"
 CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$SHARED_DIR/cargo-target}" \

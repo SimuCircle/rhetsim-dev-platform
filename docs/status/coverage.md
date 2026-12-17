@@ -1,6 +1,6 @@
 # 异构 SoC 建模覆盖矩阵
 
-> 状态：live 覆盖矩阵 · 2026-12-15（由 `./run.sh test a6-coverage` 校验）
+> 状态：live 覆盖矩阵 · 2026-12-17（由 `./run.sh test a6-coverage` 校验）
 >
 > 把 RhetSim 作为异构 SoC 建模平台的能力拆成可验证矩阵：每个参考拓扑一列，
 > 每个能力一行。`✗` 表示抽象缺口，`◐` 表示实现/扩展缺口，`✅` 表示当前抽象
@@ -19,10 +19,18 @@ SoC（Local scope）；跨域经 composite-owned `pcie_function` boundary。参�
 `env/instances/x86-kvm-dpu/`，结构限制见
 [`../memory/dc-1-x86-dpu.md`](../memory/dc-1-x86-dpu.md)。
 
+- x86 machine core 只拥有 VM/vCPU、guest RAM 与 firmware flash slot/domain
+  启动资源及 host 服务；COM1/CMOS/RTC/PM timer/SMI/S5/reset/fw_cfg/KVM
+  service/PCI host 是经 foundation PIO 契约挂接的显式 ComponentClass 单元，
+  guest RAM/firmware flash 不是 Unit，无 `builtin_devices` 旁路；guest RAM
+  经 `HostMemory` target + `DmaPortGuestMem` 暴露，flat payload 走有界
+  host slice 并由 ExecutionScope 单一权威管理 pause/resume。
 - `rhetsim-accel-dpu` 是 composite PCIe endpoint ComponentClass（展开 `dpu`
-  子域与 `dpu.pf` `pcie_function` boundary）；config/BAR/MSI/DMA/FLR 数据面
-  经通用 host attach 接口由 `RiscvSocDevice` 承载，boundary 提供契约与
-  function-level reset 路由及 child domain `RunGate` 绑定。
+  子域与 `dpu.pf` `pcie_function` boundary）；child domain 含真实 units
+  （cpu0..3、DRAM、CLINT、PLIC、UART、virtio SRAM、service、doorbell/
+  hostwin 等），由通用 FreeRunning scope/lifecycle 驱动（无 `DpuRunGate`）；
+  root endpoint `RiscvSocDevice` 承载 PCIe config/BAR/MSI-X/SR-IOV/DMA/FLR
+  与 virtio functions，boundary 提供 function-level reset 路由。
 
 ### DC-2：ARM server + SCP + PCIe 加速器
 
@@ -104,11 +112,16 @@ FabricPort 与 `mpu0` TranslationDomain 见
 - PMU/RAS/error injection 仅提供接口、声明和确定性 test double（`◐`），
   不是完整硬件模型；接口见 core `observability`，CLI 可用
   `--list-observability` 查看声明。
-- DC-1 的 `pcie_function` 数据面仍由 adapter 设备承载；function-level reset
-  路由与 composite-owned 边界已由契约提供。EM-1 的 IPCM Channel 数据面仍是
-  vendor 设备。见 `docs/memory/a5-closeout.md`。
+- DC-1 已走统一的 `Manifest -> Realizer -> Scheduler/execute` 路径（quick
+  provider 与 reference manifest 同构）；x86 内建设备与 DPU 子域均为显式
+  units，`pcie_function` 数据面仍由 endpoint 的 `RiscvSocDevice` 承载，
+  function-level reset 路由与 composite-owned 边界由契约提供。EM-1 的 IPCM
+  Channel 数据面仍是 vendor 设备。见 `docs/memory/a5-closeout.md`、
+  `docs/memory/x86-builtin-units.md`、`docs/memory/dpu-child-domain.md`。
 - `./run.sh test a6-coverage` 解析本矩阵并强制 P0 无 `✗`、P1 有明确计划及
-  PMU/RAS/error injection 的 `◐` 标注。
+  PMU/RAS/error injection 的 `◐` 标注；分层依赖方向由 rhetsim
+  `scripts/check-layer-deps.sh` 与 `scripts/check-component-deps.sh` 门禁
+  校验。
 
 ## 3. 缺口与优先级
 
