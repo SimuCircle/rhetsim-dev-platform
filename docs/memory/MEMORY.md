@@ -29,6 +29,7 @@
 - [Code/architecture review 2026-12-17](code-architecture-review-2026-12-17.md) — 当前代码 e7ea136 对照：主干已收敛；CLI RISC-V boot 双路径、simulator→tests 泄漏、确定性元数据、A1–A3/A4 遗留
 - [Source review 2026-12-17](source-review-2026-12-17.md) — 模拟器源码与源码架构评审：CLI boot 双路径、simulator→tests 泄漏、确定性元数据、遗留占位、巨型文件与门禁/测试盲区
 - [Post-review work plan 2026-12-17](post-review-work-plan-2026-12-17.md) — 阶段 0 架构决策（boot/EM-1）+ 10 步修复/契约/源码卫生工作计划
+- [Simulator review 2026-12-18](simulator-review-2026-12-18.md) — 10 步完成后评审（rhetsim e16b6b6）：simulator 层 kind 特判、boot 双路径、A1–A3 运行时门禁未闭合、锁漏网与门禁盲区
 - [x86 builtin device units](x86-builtin-units.md) — step 8 PIO 契约、显式 x86 设备 ComponentClass Unit、KVM service unit、无 builtin_devices 旁路
 - [KVM pause/resume](kvm-pause-resume.md) — step 9 ExecutionScope 单一权威、backend pause 契约、flat bounded host slice、10s 默认
 - [Entry/control layering](entry-control-layering.md) — step 10 slot schema 归 manifest+foundation、CLI 生产依赖收敛、fixture 移出生产 catalog
