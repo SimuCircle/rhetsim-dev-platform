@@ -205,5 +205,26 @@ F1.4 的
 pause 会冻结局部时钟，也不要依赖 Event/Handshake、Boundary Timeline 事件
 或运行期 Scheduler 电源切换。
 
+## 2026-12-18 B1/B2/B3/B4 收敛
+
+- Scenario schema v1：`[scenario]` 增加 `ips = ["name@version"]` 版本锁定；
+  `markers` 冻结为 console 整行精确匹配（CRLF 去除、chunk 拼接、末尾
+  flush、首次命中写 canonical `boot.marker`，是检查点不是停止条件）；
+  `ips` 必须通过启动 `--ip` 加载并在 realize 前校验，证据 `ips.loaded`
+  记录实际 `name/version/digest/abi/license/classes`。
+- Manifest 组合优先级冻结为单一事实源
+  `rhetsim:docs/architecture/manifest-composition.md`（`B2-MC1`）：
+  document form → layered（machine name/boot/profile 权威；soc→board
+  units 顺序与 bus 合并规则；soc/board isa/cpu_profile 必须一致）→
+  embedded provider 预设 → scenario/CLI 覆盖。回归在
+  `tests/manifest/topology.rs` 与 `tests/cli/test_driver.rs`。
+- Passive Domain 限制/升级路径写入
+  `domain-execution-boundary-contract.md` §3.7（Local scope +
+  `[domains.boot]` + Channel/PowerControl，不改 Domain/Boundary 契约）。
+- “确定性”措辞限定到 Deterministic scope：HostDriven/FreeRunning 是
+  observed/best-effort + `replayable=false`，仅 canonical 控制事件/
+  不变量检查；见 `overview.md`、`platform-model.md` §5。
+
 相关：[[component-platform-vision]]、[[simulator-review]]、
-[[component-kit-naming]]、[[dev-platform-layout]]。
+[[component-kit-naming]]、[[dev-platform-layout]]、[[timing-qos]]、
+[[model-cross-validation]]。

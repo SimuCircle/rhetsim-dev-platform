@@ -140,6 +140,15 @@ FabricPort 与 `mpu0` TranslationDomain 见
   并映射为 `QosProfile`，realizer 的 `FabricPortBoundary` 通过
   `Boundary::qos_profile`/`qos_plan` 提供执行语义；chiplet QoS 仍为声明。
   见 `rhetsim:docs/design/timing-qos.md`（`A3-TQ1`/`A3-TQ2`）。
+- B1–B4 文档/schema 收敛：`scenario.toml` schema v1 新增 `[scenario].ips`
+  （`name@version`，启动 `--ip` 加载校验，证据 `ips.loaded` 记录实际版本/
+  digest），冻结 `markers` 整行精确匹配/CRLF/flush/首次 `boot.marker`
+  语义并补校验与测试；`docs/architecture/manifest-composition.md`（`B2-MC1`）
+  冻结 document form/layered/embedded/scenario/CLI 优先级与 bus 合并规则，
+  `tests/manifest/topology.rs` 增补顺序/冲突回归；契约 §3.7 写明 Passive
+  Domain 限制与 Local scope + `[domains.boot]` 升级路径；`overview.md` 等
+  “确定性”措辞限定到 Deterministic scope（HostDriven/FreeRunning 为
+  observed + `replayable=false`）。
 - DC-1 已走统一的 `Manifest -> Realizer -> Scheduler/execute` 路径（quick
   provider 与 reference manifest 同构）；x86 内建设备与 DPU 子域均为显式
   units，`pcie_function` 数据面仍由 endpoint 的 `RiscvSocDevice` 承载，
