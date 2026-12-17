@@ -45,7 +45,7 @@ metadata:
     `{error:{class,desc}}`。不开 TCP/远程。
 - **组件作者子命令（A7 前薄封装）**
   - `component new <name> [--dir <path>]`（`authoring.rs`）：内嵌
-    `templates/component-timer` 文件，重写 package/kind/identifier，并把
+    `templates/timer` 文件，重写 package/kind/identifier，并把
     path 依赖改为当前 simulator 源码树绝对路径（`RHETSIM_SRC` 或编译时/祖先
     目录探测）；拒绝覆盖既有目录。
   - `conformance <path> [--json]`：运行 `cargo test --manifest-path

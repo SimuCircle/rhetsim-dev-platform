@@ -19,7 +19,7 @@ dev-platform pin 更新为 `4d02f3d` 并随本批推送。本批 dev-platform �
     `entry/` 或 `tests/`。
   - `simulator/` 的 normal/build 依赖不得指向 `components/` 或 `entry/`
     （dev-dependencies 允许把具体组件当测试 fixture；`rhetsim-ip` 仍可依赖
-    测试支撑 `rhetsim-component-test`）。
+    测试支撑 `rhetsim-component-conformance`）。
   - `entry/rhetsim-cli` 任何依赖种类不得指向 `components/` 或 `tests/`；
     production path 依赖只允许 foundation、simulator 与
     `rhetsim-builtin`（tools 仅可 dev-dependency）。

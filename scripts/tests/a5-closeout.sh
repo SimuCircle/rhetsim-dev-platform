@@ -135,7 +135,7 @@ run_step source_pin bash -c '
 
 run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-core -p rhetsim-component -p rhetsim-component-test \
+    -p rhetsim-core -p rhetsim-kit -p rhetsim-component-conformance \
     -p rhetsim-manifest -p rhetsim-runtime -p rhetsim-cli -p rhetsim-builtin \
     -p rhetsim-control -p rhetsim-bus-pci -p rhetsim-accel-dpu -p rhetsim-cpu-x86 \
     -p rhetsim-accel-npu -p rhetsim-mem-dram -p rhetsim-mem-sram \
@@ -150,9 +150,9 @@ run_step manifest_a5_tests cargo test --manifest-path "$src/Cargo.toml" \
 run_step runtime_boot_sequence cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test runtime-boot_sequence
 run_step component_a5_tests cargo test --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-component --lib dma_port
+    -p rhetsim-kit --lib dma_port
 run_step component_boundary_tests cargo test --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-component --lib boundary_ext
+    -p rhetsim-kit --lib boundary_ext
 run_step pci_flr cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-bus-pci function_level_reset
 run_step dpu_flr cargo test --manifest-path "$src/Cargo.toml" \

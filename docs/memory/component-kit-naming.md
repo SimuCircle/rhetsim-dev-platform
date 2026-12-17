@@ -5,14 +5,20 @@ metadata:
   type: project
 ---
 
-# 组件开发套件命名（2026-12-07 决策）
+# 组件开发套件命名（2026-12-07 决策，2026-12-17 crate 改名）
 
 **正式名：** RhetSim Component Kit（**RCK**）
 **日常简称：** Component Kit / **CK**
 **对外接口：** **Component API**
-**Rust crate：** `rhetsim-component`（façade）、`rhetsim-component-macros`、
-`rhetsim-component-test`
+**Rust crate：** `rhetsim-kit`（façade/API）、`rhetsim-kit-macros`（derive）、
+`rhetsim-component-conformance`（测试支撑）
 **发布资产：** `rhetsim-component-kit-<version>`（不要用 `rck-<version>`）
+
+2026-12-17：为避免与具体组件实现目录 `components/` 混淆，原 `rhetsim-component`、
+`rhetsim-component-macros`、`rhetsim-component-test` 分别改名为 `rhetsim-kit`、
+`rhetsim-kit-macros`、`rhetsim-component-conformance`（路径同步为
+`foundation/rhetsim-kit`、`foundation/rhetsim-kit-macros`、
+`tests/rhetsim-component-conformance`）；发布资产名保持不变。
 
 **禁用：**
 
@@ -30,7 +36,7 @@ metadata:
 保留 `R` 的代价是耦合 RhetSim 品牌，所以只用于产品名，不用于接口名。
 
 **How to apply:** 文档首次出现写 "RhetSim Component Kit (RCK)"，之后用
-"Component Kit" 或 "CK"；代码/API 一律用 `rhetsim-component` 与
+"Component Kit" 或 "CK"；代码/API 一律用 `rhetsim-kit` 与
 "Component API"；发布资产用全名。不要在任何新文档、crate 或 release 里
 引入 "Component SDK" 或 "CPK"。若未来这套接口要跨模拟器复用，再评估
 去掉 `R`。

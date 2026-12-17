@@ -111,7 +111,7 @@ run_step source_pin bash -c '
 
 run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-core -p rhetsim-component -p rhetsim-manifest \
+    -p rhetsim-core -p rhetsim-kit -p rhetsim-manifest \
     -p rhetsim-runtime -p rhetsim-control -p rhetsim-cli \
     --all-targets --no-deps -- -D warnings
 run_step invariants python3 "$ROOT/scripts/lib/check_5a_invariants.py" "$src"

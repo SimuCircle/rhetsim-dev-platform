@@ -10,7 +10,7 @@ metadata:
 **决策：** A3 按 **v1 Component API** 收口。交付物全部落地：类型化配置
 derive + schema、`ComponentDescriptor`、`RegisterBank`/`regs!`、
 `IrqOutput`/`DmaClient`/`Clock`/`Trace`、UART/PLIC/NPU 迁移、
-`rhetsim-component-test` conformance harness、独立模板/外部作者 trial、
+`rhetsim-component-conformance` conformance harness、独立模板/外部作者 trial、
 组件仅依赖 CK 的依赖规则。A4（模型族）/A5（横切能力）是下一步。
 
 ## 门禁与证据
@@ -32,7 +32,7 @@ derive + schema、`ComponentDescriptor`、`RegisterBank`/`regs!`、
 
 ## 落地内容
 
-- **宏与配置**：新 `rhetsim-component-macros`；`#[derive(ComponentConfig)]`
+- **宏与配置**：新 `rhetsim-kit-macros`；`#[derive(ComponentConfig)]`
   生成 draft-07 schema（primitives/Option/Vec/Box/serde 属性/`validate`
   钩子）。`register_component!` 通过 `linkme(crate = ...)` 隐藏 linkme，
   UART/NPU/DRAM/PLIC 不再直接依赖 linkme/rhetsim-core。
@@ -49,13 +49,13 @@ derive + schema、`ComponentDescriptor`、`RegisterBank`/`regs!`、
   recording sink）。Clock/Trace 在 `ComponentBuildCtx` 注入；IrqOutput/
   DmaClient 在 `Unit::realize` 从 `RealizeCtx` 解析。Realizer 增加
   `with_clock`/`with_trace_sink`。
-- **Conformance**：`rhetsim-component-test` 的 `TestPlatform`（DUT + 记录
+- **Conformance**：`rhetsim-component-conformance` 的 `TestPlatform`（DUT + 记录
   IRQ sink + DMA test RAM，正常 catalog/Realizer 路径）和自动检查
   （metadata/config/realize/reset/fidelity/unrealize/多实例）+ 作者
   MMIO/IRQ/DMA case；报告确定性 JSON/Markdown + FNV digest。UART/PLIC/NPU
   套件覆盖 MMIO/IRQ/DMA。
-- **模板/外部 trial**：`templates/component-timer` 是独立嵌套 workspace，
-  运行时只依赖 `rhetsim-component`，dev 依赖 component-test/manifest；
+- **模板/外部 trial**：`templates/timer` 是独立嵌套 workspace，
+  运行时只依赖 `rhetsim-kit`，dev 依赖 component-test/manifest；
   一个 timer manifest + conformance/manifest 测试。CI 与 a3-closeout 以
   out-of-tree 方式构建。CLI 动态发现外部 kind 仍属 A7。
 - **依赖规则**：模拟器 `scripts/check-component-deps.sh` +

@@ -14,7 +14,7 @@ backend pause 契约。
 
 ## 已落地的契约与结构
 
-- **单一 `ExecutionScope` 权威**：`rhetsim-component::scope::ExecutionScope`
+- **单一 `ExecutionScope` 权威**：`rhetsim-kit::scope::ExecutionScope`
   的 lifecycle state 改为 `Arc<Mutex<ExecutionScopeState>>`，clone 共享同一
   状态；新增 `ExecutionScopeState::is_executing`/`is_clocked`。Scheduler 删除
   私有 `BTreeMap<u32, ScopeRunState>`，改为持有 `Vec<ExecutionScope>` 句柄；

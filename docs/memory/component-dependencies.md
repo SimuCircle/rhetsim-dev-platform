@@ -34,12 +34,12 @@ metadata:
 - `foundation/rhetsim-arm-intc-api`：`ArmGic` trait（pending_irq/read_icc_reg/
   write_icc_reg）；ARM CPU 持 `Option<Arc<dyn ArmGic>>`，gicv3 crate 实现 trait。
 - 所有组件 crate 去掉普通依赖 `rhetsim-core`，统一经
-  `rhetsim_component::rhetsim_core`；`rhetsim-disk-image` 仍直接依赖 core，
+  `rhetsim_kit::rhetsim_core`；`rhetsim-disk-image` 仍直接依赖 core，
   作为共享支持库（非 IP class crate）。
 
 ## Model-provider 合同
 
-- `rhetsim-component`：`ModelProvider { kind, entries: Vec<(ModelDesc,
+- `rhetsim-kit`：`ModelProvider { kind, entries: Vec<(ModelDesc,
   ComponentFactory)> }` + `register_model_provider!`（linkme
   `MODEL_PROVIDERS`）；`ComponentClass::add_model_provider` 校验重复 fidelity/
   factory 形状并按 FidelityLevel 顺序排序 fidelities/models；
@@ -82,7 +82,7 @@ metadata:
   `rhetsim-disk-image`。
 - **例外已移除（step 6）**：DPU inner SoC 改为真实 child-domain units 后，
   `COMPOSITE_INNER_SOC_DEPS` 冻结表和 DPU 的 8 个 inner-SoC 兄弟依赖已在
-  `cee365f` 删除；DPU 仅保留 `rhetsim-component` + foundation 契约（pci/
+  `cee365f` 删除；DPU 仅保留 `rhetsim-kit` + foundation 契约（pci/
   virtio-api/fdt）普通依赖，virtio/virtio-net 只在 dev-dependencies 供单测
   provider link。门禁无过渡例外；详见 [[dpu-child-domain]]。
 - 验证（2026-12-17）：workspace `cargo check --all-targets`、`cargo fmt --all

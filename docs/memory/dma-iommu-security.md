@@ -23,7 +23,7 @@ metadata:
   `requester.stream`），translate/security/completion 用 effective stream，
   `requester()` 仍返回声明身份。`DmaPortClient::guest_mem()` / `set_stream`
   供组件使用。
-- `rhetsim-component` 根与 prelude 导出 `DmaPortGuestMem`；`PcieEndpointContext`
+- `rhetsim-kit` 根与 prelude 导出 `DmaPortGuestMem`；`PcieEndpointContext`
   的 `guest_mem` 改为 `Arc<DmaPortGuestMem>`，`endpoint_memory(bdf)` 返回
   `Arc<DmaPortGuestMem>`；`VirtioPciAttach`/`PcieEndpointAttach` 增加
   `dma_port: Option<DmaPortGuestMem>`。

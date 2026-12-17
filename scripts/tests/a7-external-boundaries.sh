@@ -53,10 +53,10 @@ run_log() {
 
 run_log fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_log clippy cargo clippy --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-component -p rhetsim-manifest -p rhetsim-control \
+    -p rhetsim-kit -p rhetsim-manifest -p rhetsim-control \
     -p rhetsim-cli -p rhetsim-tests \
     --all-targets --no-deps -- -D warnings
-run_log component_tests cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-component
+run_log component_tests cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-kit
 run_log interop_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test manifest-interop --test cli-interop
 run_log cli_build cargo build --manifest-path "$src/Cargo.toml" -p rhetsim-cli --bins

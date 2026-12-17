@@ -55,7 +55,7 @@ run_log fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_log clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-ip -p rhetsim-control -p rhetsim-cli -p rhetsim-tests \
     -p rhetsim-plugin-host -p rhetsim-plugin-timer-fixture \
-    -p rhetsim-component -p rhetsim-component-test -p rhetsim-manifest \
+    -p rhetsim-kit -p rhetsim-component-conformance -p rhetsim-manifest \
     --all-targets --no-deps -- -D warnings
 run_log ip_crate_tests cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-ip
 run_log ip_tests cargo test --manifest-path "$src/Cargo.toml" \

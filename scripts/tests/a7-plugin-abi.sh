@@ -56,7 +56,7 @@ run_log fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_log fmt_template_rs cargo fmt --manifest-path "$src/templates/plugin-timer-rs/Cargo.toml" -- --check
 run_log clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-plugin-abi -p rhetsim-plugin-host -p rhetsim-plugin \
-    -p rhetsim-plugin-timer-fixture -p rhetsim-component -p rhetsim-component-test \
+    -p rhetsim-plugin-timer-fixture -p rhetsim-kit -p rhetsim-component-conformance \
     -p rhetsim-manifest -p rhetsim-cli -p rhetsim-tests \
     --all-targets --no-deps -- -D warnings
 run_log plugin_crates cargo test --manifest-path "$src/Cargo.toml" \

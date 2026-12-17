@@ -9,7 +9,7 @@ metadata:
 
 ## Composite factory API
 
-- `rhetsim-component::class` 新增 `CompositeExpandCtx`（parent_domain/unit_id/kind/config）、
+- `rhetsim-kit::class` 新增 `CompositeExpandCtx`（parent_domain/unit_id/kind/config）、
   `CompositeChildDomainFactory`（闭包 blanket impl）及
   `CompositeClassDesc.child_domain_factory: Option<Arc<dyn ...>>`；
   `ComponentClassBuilder::composite_factory(ports, factory)`；

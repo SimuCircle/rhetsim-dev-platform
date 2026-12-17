@@ -34,7 +34,7 @@ install/load、`ip install/list/remove` CLI、`--ip` 启动加载、dev monitor
     name+version 同 digest 幂等、不同 digest 拒绝覆盖；remove 支持
     `name[@version]` 或 `name@version`，多版本必须指定版本。
   - conformance 门禁：install 加载 host 平台库，逐 class 运行
-    `rhetsim-component-test` 的 `Conformance` harness（默认 `{}` 或
+    `rhetsim-component-conformance` 的 `Conformance` harness（默认 `{}` 或
     `[[class]].config` 文件），失败时不落库/不写 audit；通过后复制包树、
     写 `conformance/generated/<kind>-conformance.{json,md}` 与
     `install.json`，再原子 rename 到库目录。load 先校验 package digest、

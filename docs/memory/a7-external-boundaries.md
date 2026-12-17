@@ -16,7 +16,7 @@ capability、validator、declarative runtime 与 DC-3/chiplet 参考 manifest；
 
 ## 实现内容
 
-- **`rhetsim-component`**
+- **`rhetsim-kit`**
   - `BoundaryKind` 新增 `ExternalDomain`（`external_domain`）、`Cxl`
     （`cxl`）、`Chiplet`（`chiplet`）；`BoundaryCapabilities` 新增
     `COHERENCY`（bit 13）。
@@ -59,7 +59,7 @@ capability、validator、declarative runtime 与 DC-3/chiplet 参考 manifest；
   - `docs/status/coverage.md`：DC-3 专项行 `✗` → `◐`，写明
     declaration/interface/test-double 限制。
 - **测试/门禁**
-  - `rhetsim-component` 单测：ExternalDomainBoundary loopback/lifecycle/
+  - `rhetsim-kit` 单测：ExternalDomainBoundary loopback/lifecycle/
     roundtrip probe；Cxl/Chiplet caps 与 declarative runtime。
   - `tests/manifest/interop.rs`（`manifest-interop`）：参考 manifest 校验/
     caps；external 缺块/未知 adapter/缺 endpoint/零长/重叠；cxl 缺块/无协议/
@@ -74,7 +74,7 @@ capability、validator、declarative runtime 与 DC-3/chiplet 参考 manifest；
 ## 已验证（实现工作树）
 
 ```bash
-cargo test -p rhetsim-component
+cargo test -p rhetsim-kit
 cargo test -p rhetsim-tests --test manifest-interop --test cli-interop
 ./run.sh test a7-external-boundaries
 ```
@@ -84,7 +84,7 @@ cargo test -p rhetsim-tests --test manifest-interop --test cli-interop
 均通过）。
 
 - 2026-12-15 clean 门禁：`./run.sh test a7-external-boundaries` 通过
-  （fmt/clippy、`rhetsim-component` 单测、`manifest-interop`/`cli-interop`、
+  （fmt/clippy、`rhetsim-kit` 单测、`manifest-interop`/`cli-interop`、
   CLI validate/inspect 两个参考 manifest 与坏 external manifest 拒绝，日志
   `workspace/instances/riscv-virt/logs/a7-external-boundaries/`）；rhetsim
   `9816d52da273db5bddd7b82043bf8b00d2393dbe`，platform

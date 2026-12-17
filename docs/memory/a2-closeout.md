@@ -42,7 +42,7 @@ metadata:
 
 新增的 Rust 测试（rhetsim `645497d`）：
 
-- `crates/rhetsim-component/src/boundary.rs`：
+- `crates/rhetsim-kit/src/boundary.rs`：
   `reset_lowers_pending_irqs_on_both_sides`。
 - `crates/rhetsim-manifest/tests/boundary_runtime.rs`：
   `reset_with_pending_irqs_on_both_sides_clears_state`。

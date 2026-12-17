@@ -137,10 +137,10 @@ run_step source_pin bash -c '
 
 run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-core -p rhetsim-component -p rhetsim-component-test \
+    -p rhetsim-core -p rhetsim-kit -p rhetsim-component-conformance \
     -p rhetsim-accel-kpu -p rhetsim-accel-ai2d -p rhetsim-perf-kpu -p rhetsim-perf-ai2d \
     -p rhetsim-accel-npu -p rhetsim-accel-gpgpu -p rhetsim-mem-dram \
-    -p rhetsim-manifest -p rhetsim-cli -p rhetsim-components \
+    -p rhetsim-manifest -p rhetsim-cli -p rhetsim-kits \
     --all-targets --no-deps -- -D warnings
 run_step workspace_tests "$ROOT/run.sh" test sim --instance "$INSTANCE"
 run_step dependency_rule "$src/scripts/check-component-deps.sh"

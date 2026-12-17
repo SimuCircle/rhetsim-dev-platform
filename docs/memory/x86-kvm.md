@@ -350,7 +350,7 @@ Manifest-mode construction moved out of the CLI (rhetsim `a6f9d5f`):
 - Verified with `cargo test -p rhetsim-tests --test cli-x86_kvm` (synthetic
   bzImage manifest boot through the class), the moved component tests
   (`cargo test -p rhetsim-tests --test components-cpu-x86-*`),
-  `cargo test -p rhetsim-components`, and the x86 smoke quick + manifest
+  `cargo test -p rhetsim-kits`, and the x86 smoke quick + manifest
   boots (both reach init and poweroff; the optional hetero driver package is
   unavailable on this host, so the smoke gate stops at its HETERO marker).
   `dc-1 --no-boot` passes with the class-built x86 host.

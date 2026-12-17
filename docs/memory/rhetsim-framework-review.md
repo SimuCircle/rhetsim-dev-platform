@@ -72,7 +72,7 @@ pin 同为 `b0586dd`（平台提交 `a121df1`）。对照基线：`377f697`（v0
 
 ### R2（中高）foundation 边界膨胀
 
-- **证据：** `foundation/rhetsim-component` 已 6410 行、17 个模块，
+- **证据：** `foundation/rhetsim-kit` 已 6410 行、17 个模块，
   含 boundary / power / scope / dma / irq / regs 等平台机制语义；
   A7 只计划动态化设备类组件。
 - **影响：** “policy-free foundation”规则难以判定，foundation 可能变成
@@ -83,7 +83,7 @@ pin 同为 `b0586dd`（平台提交 `a121df1`）。对照基线：`377f697`（v0
 ### R3（中）manifest 是潜在 god crate
 
 - **证据：** `simulator/rhetsim-manifest` 约 9095 行，`data/`、
-  `realize/`、`plans/` 三合一，且依赖 `rhetsim-component` 与 catalog。
+  `realize/`、`plans/` 三合一，且依赖 `rhetsim-kit` 与 catalog。
 - **影响：** 数据层与实例化层的生命周期、依赖方向不同；manifest 会
   成为“什么都依赖”的枢纽。
 - **收口：** 按文档计划抽 `rhetsim-realizer`（P2）；在此之前先用模块

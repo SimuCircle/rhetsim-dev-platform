@@ -124,14 +124,14 @@ run_step source_pin bash -c '
 ' _ "$src" "$pin_ref"
 
 run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
-run_step template_fmt cargo fmt --manifest-path "$src/templates/component-timer/Cargo.toml" --all -- --check
+run_step template_fmt cargo fmt --manifest-path "$src/templates/timer/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-component -p rhetsim-component-macros -p rhetsim-component-test \
+    -p rhetsim-kit -p rhetsim-kit-macros -p rhetsim-component-conformance \
     -p rhetsim-io-uart -p rhetsim-intc-plic -p rhetsim-accel-npu \
-    -p rhetsim-mem-dram -p rhetsim-manifest -p rhetsim-cli -p rhetsim-components \
+    -p rhetsim-mem-dram -p rhetsim-manifest -p rhetsim-cli -p rhetsim-kits \
     --all-targets --no-deps -- -D warnings
 run_step template_clippy cargo clippy \
-    --manifest-path "$src/templates/component-timer/Cargo.toml" \
+    --manifest-path "$src/templates/timer/Cargo.toml" \
     --all-targets -- -D warnings
 run_step workspace_tests "$ROOT/run.sh" test sim --instance "$INSTANCE"
 run_step dependency_rule "$src/scripts/check-component-deps.sh"
@@ -139,7 +139,7 @@ run_step conformance cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test components-io-uart-conformance \
     --test components-intc-plic-conformance --test components-accel-npu-conformance
 run_step template_test cargo test \
-    --manifest-path "$src/templates/component-timer/Cargo.toml"
+    --manifest-path "$src/templates/timer/Cargo.toml"
 
 if [ "$NO_BUILD" -eq 1 ]; then
     record_skipped build_riscv "--no-build"

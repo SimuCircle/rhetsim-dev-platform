@@ -138,7 +138,7 @@ A7.4b guest 热插拔测试：
 - 根级测试包让 `cargo test -p <crate>` 不再覆盖该 crate 的集成测试；这是
   单根测试布局的代价，已用 `cargo test -p rhetsim-tests` 和
   `cargo test --workspace` 覆盖。
-- `rhetsim-component-test` 仍是测试支撑库，不是测试目录。
+- `rhetsim-component-conformance` 仍是测试支撑库，不是测试目录。
 - x86/KVM 测试用测试包的默认 `kvm` feature + x86_64 target 依赖；
   其他平台编译为空测试。
 

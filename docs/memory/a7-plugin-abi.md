@@ -78,7 +78,7 @@ A7.3 动态拓扑与外部 Domain/CXL 不在本轮。实现分支 `a7-plugin-abi
 ```bash
 cargo fmt --all -- --check
 cargo clippy -p rhetsim-plugin-abi -p rhetsim-plugin-host -p rhetsim-plugin \
-  -p rhetsim-plugin-timer-fixture -p rhetsim-component -p rhetsim-component-test \
+  -p rhetsim-plugin-timer-fixture -p rhetsim-kit -p rhetsim-component-conformance \
   -p rhetsim-manifest -p rhetsim-cli -p rhetsim-tests --all-targets --no-deps -- -D warnings
 cargo test -p rhetsim-plugin-abi -p rhetsim-plugin -p rhetsim-plugin-host -p rhetsim-plugin-timer-fixture
 cargo test -p rhetsim-tests --test plugin-abi --test cli-plugin

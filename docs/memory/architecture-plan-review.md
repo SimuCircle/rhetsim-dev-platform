@@ -88,12 +88,12 @@ dev-dependencies/workspace/path）结果：
   catalog.rs` 有注释自认妥协）；`rhetsim-test → cli`（layering §6 已
   承认，共享 frontend 库）。`manifest → 6 个组件` 疑点排除——全部在
   `[dev-dependencies]`。
-- 组件 → `rhetsim-component-test` 均为 dev 依赖（conformance
+- 组件 → `rhetsim-component-conformance` 均为 dev 依赖（conformance
   harness），符合 fixtures 设计。
 
 ### 2.2 双注册表与 CK 迁移中间态
 
-- **31/36** 个组件 crate 已依赖 `rhetsim-component` 并注册进
+- **31/36** 个组件 crate 已依赖 `rhetsim-kit` 并注册进
   `ComponentCatalog`；**28/36** 仍同时依赖 `rhetsim-core`。
 - 两个注册表并存：core 的 `UnitRegistry`（`Arc<Mutex<Box<dyn
   Unit>>>`）与 component 的域作用域 registry（内部包着前者）；

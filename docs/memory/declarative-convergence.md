@@ -102,7 +102,7 @@ metadata:
    workspace lib 测试与相关集成测试（hotplug/perf conformance/x86-kvm/
    ARM/PCI/GPGPU/DPU/CLI）全通过；本地 dev 已快进 `6bbbbd6`（未推送）。
 
-6. ✅ 第 6 步（DPU 子域真实单元，rhetsim `cee365f`）：`rhetsim-component` 增加 Rust
+6. ✅ 第 6 步（DPU 子域真实单元，rhetsim `cee365f`）：`rhetsim-kit` 增加 Rust
    composite child-domain factory API（`CompositeExpandCtx`/
    `CompositeChildDomainFactory`/`ComponentClassBuilder::composite_factory`），
    `expand_composites` 按实例 config 调用；`rhetsim-accel-dpu` factory 从 `DpuConfig`
