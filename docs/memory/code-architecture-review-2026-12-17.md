@@ -17,6 +17,7 @@ dev-platform `docs/status/coverage.md`。
 **方法：** 只读静态对照 + 当前依赖门禁结果；未重跑系统 boot 测试。基线评审见
 [[architecture-plan-review]]（2026-12-16，`265e21a`）。
 **源码侧评审：** [[source-review-2026-12-17]]（源码结构、实现卫生、测试门禁）。
+**后续工作计划：** [[post-review-work-plan-2026-12-17]]。
 
 **总体结论：** 声明式架构的主干已经落地且明显收敛；执行主链、组件 catalog、
 显式 x86 units、DPU child domain、DMA/IOMMU boundary、ExecutionScope 单一

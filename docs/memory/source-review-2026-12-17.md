@@ -171,6 +171,6 @@ metadata:
 4. 拆分超大热点文件（`boot/platform.rs`、`riscv/cpu.rs`、`validator.rs`、
    `x86/kvm.rs` 优先）。
 
-相关：[[code-architecture-review-2026-12-17]]、[[architecture-plan-review]]、
+相关：[[post-review-work-plan-2026-12-17]]、[[code-architecture-review-2026-12-17]]、[[architecture-plan-review]]、
 [[rhetsim-framework-review]]、[[declarative-convergence]]、
 [[machine-profile]]、[[layer-gate-docs]]。
