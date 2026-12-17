@@ -6,6 +6,7 @@
 - [Docs status single source](docs-status-single-source.md) — status.json 渲染 3 个状态块；status check 校验块/索引/链接
 - [Platform model](platform-model.md) — 平台模型入口（正文在 rhetsim docs/architecture）
 - [IP model](ip-model.md) — 组件/IP 模型入口（正文在 rhetsim docs/architecture；A1 ModelEvidence 证据义务见 ip-model §3.1）
+- [Model cross-validation](model-cross-validation.md) — A2 canonical 事件/guarantee 消费/ModelTolerance 偏差包络与 control checker
 - [Component platform vision](component-platform-vision.md) — 初心/原则入口（正文在 docs/reference/vision.md）
 - [Component Kit naming](component-kit-naming.md) — 正式名 RhetSim Component Kit (RCK)，不要叫 Component SDK
 - [Manifest authoring model](manifest-authoring-model.md) — 作者面 units/buses → 展开为 domains/boundaries/scopes

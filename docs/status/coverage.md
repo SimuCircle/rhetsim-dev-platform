@@ -97,7 +97,7 @@ FabricPort 与 `mpu0` TranslationDomain 见
 | 电源 / 时钟 / 复位 | PowerControl + Clock/Reset 域 | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 安全 / 信任域 | SecurityDomain | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 启动时序 | BootSequencer | R ✅ | R ✅ | R ◐ | R ✅ | R ✅ |
-| 时序 / QoS / 保真 | Boundary QoS + ModelDesc/ModelEvidence | R ◐ | R ◐ | R ◐ | R ✅ | R ◐ |
+| 时序 / QoS / 保真 | Boundary QoS + ModelDesc/ModelEvidence/Tolerance | R ◐ | R ◐ | R ◐ | R ✅ | R ◐ |
 | 确定性 / replay | Timeline + Coordinator | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 可观测性 / checker / evidence | Checker + trace + metrics | R ✅ | R ◐ | R ◐ | R ✅ | R ◐ |
 | PMU / RAS / 错误注入 | observability interfaces + test doubles | O ◐ | O ◐ | O ◐ | O ◐ | O ◐ |
@@ -124,6 +124,14 @@ FabricPort 与 `mpu0` TranslationDomain 见
   标为 `analytical + low`，不代表已校准或 RTL/silicon 验证。见
   `rhetsim:docs/architecture/ip-model.md` §3.1、
   `rhetsim:docs/design/evidence.md` §5.1（`A1-ME1`）。
+- A2 functional/perf 交叉校验已接入 conformance 与 control checker：同一 class
+  跨 fidelity 比对 canonical MMIO/IRQ/DMA 事件序列（按 `io_contract`）、
+  invariant metrics（按 `preserves_invariant_metrics`），并校验
+  `latency_modeled`/`deferred_completion`；非 invariant metric 用
+  `ModelDesc.tolerances`（`ModelTolerance`）声明式偏差包络，KPU/AI2D/NPU
+  的 loose/approximate 模型已声明精确/100% envelope。`rhetsim-control`
+  `CrossModelChecker` 将 finding 映射为 `Violation` 进入 `CheckerBundle`
+  Fail 门禁。见 `rhetsim:docs/design/cross-validation.md`（`A2-CV1`）。
 - DC-1 已走统一的 `Manifest -> Realizer -> Scheduler/execute` 路径（quick
   provider 与 reference manifest 同构）；x86 内建设备与 DPU 子域均为显式
   units，`pcie_function` 数据面仍由 endpoint 的 `RiscvSocDevice` 承载，
