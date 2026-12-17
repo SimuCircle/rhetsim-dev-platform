@@ -97,7 +97,7 @@ FabricPort 与 `mpu0` TranslationDomain 见
 | 电源 / 时钟 / 复位 | PowerControl + Clock/Reset 域 | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 安全 / 信任域 | SecurityDomain | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 启动时序 | BootSequencer | R ✅ | R ✅ | R ◐ | R ✅ | R ✅ |
-| 时序 / QoS / 保真 | Boundary QoS + ModelDesc | R ◐ | R ◐ | R ◐ | R ✅ | R ◐ |
+| 时序 / QoS / 保真 | Boundary QoS + ModelDesc/ModelEvidence | R ◐ | R ◐ | R ◐ | R ✅ | R ◐ |
 | 确定性 / replay | Timeline + Coordinator | R ◐ | R ◐ | R ◐ | R ◐ | R ◐ |
 | 可观测性 / checker / evidence | Checker + trace + metrics | R ✅ | R ◐ | R ◐ | R ✅ | R ◐ |
 | PMU / RAS / 错误注入 | observability interfaces + test doubles | O ◐ | O ◐ | O ◐ | O ◐ | O ◐ |
@@ -116,6 +116,14 @@ FabricPort 与 `mpu0` TranslationDomain 见
 - EM-1 的 little/big 现在是独立执行域，共享 root 的 DRAM/CLINT/PLIC/外设视图
   （`shared_devices`），并携带 per-domain `clock`；boot 使用 control 的
   `FreeRunningPlatformGroup`。见 `docs/memory/em-1-k230-domains.md`。
+- A1 模型证据义务已接入 conformance/IP install：非 Functional 或带 timing
+  guarantee 的 `ModelDesc` 必须声明 `ModelEvidence`（method/reference/显式
+  confidence），`analytical` 只允许 low confidence，`cycle_accurate` 必须
+  为 `rtl_cosim`/`silicon` + 误差界；非 Functional fidelity 无 model 声明
+  直接拒绝（v1 动态插件只能声明 Functional）。内置解析/accounting 模型如实
+  标为 `analytical + low`，不代表已校准或 RTL/silicon 验证。见
+  `rhetsim:docs/architecture/ip-model.md` §3.1、
+  `rhetsim:docs/design/evidence.md` §5.1（`A1-ME1`）。
 - DC-1 已走统一的 `Manifest -> Realizer -> Scheduler/execute` 路径（quick
   provider 与 reference manifest 同构）；x86 内建设备与 DPU 子域均为显式
   units，`pcie_function` 数据面仍由 endpoint 的 `RiscvSocDevice` 承载，

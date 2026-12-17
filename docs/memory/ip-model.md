@@ -18,7 +18,11 @@ metadata:
 同时把外部作者独立编译、运行期加载、按需选择变成正式承诺。
 
 **How to apply:** 任何设计不得给内置组件开特权路径；新组件走 Component API
-+ ModelDesc + conformance；ABI/IP 包细节遵循模拟器仓库文档。
++ ModelDesc + `ModelEvidence` + conformance；ABI/IP 包细节遵循模拟器仓库
+文档。非 Functional/时序模型必须声明 evidence（method/reference/confidence），
+`analytical` 只能 low confidence，`cycle_accurate` 需 `rtl_cosim`/`silicon`
+和误差界；conformance 与 IP install 共用门禁（`A1-ME1`），v1 动态插件只能
+声明 Functional。
 
 相关：[[component-platform-vision]]、[[architecture-work-plan]]、
 [[manifest-authoring-model]]、[[component-kit-naming]]、[[platform-model]]。
