@@ -1,6 +1,6 @@
 ---
 name: timing-qos
-description: A3 timing/QoS 契约：foundation QosModel/DeterministicQos test double、延迟/带宽/队列/仲裁语义、ClockDomain/TimingCoordinator 关系与 FabricQosDesc 执行落点
+description: A3 timing/QoS 契约：foundation QosModel/DeterministicQos test double、延迟/带宽/队列/仲裁语义、ClockDomain/TimingCoordinator 关系与 FabricQosDesc 查询落点（未接自动调度）
 metadata:
   type: project
 ---
@@ -25,7 +25,9 @@ metadata:
   queue_depth/arbitration`（validator 拒绝显式 0 带宽/队列深度与空 class），
   `qos_profile()` 转为 `QosProfile`；realizer `FabricPortBoundary` 用
   `with_qos(profile)` 挂载 `DeterministicQos`，经 `Boundary::qos_profile`/
-  `qos_plan`（以及 `qos_model`/`plan_qos`）提供执行语义；chiplet QoS 仍留
+  `qos_plan`（以及 `qos_model`/`plan_qos`）提供查询接口 + 确定性 test
+  double，**未接自动调度**（v1 FabricPort 无事务数据路径；timed adapter
+  接线见 [[post-review-work-plan-2026-12-18]] 第 8 步）；chiplet QoS 仍留
   声明直到数据面接入。
 
 **Why:** 性能模型的延迟/带宽/队列/仲裁必须有统一 foundation 契约和可复现
