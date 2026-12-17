@@ -19,13 +19,14 @@
 - [Pull latest means platform repo too](pull-latest-platform-repo.md) — fetch 前先拉 dev-platform
 - [Simulator review](simulator-review.md) — 2026-12-07 评估：真实启动强，但自注册/独立性/静默 skip 有缺口
 - [RhetSim framework review](rhetsim-framework-review.md) — 2026-12-14 框架评审：双路径/双拓扑源/foundation 边界/组件链接
-- [Declarative convergence](declarative-convergence.md) — 审计修复 11 步序列：1–9 步完成，剩余 10–11 步的已定决策与起点
+- [Declarative convergence](declarative-convergence.md) — 审计修复 11 步序列：1–10 步完成，剩余 11 步的已定决策与起点
 - [Component dependencies](component-dependencies.md) — step 5 契约 crate/model-provider/门禁；DPU 过渡例外已在 step 6 删除
 - [DPU child domain](dpu-child-domain.md) — step 6 real child units、composite factory、SharedServices、Scheduler lifecycle 电源语义
 - [DMA/IOMMU boundary security](dma-iommu-security.md) — step 7 DmaPortGuestMem、TranslationDomain programming API、HostMemory target、iommu sugar
 - [Architecture plan review](architecture-plan-review.md) — 2026-12-16 规划评审+源码核查：核心契约冻结正确；fidelity 证据义务/交叉校验/QoS/时钟粒度 A 组；依赖方向/双注册表/em1 adapter 源码对照
 - [x86 builtin device units](x86-builtin-units.md) — step 8 PIO 契约、显式 x86 设备 ComponentClass Unit、KVM service unit、无 builtin_devices 旁路
 - [KVM pause/resume](kvm-pause-resume.md) — step 9 ExecutionScope 单一权威、backend pause 契约、flat bounded host slice、10s 默认
+- [Entry/control layering](entry-control-layering.md) — step 10 slot schema 归 manifest+foundation、CLI 生产依赖收敛、fixture 移出生产 catalog
 - [Product & business strategy](plans/strategy.md) — 定位/开源边界/商业策略 [parked]
 - [AI chip platform vision](plans/ai-chip-platform-vision.md) — 芯片开发/验证平台愿景 [parked]
 - [New computing platform vision](plans/riscv-8s-dpu-vision.md) — GPGPU+DPU 新计算平台 [parked]

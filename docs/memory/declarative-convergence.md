@@ -172,9 +172,12 @@ metadata:
 
 ## 剩余工作（按序）
 
-**10 entry/control 清层**：manifest 自持 slot 声明 schema（删 manifest→hotplug 依赖，
-hotplug 保留运行时 controller，foundation 只放纯值契约）；mock CPU 与 hotplug fixture
-移出生产 catalog；CLI 生产依赖只留 foundation/simulator/`rhetsim-builtin`。
+10. ✅ 第 10 步（entry/control 清层，rhetsim `c7d8241`，基于 `2e8f7f1`）：纯值 slot schema（SlotBdf/SlotWindow/SlotPowerState/SlotSpec）
+   迁入 `rhetsim-core::slot`，manifest 删除 hotplug 依赖并 re-export schema，
+   hotplug 保留运行时 controller；CLI 生产依赖收敛为 foundation/simulator/
+   `rhetsim-builtin`，RISC-V boot adapter 经 `rhetsim-builtin::boot` façade；
+   mock CPU 与 hotplug fixture 不再进入生产 catalog（builtin/CLI 测试覆盖），
+   文档同步。详见 [[entry-control-layering]]。
 
 **11 门禁+文档收敛**：layer 依赖检查（foundation 不依赖 simulator/components/entry；
 simulator 不依赖具体组件；CLI 不直接依赖组件/测试 fixture；manifest 不依赖 realizer）；
@@ -182,11 +185,11 @@ layering.md 的 realizer 不再是 future；quick-mode/x86-kvm/覆盖矩阵口�
 
 ## 会话起点（供下一会话）
 
-- 分支 `declarative-convergence`；本地 dev = `2e8f7f1`（step 9 KVM
-  pause/resume + bounded flat slices），已推送 `origin/dev`；dev-platform pin
-  更新为 `2e8f7f1` 并随本批推送。本批 platform 提交包含
-  `docs/memory/kvm-pause-resume.md`、进度与 pin/status 更新。
-- 下一步按序做 **10**（entry/control 清层）。
+- 分支 `declarative-convergence`；本地 dev = `c7d8241`（step 10 entry/control
+  清层），尚未推送 `origin/dev`；dev-platform pin 仍为 `2e8f7f1`。本批
+  platform memory 提交新增 `docs/memory/entry-control-layering.md` 并更新进度；
+  pin/推送待用户指示。
+- 下一步按序做 **11**（门禁+文档收敛）。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。
 - 与 [[component-platform-vision]]、[[mttcg]]、[[boot-sequencer]] 相关。
