@@ -34,7 +34,12 @@ fi
 require_dir "$src"
 require_file "$src/Cargo.toml"
 require_cmd cargo
+require_cmd python3
 
+if [ -f "$ROOT/scripts/lib/check_5a_invariants.py" ]; then
+    log "control-flow/registration/lock invariants in $src"
+    python3 "$ROOT/scripts/lib/check_5a_invariants.py" "$src"
+fi
 if [ -x "$src/scripts/check-layer-deps.sh" ]; then
     log "layer dependency rule in $src"
     "$src/scripts/check-layer-deps.sh"

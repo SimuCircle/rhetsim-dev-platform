@@ -88,8 +88,13 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-[ -e /dev/kvm ] && [ -r /dev/kvm ] && [ -w /dev/kvm ] ||
-    { log "SKIP: /dev/kvm is not available"; exit 0; }
+if ! { [ -e /dev/kvm ] && [ -r /dev/kvm ] && [ -w /dev/kvm ]; }; then
+    if [ "${RHETSIM_REQUIRE_KVM:-0}" = "1" ]; then
+        die "/dev/kvm is required (RHETSIM_REQUIRE_KVM=1) but is not available"
+    fi
+    log "SKIP: /dev/kvm is not available"
+    exit 0
+fi
 
 require_cmd mke2fs
 require_cmd file

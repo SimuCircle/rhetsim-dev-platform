@@ -157,6 +157,19 @@ FabricPort 与 `mpu0` TranslationDomain 见
   builtin 与 conformance；`kpu-vm-run` 迁到 `tools/rhetsim-kpu-vm-run/`；
   `rhetsim-manifest/src/realize/` 重命名为 `pipeline/`；架构文档旧术语与
   Boundary 归属同步清理。
+- 第 10 步门禁/CI 与热点拆分：`scripts/lib/check_5a_invariants.py` 扩展为
+  全 machine provider 机器名检查、quick/manifest/scenario 来源等价与单一
+  `run_document -> execute`、backend 经 `unit.execution_backend()` 声明选择
+  检查、组件注册 exactly-once 链接检查（依赖 + `pub use` anchor + 唯一注册
+  符号，配 `rhetsim-builtin` 运行时复查）和锁 poisoning 策略检查；接入
+  `test sim`、`a6-closeout` 与 `build.yml` 的 `source-gates` job。KVM 测试在
+  KVM runner 通过 `RHETSIM_REQUIRE_KVM=1` 变为必跑门禁（缺 `/dev/kvm` 直接
+  失败），`x86-smoke.yml` 增跑 KVM CLI/monitor/组件集成测试。热点文件按职责
+  拆分（CLI boot platform、RISC-V CPU 执行/向量/FP/THead、manifest validator、
+  x86 KVM memory/regs/services/SMP、control session commands/evidence）；
+  生产锁统一改用 `rhetsim-core::sync` 的 poison-recovery helpers；插件 ABI
+  增加结构/指针/长度上限校验与 malformed descriptor/host callback 安全测试。
+  见 `rhetsim:docs/design/runtime-safety.md`。
 - DC-1 已走统一的 `Manifest -> Realizer -> Scheduler/execute` 路径（quick
   provider 与 reference manifest 同构）；x86 内建设备与 DPU 子域均为显式
   units，`pcie_function` 数据面仍由 endpoint 的 `RiscvSocDevice` 承载，

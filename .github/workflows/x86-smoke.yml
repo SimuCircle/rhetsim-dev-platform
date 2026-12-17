@@ -27,6 +27,9 @@ jobs:
     runs-on: [self-hosted, linux, x86_64, kvm]
     timeout-minutes: 60
     env:
+      # KVM tests are mandatory on this runner: RHETSIM_REQUIRE_KVM turns a
+      # missing/inaccessible /dev/kvm into a failure instead of a silent skip.
+      RHETSIM_REQUIRE_KVM: "1"
       X86_SMOKE_REQUIRE_DRIVER: "1"
       # Opt-in OpenSBI/Linux inner-OS boot (needs the RISC-V cross toolchain
       # and dtc on the runner). Set the repository variable to enable it.
@@ -124,6 +127,22 @@ jobs:
 
       - name: x86 KVM smoke boot
         run: ./run.sh test x86 --keep
+
+      - name: x86 KVM integration tests
+        env:
+          RHETSIM_REQUIRE_KVM: "1"
+          CARGO_TARGET_DIR: ${{ github.workspace }}/workspace/shared/cargo-target
+        run: |
+          src=repos/rhetsim
+          cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-tests \
+            --test cli-x86_kvm --test cli-monitor \
+            --test components-cpu-x86-bzimage_boot \
+            --test components-cpu-x86-kvm_smoke \
+            --test components-cpu-x86-long_mode_irq \
+            --test components-cpu-x86-pit_timer \
+            --test components-cpu-x86-poweroff \
+            --test components-cpu-x86-protected_mmio \
+            --test components-cpu-x86-uart_irq
 
       - name: Upload smoke logs
         if: always()

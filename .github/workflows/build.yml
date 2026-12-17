@@ -20,3 +20,28 @@ jobs:
 
       - name: ShellCheck
         run: shellcheck $(find scripts sdk/scripts -name '*.sh' -type f) run.sh || true
+
+  source-gates:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure component repository access
+        env:
+          COMPONENT_TOKEN: ${{ secrets.COMPONENT_TOKEN }}
+        run: ./scripts/ci-git-auth.sh
+
+      - name: Use HTTPS for component repositories
+        run: git config --global url."https://github.com/".insteadOf "git@github.com:"
+
+      - name: Fetch pinned simulator source for source gates
+        run: |
+          ref="$(python3 scripts/lib/versions.py list | awk -F'|' '$1 == "rhetsim" { print $4 }')"
+          test -n "$ref"
+          mkdir -p repos/rhetsim
+          git -C repos/rhetsim init -q
+          git -C repos/rhetsim fetch --depth 1 https://github.com/hetworld/rhetsim.git "$ref"
+          git -C repos/rhetsim checkout -q FETCH_HEAD
+
+      - name: Control-flow, component registration and lock invariants
+        run: python3 scripts/lib/check_5a_invariants.py repos/rhetsim
