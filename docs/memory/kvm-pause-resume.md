@@ -7,10 +7,10 @@ metadata:
 
 # KVM pause/resume（声明式收敛第 9 步）
 
-rhetsim `2e8f7f1`（基于 `24e9caa`），本地 dev 已快进 `2e8f7f1`（未推送，
-dev-platform pin 仍为 `24e9caa`）。目标是让 KVM（尤其 flat payload）能在
-scheduler step 边界安全冻结/恢复，并统一 scope 生命周期状态与 backend pause
-契约。
+rhetsim `2e8f7f1`（基于 `24e9caa`），本地 dev 已快进并推送 `origin/dev`；
+dev-platform pin 更新为 `2e8f7f1` 并随本批推送。目标是让 KVM（尤其 flat
+payload）能在 scheduler step 边界安全冻结/恢复，并统一 scope 生命周期状态与
+backend pause 契约。
 
 ## 已落地的契约与结构
 

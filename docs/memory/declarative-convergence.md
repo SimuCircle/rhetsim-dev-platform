@@ -167,7 +167,8 @@ metadata:
    pause/resume）；flat payload 走 deadline checker + SIGUSR1 有界 host slice，
    `VcpuFd` 与累计 `max_exits` 跨 slice 持久；KVM flat 默认 run_time 改 10s，
    测试/文档同步。附带修复 `--monitor-json` 初始输入模式（step 8 COM1 console
-   暴露后）。详见 [[kvm-pause-resume]]。
+   暴露后）；本地 dev 已快进并推送 `origin/dev`，dev-platform pin 更新为
+   `2e8f7f1` 并随本批推送。详见 [[kvm-pause-resume]]。
 
 ## 剩余工作（按序）
 
@@ -182,9 +183,9 @@ layering.md 的 realizer 不再是 future；quick-mode/x86-kvm/覆盖矩阵口�
 ## 会话起点（供下一会话）
 
 - 分支 `declarative-convergence`；本地 dev = `2e8f7f1`（step 9 KVM
-  pause/resume + bounded flat slices），尚未推送 `origin/dev`；dev-platform pin
-  仍为 `24e9caa`。本批 platform memory 提交新增
-  `docs/memory/kvm-pause-resume.md` 并更新进度；pin/推送待用户指示。
+  pause/resume + bounded flat slices），已推送 `origin/dev`；dev-platform pin
+  更新为 `2e8f7f1` 并随本批推送。本批 platform 提交包含
+  `docs/memory/kvm-pause-resume.md`、进度与 pin/status 更新。
 - 下一步按序做 **10**（entry/control 清层）。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。
