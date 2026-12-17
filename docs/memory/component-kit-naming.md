@@ -20,6 +20,9 @@ metadata:
 `foundation/rhetsim-kit`、`foundation/rhetsim-kit-macros`、
 `tests/rhetsim-component-conformance`）；发布资产名保持不变。
 
+已落地于 rhetsim `e7ea136`（基于 `4d02f3d`），已推送 `origin/dev`，
+dev-platform pin 同步为 `e7ea136`。
+
 **禁用：**
 
 - **Component SDK** —— `SDK` 已被软件/场景侧占用（`env/sdk.toml`、
