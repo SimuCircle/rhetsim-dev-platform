@@ -7,9 +7,9 @@ metadata:
 
 # 门禁与文档收敛（声明式收敛第 11 步）
 
-rhetsim `4d02f3d`（基于 `c7d8241`），本地 dev 已快进 `4d02f3d`（未推送，
-dev-platform pin 仍为 `c7d8241`）。本批 dev-platform 同步覆盖矩阵、sim 测试
-接线与 memory 记录。
+rhetsim `4d02f3d`（基于 `c7d8241`），本地 dev 已快进并推送 `origin/dev`；
+dev-platform pin 更新为 `4d02f3d` 并随本批推送。本批 dev-platform 同步覆盖
+矩阵、sim 测试接线与 memory 记录。
 
 ## layer 依赖门禁
 

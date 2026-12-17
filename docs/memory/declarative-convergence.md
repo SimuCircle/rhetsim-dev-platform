@@ -188,15 +188,15 @@ metadata:
   （MachineProvider/统一 execute、显式 x86 units/PIO/KVM service/pause、
   DPU 真实 child-domain units/FreeRunning lifecycle、无 `DpuRunGate`）。验证：
   layer gate、component deps gate 37 crates、fmt、status check、a6-coverage
-  通过；本地 dev 已快进 `4d02f3d`（未推送，dev-platform pin 仍为 `c7d8241`）。
-  详见 [[layer-gate-docs]]。
+  通过；本地 dev 已快进并推送 `origin/dev`，dev-platform pin 更新为 `4d02f3d`
+  并随本批推送。详见 [[layer-gate-docs]]。
 
 ## 会话起点（供下一会话）
 
 - 分支 `declarative-convergence`；本地 dev = `4d02f3d`（step 11 门禁+文档收敛），
-  尚未推送 `origin/dev`；dev-platform pin 仍为 `c7d8241`。本批 platform 提交
-  更新覆盖矩阵、sim 测试接线并新增 `docs/memory/layer-gate-docs.md`；pin/推送
-  待用户指示。
+  已推送 `origin/dev`；dev-platform pin 更新为 `4d02f3d` 并随本批推送。本批
+  platform 提交更新覆盖矩阵、sim 测试接线并新增
+  `docs/memory/layer-gate-docs.md`。
 - 11 步序列已全部完成。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。
