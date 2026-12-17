@@ -261,6 +261,9 @@ dev-dependencies/workspace/path）结果：
 
 ## 7. 相关
 
+**后续评审：** [[code-architecture-review-2026-12-17]]（基于当前代码
+`e7ea136` 的对照评审，更新了本文 A/B 项与源码项的状态）。
+
 [[rhetsim-framework-review]]（实现状态评审，本评审的互补）·
 [[simulator-review]]（2026-12-07 旧基线）· [[platform-model]] ·
 [[ip-model]] · [[architecture-work-plan]] · [[component-platform-vision]] ·
