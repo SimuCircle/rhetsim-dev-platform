@@ -167,10 +167,10 @@ layering.md 的 realizer 不再是 future；quick-mode/x86-kvm/覆盖矩阵口�
 ## 会话起点（供下一会话）
 
 - 分支 `declarative-convergence`；本地 dev = `a9d1f09`（step 7 DmaPortGuestMem/
-  TranslationDomain programming API/HostMemory target/iommu sugar，未推送）；
-  dev-platform pin 仍在 `efd3b73`（origin/main = `97d4705`；pin/推送由用户指示）。
+  TranslationDomain programming API/HostMemory target/iommu sugar），已推送
+  `origin/dev`；dev-platform pin 更新为 `a9d1f09` 并随本批推送。
   本批 dev-platform 提交包含 step 7 的 memory 更新（新增
-  `docs/memory/dma-iommu-security.md`，更新 `dma-port.md` 与进度）。
+  `docs/memory/dma-iommu-security.md`，更新 `dma-port.md`、pin 与进度）。
 - 下一步按序做 **8**（x86 内建设备真实 Unit）。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。

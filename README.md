@@ -17,8 +17,8 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > real external simulator adapters and CXL/coherency data planes. Details:
 > `docs/status/roadmap.md`, `docs/status/coverage.md` and `docs/memory/`.
 >
-> Platform release `v0.4.1`; pinned simulator `efd3b7364191`; status updated
-> 2026-12-16.
+> Platform release `v0.4.1`; pinned simulator `a9d1f0984633`; status updated
+> 2026-12-17.
 <!-- status:end -->
 
 ## Layout
