@@ -37,7 +37,11 @@ QUOTED_MACHINE_RE = re.compile(
     r'"(?:' + "|".join(re.escape(name) for name in MACHINE_NAMES) + r')"'
 )
 LOCK_MISUSE_RE = re.compile(
-    r"\.(?:lock|read|write)\(\)\s*\.(?:unwrap|expect|ok|map|map_err|unwrap_or_else)\s*\("
+    # lock/read/write/get_mut with empty parens, or Condvar wait/wait_timeout
+    # with an argument, followed by panic/skip/remap handling. Recovery via
+    # unwrap_or_else(PoisonError::into_inner) / into_inner() is accepted.
+    r"\.(?:lock|read|write|get_mut)\(\)\s*\.(?:unwrap|expect|ok|map|map_err)\s*\("
+    r"|\.(?:wait|wait_timeout)\([^)]+\)\s*\.(?:unwrap|expect|ok|map|map_err)\s*\("
 )
 
 
@@ -401,7 +405,7 @@ def check_lock_policy(src: Path, checks: Checks):
     if not sync_rs.is_file():
         checks.fail("missing foundation/rhetsim-core/src/sync.rs lock policy helpers")
     scanned = 0
-    for subdir in ("foundation", "simulator", "components", "entry"):
+    for subdir in ("foundation", "simulator", "components", "entry", "tools"):
         for path, rel, flow in iter_rust_files(src, subdir):
             if rel == "foundation/rhetsim-core/src/sync.rs":
                 continue
@@ -421,20 +425,81 @@ def check_lock_policy(src: Path, checks: Checks):
     checks.notes.append(f"lock policy: scanned {scanned} production Rust files")
 
 
+def collect_failures(src: Path, checks: Checks):
+    """Run every check against `src`, filling `checks.failures`/`checks.notes`."""
+    check_entry_flow(src, checks)
+    check_control_flow_routing(src, checks)
+    check_backend_machine_isolation(src, checks)
+    check_component_registrations(src, checks)
+    check_lock_policy(src, checks)
+
+
+def run_self_test() -> int:
+    """Negative fixtures: every injected violation must be reported."""
+    import tempfile
+
+    with tempfile.TemporaryDirectory(prefix="rhetsim-invariants-") as tmp:
+        root = Path(tmp)
+        entry = root / "entry" / "rhetsim-cli" / "src"
+        entry.mkdir(parents=True)
+        (entry / "frontend.rs").write_text(
+            'pub fn dispatch(name: &str) { if name == "x86-kvm" { } }\n',
+            encoding="utf-8",
+        )
+        (entry / "quick.rs").write_text("", encoding="utf-8")
+        (entry / "lib.rs").write_text("", encoding="utf-8")
+        (entry / "locks.rs").write_text(
+            "use std::sync::{Condvar, Mutex, MutexGuard};\n"
+            "fn a(m: &mut Mutex<u8>) { let _ = m.get_mut().expect(\"x\"); }\n"
+            "fn b(c: &Condvar, g: MutexGuard<'_, u8>) { let _ = c.wait(g).expect(\"x\"); }\n",
+            encoding="utf-8",
+        )
+        checks = Checks()
+        collect_failures(root, checks)
+        failures = checks.failures
+        needles = {
+            "machine name in entry flow": False,
+            "get_mut": False,
+            "wait": False,
+        }
+        for failure in failures:
+            if "machine name in entry flow" in failure:
+                needles["machine name in entry flow"] = True
+            if "get_mut" in failure:
+                needles["get_mut"] = True
+            if "wait" in failure:
+                needles["wait"] = True
+        missing = [name for name, found in needles.items() if not found]
+        if missing:
+            print(
+                "check_5a_invariants self-test failed: injected violations not reported: "
+                + ", ".join(missing),
+                file=sys.stderr,
+            )
+            return 1
+    print("check_5a_invariants self-test: injected violations detected")
+    return 0
+
+
 def main() -> int:
+    if len(sys.argv) == 2 and sys.argv[1] == "--self-test":
+        return run_self_test()
     if len(sys.argv) != 2:
-        print(f"usage: {sys.argv[0]} <rhetsim-src>", file=sys.stderr)
+        print(f"usage: {sys.argv[0]} <rhetsim-src> | --self-test", file=sys.stderr)
         return 2
     src = Path(sys.argv[1])
     if not src.is_dir():
         print(f"missing source directory: {src}", file=sys.stderr)
         return 1
     checks = Checks()
-    entry_files = check_entry_flow(src, checks)
-    check_control_flow_routing(src, checks)
-    check_backend_machine_isolation(src, checks)
-    check_component_registrations(src, checks)
-    check_lock_policy(src, checks)
+    collect_failures(src, checks)
+    entry_files = len(iter_rust_files(src, "entry/rhetsim-cli/src") and [])
+    # count entry files directly for the summary line
+    entry_root = src / "entry" / "rhetsim-cli" / "src"
+    entry_files = 0
+    if entry_root.is_dir():
+        for _path in entry_root.rglob("*.rs"):
+            entry_files += 1
     if checks.failures:
         print("Phase 5A invariant check failed:")
         for failure in checks.failures:
