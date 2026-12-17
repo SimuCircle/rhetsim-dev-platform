@@ -98,10 +98,11 @@ IrqRoute              provider CLINT/PLIC 的 HartIrqProvider 视图 + local_cor
 ## 提交
 
 - rhet-sim：F1.13.1 `0bd1876`（声明式 Channel）、F1.13.2 `e2667b8`
-  （EM-1 adapter/boot）；2026-12-17 第 4 步方案 A 移除 adapter、加入
-  shared_devices / DomainClock / FreeRunningPlatformGroup。
+  （EM-1 adapter/boot）；2026-12-17 第 4 步方案 A `e6ce875`（移除 adapter、
+  加入 shared_devices / DomainClock / FreeRunningPlatformGroup），已推送
+  `origin/dev`；dev-platform pin 更新为 `e6ce875`。
 - dev-platform：`test(em-1): boot K230 through the domain contract`；第 4 步同步
-  脚本断言。
+  脚本断言并随 pin 批次推送。
 
 相关：[[dc-1-x86-dpu]]、[[manifest-authoring-model]]、
 [[k230-dual-console]]、[[active-child-boot]]、[[post-review-work-plan-2026-12-17]]。
