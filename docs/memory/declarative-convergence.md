@@ -142,12 +142,23 @@ metadata:
    项真 KVM iommu manifest 启动）全通过；本地 dev 已快进 `a9d1f09`（未推送）。
    详见 [[dma-iommu-security]]。
 
-## 剩余工作（按序）
+8. ✅ 第 8 步（x86 内建设备真实 Unit，rhetsim `24e9caa`，基于 `a9d1f09`）：`rhetsim-core::pio` 增加 `IoPortDevice`/`PioBus`/`PioHost`/
+   `PioPowerAction` 契约；KVM host 持 PIO bus 并把 `IoIn`/`IoOut` 分发到设备，
+   S5/reset 经共享 `KvmSharedState` power request 收敛。COM1、CMOS/RTC、
+   PM timer、SMI、S5、reset、fw_cfg、KVM service 为 `rhetsim-cpu-x86` 内的
+   ComponentClass Unit；PCI host 继续用 `rhetsim-bus-pci`，经 `rhetsim-pci`
+   的 `pci.host:<id>` 服务共享 `PciHost` 并挂 legacy CF8/CFC decoder（0xCF9
+   单字节写让给 reset）。`rhetsim-x86-kvm-service` 发布 `irqchip`/`pit`
+   service config 并暴露 IRQ sink；flat payload 强制关闭 irqchip/pit 以得到
+   架构 HLT exit。guest RAM/firmware flash 仍是域内存/boot 资源不是 Unit。
+   platform/manifest 路径不再安装 `builtin_devices`；author expander
+   `synthesize_x86_machine_units` 补齐默认显式单元，reference SoC TOML 显式
+   声明；新增 expanded 无 COM1 无输出测试证明无旁路。验证：workspace check/
+   fmt、workspace lib、x86 component 7 套件、manifest/CLI（`cli-x86_kvm` 17
+   项）、选定 runtime 套件、deps gate 37 crates、变更 crate clippy 全通过。
+   详见 [[x86-builtin-units]]。
 
-**8 x86 内建设备真实 Unit**：foundation 增加 I/O port 契约（PioBus/IoPortDevice）+ KVM
-host attach（I/O exit 分发）；COM1/CMOS/RTC/PM timer/SMI/S5/reset/fw_cfg/PCI host 全部
-ComponentClass Unit；KVM 内核 PIC/IOAPIC/LAPIC/PIT 作为 KVM service unit；guest RAM/
-firmware flash 是域内存资源不是 Unit；无 `builtin_devices` 旁路。
+## 剩余工作（按序）
 
 **9 KVM pause/resume**：普通 pause 在 step 边界冻结，in-flight 立即中断走 force/cancel；
 deterministic CPU `supports_pause()=true` + no-op pause/resume（契约统一）；scope/backend
@@ -171,7 +182,8 @@ layering.md 的 realizer 不再是 future；quick-mode/x86-kvm/覆盖矩阵口�
   `origin/dev`；dev-platform pin 更新为 `a9d1f09` 并随本批推送。
   本批 dev-platform 提交包含 step 7 的 memory 更新（新增
   `docs/memory/dma-iommu-security.md`，更新 `dma-port.md`、pin 与进度）。
-- 下一步按序做 **8**（x86 内建设备真实 Unit）。
+- 下一步按序做 **9**（KVM pause/resume）；step 8 已在 rhetsim 提交
+  `24e9caa`、本地 dev 快进 `24e9caa`（未推送），dev-platform pin 仍为 `a9d1f09`。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。
 - 与 [[component-platform-vision]]、[[mttcg]]、[[boot-sequencer]] 相关。
