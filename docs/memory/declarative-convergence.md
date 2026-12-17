@@ -160,14 +160,16 @@ metadata:
    本地 dev 已快进并推送 `origin/dev`，dev-platform pin 更新为 `24e9caa` 并随
    本批推送。详见 [[x86-builtin-units]]。
 
-## 剩余工作（按序）
+9. ✅ 第 9 步（KVM pause/resume，rhetsim `2e8f7f1`，基于 `24e9caa`）：
+   `ExecutionScope` 状态改为共享 clone 权威；Scheduler 删私有 scope map、
+   `SchedulerRuntime` 删 `paused` bool；作用域 pause/resume 统一驱动
+   `ExecutionBackend`（deterministic CPU supports_pause=true + no-op，KVM 真实
+   pause/resume）；flat payload 走 deadline checker + SIGUSR1 有界 host slice，
+   `VcpuFd` 与累计 `max_exits` 跨 slice 持久；KVM flat 默认 run_time 改 10s，
+   测试/文档同步。附带修复 `--monitor-json` 初始输入模式（step 8 COM1 console
+   暴露后）。详见 [[kvm-pause-resume]]。
 
-**9 KVM pause/resume**：普通 pause 在 step 边界冻结，in-flight 立即中断走 force/cancel；
-deterministic CPU `supports_pause()=true` + no-op pause/resume（契约统一）；scope/backend
-状态统一到单一 `ExecutionScope` 权威（删 Scheduler 私有 scope map 与 `SchedulerRuntime`
-paused bool）；flat payload 走有界 host slice 尊重 `exec(budget_ns)`（deadline checker/
-SIGUSR1/worker 中断阻塞的 `KVM_RUN`，保留 `VcpuFd`、`max_exits` 跨 slice 持久）；x86 KVM
-flat 默认 run_time 调 10s，同步测试与文档。
+## 剩余工作（按序）
 
 **10 entry/control 清层**：manifest 自持 slot 声明 schema（删 manifest→hotplug 依赖，
 hotplug 保留运行时 controller，foundation 只放纯值契约）；mock CPU 与 hotplug fixture
@@ -179,12 +181,11 @@ layering.md 的 realizer 不再是 future；quick-mode/x86-kvm/覆盖矩阵口�
 
 ## 会话起点（供下一会话）
 
-- 分支 `declarative-convergence`；本地 dev = `24e9caa`（step 8 x86 内建设备真实
-  Unit：PIO 契约/显式设备 ComponentClass 单元/KVM service/无 builtin_devices 旁路），
-  已推送 `origin/dev`；dev-platform pin 更新为 `24e9caa` 并随本批推送。
-  本批 dev-platform 提交包含 step 8 的 memory 更新（新增
-  `docs/memory/x86-builtin-units.md`，更新进度与 pin）。
-- 下一步按序做 **9**（KVM pause/resume）。
+- 分支 `declarative-convergence`；本地 dev = `2e8f7f1`（step 9 KVM
+  pause/resume + bounded flat slices），尚未推送 `origin/dev`；dev-platform pin
+  仍为 `24e9caa`。本批 platform memory 提交新增
+  `docs/memory/kvm-pause-resume.md` 并更新进度；pin/推送待用户指示。
+- 下一步按序做 **10**（entry/control 清层）。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。
 - 与 [[component-platform-vision]]、[[mttcg]]、[[boot-sequencer]] 相关。
