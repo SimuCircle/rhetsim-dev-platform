@@ -149,6 +149,14 @@ FabricPort 与 `mpu0` TranslationDomain 见
   Domain 限制与 Local scope + `[domains.boot]` 升级路径；`overview.md` 等
   “确定性”措辞限定到 Deterministic scope（HostDriven/FreeRunning 为
   observed + `replayable=false`）。
+- 第 9 步源码 legacy/命名清理：移除 20 个组件与 fixture 的空 `register()`
+  占位，统一 `rhetsim-builtin` 的 `pub use` link anchor 规则；移除未使用的
+  `ComponentSource::Legacy`；`rhetsim-cache` 归档到
+  `docs/archive/legacy/rhetsim-cache/`；`rhetsim-io-dma` 迁移为
+  `rhetsim-io-dma` ComponentClass（Class 工厂 + realize 时注入 MemBus）并接入
+  builtin 与 conformance；`kpu-vm-run` 迁到 `tools/rhetsim-kpu-vm-run/`；
+  `rhetsim-manifest/src/realize/` 重命名为 `pipeline/`；架构文档旧术语与
+  Boundary 归属同步清理。
 - DC-1 已走统一的 `Manifest -> Realizer -> Scheduler/execute` 路径（quick
   provider 与 reference manifest 同构）；x86 内建设备与 DPU 子域均为显式
   units，`pcie_function` 数据面仍由 endpoint 的 `RiscvSocDevice` 承载，

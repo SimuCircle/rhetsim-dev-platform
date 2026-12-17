@@ -70,6 +70,21 @@ metadata:
   后调用它。`tests/cli/hotplug.rs` 改 spawn harness，
   `tests/support::hotplug_fixture_cli_bin()` 构建/定位 binary。
 
+## 源码 hygiene 清理（2026-12-18，step 9）
+
+- 移除 20 个组件 + fixture 的空 `pub fn register() {}`；`rhetsim-builtin`
+  只保留 `pub use` crate anchors（linkme registration 不需 per-crate
+  `register()`），删除 virtio/net 的 `register as fn()` 与测试里的
+  `::register()` 调用。
+- 删除未使用的 `ComponentSource::Legacy`；`rhetsim-cache` 归档到
+  `docs/archive/legacy/rhetsim-cache/`（从 workspace/components 移除）。
+- `rhetsim-io-dma` ComponentClass 化：`dma_class()`（kind
+  `rhetsim-io-dma`）注册进 builtin，`RealizeCtx.mem_bus` 在 realize 时注入
+  bus（保留 `DmaEngine::new` 直接构造），新增 io-dma conformance 目标。
+- `kpu-vm-run` 移到 `tools/rhetsim-kpu-vm-run/`（bin 名保持
+  `kpu-vm-run`）；`rhetsim-manifest/src/realize/` 重命名为 `pipeline/`
+  （包含 loader/expander/composite/validator，不是运行时 Realizer）。
+
 ## 门禁与剩余例外
 
 - `scripts/check-component-deps.sh` 默认自动发现 `components/` 下所有包并按
