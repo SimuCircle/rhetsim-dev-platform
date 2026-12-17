@@ -1,108 +1,107 @@
 ---
 name: em-1-k230-domains
-description: F1.13 EM-1：K230 soc/little/big 域契约、声明式 IPCM Channel、EM-1 adapter 折叠与双 UART batch 测试
+description: EM-1 K230：soc/little/big 共享设备域、per-domain clock、声明式 IPCM Channel 与双 UART batch 测试（Option A，无 adapter 折叠）
 metadata:
   type: project
 ---
 
-# EM-1 K230 域表达（F1.13，2026-12-09）
+# EM-1 K230 域表达（F1.13；2026-12-17 改为共享设备执行域）
 
 EM-1 把 canmv-k230 从“单一 flat RISC-V 机器 + CLI 资产参数”提升为
-Domain/ExecutionScope/Boundary/Power 契约表达；与 DC-1 相同，用
-adapter-first 折叠回现有双核机器，不重写 CPU/CLINT/PLIC/IPCM 设备。
+Domain/ExecutionScope/Boundary/Power 契约表达。2026-12-17 第 4 步（方案 A）
+移除了 `em1.rs` per-machine 折叠：K230 按声明拓扑执行，root 是共享设备域，
+little/big 是带各自 CPU 与 boot 资产的 Local 执行域。
 
 ## 契约映射
 
 ```text
-Domain(root)          soc：全部 K230 units/buses（DRAM/CLINT/PLIC/…）
-Domain(little)        Local(Deterministic)：C908 小核 + Linux
+Domain(root)          soc / shared-device provider：DRAM/CLINT/PLIC/外设/buses
+                      无 CPU、无 boot
+Domain(little)        Local(Deterministic), shared_devices = { domain = "root" }
+  units               rv-core0 (C908 小核)
   [domains.boot]      fw_jump.bin / Image / initramfs.cpio / k230.dtb
-Domain(big)           Local(Deterministic)：C908-V 大核 + RT-Smart
+  clock               ratio 1/1, frequency_hz = 1600000000
+Domain(big)           Local(Deterministic), shared_devices = { domain = "root" }
+  units               rv-core1 (C908-V 大核)
   [domains.boot]      big-core-fw_payload.bin @ 0x200000
+  clock               ratio 1/1, frequency_hz = 1600000000
 Boundary(ipcm0)       Channel, declarative = true, little ↔ big
 PowerGrant(ipcm0 a)   little → big, actions = ["off", "on"]（仅声明）
-IrqRoute              仍由机器内 CLINT/PLIC local_core_view 承载
+IrqRoute              provider CLINT/PLIC 的 HartIrqProvider 视图 + local_core_view
 ```
 
-- v2 schema 要求根域 id 为 `root`；这里 root 同时承担契约里的 `soc`
-  角色：K230 的 DRAM、CLINT、PLIC、外设和 CPU 都只属于这一个机器。
-- little/big 是**执行域**，不是独立机器：它们不能声明 units/buses，
-  boot 资产只描述各自镜像。`execution = { local = "deterministic" }`
-  让 `--list-domains`/`--list-scopes` 显示两个独立 scope。
-- IPCM 用**声明式 Channel**：`kind = "channel"` + `declarative = true`。
-  它只宣称 `sync + power_control`（关系、生命周期、电源状态），不声称
-  address_window/shared_state/irq_route 数据面；vendor IPCM 共享区
-  （0x100000/0x180000/0x1fd000）与 mailbox（PLIC 109–112）仍由设备
-  模型和 guest SDK 使用。声明式 channel 的 side 不接受 bus/irq/irq_sink，
-  也不生成 side view。
-- `[[power_grants]]` 表达 little 对 big 的电源授权；本轮只做声明与
-  `--list-power` 可见，不把 big 域接到 RunGate。
+- `shared_devices = { domain = "root" }` 是通用共享设备组合：Realizer 把
+  root 的 MemBus 静态映射复制到 little/big 的独立地址空间（同一 target
+  句柄），暴露 provider 的 `HartIrqProvider` 视图，并按规范域顺序分配连续
+  hart index / bus initiator（little=0、big=1）。共享域不能是 Passive，
+  必须拥有 Local scope；provider 必须非 Passive 且声明 MemBus。
+- Provider 的 `sys-bus` initiators 仍可引用 little/big 内的 CPU：验证器允许
+  provider MemBus 引用 `shared_devices` 指向 provider 的域内 Unit。
+- little/big 的 boot 资产在各自 `[domains.boot]`，由 Realizer 的
+  `BootProtocol` 直接加载到共享 DRAM（显式地址；little 的显式 DTB CPU 数按
+  共享组总 CPU 数校验）。
+- `[domains.clock]` 是 per-domain clock 引用：从绑定 scope 的 ClockDomain
+  派生，可带 ratio/frequency；`--list-domains` 显示 `clock=1/1@1600000000Hz`。
+  Passive 域禁止声明时钟，比例/频率必须非零。
+- CLI boot 对共享设备组建立一个 `FreeRunningPlatformGroup`：每个执行域有自己
+  的 scope/FreeRunningScope（独立 slice，little 绑定主 UART0，big 输出由
+  profile aux UART3 drain），timer/IRQ provider 与 CLINT 共享；设备 wake
+  广播到组内所有活跃 scope；总指令预算由 hooks 在所有共享 scope 上累计执行。
+- root 无 CPU/no boot：`--print-expanded` 保留 authored 拓扑；
+  `--list-domains`/`--list-scopes` 显示 root scope 0、little scope 1、
+  big scope 2（均 deterministic）。boot 日志：
+  `shared-device execution domains: 2 (provider=root)`、
+  `shared-device domain 'little' entry 0x08000000 ...`、
+  `shared-device domain 'big' entry 0x00200000 ...`。
+- IPCM 仍用声明式 Channel（`declarative = true`）：只宣称
+  `sync + power_control`，不生成 side view/window；vendor IPCM 数据面与
+  mailbox（PLIC 109–112）仍由设备模型承载。
+- `[[power_grants]]` 表达 little 对 big 的电源授权；当前仍只声明与
+  `--list-power` 可见。
 
 ## Manifest 生成
 
 `scripts/tests/em-1.sh` 从构建出的 `bin/platform.toml` 执行
-`--print-expanded`，删除 flat manifest 的顶层 `[boot]`（其 dtb 路径指向
-源码树），再追加 little/big、ipcm0 和 grant。生成的
-`bin/em-1.toml` 与 boot 资产同目录，因此 little/big 的 boot 路径都是
-manifest 相对路径。
-
-## Adapter 折叠
-
-`apps/rhetsim-cli/src/em1_adapter.rs`：
-
-- 触发条件：存在恰一个 little↔big 的声明式 channel（side a=little、
-  side b=big）；否则文档原样返回。一旦命中，其余形状全部校验，缺
-  little/big boot、带 units、缺 grant、root/顶层已有 boot 都报错，
-  避免静默启动错误拓扑。
-- 运行时克隆：`root.boot = little.boot`；清空 little/big 的 boot；
-  把两者 execution 改为 `Passive`；保留声明式 channel 与 power grant。
-  因此 boot path 的 `boot asset plan` 显示 3 个域，其中两个 passive
-  child（realized, not executed），root 用 little 的 Linux 资产。
-- `Em1Binding { little, big, boundary_id, big_firmware, big_addr }`：
-  `boot_riscv_linux` 从 binding 取得大核固件（manifest 相对路径已按
-  manifest 目录解析）和加载地址。显式 `--big-core-firmware` /
-  `--big-core-addr` 仍优先。
-- DTB CPU 数检查与 `local_core_view` 门控改用“解析后的 big firmware
-  是否存在”，所以没有 CLI 资产参数时 EM-1 也能正确加载大核并开启
-  per-core CLINT/PLIC 视图。
-- 日志：`EM-1 adapter: little=little big=big boundary=ipcm0
-  big-core-firmware=… @ 0x00200000`；loader 打印 `Big core … bytes`。
+`--print-expanded`，删除 flat manifest 的顶层 `[boot]`，把 `rv-core0` /
+`rv-core1` 的 unit 块分别移入 little/big，添加 `shared_devices` / `clock`、
+各自 `[domains.boot]`、ipcm0 与 grant。生成的 `bin/em-1.toml` 与 boot 资产
+同目录，因此 boot 路径都是 manifest 相对路径。
 
 ## 测试
 
 `./run.sh test em-1 canmv-k230`：
 
 1. 生成 manifest；
-2. 预检：`Domains (3)`、little/big `local(deterministic)` 且 units=0、
-   `ipcm0 kind=channel owner=platform caps=sync,power_control
-   declarative=true`、两侧 `window=-`、`ipcm0 side a -> big
-   actions=off,on`；
+2. 预检：`Domains (3)`、root `parent=-`、little/big
+   `execution=local(deterministic) units=1 ... shared=root
+   clock=1/1@1600000000Hz`、`Execution scopes (3)` 且 little/big 独立 scope、
+   ipcm0 declarative `sync,power_control`、两侧 `window=-`、
+   `ipcm0 side a -> big actions=off,on`；
 3. 直接调用 CLI（不经 instance-run，避免它注入 `--firmware` 等）：
    `--batch --no-init-early-stop --steps 2000000000 --uart-log
    <linux> --aux-uart-log <rt> --log-file <sim>`；
 4. 门槛：UART0 `Linux version` + `RHETSIM_INIT_OK`；UART3 `msh />`；
-   sim 日志有 `EM-1 adapter:`、`Big core`、`passive child domains: 2`、
-   `boundaries: 1 (0 root side views)`、`Boot SUCCESS`。
+   sim 日志有 `boot asset plan: 3 domain(s)`、`active child domains: 2`、
+   `shared-device execution domains: 2 (provider=root)`、little/big
+   entry 行、`boundaries: 1 (0 root side views)`、`Boot SUCCESS`。
    `Canaan K230 big core (RT-Smart)` / `RT-SMART Hello RISC-V` 只作诊断。
-
-`--no-init-early-stop`（F1.13 CLI 小功能）让 batch 不在 root
-`RHETSIM_INIT_OK` 处提前 break，否则 UART3 的 `msh />` 会被截断。
-实测整轮 2B steps 约 23s wall。
 
 ## 限制
 
-- 大核电源门控/RunGate 未接；grant 只表达。IPCM 数据面仍是 vendor
-  设备，不是真实 Channel 数据面。
-- 运行时 little/big 被 adapter 折叠为 Passive；Local scope 只存在于
-  authored 文档与预检输出，不是两个独立执行机器。
-- root 承担 `soc` 角色是 v2 root id 约束下的妥协；不要把 little/big
-  当作可加 devices 的容器。
+- 大核电源门控/RunGate 未接；grant 只表达。IPCM 数据面仍是 vendor 设备。
+- boot 路径的共享设备组要求 provider 为 `root` 且共享域是 root 的直接子域；
+  Realizer/Validator 的共享设备组合本身支持任意祖先 provider，但 CLI boot
+  只实现 root provider 形态。
+- 共享设备 kernel 域必须提供显式 DTB（共享组生成 DTB 未实现）。
+- root 承担 soc provider 角色是 v2 root id 约束下的表达。
 
 ## 提交
 
 - rhet-sim：F1.13.1 `0bd1876`（声明式 Channel）、F1.13.2 `e2667b8`
-  （EM-1 adapter/boot）。
-- dev-platform：`test(em-1): boot K230 through the domain contract`。
+  （EM-1 adapter/boot）；2026-12-17 第 4 步方案 A 移除 adapter、加入
+  shared_devices / DomainClock / FreeRunningPlatformGroup。
+- dev-platform：`test(em-1): boot K230 through the domain contract`；第 4 步同步
+  脚本断言。
 
 相关：[[dc-1-x86-dpu]]、[[manifest-authoring-model]]、
-[[k230-dual-console]]、[[active-child-boot]]。
+[[k230-dual-console]]、[[active-child-boot]]、[[post-review-work-plan-2026-12-17]]。

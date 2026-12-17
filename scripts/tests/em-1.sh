@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # F1.13 EM-1 — boot the K230 through the soc/little/big domain contract.
 #
-# Generates a v2 manifest from the built canmv-k230 platform.toml (root keeps
-# the whole K230 machine; little/big become Local execution domains joined by
-# a declarative IPCM channel and a little->big power grant), checks the
-# contract through the CLI listings, then boots it without any asset flags:
-# the little boot assets come from the little domain and the big-core
-# firmware from the big domain through the EM-1 adapter. UART0 must reach the
-# Linux init marker and UART3 the RT-Smart msh prompt.
+# Generates a v2 manifest from the built canmv-k230 platform.toml: root owns
+# the shared K230 devices, little/big own one CPU and their boot assets and
+# share root's device views (shared_devices), joined by a declarative IPCM
+# channel and a little->big power grant. Checks the contract through the CLI
+# listings, then boots it without any asset flags. UART0 must reach the Linux
+# init marker and UART3 the RT-Smart msh prompt.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -69,32 +68,76 @@ log "generating EM-1 manifest from $platform"
 "$bin" "$platform" --print-expanded >"$evidence/expanded.toml" 2>"$evidence/expanded.err" \
     || die "failed to expand $platform; see $evidence/expanded.err"
 
-# Drop the flat manifest's top-level [boot] table (its dtb path points at the
-# source tree) and declare the boot authorities on the execution domains.
+# Drop the flat manifest's top-level [boot] table, move each CPU into its own
+# shared-device execution domain (with that domain's boot assets) and declare
+# the IPCM channel and little->big power grant.
 python3 - "$evidence/expanded.toml" "$manifest" <<'PY'
+import re
 import sys
 
 src, dst = sys.argv[1], sys.argv[2]
 lines = open(src, encoding="utf-8").read().splitlines()
-out = []
-skipping = False
-for line in lines:
-    if line.strip() == "[boot]":
-        skipping = True
-        continue
-    if skipping:
-        if line.startswith("["):
-            skipping = False
-        else:
-            continue
-    out.append(line)
-extra = '''
-[[domains]]
-id = "little"
-parent = "root"
-execution = { local = "deterministic" }
 
-[domains.boot]
+preamble = []
+chunks = []
+current = None
+for line in lines:
+    if line.startswith("["):
+        if current is not None:
+            chunks.append(current)
+        current = {"header": line.strip(), "lines": [line]}
+    elif current is None:
+        preamble.append(line)
+    else:
+        current["lines"].append(line)
+if current is not None:
+    chunks.append(current)
+
+# Group each [[domains.units]] table with its optional [domains.units.config].
+groups = []
+i = 0
+while i < len(chunks):
+    if chunks[i]["header"] == "[[domains.units]]":
+        group = [chunks[i]]
+        i += 1
+        if i < len(chunks) and chunks[i]["header"] == "[domains.units.config]":
+            group.append(chunks[i])
+            i += 1
+        groups.append(("unit", group))
+    else:
+        groups.append(("chunk", [chunks[i]]))
+        i += 1
+
+moved = {}
+root_out = list(preamble)
+for kind, group in groups:
+    header = group[0]["header"]
+    if header == "[boot]":
+        continue
+    if kind == "unit":
+        text = "\n".join(group[0]["lines"])
+        match = re.search(r'^id = "([^"]+)"', text, re.MULTILINE)
+        unit_id = match.group(1) if match else ""
+        if unit_id in ("rv-core0", "rv-core1"):
+            moved[unit_id] = [line for block in group for line in block["lines"]]
+            continue
+    for block in group:
+        root_out.extend(block["lines"])
+
+def domain_section(domain_id, cpu_block, clock_hz, boot):
+    return f"""
+[[domains]]
+id = "{domain_id}"
+parent = "root"
+execution = {{ local = "deterministic" }}
+shared_devices = {{ domain = "root" }}
+clock = {{ ratio_num = 1, ratio_den = 1, frequency_hz = {clock_hz} }}
+
+{cpu_block}
+{boot}
+"""
+
+little_boot = """[domains.boot]
 firmware = "fw_jump.bin"
 firmware_addr = 0x8000000
 kernel = "Image"
@@ -103,16 +146,25 @@ initrd = "initramfs.cpio"
 initrd_addr = 0xa100000
 dtb = "k230.dtb"
 dtb_addr = 0xa000000
-
-[[domains]]
-id = "big"
-parent = "root"
-execution = { local = "deterministic" }
-
-[domains.boot]
+"""
+big_boot = """[domains.boot]
 firmware = "big-core-fw_payload.bin"
 firmware_addr = 0x200000
-
+"""
+extra = (
+    domain_section(
+        "little",
+        "\n".join(moved["rv-core0"]).strip(),
+        1_600_000_000,
+        little_boot.strip(),
+    )
+    + domain_section(
+        "big",
+        "\n".join(moved["rv-core1"]).strip(),
+        1_600_000_000,
+        big_boot.strip(),
+    )
+    + """
 [[boundaries]]
 id = "ipcm0"
 kind = "channel"
@@ -129,9 +181,10 @@ boundary = "ipcm0"
 side = "a"
 target = "big"
 actions = ["off", "on"]
-'''
+"""
+)
 with open(dst, "w", encoding="utf-8") as handle:
-    handle.write("\n".join(out).rstrip("\n") + "\n" + extra)
+    handle.write("\n".join(root_out).rstrip("\n") + "\n" + extra)
 print(dst)
 PY
 require_file "$manifest"
@@ -144,15 +197,23 @@ log "checking the domain contract (no boot)"
     || die "--list-boundaries failed; see $evidence/boundaries.log"
 "$bin" "$manifest" --list-power >"$evidence/power.log" 2>&1 \
     || die "--list-power failed; see $evidence/power.log"
+"$bin" "$manifest" --list-scopes >"$evidence/scopes.log" 2>&1 \
+    || die "--list-scopes failed; see $evidence/scopes.log"
 
 grep -q 'Domains (3) for' "$evidence/domains.log" \
     || die "EM-1 manifest does not declare three domains"
 grep -q 'root  parent=-' "$evidence/domains.log" \
     || die "EM-1 root (soc) domain is missing"
-grep -q 'little  parent=root  execution=local(deterministic)  units=0' "$evidence/domains.log" \
-    || die "EM-1 little domain is not an empty Local execution domain"
-grep -q 'big  parent=root  execution=local(deterministic)  units=0' "$evidence/domains.log" \
-    || die "EM-1 big domain is not an empty Local execution domain"
+grep -q 'little  parent=root  execution=local(deterministic)  units=1  buses=0  boot=active  scope=1 deterministic  shared=root  clock=1/1@1600000000Hz' "$evidence/domains.log" \
+    || die "EM-1 little domain is not a shared-device Local execution domain"
+grep -q 'big  parent=root  execution=local(deterministic)  units=1  buses=0  boot=active  scope=2 deterministic  shared=root  clock=1/1@1600000000Hz' "$evidence/domains.log" \
+    || die "EM-1 big domain is not a shared-device Local execution domain"
+grep -q 'Execution scopes (3) for' "$evidence/scopes.log" \
+    || die "EM-1 manifest must allocate root/little/big scopes"
+grep -q 'mode=deterministic origin=domain:little state=created domains=little units=1' "$evidence/scopes.log" \
+    || die "EM-1 little scope is missing"
+grep -q 'mode=deterministic origin=domain:big state=created domains=big units=1' "$evidence/scopes.log" \
+    || die "EM-1 big scope is missing"
 
 grep -q 'ipcm0  kind=channel  owner=platform' "$evidence/boundaries.log" \
     || die "EM-1 IPCM channel is missing"
@@ -204,10 +265,11 @@ expect_file() {
 expect_file "$linux_log" 'Linux version'
 expect_file "$linux_log" 'RHETSIM_INIT_OK'
 expect_file "$rt_log" 'msh />'
-expect_file "$sim_log" 'EM-1 adapter: little=little big=big boundary=ipcm0'
-expect_file "$sim_log" 'Big core'
 expect_file "$sim_log" 'boot asset plan: 3 domain(s)'
-expect_file "$sim_log" 'passive child domains: 2'
+expect_file "$sim_log" 'active child domains: 2 (executed in dedicated scopes)'
+expect_file "$sim_log" 'shared-device execution domains: 2 (provider=root)'
+expect_file "$sim_log" "shared-device domain 'little' entry 0x08000000"
+expect_file "$sim_log" "shared-device domain 'big' entry 0x00200000"
 expect_file "$sim_log" 'boundaries: 1 (0 root side views)'
 expect_file "$sim_log" 'Boot SUCCESS'
 if [ -f "$sim_log" ] && grep -aq 'Error building platform' "$sim_log"; then

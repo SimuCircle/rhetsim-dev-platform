@@ -59,9 +59,10 @@ Root=soc，含 little/big 执行域、IPCM Channel、媒体链与 KPU/AI2D；参
 [`../memory/k230-k4-closeout.md`](../memory/k230-k4-closeout.md) 和
 [`../memory/em-1-k230-domains.md`](../memory/em-1-k230-domains.md)。
 
-- 限制：little/big 运行时折叠为 passive（Local scope 只存在于 authored
-  文档）；IPCM 是声明式边界，数据面仍由 vendor 设备承载；big 域电源门控未接；
-  root 承担 soc 角色是 v2 root id 约束下的表达。
+- 限制：little/big 按声明的共享设备执行域运行（Local scope、CPU 与 boot
+  资产在各自域，root=soc 设备 provider；无 adapter 折叠）；IPCM 仍是声明式
+  边界，数据面由 vendor 设备承载；big 域电源门控未接；共享设备 boot 仅支持
+  root provider 与显式 DTB。
 
 ### EM-2：MCU + NPU（嵌入式异构；VisionFive2 是其单 ISA 子集）
 
@@ -112,6 +113,9 @@ FabricPort 与 `mpu0` TranslationDomain 见
 - PMU/RAS/error injection 仅提供接口、声明和确定性 test double（`◐`），
   不是完整硬件模型；接口见 core `observability`，CLI 可用
   `--list-observability` 查看声明。
+- EM-1 的 little/big 现在是独立执行域，共享 root 的 DRAM/CLINT/PLIC/外设视图
+  （`shared_devices`），并携带 per-domain `clock`；boot 使用 control 的
+  `FreeRunningPlatformGroup`。见 `docs/memory/em-1-k230-domains.md`。
 - DC-1 已走统一的 `Manifest -> Realizer -> Scheduler/execute` 路径（quick
   provider 与 reference manifest 同构）；x86 内建设备与 DPU 子域均为显式
   units，`pcie_function` 数据面仍由 endpoint 的 `RiscvSocDevice` 承载，

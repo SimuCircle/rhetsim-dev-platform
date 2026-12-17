@@ -94,7 +94,7 @@
 - [Hetero SoC instance](hetero-soc-instance.md) — x86-kvm-dpu instance 与内外 Linux 场景
 - [x86 KVM](x86-kvm.md) — bzImage/ACPI/SMP、OVMF/fw_cfg、virtio-iommu/PCI、qcow2/slirp
 - [DC-1 x86+DPU](dc-1-x86-dpu.md) — composite PCIe endpoint 组件、展开 child domain/boundary、RunGate
-- [EM-1 K230 domains](em-1-k230-domains.md) — soc/little/big 域、IPCM Channel 与限制
+- [EM-1 K230 domains](em-1-k230-domains.md) — 共享设备域（shared_devices）little/big 独立执行、per-domain clock、IPCM Channel 与限制
 - [Boundary Channel ABI](boundary-channel-abi.md) — guest Channel DTB/寄存器/PowerControl
 - [Active child boot](active-child-boot.md) — 每域 boot 资产、child DTB、guest PowerControl
 - [E2 unified time](e2-unified-time.md) — clock domain、timeline、SyncBus/Scheduler 确定性
