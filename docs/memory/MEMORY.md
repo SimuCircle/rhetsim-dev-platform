@@ -25,6 +25,7 @@
 - [DMA/IOMMU boundary security](dma-iommu-security.md) — step 7 DmaPortGuestMem、TranslationDomain programming API、HostMemory target、iommu sugar
 - [Architecture plan review](architecture-plan-review.md) — 2026-12-16 规划评审+源码核查：核心契约冻结正确；fidelity 证据义务/交叉校验/QoS/时钟粒度 A 组；依赖方向/双注册表/em1 adapter 源码对照
 - [Code/architecture review 2026-12-17](code-architecture-review-2026-12-17.md) — 当前代码 e7ea136 对照：主干已收敛；CLI RISC-V boot 双路径、simulator→tests 泄漏、确定性元数据、A1–A3/A4 遗留
+- [Source review 2026-12-17](source-review-2026-12-17.md) — 模拟器源码与源码架构评审：CLI boot 双路径、simulator→tests 泄漏、确定性元数据、遗留占位、巨型文件与门禁/测试盲区
 - [x86 builtin device units](x86-builtin-units.md) — step 8 PIO 契约、显式 x86 设备 ComponentClass Unit、KVM service unit、无 builtin_devices 旁路
 - [KVM pause/resume](kvm-pause-resume.md) — step 9 ExecutionScope 单一权威、backend pause 契约、flat bounded host slice、10s 默认
 - [Entry/control layering](entry-control-layering.md) — step 10 slot schema 归 manifest+foundation、CLI 生产依赖收敛、fixture 移出生产 catalog
