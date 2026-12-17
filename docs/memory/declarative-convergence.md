@@ -102,13 +102,29 @@ metadata:
    workspace lib 测试与相关集成测试（hotplug/perf conformance/x86-kvm/
    ARM/PCI/GPGPU/DPU/CLI）全通过；本地 dev 已快进 `6bbbbd6`（未推送）。
 
-## 剩余工作（按序）
+6. ✅ 第 6 步（DPU 子域真实单元，rhetsim `cee365f`）：`rhetsim-component` 增加 Rust
+   composite child-domain factory API（`CompositeExpandCtx`/
+   `CompositeChildDomainFactory`/`ComponentClassBuilder::composite_factory`），
+   `expand_composites` 按实例 config 调用；`rhetsim-accel-dpu` factory 从 `DpuConfig`
+   生成真实 units（`cpu0..3`、`dram0`、`clint0`、`plic0`、`uart0`、`virtio_sram0`、
+   `service0`、`doorbell0`/`hostwin0` 与 `soc0` bridge），保留 `rhetsim-accel-dpu`、
+   `rhetsim-accel-dpu-soc`、`dpu.pf`、`dpu/soc0` 命名。新增
+   `rhetsim-core::service::SharedServices`（`ComponentBuildCtx.services`）连接 root
+   endpoint 与 child bridge；通用 MTTCG 契约（`Unit::into_mttcg_hart`/
+   `console_writer`、`HartIrqProvider` 时钟/唤醒/claim 方法、`MttcgHart::reset_state`/
+   `reload_boot`、`MttcgPlatform::hart_timer_deadline`）与 `rhetsim-control::free_running`
+   把任意 FreeRunning 域组装成 Scheduler scope；Scheduler 增加
+   `FreeRunningLifecycle`，Off 丢弃子域状态、On 冷启动重载资产。删除 `DpuRunGate`
+   （generic `RunGate` 契约仍保留给其他 adapter），删除门禁
+   `COMPOSITE_INNER_SOC_DEPS` 与 DPU 的 8 个 inner-SoC 兄弟依赖；virtio API 增补
+   `VirtioPciFunction` 与 net backend provider，DPU 自带 SRAM virtio-blk backend。
+   `prepare_child_context` 保留显式 DTB bootargs；boot_plan/CLI active-child 正确处理
+   FreeRunning child。验证：workspace check/fmt、deps gate 37 crates、clippy 变更 crate、
+   workspace lib、manifest/CLI/runtime 集成测试（含新增 `runtime-dpu_child`：真实
+   firmware 经 scheduler 与 host doorbell/PLIC；Off/On 状态丢弃与重载）全通过；
+   本地 dev 已快进 `cee365f`（未推送）。详见 [[dpu-child-domain]]。
 
-**6 DPU 子域真实单元**：`rhetsim-accel-dpu` 子域含真实单元（cpu0..3、DRAM、CLINT、
-PLIC、UART、virtio SRAM、service/bridge），FreeRunning scope 由统一 Scheduler 驱动；
-composite 展开 API 允许组件生成子域（DpuConfig 的 Rust 回调/factory，不只静态 JSON）；
-`DpuRunGate` 退休或并入 Scope/Platform 电源；电源语义 Off 丢状态、On 冷启动重载资产；
-kind/边界命名保持兼容（DC-1 断言/日志同步）。
+## 剩余工作（按序）
 
 **7 DMA/IOMMU/安全**：设备边界不得有裸 `GuestMem`/私有 `IovaMap`；初始用
 `DmaPortGuestMem` 实现 `GuestMem` 走 `DmaPort`；`TranslationState`/core `Iommu` 归
@@ -138,13 +154,12 @@ layering.md 的 realizer 不再是 future；quick-mode/x86-kvm/覆盖矩阵口�
 
 ## 会话起点（供下一会话）
 
-- 分支 `declarative-convergence`；本地 dev = `6bbbbd6`（step 5 组件依赖
-  契约/model provider/fixture 降级与门禁，未推送）；dev-platform pin 仍在
+- 分支 `declarative-convergence`；本地 dev = `cee365f`（step 6 DPU 子域真实单元/
+  composite factory/SharedServices/Scheduler lifecycle，未推送）；dev-platform pin 仍在
   `efd3b73`（origin/main = `97d4705`；pin/推送由用户指示）。
-  本批 dev-platform 提交包含 step 5 的 memory 更新（含
-  `docs/memory/component-dependencies.md`）。
-- 下一步按序做 **6**（DPU 子域真实单元；先删 `COMPOSITE_INNER_SOC_DEPS`
-  冻结例外与 DPU 的 inner-SoC 兄弟依赖）。
+  本批 dev-platform 提交包含 step 6 的 memory 更新（含
+  `docs/memory/dpu-child-domain.md`、`component-dependencies.md` 例外移除说明）。
+- 下一步按序做 **7**（DMA/IOMMU/安全）。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。
 - 与 [[component-platform-vision]]、[[mttcg]]、[[boot-sequencer]] 相关。

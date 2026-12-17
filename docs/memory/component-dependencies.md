@@ -80,11 +80,11 @@ metadata:
   `rhetsim-fdt`、`rhetsim-pci`、`rhetsim-virtio-api`、`rhetsim-riscv-isa`、
   `rhetsim-arm-intc-api`；class/model 还允许 `*-model-api`，class 允许
   `rhetsim-disk-image`。
-- **临时例外**：`COMPOSITE_INNER_SOC_DEPS["rhetsim-accel-dpu"]` 冻结
-  `cpu-riscv/intc-clint/intc-plic/io-uart/mem-dram/virtio/virtio-net/virtio-blk`
-  八个 inner-SoC 依赖，脚本输 note；**step 6** 把 DPU inner SoC 改为真实
-  child-domain units 后必须删除该表和冻结依赖。其余 class/model crate 已无
-  直接 core/兄弟组件依赖。
+- **例外已移除（step 6）**：DPU inner SoC 改为真实 child-domain units 后，
+  `COMPOSITE_INNER_SOC_DEPS` 冻结表和 DPU 的 8 个 inner-SoC 兄弟依赖已在
+  `cee365f` 删除；DPU 仅保留 `rhetsim-component` + foundation 契约（pci/
+  virtio-api/fdt）普通依赖，virtio/virtio-net 只在 dev-dependencies 供单测
+  provider link。门禁无过渡例外；详见 [[dpu-child-domain]]。
 - 验证（2026-12-17）：workspace `cargo check --all-targets`、`cargo fmt --all
   -- --check`、`./scripts/check-component-deps.sh`（37 crates ok）、template
   `--all` ok、workspace `cargo test --workspace --lib` 全绿、clippy 变更 crate
