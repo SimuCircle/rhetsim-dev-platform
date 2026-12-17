@@ -26,6 +26,8 @@ metadata:
   CrossModelChecker}` 把 finding 映射为规则
   `cross_model_canonical_event` / `cross_model_invariant_metric` /
   `cross_model_tolerance` 的 `Violation`，进入 `CheckerBundle` 与 Fail 门禁。
+  当前是库 API：在 conformance 阶段使用，运行时接线为后续项
+  （[[post-review-work-plan-2026-12-18]] 第 7 步）。
 
 **Why:** 功能模型切到性能模型不能靠“看起来像”；必须同时守住外部可观察行为
 和声明好的数值偏差范围。

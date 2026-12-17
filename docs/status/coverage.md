@@ -130,8 +130,9 @@ FabricPort 与 `mpu0` TranslationDomain 见
   `latency_modeled`/`deferred_completion`；非 invariant metric 用
   `ModelDesc.tolerances`（`ModelTolerance`）声明式偏差包络，KPU/AI2D/NPU
   的 loose/approximate 模型已声明精确/100% envelope。`rhetsim-control`
-  `CrossModelChecker` 将 finding 映射为 `Violation` 进入 `CheckerBundle`
-  Fail 门禁。见 `rhetsim:docs/design/cross-validation.md`（`A2-CV1`）。
+  提供可复用的 `CrossModelChecker` 库（finding → `Violation` →
+  `CheckerBundle`），当前在 conformance 阶段生效；运行时接线为后续项。
+  见 `rhetsim:docs/design/cross-validation.md`（`A2-CV1`）。
 - A3 timing/QoS 契约已落地：foundation `rhetsim-core::qos` 定义
   `QosProfile`/`QosRequest`/`QosCompletion`/`QosModel` 与确定性
   `DeterministicQos` test double（固定延迟、带宽串行化、队列深度、FIFO/
