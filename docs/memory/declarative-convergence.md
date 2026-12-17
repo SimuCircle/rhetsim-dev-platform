@@ -124,13 +124,25 @@ metadata:
    firmware 经 scheduler 与 host doorbell/PLIC；Off/On 状态丢弃与重载）全通过；
    本地 dev 已快进 `cee365f`（未推送）。详见 [[dpu-child-domain]]。
 
-## 剩余工作（按序）
+7. ✅ 第 7 步（DMA/IOMMU/安全，rhetsim `a9d1f09`）：`rhetsim-core::dma_port` 新增
+   `DmaPortGuestMem`（实现 `GuestMem`，经 `DmaPortLookup` 执行翻译/权限/安全；
+   `set_stream` 支持运行时 VIOT endpoint 绑定），realizer `DmaPort` 目标泛化为
+   `MemBus` 与 host `HostMemory`（KVM `GuestMemory` 实现 `HostMemory`，经
+   `Unit::host_memory` 收集并绑定），允许 requester/target 同域 root/root。
+   `TranslationState`/core `Iommu` 归 `TranslationDomain` boundary（
+   `IommuProgram`/`TranslationDomainLookup`，`RealizeCtx.translation_domains`），
+   virtio-iommu 组件经编程 API 操作共享状态，删除 `rhetsim-virtio-api` 的
+   `IovaMap`/`IovaGuestMem` 与 KVM/DPU 私有 IOVA 表；设备边界统一接收
+   `DmaPortGuestMem`。expander 将作者 `config.iommu` 糖合成为显式
+   `TranslationDomain` boundary + `<unit>.dma` DmaPort（standalone iommu 也生成
+   boundary），validator 要求 unit `iommu` 在 expanded manifest 中有显式
+   boundary+DmaPort。验证：workspace check/fmt、deps gate 37 crates、变更 crate
+   clippy（含 cpu-x86 kvm/control/builtin/cli）、workspace lib、manifest/CLI/
+   runtime 集成测试（含新 HostMemory 同域端口和 iommu sugar 测试、cli-x86_kvm 16
+   项真 KVM iommu manifest 启动）全通过；本地 dev 已快进 `a9d1f09`（未推送）。
+   详见 [[dma-iommu-security]]。
 
-**7 DMA/IOMMU/安全**：设备边界不得有裸 `GuestMem`/私有 `IovaMap`；初始用
-`DmaPortGuestMem` 实现 `GuestMem` 走 `DmaPort`；`TranslationState`/core `Iommu` 归
-`TranslationDomain` boundary，virtio-iommu 组件经运行时编程 API 操作共享状态；expanded
-manifest 必须显式含 `TranslationDomain`+`DmaPort`（`iommu` 作者糖可合成）；`DmaPort`
-目标泛化支持 `MemBus` 与 KVM `HostMemory`；允许 requester/target 同域（root/root）。
+## 剩余工作（按序）
 
 **8 x86 内建设备真实 Unit**：foundation 增加 I/O port 契约（PioBus/IoPortDevice）+ KVM
 host attach（I/O exit 分发）；COM1/CMOS/RTC/PM timer/SMI/S5/reset/fw_cfg/PCI host 全部
@@ -154,12 +166,12 @@ layering.md 的 realizer 不再是 future；quick-mode/x86-kvm/覆盖矩阵口�
 
 ## 会话起点（供下一会话）
 
-- 分支 `declarative-convergence`；本地 dev = `cee365f`（step 6 DPU 子域真实单元/
-  composite factory/SharedServices/Scheduler lifecycle，未推送）；dev-platform pin 仍在
-  `efd3b73`（origin/main = `97d4705`；pin/推送由用户指示）。
-  本批 dev-platform 提交包含 step 6 的 memory 更新（含
-  `docs/memory/dpu-child-domain.md`、`component-dependencies.md` 例外移除说明）。
-- 下一步按序做 **7**（DMA/IOMMU/安全）。
+- 分支 `declarative-convergence`；本地 dev = `a9d1f09`（step 7 DmaPortGuestMem/
+  TranslationDomain programming API/HostMemory target/iommu sugar，未推送）；
+  dev-platform pin 仍在 `efd3b73`（origin/main = `97d4705`；pin/推送由用户指示）。
+  本批 dev-platform 提交包含 step 7 的 memory 更新（新增
+  `docs/memory/dma-iommu-security.md`，更新 `dma-port.md` 与进度）。
+- 下一步按序做 **8**（x86 内建设备真实 Unit）。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。
 - 与 [[component-platform-vision]]、[[mttcg]]、[[boot-sequencer]] 相关。
