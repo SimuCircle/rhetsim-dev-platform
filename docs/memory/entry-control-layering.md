@@ -7,8 +7,8 @@ metadata:
 
 # Entry / control 清层（声明式收敛第 10 步）
 
-rhetsim `c7d8241`（基于 `2e8f7f1`），本地 dev 已快进 `c7d8241`（未推送，
-dev-platform pin 仍为 `2e8f7f1`）。
+rhetsim `c7d8241`（基于 `2e8f7f1`），本地 dev 已快进并推送 `origin/dev`；
+dev-platform pin 更新为 `c7d8241` 并随本批推送。
 
 ## slot 声明 schema 与 foundation 纯值
 
