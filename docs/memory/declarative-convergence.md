@@ -142,7 +142,8 @@ metadata:
    项真 KVM iommu manifest 启动）全通过；本地 dev 已快进 `a9d1f09`（未推送）。
    详见 [[dma-iommu-security]]。
 
-8. ✅ 第 8 步（x86 内建设备真实 Unit，rhetsim `24e9caa`，基于 `a9d1f09`）：`rhetsim-core::pio` 增加 `IoPortDevice`/`PioBus`/`PioHost`/
+8. ✅ 第 8 步（x86 内建设备真实 Unit，rhetsim `24e9caa`，基于 `a9d1f09`）：
+   `rhetsim-core::pio` 增加 `IoPortDevice`/`PioBus`/`PioHost`/
    `PioPowerAction` 契约；KVM host 持 PIO bus 并把 `IoIn`/`IoOut` 分发到设备，
    S5/reset 经共享 `KvmSharedState` power request 收敛。COM1、CMOS/RTC、
    PM timer、SMI、S5、reset、fw_cfg、KVM service 为 `rhetsim-cpu-x86` 内的
@@ -155,8 +156,9 @@ metadata:
    `synthesize_x86_machine_units` 补齐默认显式单元，reference SoC TOML 显式
    声明；新增 expanded 无 COM1 无输出测试证明无旁路。验证：workspace check/
    fmt、workspace lib、x86 component 7 套件、manifest/CLI（`cli-x86_kvm` 17
-   项）、选定 runtime 套件、deps gate 37 crates、变更 crate clippy 全通过。
-   详见 [[x86-builtin-units]]。
+   项）、选定 runtime 套件、deps gate 37 crates、变更 crate clippy 全通过；
+   本地 dev 已快进并推送 `origin/dev`，dev-platform pin 更新为 `24e9caa` 并随
+   本批推送。详见 [[x86-builtin-units]]。
 
 ## 剩余工作（按序）
 
@@ -177,13 +179,12 @@ layering.md 的 realizer 不再是 future；quick-mode/x86-kvm/覆盖矩阵口�
 
 ## 会话起点（供下一会话）
 
-- 分支 `declarative-convergence`；本地 dev = `a9d1f09`（step 7 DmaPortGuestMem/
-  TranslationDomain programming API/HostMemory target/iommu sugar），已推送
-  `origin/dev`；dev-platform pin 更新为 `a9d1f09` 并随本批推送。
-  本批 dev-platform 提交包含 step 7 的 memory 更新（新增
-  `docs/memory/dma-iommu-security.md`，更新 `dma-port.md`、pin 与进度）。
-- 下一步按序做 **9**（KVM pause/resume）；step 8 已在 rhetsim 提交
-  `24e9caa`、本地 dev 快进 `24e9caa`（未推送），dev-platform pin 仍为 `a9d1f09`。
+- 分支 `declarative-convergence`；本地 dev = `24e9caa`（step 8 x86 内建设备真实
+  Unit：PIO 契约/显式设备 ComponentClass 单元/KVM service/无 builtin_devices 旁路），
+  已推送 `origin/dev`；dev-platform pin 更新为 `24e9caa` 并随本批推送。
+  本批 dev-platform 提交包含 step 8 的 memory 更新（新增
+  `docs/memory/x86-builtin-units.md`，更新进度与 pin）。
+- 下一步按序做 **9**（KVM pause/resume）。
 - 构建/测试用私有 `CARGO_TARGET_DIR=/tmp/rhetsim-build-target`（重建较慢，别用管道 grep
   包 cargo test，直接 `| grep -E "test result|FAILED"` 输出会在 EOF 落盘）。
 - 与 [[component-platform-vision]]、[[mttcg]]、[[boot-sequencer]] 相关。

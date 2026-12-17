@@ -123,5 +123,5 @@ metadata:
   `runtime-vertical_slice`(2)、`runtime-checker_v1`(1)、
   `components-accel-npu-dma_port`(1)。
 - rhetsim 分支 `declarative-convergence` 提交 `a9d1f09`，本地 dev 已快进并
-  推送 `origin/dev`；dev-platform pin 更新为 `a9d1f09` 并随本批推送。下一步 8
-  （x86 内建设备真实 Unit）。
+  推送 `origin/dev`；dev-platform pin 更新为 `a9d1f09` 并随本批推送。后续
+  step 8（x86 内建设备真实 Unit）见 [[x86-builtin-units]]。

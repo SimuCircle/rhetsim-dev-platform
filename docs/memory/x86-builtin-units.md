@@ -8,9 +8,9 @@ metadata:
 # x86 内建设备真实 Unit（声明式收敛第 8 步）
 
 rhetsim 分支 `declarative-convergence` 的 step 8，rhetsim 提交 `24e9caa`（基于
-`a9d1f09`），本地 dev 已快进 `24e9caa`（未推送，dev-platform pin 仍为
-`a9d1f09`）。目标：把 x86 machine core 的内建设备从 CPU 内部硬编码改为显式
-ComponentClass Unit，同时保持 KVM host-driven 路径和既有启动行为。
+`a9d1f09`），本地 dev 已快进并推送 `origin/dev`；dev-platform pin 更新为
+`24e9caa` 并随本批推送。目标：把 x86 machine core 的内建设备从 CPU 内部硬编码
+改为显式 ComponentClass Unit，同时保持 KVM host-driven 路径和既有启动行为。
 
 ## 已落地的契约与结构
 
