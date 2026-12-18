@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build or link the boot artifacts for an instance.
-# Default build: rhetsim-cli + OpenSBI + Linux + prebuilt rootfs from
+# Default build: rhetsim + OpenSBI + Linux + prebuilt rootfs from
 # rhetsim-initramfs. The rootfs and toolchain are resources/tools, not part of
 # the default build.
 set -euo pipefail
@@ -54,7 +54,7 @@ if [ -z "$REUSE" ]; then
 fi
 
 require_dir "$REUSE"
-sim="$REUSE/rhetsim/target/release/rhetsim-cli"
+sim="$REUSE/rhetsim/target/release/rhetsim"
 sim_test="$(dirname "$sim")/rhetsim-test"
 fw="$REUSE/opensbi/build/platform/generic/firmware/fw_jump.bin"
 kernel="$REUSE/linux-6.1/arch/riscv/boot/Image"

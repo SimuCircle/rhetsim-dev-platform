@@ -45,3 +45,39 @@ jobs:
 
       - name: Control-flow, component registration and lock invariants
         run: python3 scripts/lib/check_5a_invariants.py repos/rhetsim
+
+      - name: Gate self-test
+        run: python3 scripts/lib/check_5a_invariants.py --self-test
+
+  cli-golden:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure component repository access
+        env:
+          COMPONENT_TOKEN: ${{ secrets.COMPONENT_TOKEN }}
+        run: ./scripts/ci-git-auth.sh
+
+      - name: Use HTTPS for component repositories
+        run: git config --global url."https://github.com/".insteadOf "git@github.com:"
+
+      - name: Fetch pinned simulator source
+        run: |
+          ref="$(python3 scripts/lib/versions.py list | awk -F'|' '$1 == "rhetsim" { print $4 }')"
+          test -n "$ref"
+          mkdir -p repos/rhetsim
+          git -C repos/rhetsim init -q
+          git -C repos/rhetsim fetch --depth 1 https://github.com/hetworld/rhetsim.git "$ref"
+          git -C repos/rhetsim checkout -q FETCH_HEAD
+
+      - name: Install build prerequisites
+        run: sudo apt-get update && sudo apt-get install -y libslirp-dev libglib2.0-dev
+
+      - name: Build rhetsim
+        run: cargo build --manifest-path repos/rhetsim/Cargo.toml -p rhetsim-cli --bin rhetsim
+
+      - name: CLI-UX golden checks
+        run: |
+          ref="$(python3 scripts/lib/versions.py list | awk -F'|' '$1 == "rhetsim" { print $4 }')"
+          python3 scripts/lib/check_cli_ux_p0.py             repos/rhetsim/target/debug/rhetsim repos/rhetsim "$ref" "$ref"

@@ -2,7 +2,7 @@
 
 [RhetSim](https://github.com/hetworld/rhetsim) 的源码/构建域：拉取固定版本的组件源码，
 构建交叉工具链、模拟器、固件、内核和 initramfs，运行相互隔离的实例，并发布
-rhetsim-cli 与 SDK env 发布资产，供 `rhetsim-software-dev-platform` 消费。
+rhetsim 与 SDK env 发布资产，供 `rhetsim-software-dev-platform` 消费。
 
 > **当前状态：P1 已完成 / P2 进行中。** 默认构建（模拟器 + OpenSBI + Linux +
 > 预构建 rootfs）、实例生命周期、实例锁、发布资产打包和外部 initrd 启动均已验证；
@@ -77,7 +77,7 @@ workspace/instances/<name>/
 
 ## 构建与运行
 
-- `./run.sh build <name>`：构建 `rhetsim-cli`、OpenSBI 和 Linux，再组装预构建 rootfs；
+- `./run.sh build <name>`：构建 `rhetsim`、OpenSBI 和 Linux，再组装预构建 rootfs；
   模拟器源码优先使用实例 worktree `workspace/instances/<name>/src/rhetsim`。
 - `./run.sh start <name>`：交互式启动模拟器。
 - `./run.sh start <name> --batch`：非交互运行，日志写入
@@ -108,7 +108,7 @@ workspace/instances/<name>/
 
 发布链产出两个资产：
 
-- `rhetsim-cli-<version>-<arch>.tar.gz`（模拟器二进制 + manifest），发布到
+- `rhetsim-<version>-<arch>.tar.gz`（模拟器二进制 + manifest），发布到
   `hetworld/rhetsim` 的 GitHub Release；
 - `rhetsim-sdk-env-<version>.tar.gz`（env 定义、构建脚本、每实例配置摘要与
   外部资源引用），发布到 rhet-sim-dev-platform 的 Release。

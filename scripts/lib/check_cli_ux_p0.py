@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI-UX P0 golden checks for rhetsim-cli.
+"""CLI-UX P0 golden checks for rhetsim.
 
 Checks help streams/sections/audience, version metadata, machine discovery,
 usage/runtime exit codes and the historical -nographic semantics against a
@@ -39,7 +39,7 @@ def expect_rc0(result, label):
 
 def main():
     if len(sys.argv) != 5:
-        fail("usage: check_cli_ux_p0.py <rhetsim-cli> <source-root> <commit> <pin>")
+        fail("usage: check_cli_ux_p0.py <rhetsim> <source-root> <commit> <pin>")
     binary = pathlib.Path(sys.argv[1])
     source = pathlib.Path(sys.argv[2])
     expected_commit = sys.argv[3]
@@ -96,7 +96,7 @@ def main():
     for hidden in [
         "Test hooks:",
         "Manifest inspection:",
-        "x86 manifest units",
+        "--list-domains",
         "--dump-mem",
         "--child-stop-marker",
         "--print-expanded",
@@ -107,7 +107,7 @@ def main():
     ]:
         check(hidden not in user_text, f"--help leaks developer text {hidden!r}")
     check(
-        "Use 'rhetsim-cli --help-all'" in user_text,
+        "Use 'rhetsim --help-all'" in user_text,
         "--help must point at --help-all",
     )
 
@@ -120,7 +120,7 @@ def main():
     all_text = help_all.stdout
     for needle in [
         "Manifest inspection:",
-        "x86 manifest units",
+        "--list-domains",
         "--print-expanded",
         "--print-boot-plan",
         "--dev-monitor",
@@ -178,7 +178,7 @@ def main():
     expect_rc0(version, "--version")
     lines = version.stdout.splitlines()
     check(len(lines) == 3, f"--version expected 3 lines, got {version.stdout!r}")
-    check(lines[0].startswith("rhetsim-cli "), f"bad version line {lines[0]!r}")
+    check(lines[0].startswith("rhetsim "), f"bad version line {lines[0]!r}")
     check(
         lines[1] == f"build commit: {expected_commit}",
         f"build commit mismatch: {lines[1]!r}",
@@ -233,7 +233,7 @@ def main():
         (["--bogus"], 2, "unknown option '--bogus'"),
         (["--kernel"], 2, "requires a value"),
         (["--batch"], 2, "missing manifest path"),
-        (["--batch", "/nonexistent/rhetsim-manifest.toml"], 1, "rhetsim-cli: error:"),
+        (["--batch", "/nonexistent/rhetsim-manifest.toml"], 1, "rhetsim: error:"),
         (["-machine", "x86-kvm"], 2, "requires -kernel"),
         (
             ["-machine", "x86-kvm", "-kernel", "/nonexistent/rhetsim-payload.bin"],
@@ -253,7 +253,7 @@ def main():
         check(needle in result.stderr, f"{args}: stderr missing {needle!r}: {result.stderr!r}")
         if args:
             check(
-                result.stderr.startswith("rhetsim-cli: error:"),
+                result.stderr.startswith("rhetsim: error:"),
                 f"{args}: stderr missing CLI error prefix: {result.stderr!r}",
             )
 
@@ -271,7 +271,7 @@ def main():
         text = path.read_text(encoding="utf-8")
         check("-nographic" in text and "--batch" in text, f"{relative} missing -nographic/--batch note")
 
-    with tempfile.TemporaryDirectory(prefix="rhetsim-cli-ux-") as temp:
+    with tempfile.TemporaryDirectory(prefix="rhetsim-ux-") as temp:
         dtb = pathlib.Path(temp) / "virt.dtb"
         quick = run(
             binary,

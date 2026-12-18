@@ -33,13 +33,13 @@ require_file "$src/Cargo.toml"
 require_cmd python3
 require_cmd cargo
 export CARGO_TARGET_DIR="${RHETSIM_A6_CARGO_TARGET:-$src/target}"
-cli_bin="${RHETSIM_CLI:-${RHETSIM_CLI_BIN:-$CARGO_TARGET_DIR/debug/rhetsim-cli}}"
+cli_bin="${RHETSIM_CLI:-${RHETSIM_CLI_BIN:-$CARGO_TARGET_DIR/debug/rhetsim}}"
 test_bin="${RHETSIM_TEST:-${RHETSIM_TEST_BIN:-$CARGO_TARGET_DIR/debug/rhetsim-test}}"
 if [ ! -x "$cli_bin" ] || [ ! -x "$test_bin" ]; then
     if [ "${RHETSIM_A6_NO_BUILD:-0}" = "1" ]; then
         die "missing rhetsim CLI binaries ($cli_bin, $test_bin)"
     fi
-    log "building rhetsim-cli and rhetsim-test for the A6 replay gate"
+    log "building rhetsim and rhetsim-test for the A6 replay gate"
     cargo build --manifest-path "$src/Cargo.toml" -p rhetsim-cli --bins
     cargo build --manifest-path "$src/Cargo.toml" -p rhetsim-test --bin rhetsim-test
 fi

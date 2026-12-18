@@ -33,7 +33,7 @@ if ! pkg-config --exists slirp; then
 fi
 
 commit="$(git -C "$src" rev-parse HEAD)"
-# Build metadata injected into `rhetsim-cli --version`. The pin comes from the
+# Build metadata injected into `rhetsim --version`. The pin comes from the
 # platform lock so the binary distinguishes its source commit from the pin it
 # was built against; include both in the cache key.
 simulator_pin="${RHETSIM_SIMULATOR_PIN:-$(component_ref rhetsim 2>/dev/null || true)}"

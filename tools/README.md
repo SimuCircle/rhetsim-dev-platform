@@ -5,7 +5,7 @@ Optional maintainer tooling. **Not part of `./run.sh build`.**
 The default platform build is:
 
 ```text
-rhetsim-cli + OpenSBI + Linux + prebuilt rootfs (rhetsim-initramfs)
+rhetsim + OpenSBI + Linux + prebuilt rootfs (rhetsim-initramfs)
 ```
 
 Tooling moved out of the default path:

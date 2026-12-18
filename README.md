@@ -2,7 +2,7 @@
 
 Source/build domain for [RhetSim](https://github.com/hetworld/rhetsim): fetch pinned
 component sources, build the cross toolchain, simulator, firmware, kernel and
-initramfs, run isolated instances, and publish the rhetsim-cli and SDK env
+initramfs, run isolated instances, and publish the rhetsim and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
@@ -123,7 +123,7 @@ workspace/instances/<name>/
 
 ## Build and run
 
-- `./run.sh build <name>` builds `rhetsim-cli`, OpenSBI and Linux, then assembles
+- `./run.sh build <name>` builds `rhetsim`, OpenSBI and Linux, then assembles
   the prebuilt rootfs. It prefers the instance worktree
   `workspace/instances/<name>/src/rhetsim` when present.
 - `./run.sh start <name>` starts the simulator interactively.
@@ -154,7 +154,7 @@ Details: [docs/ops/build.md](docs/ops/build.md), [docs/ops/testing.md](docs/ops/
 
 The release chain publishes two assets:
 
-- `rhetsim-cli-<version>-<arch>.tar.gz` (simulator binary + manifest) to the
+- `rhetsim-<version>-<arch>.tar.gz` (simulator binary + manifest) to the
   `hetworld/rhetsim` GitHub Release;
 - `rhetsim-sdk-env-<version>.tar.gz` (env definitions, build recipes and
   per-instance resource references) to the `rhetsim-dev-platform` release.

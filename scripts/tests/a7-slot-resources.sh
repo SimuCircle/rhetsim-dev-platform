@@ -65,7 +65,7 @@ run_log slot_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test manifest-slots --test cli-slots --test cli-hotplug
 run_log cli_build cargo build --manifest-path "$src/Cargo.toml" -p rhetsim-cli --bins
 
-cli_bin="$CARGO_TARGET_DIR/debug/rhetsim-cli"
+cli_bin="$CARGO_TARGET_DIR/debug/rhetsim"
 require_file "$cli_bin"
 work="$report_dir/work"
 rm -rf "$work"

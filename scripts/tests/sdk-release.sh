@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SDK release gate: build, package rhetsim-cli and the SDK env, verify
+# SDK release gate: build, package rhetsim and the SDK env, verify
 # both assets end to end, dry-run publication and optionally tag the producing
 # commit. Never calls gh and never pushes.
 set -euo pipefail
@@ -127,7 +127,7 @@ else
 fi
 mkdir -p "$release_dir"
 arch="$(uname -m)"
-cli_archive="$release_dir/rhetsim-cli-$VERSION-$arch.tar.gz"
+cli_archive="$release_dir/rhetsim-$VERSION-$arch.tar.gz"
 env_archive="$release_dir/rhetsim-sdk-env-$VERSION.tar.gz"
 
 failed=0
@@ -182,7 +182,7 @@ run_step verify_cli bash -c 'extract_and_verify cli "$1" "$2" "$3"' \
 run_step verify_env bash -c 'extract_and_verify env "$1" "$2" "$3"' \
     _ "$env_archive" "$report_dir/extract-env" "$VERSION"
 
-cli_manifest="$report_dir/extract-cli/rhetsim-cli-$VERSION-$arch/manifest.json"
+cli_manifest="$report_dir/extract-cli/rhetsim-$VERSION-$arch/manifest.json"
 env_manifest="$report_dir/extract-env/rhetsim-sdk-env-$VERSION/manifest.json"
 cli_manifest_commit="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$cli_manifest" 2>/dev/null || true)"
 run_step provenance python3 - "$cli_manifest" "$env_manifest" \
@@ -231,7 +231,7 @@ if [ "$TAG" -eq 1 ]; then
 RhetSim SDK v$VERSION
 
 Release assets:
-  rhetsim-cli-$VERSION-$arch.tar.gz  sha256=$cli_sha
+  rhetsim-$VERSION-$arch.tar.gz  sha256=$cli_sha
   rhetsim-sdk-env-$VERSION.tar.gz    sha256=$env_sha
 Producing dev-platform commit: $platform_commit
 Components:

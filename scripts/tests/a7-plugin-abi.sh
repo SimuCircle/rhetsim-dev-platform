@@ -68,7 +68,7 @@ run_log cli_build cargo build --manifest-path "$src/Cargo.toml" -p rhetsim-cli -
 run_log fixture_build cargo build --manifest-path "$src/Cargo.toml" \
     -p rhetsim-plugin-timer-fixture
 
-cli_bin="$CARGO_TARGET_DIR/debug/rhetsim-cli"
+cli_bin="$CARGO_TARGET_DIR/debug/rhetsim"
 require_file "$cli_bin"
 fixture_lib="$CARGO_TARGET_DIR/debug/librhetsim_plugin_timer_fixture.so"
 require_file "$fixture_lib"

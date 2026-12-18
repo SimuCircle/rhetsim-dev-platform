@@ -4,7 +4,7 @@
 # Generates a tiny newc archive containing /bench/bench and concatenates it
 # after the base archive. The kernel's initramfs unpacker accepts multiple
 # concatenated archives (and skips their padding), so the combined file can be
-# passed straight to rhetsim-cli --initrd.
+# passed straight to rhetsim --initrd.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

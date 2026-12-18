@@ -122,7 +122,7 @@ run_step cli_build cargo build --manifest-path "$src/Cargo.toml" \
 run_step cli_test_build cargo build --manifest-path "$src/Cargo.toml" \
     -p rhetsim-test --bin rhetsim-test
 
-cli_bin="$CARGO_TARGET_DIR/debug/rhetsim-cli"
+cli_bin="$CARGO_TARGET_DIR/debug/rhetsim"
 if [ -x "$cli_bin" ]; then
     export RHETSIM_CLI_BIN="$cli_bin"
     source_head="$(git -C "$src" rev-parse HEAD)"

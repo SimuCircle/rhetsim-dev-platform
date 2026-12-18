@@ -1,7 +1,7 @@
 # software/
 
 Guest and bare-metal software for the machines RhetSim models. None of it is
-part of the simulator or linked into `rhetsim-cli`: the simulator consumes
+part of the simulator or linked into `rhetsim`: the simulator consumes
 these artifacts as inputs or runtime resources, and this platform builds and
 stages them for guests.
 

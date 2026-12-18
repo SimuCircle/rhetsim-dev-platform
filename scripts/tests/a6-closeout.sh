@@ -73,7 +73,7 @@ fi
 export RHETSIM_SRC="$src"
 export CARGO_TARGET_DIR="${RHETSIM_A6_CARGO_TARGET:-$src/target}"
 export RHETSIM_RISCV_SOC_FIRMWARE="${RHETSIM_RISCV_SOC_FIRMWARE:-$ROOT/software/hetero/firmware/hetero.bin}"
-export RHETSIM_CLI_BIN="${RHETSIM_CLI_BIN:-$CARGO_TARGET_DIR/debug/rhetsim-cli}"
+export RHETSIM_CLI_BIN="${RHETSIM_CLI_BIN:-$CARGO_TARGET_DIR/debug/rhetsim}"
 export RHETSIM_TEST_BIN="${RHETSIM_TEST_BIN:-$CARGO_TARGET_DIR/debug/rhetsim-test}"
 export RHETSIM_A6_NO_BUILD="$NO_BUILD"
 pin_ref="$(component_ref rhetsim)"

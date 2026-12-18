@@ -35,11 +35,11 @@ require_file "$src/Cargo.toml"
 cli="${RHETSIM_CLI:-$ws/bin/rhetsim}"
 if [ ! -x "$cli" ]; then
     if [ "$NO_BUILD" -eq 1 ]; then
-        cli="$src/target/debug/rhetsim-cli"
+        cli="$src/target/debug/rhetsim"
     else
         log "building rhetsim-cli in $src"
         cargo build --manifest-path "$src/Cargo.toml" -p rhetsim-cli
-        cli="$src/target/debug/rhetsim-cli"
+        cli="$src/target/debug/rhetsim"
     fi
 fi
 require_file "$cli"

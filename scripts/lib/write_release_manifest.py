@@ -2,7 +2,7 @@
 """Write manifest.json for a RhetSim release asset.
 
 Kinds:
-  cli  rhetsim-cli-<version>-<arch>: simulator binary + metadata.
+  cli  rhetsim-<version>-<arch>: simulator binary + metadata.
   env  rhetsim-sdk-env-<version>: env definitions, build scripts, per-instance
        config digests and external-resource references/checksums.
 
@@ -141,12 +141,12 @@ def instance_entry(inst_dir: Path) -> dict:
 
 
 def build_cli(args, root: Path, manifest_path: Path) -> dict:
-    binary = root / "rhetsim-cli"
+    binary = root / "rhetsim"
     if not binary.is_file():
         raise SystemExit(f"missing {binary}")
     return {
         "schema_version": 1,
-        "name": "rhetsim-cli",
+        "name": "rhetsim",
         "version": args.version,
         "created": args.created,
         "source_date_epoch": args.source_date_epoch,

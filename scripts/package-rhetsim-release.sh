@@ -88,11 +88,11 @@ RhetSim platform simulator binary.
 Run a scenario or manifest with the matching firmware, kernel, initrd and DTB:
 
     ./rhetsim run <scenario.toml|manifest.toml> --batch
-    ./rhetsim-cli <platform.toml> --firmware fw_jump.bin --kernel Image \\
+    ./rhetsim <platform.toml> --firmware fw_jump.bin --kernel Image \\
         --initrd initramfs.cpio --dtb platform.dtb --batch
 
-`rhetsim` and `rhetsim-cli` are the same CLI (the unified `rhetsim` name is
-preferred; `rhetsim-cli` remains the compatibility entry point).
+The package ships the unified `rhetsim` binary (the historical
+preferred).
 EOF
 
 python3 "$ROOT/scripts/lib/write_release_manifest.py" \
@@ -108,7 +108,7 @@ release_normalize_tree "$pkg" "$epoch"
 rm -f "$archive" "$archive.sha256"
 release_make_tar "$OUT_DIR" "$pkg_name" "$epoch" "$archive"
 release_write_sha256 "$archive"
-log "rhetsim-cli release ready: $archive"
+log "rhetsim release ready: $archive"
 
 if [ "$DRY_RUN" -eq 1 ]; then
     cmd=(gh release create "v$VERSION" "$archive" "$archive.sha256"

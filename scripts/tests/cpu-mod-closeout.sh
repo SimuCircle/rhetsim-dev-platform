@@ -46,8 +46,8 @@ require_cmd python3
 export RHETSIM_SRC="$src"
 export CARGO_TARGET_DIR="${RHETSIM_CPU_MOD_CARGO_TARGET:-$src/target}"
 export RHETSIM_RISCV_SOC_FIRMWARE="${RHETSIM_RISCV_SOC_FIRMWARE:-$ROOT/software/hetero/firmware/hetero.bin}"
-if [ "$NO_BUILD" -eq 1 ] && [ -x "$src/target/debug/rhetsim-cli" ]; then
-    export RHETSIM_CLI="$src/target/debug/rhetsim-cli"
+if [ "$NO_BUILD" -eq 1 ] && [ -x "$src/target/debug/rhetsim" ]; then
+    export RHETSIM_CLI="$src/target/debug/rhetsim"
 fi
 
 pin_ref="$(component_ref rhetsim)"

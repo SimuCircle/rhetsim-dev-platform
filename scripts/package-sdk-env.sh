@@ -64,7 +64,7 @@ if [ -d "$ROOT/software/npu" ]; then
     cp -a "$ROOT/software/npu" "$pkg/software/npu"
 fi
 # Reference platform manifests and DTBs are generated from the rhetsim source
-# tree; ship them so an external rhetsim-cli can build instances without a
+# tree; ship them so an external rhetsim can build instances without a
 # simulator checkout (set RHETSIM_SRC to the env root).
 require_dir "$REPOS_DIR/rhetsim/platforms/reference"
 mkdir -p "$pkg/platforms"
@@ -98,7 +98,7 @@ Layout:
 Usage:
     ./run.sh fetch                 # clone the pinned component sources
     ./run.sh create <instance>     # materialize env/instances/<name>
-    RHETSIM_SRC=$PWD RHETSIM_CLI=<rhetsim-cli> ./run.sh build <instance>
+    RHETSIM_SRC=$PWD RHETSIM_CLI=<rhetsim> ./run.sh build <instance>
 
 External resources (distribution images, firmware) are referenced with
 SHA-256 in manifest.json; they are not bundled.
