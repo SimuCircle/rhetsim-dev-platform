@@ -145,8 +145,12 @@ FabricPort 与 `mpu0` TranslationDomain 见
   严格优先级仲裁，不拥有时钟）；`TimingCoordinator`/`ClockDomain` 仍是唯一
   时间推进与域时钟契约。`FabricQosDesc` 新增 `queue_depth`/`arbitration`
   并映射为 `QosProfile`，realizer 的 `FabricPortBoundary` 通过
-  `Boundary::qos_profile`/`qos_plan` 提供查询接口 + 确定性 test double，
-  未接自动调度（timed adapter 为后续项）；chiplet QoS 仍为声明。
+  `Boundary::qos_profile`/`qos_plan` 提供查询接口 + 确定性 test double；
+  运行时已接 timed adapter（`TimedQosAdapter` 实现 `SharedTimingModel`）：
+  边界 DMA 事务自动经过（`DmaPort::with_qos`），boot 路径由
+  `TimingCoordinator` 统一推进，确定性 `ready_ns` 分解经 timeline
+  observed 事件（`qos.completion`）进入 evidence；队列溢出映射进 DMA
+  fault 模型；跨域 MMIO 窗未接数据路径。chiplet QoS 仍为声明。
   见 `rhetsim:docs/design/timing-qos.md`（`A3-TQ1`/`A3-TQ2`）。
 - B1–B4 文档/schema 收敛：`scenario.toml` schema v1 新增 `[scenario].ips`
   （`name@version`，启动 `--ip` 加载校验，证据 `ips.loaded` 记录实际版本/
