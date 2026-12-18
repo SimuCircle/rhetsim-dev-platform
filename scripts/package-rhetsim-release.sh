@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Package the rhetsim-cli release asset (binary + manifest + checksums).
+# Package the rhetsim release asset (binary + manifest + checksums).
 #
 # The asset is published to github.com/hetworld/rhetsim; --dry-run-publish
 # only prints the gh command. Deterministic packaging uses SOURCE_DATE_EPOCH
@@ -43,7 +43,7 @@ validate_instance_name "$INSTANCE"
 VERSION="${VERSION:-$(sdk_env_version)}"
 [ -n "$VERSION" ] || die "no SDK version in env/sdk.toml (pass --version)"
 ws="$(instance_workspace "$INSTANCE")"
-CLI="${CLI:-$ws/bin/rhetsim-cli}"
+CLI="${CLI:-$ws/bin/rhetsim}"
 require_file "$CLI"
 require_cmd python3 tar gzip sha256sum od
 
@@ -60,7 +60,7 @@ fi
 [ -n "$commit" ] || commit="$(git -C "$REPOS_DIR/rhetsim" rev-parse HEAD)"
 [ -n "$build_id" ] || build_id="$(basename "$sim_dir")"
 arch="$(uname -m)"
-pkg_name="rhetsim-cli-$VERSION-$arch"
+pkg_name="rhetsim-$VERSION-$arch"
 pkg="$OUT_DIR/$pkg_name"
 archive="$OUT_DIR/$pkg_name.tar.gz"
 
@@ -70,7 +70,7 @@ if [ -d "$pkg" ]; then
 fi
 mkdir -p "$pkg"
 
-cp -f "$cli_real" "$pkg/rhetsim-cli"
+cp -f "$cli_real" "$pkg/rhetsim"
 cp -f "$cli_real" "$pkg/rhetsim"
 cp -f "$REPOS_DIR/rhetsim/LICENSE" "$pkg/LICENSE"
 cp -f "$REPOS_DIR/rhetsim/NOTICE" "$pkg/NOTICE"

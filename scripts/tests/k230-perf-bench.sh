@@ -74,7 +74,7 @@ esac
 [ "$BUILD" -eq 1 ] && "$ROOT/run.sh" build "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-require_file "$ws/bin/rhetsim-cli"
+require_file "$ws/bin/rhetsim"
 
 bench_root="${BENCH_DIR:-$ws/logs/k230-perf-bench}"
 mkdir -p "$bench_root"

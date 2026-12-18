@@ -17,7 +17,7 @@ Commands:
   fetch                        Fetch pinned component sources into repos/
   create <instance>            Materialize workspace/instances/<instance>
   build <instance> [opts]      Build or link an instance
-  start <instance> [args]      Run the simulator; extra args go to rhetsim-cli
+  start <instance> [args]      Run the simulator; extra args go to rhetsim
   console <instance>           Attach an interactive console (tmux if available)
   container [build|run|test]   Build/run the OCI dev image or smoke-test it
   update <instance>            Refresh instance config from its definition

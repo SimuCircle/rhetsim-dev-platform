@@ -40,7 +40,7 @@ if [ "$NO_BUILD" -eq 0 ]; then
     "$ROOT/run.sh" create "$INSTANCE" >/dev/null
     "$ROOT/run.sh" build "$INSTANCE" >/dev/null
 else
-    for f in "$ws/bin/rhetsim-cli" "$ws/bin/rootfs.img" "$ws/bin/scenarios/vdpa.toml"; do
+    for f in "$ws/bin/rhetsim" "$ws/bin/rootfs.img" "$ws/bin/scenarios/vdpa.toml"; do
         require_file "$f"
     done
 fi

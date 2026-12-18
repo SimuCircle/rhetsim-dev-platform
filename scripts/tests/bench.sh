@@ -81,7 +81,7 @@ esac
 validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in bin/rhetsim-cli bin/fw_jump.bin bin/Image bin/initramfs.cpio bin/riscv-virt.dtb; do
+for f in bin/rhetsim bin/fw_jump.bin bin/Image bin/initramfs.cpio bin/riscv-virt.dtb; do
     require_file "$ws/$f"
 done
 require_cmd timeout
@@ -271,7 +271,7 @@ run_intbench() {
     expected_checksum="${expected_checksum,,}"
 
     local kernel bench_bin combined cli
-    cli="${RHETSIM_BIN:-$ws/bin/rhetsim-cli}"
+    cli="${RHETSIM_BIN:-$ws/bin/rhetsim}"
     require_file "$cli"
     kernel="$("$ROOT/scripts/build-smp-kernel.sh" --instance "$INSTANCE" | tail -n1)"
     require_file "$kernel"

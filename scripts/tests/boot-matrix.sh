@@ -51,7 +51,7 @@ done
 validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-require_file "$ws/bin/rhetsim-cli"
+require_file "$ws/bin/rhetsim"
 load_instance_env "$INSTANCE"
 
 # Reference platform manifests live with the simulator source: prefer the

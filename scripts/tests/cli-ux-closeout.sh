@@ -156,14 +156,14 @@ if [ -x "$ws/bin/rhetsim-test" ]; then
     run_step test_driver_install bash -c '
         set -euo pipefail
         ws="$1"
-        "$ws/bin/rhetsim-cli" --help-all >"$2" 2>&1
+        "$ws/bin/rhetsim" --help-all >"$2" 2>&1
         if grep -q "Test hooks:" "$2"; then
             echo "CLI help-all still advertises Test hooks" >&2
             exit 1
         fi
         "$ws/bin/rhetsim-test" --help >"$2" 2>&1
         grep -q "Test hooks:" "$2"
-        if "$ws/bin/rhetsim-cli" "$ws/bin/platform.toml" --batch \
+        if "$ws/bin/rhetsim" "$ws/bin/platform.toml" --batch \
             --dump-mem 0x80000000:16 >"$2" 2>&1; then
             echo "CLI accepted a migrated test-driver flag" >&2
             exit 1
@@ -191,8 +191,8 @@ fi
 
 run_step boot "$ROOT/run.sh" test boot "$INSTANCE"
 run_step boot_matrix "$ROOT/run.sh" test boot-matrix "$INSTANCE" --no-shell
-if [ -x "$ws/bin/rhetsim-cli" ]; then
-    run_step x86_smoke "$ROOT/run.sh" test x86 --sim "$ws/bin/rhetsim-cli"
+if [ -x "$ws/bin/rhetsim" ]; then
+    run_step x86_smoke "$ROOT/run.sh" test x86 --sim "$ws/bin/rhetsim"
     run_step nographic_boot bash -c '
         set -euo pipefail
         export RHETSIM_NO_TMUX=1
@@ -203,8 +203,8 @@ if [ -x "$ws/bin/rhetsim-cli" ]; then
         grep -qa "RHETSIM_INIT_OK" "$3"
     ' _ "$ROOT" "$INSTANCE" "$report_dir/nographic_boot.log"
 else
-    record_skipped x86_smoke "missing $ws/bin/rhetsim-cli"
-    record_skipped nographic_boot "missing $ws/bin/rhetsim-cli"
+    record_skipped x86_smoke "missing $ws/bin/rhetsim"
+    record_skipped nographic_boot "missing $ws/bin/rhetsim"
 fi
 
 python3 - "$report_dir" "$INSTANCE" "$rhetsim_commit" "$platform_commit" \

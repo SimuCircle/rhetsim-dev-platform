@@ -64,9 +64,9 @@ if [ "$NO_BUILD" -eq 0 ]; then
     RHETSIM_NO_TMUX=1 "$ROOT/run.sh" build "$INSTANCE" >"$evidence/build.log" 2>&1 \
         || die "build failed; see $evidence/build.log"
 else
-    require_file "$ws/bin/rhetsim-cli"
+    require_file "$ws/bin/rhetsim"
 fi
-bin="$ws/bin/rhetsim-cli"
+bin="$ws/bin/rhetsim"
 
 # Phase 1: contract preflight, no KVM.
 "$bin" "$manifest" --list-domains >"$evidence/domains.log" 2>&1 \

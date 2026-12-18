@@ -29,7 +29,7 @@ validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 src="${RHETSIM_SRC:-$ROOT/workspace/instances/riscv-virt/src/rhetsim}"
 require_dir "$src"
-cli="${RHETSIM_CLI:-$ws/bin/rhetsim-cli}"
+cli="${RHETSIM_CLI:-$ws/bin/rhetsim}"
 if [ ! -x "$cli" ]; then
     cli="$src/target/debug/rhetsim-cli"
 fi

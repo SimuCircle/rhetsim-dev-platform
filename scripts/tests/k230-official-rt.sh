@@ -57,7 +57,7 @@ validate_instance_name "$INSTANCE"
 [ "$BUILD" -eq 1 ] && "$ROOT/run.sh" build "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-require_file "$ws/bin/rhetsim-cli"
+require_file "$ws/bin/rhetsim"
 require_file "$ws/bin/platform.toml"
 require_file "$IMAGE"
 

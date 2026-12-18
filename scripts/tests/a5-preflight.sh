@@ -32,7 +32,7 @@ src="${RHETSIM_SRC:-$ROOT/workspace/instances/riscv-virt/src/rhetsim}"
 require_dir "$src"
 require_file "$src/Cargo.toml"
 
-cli="${RHETSIM_CLI:-$ws/bin/rhetsim-cli}"
+cli="${RHETSIM_CLI:-$ws/bin/rhetsim}"
 if [ ! -x "$cli" ]; then
     if [ "$NO_BUILD" -eq 1 ]; then
         cli="$src/target/debug/rhetsim-cli"

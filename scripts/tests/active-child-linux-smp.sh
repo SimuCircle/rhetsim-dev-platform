@@ -36,7 +36,7 @@ done
 validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in bin/rhetsim-cli bin/rhetsim-test bin/platform.toml bin/fw_jump.bin bin/Image bin/initramfs.cpio; do
+for f in bin/rhetsim bin/rhetsim-test bin/platform.toml bin/fw_jump.bin bin/Image bin/initramfs.cpio; do
     require_file "$ws/$f"
 done
 
@@ -50,7 +50,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-"$ws/bin/rhetsim-cli" "$ws/bin/platform.toml" --print-expanded > "$manifest"
+"$ws/bin/rhetsim" "$ws/bin/platform.toml" --print-expanded > "$manifest"
 cat >> "$manifest" <<EOF
 
 [[domains]]
@@ -123,7 +123,7 @@ connections = [{ from = "uart0", to = "plic0", irq = 10 }]
 EOF
 
 # Preflight: the plan must accept the two-hart child and generate its DTB.
-"$ws/bin/rhetsim-cli" "$manifest" --print-boot-plan > "$evidence/boot-plan.log"
+"$ws/bin/rhetsim" "$manifest" --print-boot-plan > "$evidence/boot-plan.log"
 grep -aq 'dpu0  role=active' "$evidence/boot-plan.log" \
     || die "--print-boot-plan is missing the active child"
 grep -aq 'runnable=yes' "$evidence/boot-plan.log" \
@@ -150,7 +150,7 @@ for pair in "clint:$bad_clint:CLINT num_harts 1 is smaller than the 2 CPU units"
     bad="${rest%%:*}"
     needle="${rest#*:}"
     out="$evidence/bad-$name.log"
-    if "$ws/bin/rhetsim-cli" "$bad" --batch >"$out" 2>&1; then
+    if "$ws/bin/rhetsim" "$bad" --batch >"$out" 2>&1; then
         die "two-hart child with undersized $name was accepted"
     fi
     grep -aqF -- "$needle" "$out" \

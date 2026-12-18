@@ -125,7 +125,7 @@ if [ "$BUILD" -eq 1 ]; then
     fi
     run_step build "$ROOT/run.sh" build "$INSTANCE"
 else
-    require_file "$ws/bin/rhetsim-cli"
+    require_file "$ws/bin/rhetsim"
 fi
 
 run_step k230 "$ROOT/run.sh" test k230 --instance "$INSTANCE" --no-build

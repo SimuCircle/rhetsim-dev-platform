@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build rhetsim-cli and rhetsim-test in release mode with a content-addressed cache.
+# Build rhetsim and rhetsim-test in release mode with a content-addressed cache.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -51,7 +51,7 @@ else
     build_id="$(make_build_id "$commit" "$simulator_pin" "$build_version" "$status_hash" "$diff_hash" "$untracked_hash" "$(rustc --version)" "$(cargo --version)" release "$patch_sig")"
 fi
 out="$SHARED_DIR/build/sim/$build_id"
-artifact="$out/rhetsim-cli"
+artifact="$out/rhetsim"
 test_artifact="$out/rhetsim-test"
 
 if [ -f "$artifact" ] && [ -f "$test_artifact" ]; then
@@ -62,20 +62,20 @@ fi
 
 prepare_patched_source rhetsim "$src" "$commit" "${PATCH_DIRS[@]}"
 build_src="$PATCHED_SOURCE"
-log "building rhetsim-cli and rhetsim-test ($build_id)"
+log "building rhetsim and rhetsim-test ($build_id)"
 mkdir -p "$out" "$SHARED_DIR/cargo-target"
 RHETSIM_BUILD_COMMIT="$commit" \
 RHETSIM_SIMULATOR_PIN="$simulator_pin" \
 RHETSIM_BUILD_VERSION="$build_version" \
 CARGO_TARGET_DIR="$SHARED_DIR/cargo-target" \
-    cargo build --release --bin rhetsim-cli --manifest-path "$build_src/Cargo.toml"
+    cargo build --release --bin rhetsim --manifest-path "$build_src/Cargo.toml"
 RHETSIM_BUILD_COMMIT="$commit" \
 RHETSIM_SIMULATOR_PIN="$simulator_pin" \
 RHETSIM_BUILD_VERSION="$build_version" \
 CARGO_TARGET_DIR="$SHARED_DIR/cargo-target" \
     cargo build --release -p rhetsim-test --bin rhetsim-test \
     --manifest-path "$build_src/Cargo.toml"
-cp "$SHARED_DIR/cargo-target/release/rhetsim-cli" "$artifact"
+cp "$SHARED_DIR/cargo-target/release/rhetsim" "$artifact"
 cp "$SHARED_DIR/cargo-target/release/rhetsim-test" "$test_artifact"
 chmod +x "$artifact" "$test_artifact"
 {

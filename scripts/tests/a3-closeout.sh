@@ -149,7 +149,7 @@ else
     run_step build_k230 "$ROOT/run.sh" build "$K230_INSTANCE"
 fi
 
-run_step list_units "$ws/bin/rhetsim-cli" --list-units --json --schema
+run_step list_units "$ws/bin/rhetsim" --list-units --json --schema
 run_step list_units_check bash -c '
     log="$1/list_units.log"
     grep -q "\"kind\": \"rhetsim-io-uart\"" "$log" || { echo "UART descriptor missing"; exit 1; }

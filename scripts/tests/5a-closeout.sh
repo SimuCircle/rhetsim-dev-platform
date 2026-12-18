@@ -129,10 +129,10 @@ fi
 
 run_step boot "$ROOT/run.sh" test boot "$INSTANCE"
 run_step boot_matrix "$ROOT/run.sh" test boot-matrix "$INSTANCE" --no-shell
-if [ -x "$ws/bin/rhetsim-cli" ]; then
-    run_step x86_smoke "$ROOT/run.sh" test x86 --sim "$ws/bin/rhetsim-cli"
+if [ -x "$ws/bin/rhetsim" ]; then
+    run_step x86_smoke "$ROOT/run.sh" test x86 --sim "$ws/bin/rhetsim"
 else
-    record_skipped x86_smoke "missing $ws/bin/rhetsim-cli"
+    record_skipped x86_smoke "missing $ws/bin/rhetsim"
 fi
 if [ "$NO_BUILD" -eq 1 ]; then
     run_step a5_compat "$ROOT/run.sh" test a5-closeout "$INSTANCE" \

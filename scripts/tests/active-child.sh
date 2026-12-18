@@ -37,7 +37,7 @@ validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
 require_cmd python3
-for f in bin/rhetsim-cli bin/rhetsim-test bin/platform.toml bin/fw_jump.bin bin/Image bin/riscv-virt.dtb bin/initramfs.cpio; do
+for f in bin/rhetsim bin/rhetsim-test bin/platform.toml bin/fw_jump.bin bin/Image bin/riscv-virt.dtb bin/initramfs.cpio; do
     require_file "$ws/$f"
 done
 
@@ -249,7 +249,7 @@ with open(out, "wb") as f:
 PY
 fi
 
-"$ws/bin/rhetsim-cli" "$ws/bin/platform.toml" --print-expanded > "$manifest"
+"$ws/bin/rhetsim" "$ws/bin/platform.toml" --print-expanded > "$manifest"
 cat >> "$manifest" <<EOF
 
 [[domains]]

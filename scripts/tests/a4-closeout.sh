@@ -157,7 +157,7 @@ else
     run_step build_k230 "$ROOT/run.sh" build "$K230_INSTANCE"
 fi
 
-run_step list_units "$ws/bin/rhetsim-cli" --list-units --json --schema
+run_step list_units "$ws/bin/rhetsim" --list-units --json --schema
 run_step list_units_check bash -c '
     log="$1/list_units.log"
     grep -q "\"kind\": \"rhetsim-accel-kpu\"" "$log" || { echo "KPU descriptor missing"; exit 1; }
@@ -169,7 +169,7 @@ run_step list_units_check bash -c '
     grep -q "\"metrics\"" "$log" || { echo "metric contract missing"; exit 1; }
     grep -q "\"invariant\": true" "$log" || { echo "invariant metric missing"; exit 1; }
 ' _ "$report_dir"
-run_step print_models "$ws/bin/rhetsim-cli" --print-models --json
+run_step print_models "$ws/bin/rhetsim" --print-models --json
 run_step print_models_check bash -c '
     log="$1/print_models.log"
     grep -q "performance-analytical" "$log" || { echo "KPU analytical model missing"; exit 1; }
@@ -194,7 +194,7 @@ EOF
     grep -q "fidelity = \"balanced\"" <<<"$out" || { echo "legacy model did not map to balanced"; exit 1; }
     grep -q "deprecated" "$tmp/err" || { echo "deprecation warning missing"; exit 1; }
     rm -rf "$tmp"
-' _ "$ws/bin/rhetsim-cli"
+' _ "$ws/bin/rhetsim"
 run_step fidelity_for bash -c '
     bin="$1"
     tmp="$(mktemp -d)"
@@ -214,7 +214,7 @@ EOF
     printf "%s\n" "$out"
     grep -q "fidelity = \"approximate\"" <<<"$out" || { echo "per-kind override missing"; exit 1; }
     rm -rf "$tmp"
-' _ "$ws/bin/rhetsim-cli"
+' _ "$ws/bin/rhetsim"
 
 run_step boot "$ROOT/run.sh" test boot "$INSTANCE"
 run_step npu "$ROOT/run.sh" test npu "$INSTANCE"

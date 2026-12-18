@@ -40,7 +40,7 @@ validate_instance_name "$INSTANCE"
 [ "$BUILD" -eq 1 ] && "$ROOT/run.sh" build "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in "$ws/bin/rhetsim-cli" "$ws/bin/platform.toml" "$ws/bin/Image" \
+for f in "$ws/bin/rhetsim" "$ws/bin/platform.toml" "$ws/bin/Image" \
     "$ws/bin/initramfs.cpio" "$ws/bin/k230.dtb" "$ws/bin/fw_jump.bin"; do
     require_file "$f"
 done

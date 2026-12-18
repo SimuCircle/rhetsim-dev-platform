@@ -179,24 +179,24 @@ run_step a6_multi_instance "$ROOT/run.sh" test a6-multi-instance "$INSTANCE"
 run_step a6_conformance "$ROOT/run.sh" test a6-conformance "$INSTANCE"
 
 if have_files \
-    "$ws/bin/rhetsim-cli" "$ws/bin/fw_jump.bin" "$ws/bin/Image" \
+    "$ws/bin/rhetsim" "$ws/bin/fw_jump.bin" "$ws/bin/Image" \
     "$ws/bin/initramfs.cpio" "$ws/bin/riscv-virt.dtb"; then
     run_step boot "$ROOT/run.sh" test boot "$INSTANCE"
 else
     record_skipped boot "missing instance boot assets"
 fi
-if [ -x "$ws/bin/rhetsim-cli" ] && [ -d "$src/platforms/reference" ]; then
+if [ -x "$ws/bin/rhetsim" ] && [ -d "$src/platforms/reference" ]; then
     run_step boot_matrix "$ROOT/run.sh" test boot-matrix "$INSTANCE" --no-shell
 else
     record_skipped boot_matrix "missing instance binary or reference platforms"
 fi
-if [ -x "$dc1_ws/bin/rhetsim-cli" ]; then
+if [ -x "$dc1_ws/bin/rhetsim" ]; then
     run_step dc1_preflight "$ROOT/run.sh" test dc-1 "$DC1_INSTANCE" --no-boot --no-build
 else
-    record_skipped dc1_preflight "missing $dc1_ws/bin/rhetsim-cli"
+    record_skipped dc1_preflight "missing $dc1_ws/bin/rhetsim"
 fi
 if have_files \
-    "$k230_ws/bin/rhetsim-cli" "$k230_ws/bin/platform.toml" \
+    "$k230_ws/bin/rhetsim" "$k230_ws/bin/platform.toml" \
     "$k230_ws/bin/fw_jump.bin" "$k230_ws/bin/Image" \
     "$k230_ws/bin/initramfs.cpio" "$k230_ws/bin/k230.dtb" \
     "$k230_ws/bin/big-core-fw_payload.bin"; then

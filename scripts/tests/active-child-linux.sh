@@ -33,7 +33,7 @@ done
 validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in bin/rhetsim-cli bin/rhetsim-test bin/platform.toml bin/fw_jump.bin bin/Image bin/initramfs.cpio bin/riscv-virt.dtb; do
+for f in bin/rhetsim bin/rhetsim-test bin/platform.toml bin/fw_jump.bin bin/Image bin/initramfs.cpio bin/riscv-virt.dtb; do
     require_file "$ws/$f"
 done
 
@@ -46,7 +46,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-"$ws/bin/rhetsim-cli" "$ws/bin/platform.toml" --print-expanded > "$manifest"
+"$ws/bin/rhetsim" "$ws/bin/platform.toml" --print-expanded > "$manifest"
 cat >> "$manifest" <<EOF
 
 [[domains]]
@@ -112,7 +112,7 @@ connections = [{ from = "uart0", to = "plic0", irq = 10 }]
 EOF
 
 # Preflight: the plan must show the generated DTB and the kernel/initrd.
-"$ws/bin/rhetsim-cli" "$manifest" --print-boot-plan > "$evidence/boot-plan.log"
+"$ws/bin/rhetsim" "$manifest" --print-boot-plan > "$evidence/boot-plan.log"
 grep -aq 'dpu0  role=active' "$evidence/boot-plan.log" \
     || die "--print-boot-plan is missing the active child"
 grep -aq 'kernel  manifest=' "$evidence/boot-plan.log" \
@@ -129,7 +129,7 @@ awk '
     { print }
 ' "$manifest" > "$bad_manifest"
 bad_out="$evidence/bad-manifest.log"
-if "$ws/bin/rhetsim-cli" "$bad_manifest" --batch >"$bad_out" 2>&1; then
+if "$ws/bin/rhetsim" "$bad_manifest" --batch >"$bad_out" 2>&1; then
     die "child kernel without firmware was accepted"
 fi
 grep -aqi 'firmware' "$bad_out" \

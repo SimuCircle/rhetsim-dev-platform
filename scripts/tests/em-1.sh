@@ -45,7 +45,7 @@ done
 validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in "$ws/bin/platform.toml" "$ws/bin/rhetsim-cli" "$ws/bin/rhetsim-test"; do
+for f in "$ws/bin/platform.toml" "$ws/bin/rhetsim" "$ws/bin/rhetsim-test"; do
     require_file "$f"
 done
 
@@ -58,7 +58,7 @@ for f in "$ws/bin/fw_jump.bin" "$ws/bin/Image" "$ws/bin/initramfs.cpio" \
     require_file "$f"
 done
 
-bin="$ws/bin/rhetsim-cli"
+bin="$ws/bin/rhetsim"
 test_bin="$ws/bin/rhetsim-test"
 platform="$ws/bin/platform.toml"
 manifest="$ws/bin/em-1.toml"

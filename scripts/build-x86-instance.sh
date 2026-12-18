@@ -60,7 +60,6 @@ require_file "$kernel"
 
 mkdir -p "$ws/bin" "$ws/bin/scenarios" "$ws/logs"
 [ "$variant" != "hetero" ] || mkdir -p "$ws/bin/inner-os"
-ln -sfn "$sim" "$ws/bin/rhetsim-cli"
 ln -sfn "$sim" "$ws/bin/rhetsim"
 sim_test="$(dirname "$sim")/rhetsim-test"
 if [ -f "$sim_test" ]; then

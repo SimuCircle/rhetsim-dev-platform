@@ -95,7 +95,7 @@ install_artifact() {
 }
 
 mkdir -p "$ws/bin"
-install_artifact "$sim" "$ws/bin/rhetsim-cli"
+install_artifact "$sim" "$ws/bin/rhetsim"
 install_artifact "$sim" "$ws/bin/rhetsim"
 if [ -f "$sim_test" ]; then
     install_artifact "$sim_test" "$ws/bin/rhetsim-test"
@@ -114,7 +114,7 @@ else
 fi
 
 manifest_artifacts=(
-    "rhetsim-cli=$ws/bin/rhetsim-cli"
+    "rhetsim=$ws/bin/rhetsim"
     "fw_jump.bin=$ws/bin/fw_jump.bin"
     "Image=$ws/bin/Image"
     "initramfs.cpio=$ws/bin/initramfs.cpio"

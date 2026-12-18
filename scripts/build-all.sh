@@ -17,7 +17,7 @@ while [ $# -gt 0 ]; do
         --copy) LINK_MODE=0; shift ;;
         --help|-h)
             echo "usage: $0 [--instance NAME] [--link|--copy]"
-            echo "  builds rhetsim-cli, OpenSBI and Linux; assembles the prebuilt rootfs"
+            echo "  builds rhetsim, OpenSBI and Linux; assembles the prebuilt rootfs"
             exit 0
             ;;
         *) die "unknown argument: $1" ;;
@@ -198,7 +198,7 @@ install_artifact() {
 }
 
 mkdir -p "$ws/bin"
-install_artifact "$sim" "$ws/bin/rhetsim-cli"
+install_artifact "$sim" "$ws/bin/rhetsim"
 install_artifact "$sim" "$ws/bin/rhetsim"
 if [ -f "$sim_test" ]; then
     install_artifact "$sim_test" "$ws/bin/rhetsim-test"
@@ -228,13 +228,13 @@ if [ -n "${RHETSIM_CLI:-}" ] && [ -n "${RHETSIM_CLI_BUILD_ID:-}" ]; then
     sim_build_id="$RHETSIM_CLI_BUILD_ID"
 fi
 manifest_build_ids=(
-    --build-id "rhetsim-cli=$sim_build_id"
+    --build-id "rhetsim=$sim_build_id"
     --build-id "fw_jump.bin=$(basename "$(dirname "$fw")")"
     --build-id "Image=$(basename "$(dirname "$kernel")")"
     --build-id "initramfs.cpio=$resource_id"
 )
 manifest_artifacts=(
-    "rhetsim-cli=$ws/bin/rhetsim-cli"
+    "rhetsim=$ws/bin/rhetsim"
     "fw_jump.bin=$ws/bin/fw_jump.bin"
     "Image=$ws/bin/Image"
     "initramfs.cpio=$ws/bin/initramfs.cpio"

@@ -39,7 +39,7 @@ Instance selection:
   --dc1             Emit the v2 host/DPU domain manifest (distro + inner OS)
   --print-manifest-only  Write the run manifest and print its path, do not boot
 
-Everything else is passed to rhetsim-cli, e.g. --batch, --steps N, --trace ...,
+Everything else is passed to rhetsim, e.g. --batch, --steps N, --trace ...,
 --no-jit, --log-level debug. Test-driver flags listed in rhetsim:docs/design/cli-ux.md select
 bin/rhetsim-test automatically for platform test runs.
 
@@ -113,7 +113,7 @@ uses_test_driver_flag() {
     return 1
 }
 
-default_bin="$ws/bin/rhetsim-cli"
+default_bin="$ws/bin/rhetsim"
 if [ "${#PASSTHROUGH[@]}" -gt 0 ] && uses_test_driver_flag "${PASSTHROUGH[@]}"; then
     default_bin="$ws/bin/rhetsim-test"
 fi

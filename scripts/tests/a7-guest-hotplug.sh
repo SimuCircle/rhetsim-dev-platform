@@ -79,7 +79,7 @@ run_log slot_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test manifest-slots --test cli-slots --test cli-hotplug
 
 run_log instance_build "$ROOT/run.sh" build "$INSTANCE"
-for f in bin/rhetsim-cli bin/rhetsim-test bin/Image bin/fw_jump.bin \
+for f in bin/rhetsim bin/rhetsim-test bin/Image bin/fw_jump.bin \
     bin/riscv-virt.dtb bin/initramfs.cpio; do
     require_file "$ws/$f"
 done
@@ -234,7 +234,7 @@ fi
 grep -q "unknown slot 'missing'" "$bad_action" \
     || { cat "$bad_action" >&2; die "missing unknown-slot diagnostic"; }
 
-if "$ws/bin/rhetsim-cli" "$manifest" --slot-action-at "9000:slot0:plug" \
+if "$ws/bin/rhetsim" "$manifest" --slot-action-at "9000:slot0:plug" \
     > "$work/cli-scope.log" 2>&1; then
     die "rhetsim-cli accepted test-only --slot-action-at"
 fi
@@ -243,7 +243,7 @@ grep -q -- "--slot-action-at" "$work/cli-scope.log" \
 
 bad_manifest="$work/bad-domain.toml"
 sed 's/domain = "root"/domain = "missing"/' "$manifest" > "$bad_manifest"
-if "$ws/bin/rhetsim-cli" validate "$bad_manifest" > "$work/bad-domain.log" 2>&1; then
+if "$ws/bin/rhetsim" validate "$bad_manifest" > "$work/bad-domain.log" 2>&1; then
     die "unknown slot domain was accepted"
 fi
 grep -q "references unknown domain 'missing'" "$work/bad-domain.log" \

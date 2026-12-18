@@ -44,7 +44,7 @@ validate_instance_name "$INSTANCE"
 [ "$BUILD" -eq 1 ] && "$ROOT/run.sh" build "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in "$ws/bin/rhetsim-cli" "$ws/bin/rhetsim-test" "$ws/bin/platform.toml" \
+for f in "$ws/bin/rhetsim" "$ws/bin/rhetsim-test" "$ws/bin/platform.toml" \
     "$ws/bin/big-core-fw_payload.bin"; do
     require_file "$f"
 done

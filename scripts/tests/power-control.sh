@@ -31,7 +31,7 @@ validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
 require_cmd python3
-for f in bin/rhetsim-cli bin/rhetsim-test bin/platform.toml bin/fw_jump.bin bin/Image bin/riscv-virt.dtb bin/initramfs.cpio; do
+for f in bin/rhetsim bin/rhetsim-test bin/platform.toml bin/fw_jump.bin bin/Image bin/riscv-virt.dtb bin/initramfs.cpio; do
     require_file "$ws/$f"
 done
 
@@ -123,7 +123,7 @@ with open(out, "wb") as f:
         f.write(struct.pack("<I", word))
 PY
 
-"$ws/bin/rhetsim-cli" "$ws/bin/platform.toml" --print-expanded > "$manifest"
+"$ws/bin/rhetsim" "$ws/bin/platform.toml" --print-expanded > "$manifest"
 cat >> "$manifest" <<EOF
 
 [[domains]]
@@ -291,20 +291,20 @@ target = "mcu0"
 actions = ["off"]
 EOF
 bad_out="$evidence/bad-manifest.log"
-if "$ws/bin/rhetsim-cli" "$bad_manifest" --list-power >"$bad_out" 2>&1; then
+if "$ws/bin/rhetsim" "$bad_manifest" --list-power >"$bad_out" 2>&1; then
     die "always_on off grant was accepted"
 fi
 grep -aqi 'always_on' "$bad_out" \
     || die "always_on off grant failed without an always_on message"
 
-"$ws/bin/rhetsim-cli" "$manifest" --list-power > "$evidence/list-power.log"
+"$ws/bin/rhetsim" "$manifest" --list-power > "$evidence/list-power.log"
 grep -aq 'dpu0  always_on=false' "$evidence/list-power.log" \
     || die "--list-power is missing dpu0"
 grep -aq 'mcu0  always_on=true' "$evidence/list-power.log" \
     || die "--list-power is missing always_on mcu0"
 grep -aq 'mbox0 side a -> dpu0' "$evidence/list-power.log" \
     || die "--list-power is missing the dpu0 grant"
-"$ws/bin/rhetsim-cli" "$manifest" --print-boot-plan > "$evidence/boot-plan.log"
+"$ws/bin/rhetsim" "$manifest" --print-boot-plan > "$evidence/boot-plan.log"
 grep -aq 'dpu0  role=active' "$evidence/boot-plan.log" \
     || die "--print-boot-plan is missing dpu0"
 grep -aq 'mcu0  role=active' "$evidence/boot-plan.log" \

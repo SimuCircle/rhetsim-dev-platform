@@ -87,7 +87,7 @@ esac
 validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in bin/rhetsim-cli bin/fw_jump.bin bin/initramfs.cpio bin/riscv-virt.dtb; do
+for f in bin/rhetsim bin/fw_jump.bin bin/initramfs.cpio bin/riscv-virt.dtb; do
     require_file "$ws/$f"
 done
 require_cmd timeout
@@ -190,10 +190,10 @@ guard_check() {
     local manifest="$guard_dir/manifest-n${n}.toml"
     local guard_uart="$guard_dir/guard-uart.log"
     local guard_sim="$guard_dir/guard-sim.log"
-    "$ws/bin/rhetsim-cli" -machine virt -m 64M -smp "$n" --print-manifest > "$manifest"
+    "$ws/bin/rhetsim" -machine virt -m 64M -smp "$n" --print-manifest > "$manifest"
 
     set +e
-    timeout "$TIMEOUT" "$ws/bin/rhetsim-cli" "$manifest" \
+    timeout "$TIMEOUT" "$ws/bin/rhetsim" "$manifest" \
         --firmware "$ws/bin/fw_jump.bin" --kernel "$KERNEL" \
         --initrd "$ws/bin/initramfs.cpio" --dtb "$ws/bin/riscv-virt.dtb" \
         --batch --steps "$STEPS" --uart-log "$guard_uart" --log-file "$guard_sim"
@@ -217,7 +217,7 @@ for n in "${hart_list[@]}"; do
         simlog="$logdir/sim.log"
         log "boot n=$n run=$run/$RUNS (log: $logdir)"
         set +e
-        timeout "$TIMEOUT" "$ws/bin/rhetsim-cli" -machine virt -m 64M -smp "$smp_arg" \
+        timeout "$TIMEOUT" "$ws/bin/rhetsim" -machine virt -m 64M -smp "$smp_arg" \
             -bios "$ws/bin/fw_jump.bin" -kernel "$KERNEL" \
             -initrd "$ws/bin/initramfs.cpio" \
             --batch --steps "$STEPS" --uart-log "$uart" --log-file "$simlog" \

@@ -44,7 +44,7 @@ cli-x86_kvm
 
 ## CLI e2e 的二进制定位
 
-`CARGO_BIN_EXE_rhetsim-cli` 只对 CLI 自己的 tests 生效。`tests/support::cli_bin()`：
+`CARGO_BIN_EXE_rhetsim` 只对 CLI 自己的 tests 生效。`tests/support::cli_bin()`：
 
 1. `RHETSIM_CLI_BIN` 环境变量；
 2. `target/{debug,release}/rhetsim-cli`；

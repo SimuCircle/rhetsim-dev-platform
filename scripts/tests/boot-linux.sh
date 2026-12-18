@@ -31,7 +31,7 @@ done
 validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-for f in bin/rhetsim-cli bin/fw_jump.bin bin/Image bin/riscv-virt.dtb bin/initramfs.cpio; do
+for f in bin/rhetsim bin/fw_jump.bin bin/Image bin/riscv-virt.dtb bin/initramfs.cpio; do
     require_file "$ws/$f"
 done
 
