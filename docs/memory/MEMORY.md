@@ -31,7 +31,8 @@
 - [Post-review work plan 2026-12-17](post-review-work-plan-2026-12-17.md) — 阶段 0 架构决策（boot/EM-1）+ 10 步修复/契约/源码卫生工作计划
 - [Simulator review 2026-12-18](simulator-review-2026-12-18.md) — 10 步完成后评审（rhetsim e16b6b6）：simulator 层 kind 特判、boot 双路径、A1–A3 运行时门禁未闭合、锁漏网与门禁盲区
 - [Simulator architecture/code review 2026-12-18](simulator-architecture-code-review-2026-12-18.md) — 5ad37f3 全仓架构+代码评审：CLI 合并断裂、MemBus/DMA 安全未闭合、AI2D/NPU/SDHCI guest panic/OOM、MTTCG fence_epoch/冷 FENCE.I、A2/A3 语义缺口与元数据残余
-- [Post-review work plan 2026-12-18](post-review-work-plan-2026-12-18.md) — 阶段 0 三项决策已定（A2/A3 先 B 后 A；kind 元数据按三条推荐锁定）+ 11 步：A1 门禁、A2/A3 文档诚实化→运行时接线、分层/双路径收敛、门禁盲区与源码卫生
+- [Post-review work plan 2026-12-18](post-review-work-plan-2026-12-18.md)
+- [Post-review work plan 2026-12-18b](post-review-work-plan-2026-12-18b.md) — 两份评审 + CPU-as-unit 合并总计划（方案 A：正确性 → CPU P0 契约 → 契约闭合 → 架构归位），阶段 A–D — 阶段 0 三项决策已定（A2/A3 先 B 后 A；kind 元数据按三条推荐锁定）+ 11 步：A1 门禁、A2/A3 文档诚实化→运行时接线、分层/双路径收敛、门禁盲区与源码卫生
 - [CPU as unit refactor plan](cpu-as-unit-refactor-plan.md) — CPU=复杂 Unit 的平台契约与 P0–P3 设计：P0 平台去架构特化契约、P1 cpu-riscv 归位、P2 cpu-arm 补齐、P3 门禁与验收
 - [x86 builtin device units](x86-builtin-units.md) — step 8 PIO 契约、显式 x86 设备 ComponentClass Unit、KVM service unit、无 builtin_devices 旁路
 - [KVM pause/resume](kvm-pause-resume.md) — step 9 ExecutionScope 单一权威、backend pause 契约、flat bounded host slice、10s 默认
