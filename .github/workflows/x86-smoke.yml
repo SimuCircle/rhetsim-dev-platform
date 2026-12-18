@@ -10,8 +10,15 @@ name: x86-smoke
 
 on:
   workflow_dispatch:
+  # Push/PR-triggered runs are mandatory on the self-hosted runner (the
+  # branch-protection setup decides whether the check is required for merges;
+  # without a registered runner the job stays queued).
+  push:
+    branches: [main]
+  pull_request:
   schedule:
-    # Nightly, off the hour to avoid the fleet-wide cron spike.
+    # Nightly, off the hour to avoid the fleet-wide cron spike; the nightly
+    # stays opt-in through X86_SMOKE_ENABLED until a runner is registered.
     - cron: "43 3 * * *"
 
 concurrency:
@@ -23,7 +30,7 @@ permissions:
 
 jobs:
   smoke:
-    if: github.event_name == 'workflow_dispatch' || vars.X86_SMOKE_ENABLED == 'true'
+    if: github.event_name != 'schedule' || vars.X86_SMOKE_ENABLED == 'true'
     runs-on: [self-hosted, linux, x86_64, kvm]
     timeout-minutes: 60
     env:
@@ -131,6 +138,7 @@ jobs:
       - name: x86 KVM integration tests
         env:
           RHETSIM_REQUIRE_KVM: "1"
+          RHETSIM_SKIP_REPORT: ${{ github.workspace }}/skip-report.tsv
           CARGO_TARGET_DIR: ${{ github.workspace }}/workspace/shared/cargo-target
         run: |
           src=repos/rhetsim
@@ -143,6 +151,14 @@ jobs:
             --test components-cpu-x86-poweroff \
             --test components-cpu-x86-protected_mmio \
             --test components-cpu-x86-uart_irq
+
+      - name: Upload skip report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: x86-smoke-skip-report
+          path: skip-report.tsv
+          if-no-files-found: ignore
 
       - name: Upload smoke logs
         if: always()

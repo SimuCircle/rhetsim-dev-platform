@@ -95,7 +95,20 @@ jobs:
         run: scripts/build-smp-kernel.sh --instance riscv-virt
 
       - name: Simulator tests (including MTTCG atomics)
+        env:
+          # External-asset suites (dpu_child/spike difftest/isa compliance)
+          # record skips in the unified report; upload the file so skip
+          # statistics are queryable from the run artifacts.
+          RHETSIM_SKIP_REPORT: ${{ github.workspace }}/skip-report.tsv
         run: ./run.sh test sim
+
+      - name: Upload skip report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-skip-report
+          path: skip-report.tsv
+          if-no-files-found: ignore
 
       - name: 4-hart SMP boot gate
         run: |

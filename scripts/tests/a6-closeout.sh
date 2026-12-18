@@ -148,8 +148,7 @@ run_step source_pin bash -c '
 
 run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-core -p rhetsim-control -p rhetsim-cli -p rhetsim-test \
-    -p rhetsim-tests --all-targets --no-deps -- -D warnings
+    --workspace --all-targets --no-deps -- -D warnings
 run_step workspace_tests "$ROOT/run.sh" test sim --instance "$INSTANCE"
 run_step invariants python3 "$ROOT/scripts/lib/check_5a_invariants.py" "$src"
 run_step dependency_rule "$src/scripts/check-component-deps.sh"
