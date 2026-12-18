@@ -131,7 +131,13 @@ FabricPort 与 `mpu0` TranslationDomain 见
   `ModelDesc.tolerances`（`ModelTolerance`）声明式偏差包络，KPU/AI2D/NPU
   的 loose/approximate 模型已声明精确/100% envelope。`rhetsim-control`
   提供可复用的 `CrossModelChecker` 库（finding → `Violation` →
-  `CheckerBundle`），当前在 conformance 阶段生效；运行时接线为后续项。
+  `CheckerBundle`）。运行时接线已落地：`--cross-model` 多趟入口对
+  manifest 中多 fidelity 组件逐档重跑同一 workload，每趟收集
+  `CrossModelObservation`（canonical 事件来自组件 trace 的 dma/mmio/irq
+  类别、invariant metric 来自 `invariant=true` 采样、tolerance 来自
+  `ModelDesc.tolerances`），全部结束后统一比较并汇入 `CheckerBundle`；
+  `checker.json` 出现 `cross_model_*` 规则与 `cross_model` 摘要段（digest
+  稳定），`Fail` 门禁非零退出。
   见 `rhetsim:docs/design/cross-validation.md`（`A2-CV1`）。
 - A3 timing/QoS 契约已落地：foundation `rhetsim-core::qos` 定义
   `QosProfile`/`QosRequest`/`QosCompletion`/`QosModel` 与确定性
