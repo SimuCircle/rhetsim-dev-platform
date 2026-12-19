@@ -99,6 +99,7 @@
 
 ## 参考拓扑、边界与历史工作
 
+- [Sapphire DPU plan](sapphire-dpu-plan.md) — 先建模 Corundum NIC，再构建 Sapphire DPU（RISC-V 控制面、SR-IOV VF、ACL/流表、隧道、加解密/压缩、QoS、遥测、virtio-net/blk）
 - [Heterogeneous RISC-V SoC](hetero-riscv-soc.md) — PCIe 4-hart RISC-V SoC、DMA/IOMMU/vDPA 全栈
 - [Hetero SoC instance](hetero-soc-instance.md) — x86-kvm-dpu instance 与内外 Linux 场景
 - [x86 KVM](x86-kvm.md) — bzImage/ACPI/SMP、OVMF/fw_cfg、virtio-iommu/PCI、qcow2/slirp
