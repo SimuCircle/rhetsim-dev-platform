@@ -187,6 +187,66 @@ def main() -> int:
     if validator.is_file() and "read_dts_isa" in validator.read_text(encoding="utf-8"):
         failures.append("validator: platform still reads board DTS ISA")
 
+    # 6. Control-plane endpoints (B6): generic ShutdownSink/Console contracts
+    #    replace RISC-V finisher/console specialization in platform code.
+    host = src / "foundation" / "rhetsim-core" / "src" / "host.rs"
+    if not host.is_file():
+        failures.append("missing foundation/rhetsim-core/src/host.rs")
+    else:
+        text = host.read_text(encoding="utf-8")
+        for needle in ("pub enum ExitKind", "pub struct ExitRequest", "pub trait ShutdownSink"):
+            if needle not in text:
+                failures.append(f"core host.rs: missing `{needle}`")
+    unit_src = src / "foundation" / "rhetsim-core" / "src" / "unit.rs"
+    if unit_src.is_file():
+        text = unit_src.read_text(encoding="utf-8")
+        if "fn shutdown_sink(" not in text:
+            failures.append("core unit.rs: missing Unit::shutdown_sink accessor")
+        if "fn reset_requested(" in text:
+            failures.append("core unit.rs: concrete Unit::reset_requested remains")
+    sifive = src / "components" / "misc" / "rhetsim-misc-sifive-test" / "src" / "lib.rs"
+    if not sifive.is_file():
+        failures.append("missing SiFiveTest component source")
+    else:
+        text = sifive.read_text(encoding="utf-8")
+        for needle in ("impl ShutdownSink for SiFiveTest", "ComponentRole::ShutdownSink"):
+            if needle not in text:
+                failures.append(f"SiFiveTest: missing `{needle}`")
+        if "ResetRequest" in text:
+            failures.append("SiFiveTest: concrete ResetRequest enum remains")
+    for rel_root in ("simulator", "entry"):
+        check_no_match(
+            failures,
+            src / rel_root,
+            src,
+            re.compile(r"\b(?:ResetRequest|SiFiveTest)\b"),
+            "platform uses RISC-V shutdown finisher type",
+        )
+    free_running = src / "simulator" / "rhetsim-control" / "src" / "free_running.rs"
+    if not free_running.is_file():
+        failures.append("missing simulator/rhetsim-control/src/free_running.rs")
+    else:
+        text = free_running.read_text(encoding="utf-8")
+        for needle in ("ComponentRole::Console", "ComponentRole::ShutdownSink", "ShutdownSink"):
+            if needle not in text:
+                failures.append(f"control free_running.rs: missing `{needle}` endpoint discovery")
+    monitor = src / "entry" / "rhetsim-cli" / "src" / "monitor.rs"
+    if monitor.is_file() and "uart0" in monitor.read_text(encoding="utf-8"):
+        failures.append("CLI monitor still hardcodes the uart0 console id")
+    x86_devices = src / "components" / "cpu" / "rhetsim-cpu-x86" / "src" / "devices.rs"
+    if not x86_devices.is_file():
+        failures.append("missing x86 devices source")
+    else:
+        text = x86_devices.read_text(encoding="utf-8")
+        for needle in ("ComponentRole::Console", "ComponentRole::ShutdownSink"):
+            if needle not in text:
+                failures.append(f"x86 devices: missing `{needle}` role")
+    if (src / "entry" / "rhetsim-builtin" / "src" / "boot.rs").is_file():
+        text = (src / "entry" / "rhetsim-builtin" / "src" / "boot.rs").read_text(encoding="utf-8")
+        for needle in ("ResetRequest", "SiFiveTest"):
+            if needle in text:
+                failures.append(f"builtin boot façade still exports `{needle}`")
+
     if failures:
         print("Phase 5B CPU-MOD invariant check failed:")
         for failure in failures:
