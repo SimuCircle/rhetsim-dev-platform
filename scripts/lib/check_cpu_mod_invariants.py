@@ -2,7 +2,9 @@
 """Check the Phase 5B CPU-MOD architectural invariants in rhetsim."""
 
 import re
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 
@@ -21,15 +23,7 @@ def check_no_match(failures, root: Path, src: Path, pattern: re.Pattern, label: 
                 failures.append(f"{rel}:{lineno}: {label}: {line.strip()}")
 
 
-def main() -> int:
-    if len(sys.argv) != 2:
-        print(f"usage: {sys.argv[0]} <rhetsim-src>", file=sys.stderr)
-        return 2
-    src = Path(sys.argv[1])
-    if not src.is_dir():
-        print(f"missing rhetsim source directory: {src}", file=sys.stderr)
-        return 1
-
+def check_root(src: Path) -> list[str]:
     failures = []
     entry = src / "entry"
     cpu = src / "components" / "cpu"
@@ -156,6 +150,13 @@ def main() -> int:
             src,
             re.compile(r"\bRiscvCpuType\b"),
             "platform uses RiscvCpuType directly",
+        )
+        check_no_match(
+            failures,
+            src / rel_root,
+            src,
+            re.compile(r"\b(?:ArmCpuType|ArmProfileFamily)\b"),
+            "platform uses ARM CPU profile type directly",
         )
     layers = src / "simulator" / "rhetsim-manifest" / "src" / "data" / "layers.rs"
     if layers.is_file():
@@ -369,6 +370,222 @@ def main() -> int:
     if not arch_gate.is_file():
         failures.append("missing scripts/check-arch-contracts.py static gate")
 
+    return failures
+
+
+def self_test() -> int:
+    tmp = Path(tempfile.mkdtemp(prefix="rhetsim-cpu-mod-invariants-"))
+    try:
+        files = {
+            "components/cpu/rhetsim-cpu-riscv/src/isa/profile.rs": (
+                "use rhetsim_kit::ProfileDescriptor;\n"
+                "pub enum RiscvCpuType { Default }\n"
+                "impl RiscvCpuType { pub fn aliases() {} }\n"
+                "pub fn profile_descriptors() { let _ = ProfileDescriptor; }\n"
+            ),
+            "components/cpu/rhetsim-cpu-riscv/src/isa/mod.rs": "pub mod profile;\n",
+            "components/cpu/rhetsim-cpu-riscv/src/system/class.rs": (
+                "pub fn class() { let _ = builder.profiles(); }\n"
+            ),
+            "components/cpu/rhetsim-cpu-arm/src/isa/profile.rs": (
+                "pub enum ArmProfileFamily { Aarch64 }\n"
+                "pub enum ArmCpuType { Default }\n"
+                "pub fn profile_descriptors() {}\n"
+            ),
+            "components/cpu/rhetsim-cpu-arm/src/isa/mod.rs": "pub mod profile;\n",
+            "components/cpu/rhetsim-cpu-arm/src/system/class.rs": (
+                "pub fn class() { let _ = builder.profiles(); }\n"
+            ),
+            "components/cpu/rhetsim-cpu-x86/src/devices.rs": (
+                "fn roles() { let _ = (ComponentRole::Console, ComponentRole::ShutdownSink); }\n"
+            ),
+            "components/accel/rhetsim-accel-gpgpu/src/lib.rs": "pub fn gpgpu() {}\n",
+            "components/misc/rhetsim-misc-sifive-test/src/lib.rs": (
+                "pub struct SiFiveTest;\n"
+                "impl ShutdownSink for SiFiveTest {}\n"
+                "fn role() -> ComponentRole { ComponentRole::ShutdownSink }\n"
+            ),
+            "foundation/rhetsim-tcg/src/lib.rs": "pub fn tcg() {}\n",
+            "foundation/rhetsim-kit/src/class.rs": (
+                "pub struct ProfileDescriptor;\n"
+                "pub struct Class { pub profiles: Vec<ProfileDescriptor> }\n"
+            ),
+            "foundation/rhetsim-kit/src/system_desc.rs": (
+                "pub trait SystemDescriber {}\n"
+                "pub trait SystemDescSink { fn bind_unit(&mut self); }\n"
+                "pub struct SystemDescCtx;\n"
+            ),
+            "foundation/rhetsim-kit/src/behavior.rs": (
+                "pub enum AttachRole {}\n"
+                "pub struct CompanionUnit;\n"
+                "pub struct Behavior { pub attach: Option<()> }\n"
+            ),
+            "foundation/rhetsim-core/src/host.rs": (
+                "pub enum ExitKind {}\n"
+                "pub struct ExitRequest;\n"
+                "pub trait ShutdownSink {}\n"
+            ),
+            "foundation/rhetsim-core/src/unit.rs": (
+                "pub trait Unit { fn shutdown_sink(&self); }\n"
+            ),
+            "foundation/rhetsim-core/src/boot.rs": "pub trait MachineCoreControl {}\n",
+            "simulator/rhetsim-dtb/src/lib.rs": (
+                "pub struct DtbWriter;\n"
+                "impl SystemDescSink for DtbWriter {}\n"
+            ),
+            "simulator/rhetsim-dtb/src/overlay.rs": (
+                "pub struct DtbOverlay;\n"
+                "impl SystemDescSink for DtbOverlay {}\n"
+            ),
+            "simulator/rhetsim-realizer/src/boot_prepare.rs": (
+                "fn boot() { let _ = DtbOverlay; apply_dtb_overlay(); }\n"
+            ),
+            "simulator/rhetsim-realizer/src/realizer/platform_model.rs": (
+                "pub struct Platform { pub services: SharedServices }\n"
+            ),
+            "simulator/rhetsim-control/src/free_running.rs": (
+                "fn f() { let _ = (ComponentRole::Console, ComponentRole::ShutdownSink); }\n"
+                "fn reset_on_domain_lifecycle() {}\n"
+                "// ShutdownSink\n"
+            ),
+            "simulator/rhetsim-control/src/manifest_overrides.rs": (
+                "fn f() { let _ = AttachRole; }\n"
+            ),
+            "simulator/rhetsim-control/src/execute.rs": (
+                "fn run() { validate_with_catalog(); expand_with_catalog(); find_any_pci_host(); }\n"
+            ),
+            "simulator/rhetsim-manifest/src/data/layers.rs": "pub fn layers() {}\n",
+            "simulator/rhetsim-manifest/src/pipeline/validator.rs": "pub fn validate() {}\n",
+            "simulator/rhetsim-manifest/src/plans/dtb.rs": "pub fn dtb() {}\n",
+            "entry/rhetsim-cli/src/boot/platform/attach.rs": (
+                "fn attach() { as_machine_control(); }\n"
+            ),
+            "entry/rhetsim-cli/src/boot/mod.rs": "pub mod plan;\npub mod platform;\n",
+            "entry/rhetsim-cli/src/boot/plan.rs": "pub fn plan() {}\n",
+            "entry/rhetsim-cli/src/monitor.rs": "pub fn monitor() {}\n",
+            "entry/rhetsim-builtin/src/boot.rs": "pub fn boot() {}\n",
+            "tests/fixtures/virtual_cpu/src/lib.rs": "pub fn fixture() {}\n",
+            "tests/runtime/cpu_as_unit.rs": "fn test() {}\n",
+            "scripts/check-arch-contracts.py": "#!/usr/bin/env python3\n",
+        }
+        for rel, text in files.items():
+            path = tmp / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+
+        clean = check_root(tmp)
+        if clean:
+            print("cpu-mod-invariants self-test: clean fixture failed:", file=sys.stderr)
+            for failure in clean:
+                print(f"  {failure}", file=sys.stderr)
+            return 1
+
+        def expect_violation(label: str, rel: str, text: str, needle: str) -> bool:
+            target = tmp / rel
+            original = target.read_text(encoding="utf-8") if target.exists() else None
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding="utf-8")
+            failures = check_root(tmp)
+            if original is None:
+                target.unlink()
+            else:
+                target.write_text(original, encoding="utf-8")
+            if not any(needle in failure for failure in failures):
+                print(
+                    f"cpu-mod-invariants self-test: {label} did not report {needle!r}",
+                    file=sys.stderr,
+                )
+                for failure in failures:
+                    print(f"  {failure}", file=sys.stderr)
+                return False
+            return True
+
+        checks = [
+            (
+                "CPU backend seam",
+                "components/cpu/rhetsim-cpu-riscv/src/bad.rs",
+                "use host_backends::x86_64;\n",
+                "CPU component imports host_backends::x86_64",
+            ),
+            (
+                "CPU constructor",
+                "entry/rhetsim-cli/src/bad_ctor.rs",
+                "fn bad() { RiscvCpu::new(); }\n",
+                "direct CPU constructor outside CPU class factory",
+            ),
+            (
+                "platform architecture type",
+                "simulator/rhetsim-manifest/src/bad_arch.rs",
+                "fn bad() { let _ = RiscvCpuType::default(); }\n",
+                "platform uses RiscvCpuType directly",
+            ),
+            (
+                "platform ARM architecture type",
+                "simulator/rhetsim-manifest/src/bad_arm_arch.rs",
+                "fn bad() { let _ = ArmCpuType::default(); }\n",
+                "platform uses ARM CPU profile type directly",
+            ),
+            (
+                "removed generic profile API",
+                "simulator/rhetsim-manifest/src/bad_profile.rs",
+                "fn bad() { let _ = CpuArch::Riscv; }\n",
+                "platform/foundation uses removed generic profile API",
+            ),
+            (
+                "profile required symbol",
+                "components/cpu/rhetsim-cpu-arm/src/isa/profile.rs",
+                "pub fn empty() {}\n",
+                "missing `ArmProfileFamily`",
+            ),
+            (
+                "boot attach contract",
+                "entry/rhetsim-cli/src/boot/platform/attach.rs",
+                "fn attach() {}\n",
+                "CLI boot attach does not use MachineCoreControl",
+            ),
+            (
+                "execute type escape",
+                "simulator/rhetsim-control/src/execute.rs",
+                "fn run() { validate_with_catalog(); expand_with_catalog(); find_any_pci_host(); x.downcast::<Y>(); }\n",
+                "control execute still uses",
+            ),
+            (
+                "control endpoint type",
+                "components/misc/rhetsim-misc-sifive-test/src/lib.rs",
+                "pub enum ResetRequest {}\n",
+                "SiFiveTest: concrete ResetRequest enum remains",
+            ),
+        ]
+        for label, rel, text, needle in checks:
+            if not expect_violation(label, rel, text, needle):
+                return 1
+
+        fixture = tmp / "tests/fixtures/virtual_cpu/src/lib.rs"
+        original = fixture.read_text(encoding="utf-8")
+        fixture.unlink()
+        failures = check_root(tmp)
+        fixture.write_text(original, encoding="utf-8")
+        if not any("missing tests/fixtures/virtual_cpu fixture" in failure for failure in failures):
+            print("cpu-mod-invariants self-test: missing fixture was not rejected", file=sys.stderr)
+            return 1
+        print("cpu-mod-invariants self-test: ok")
+        return 0
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    if args == ["--self-test"]:
+        return self_test()
+    if len(args) != 1:
+        print(f"usage: {sys.argv[0]} [--self-test] <rhetsim-src>", file=sys.stderr)
+        return 2
+    src = Path(args[0])
+    if not src.is_dir():
+        print(f"missing rhetsim source directory: {src}", file=sys.stderr)
+        return 1
+    failures = check_root(src)
     if failures:
         print("Phase 5B CPU-MOD invariant check failed:")
         for failure in failures:

@@ -965,8 +965,10 @@ pub struct ArmCpu {
 **C. 更新现有依赖门禁**：
 - `scripts/check-component-deps.sh`：从 `FOUNDATION_ALLOWLIST` 删除
   `rhetsim-cpu-profile`、`rhetsim-arm-intc-api`；通用组件不得依赖架构专属
-  crate，只允许按 CPU 组件白名单（`rhetsim-cpu-riscv -> rhetsim-riscv-isa`
-  等）；增加自测用例；
+  crate，只允许按组件白名单（CPU 组件及明确批准的架构相关加速器，如
+  `rhetsim-cpu-riscv -> rhetsim-riscv-isa`、`rhetsim-accel-gpgpu ->
+  rhetsim-riscv-isa`；GPGPU 的 SIMT 执行器共享 RV64 解码器，不依赖
+  CPU 组件）；增加自测用例；
 - `check-layer-deps.sh`：补 foundation 不得依赖架构组件校验；
 - `control` 内 machine provider/数据模板模块：允许 machine 名称与 kind
   字符串作为模板数据，但禁止具体 Rust 类型与架构分支；白名单写入脚本并
