@@ -66,6 +66,7 @@
 
 - [Linux boot to /init](linux-boot-initramfs.md) — initramfs、PLIC UART IRQ、SSTC timer
 - [2-hart SMP boot](linux-boot-smp.md) — SMP kernel、per-hart PLIC/CLINT
+- [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp
 - [JIT performance tuning](jit-perf-tuning.md) — tiering/fast TLB/负链优化/page-level 实验
