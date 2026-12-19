@@ -77,12 +77,15 @@ use `test boot` for the platform-level boot check.
 `test arm64-linux` builds or reuses the cached ARM64 Linux `Image`
 (`scripts/build-arm64-kernel.sh`) and minimal static-`/init` initramfs
 (`scripts/build-arm64-initramfs.sh`) with the pinned cross toolchain, then runs
-the `cli-arm_linux_boot` test through the generic manifest/DTB/ShutdownSink
-platform path. The test checks EL1, MMU/exception handling, Generic Timer,
-GICv3, 8250 UART, the `/init` markers and clean poweroff. Without assets the
-integration test skips via `support::skip`; set `RHETSIM_REQUIRE_ARM64=1` to
-make missing assets a failure, or override `RHETSIM_ARM64_KERNEL` /
-`RHETSIM_ARM64_INITRD`.
+the `cli-arm_linux_boot` tests through the generic manifest/DTB/ShutdownSink
+platform path. The single-hart test checks EL1, MMU/exception handling, Generic
+Timer, GICv3, 8250 UART, the `/init` markers and clean poweroff. The two-hart
+spin-table SMP test additionally checks DTB CPU nodes and release addresses,
+the second GICv3 redistributor, `CPU1: Booted secondary processor`, SGI/IPI
+delivery and system-wide alternatives under `stop_machine`, and expects both
+CPUs to reach `/init` and power off cleanly. Without assets the integration
+tests skip via `support::skip`; set `RHETSIM_REQUIRE_ARM64=1` to make missing
+assets a failure, or override `RHETSIM_ARM64_KERNEL` / `RHETSIM_ARM64_INITRD`.
 
 ## K230 tests
 

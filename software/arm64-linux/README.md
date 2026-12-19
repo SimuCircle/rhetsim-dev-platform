@@ -1,6 +1,7 @@
 # ARM64 Linux guest assets
 
-Minimal source for the ARM64 Linux boot acceptance test:
+Minimal source for the ARM64 Linux boot acceptance tests (single-hart and
+spin-table two-hart SMP):
 
 - `init.c` — freestanding static `/init`. It prints
   `RHETSIM_ARM64_INIT_BEGIN` / `RHETSIM_ARM64_INIT_OK` on stdout and requests

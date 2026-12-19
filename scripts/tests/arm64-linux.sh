@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build (or reuse) the cached ARM64 Linux Image + minimal initramfs and run the
-# generic-platform ARM64 Linux boot integration test.
+# generic-platform ARM64 Linux boot integration tests (1-hart and 2-hart SMP).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
