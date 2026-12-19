@@ -11,6 +11,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT/scripts/lib/common.sh"
 
 INSTANCE="${CLOSEOUT_CPU_MOD_INSTANCE:-riscv-virt}"
+K230_INSTANCE="${CLOSEOUT_CPU_MOD_K230_INSTANCE:-canmv-k230}"
 NO_BUILD=0
 ALLOW_PARTIAL=0
 SOURCE_REF=""
@@ -19,6 +20,8 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --instance) INSTANCE="$2"; shift 2 ;;
         --instance=*) INSTANCE="${1#*=}"; shift ;;
+        --k230-instance) K230_INSTANCE="$2"; shift 2 ;;
+        --k230-instance=*) K230_INSTANCE="${1#*=}"; shift ;;
         --no-build) NO_BUILD=1; shift ;;
         --allow-partial) ALLOW_PARTIAL=1; shift ;;
         --source-ref) SOURCE_REF="$2"; shift 2 ;;
@@ -26,8 +29,8 @@ while [ $# -gt 0 ]; do
         --step-timeout) STEP_TIMEOUT="$2"; shift 2 ;;
         --step-timeout=*) STEP_TIMEOUT="${1#*=}"; shift ;;
         --help|-h)
-            echo "usage: $0 [--instance NAME] [--no-build] [--allow-partial]"
-            echo "          [--source-ref REF] [--step-timeout SEC]"
+            echo "usage: $0 [--instance NAME] [--k230-instance NAME] [--no-build]"
+            echo "          [--allow-partial] [--source-ref REF] [--step-timeout SEC]"
             exit 0
             ;;
         *) die "unknown argument: $1" ;;
@@ -35,14 +38,24 @@ while [ $# -gt 0 ]; do
 done
 
 validate_instance_name "$INSTANCE"
+validate_instance_name "$K230_INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
+k230_ws="$(instance_workspace "$K230_INSTANCE")"
 require_dir "$ws"
+require_dir "$k230_ws"
 
 src="${RHETSIM_SRC:-$ROOT/workspace/instances/riscv-virt/src/rhetsim}"
 require_dir "$src"
 require_file "$src/Cargo.toml"
 require_cmd cargo
 require_cmd python3
+# Spike difftest and DC-1 preflight need dtc: prefer a user-local dtc package.
+for candidate in "${HOME:-/nonexistent}"/.local/opt/dtc-*/usr/bin; do
+    if [ -x "$candidate/dtc" ]; then
+        export PATH="$candidate:$PATH"
+        break
+    fi
+done
 export RHETSIM_SRC="$src"
 export CARGO_TARGET_DIR="${RHETSIM_CPU_MOD_CARGO_TARGET:-$src/target}"
 export RHETSIM_RISCV_SOC_FIRMWARE="${RHETSIM_RISCV_SOC_FIRMWARE:-$ROOT/software/hetero/firmware/hetero.bin}"
@@ -117,11 +130,25 @@ run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-runtime -p rhetsim-control -p rhetsim-cli -p rhetsim-builtin \
     --all-targets --no-deps -- -D warnings
 run_step invariants python3 "$ROOT/scripts/lib/check_cpu_mod_invariants.py" "$src"
-run_step architecture_self_test "$src/scripts/check-arch-contracts.py" --self-test
-run_step architecture_contracts "$src/scripts/check-arch-contracts.py"
-run_step workspace_tests "$ROOT/run.sh" test sim --instance "$INSTANCE"
+run_step invariants_self_test python3 "$ROOT/scripts/lib/check_cpu_mod_invariants.py" --self-test
+run_step control_flow_invariants python3 "$ROOT/scripts/lib/check_5a_invariants.py" "$src"
+run_step control_flow_invariants_self_test python3 "$ROOT/scripts/lib/check_5a_invariants.py" --self-test
+run_step layer_rule "$src/scripts/check-layer-deps.sh"
+run_step layer_rule_self_test "$src/scripts/check-layer-deps.sh" --self-test
 run_step dependency_rule "$src/scripts/check-component-deps.sh"
 run_step dependency_rule_self_test "$src/scripts/check-component-deps.sh" --self-test
+run_step architecture_self_test "$src/scripts/check-arch-contracts.py" --self-test
+run_step architecture_contracts "$src/scripts/check-arch-contracts.py"
+run_step a6_coverage "$ROOT/run.sh" test a6-coverage "$INSTANCE"
+run_step workspace_tests "$ROOT/run.sh" test sim --instance "$INSTANCE"
+run_step fixture_virtual_cpu cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-tests --test runtime-cpu_as_unit
+run_step fixture_manifest_only_soc cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-tests --test cli-arm_boot
+run_step fixture_same_isa_profile cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-tests --test runtime-cpu_profiles
+run_step fixture_plugin_ip_metadata cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-tests --test plugin-abi --test cli-plugin --test ip-package
 run_step host_backend_contract cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tcg --test host_backend
 run_step profile_contract cargo test --manifest-path "$src/Cargo.toml" \
@@ -137,12 +164,32 @@ run_step cpu_conformance cargo test --manifest-path "$src/Cargo.toml" \
 
 if [ "$NO_BUILD" -eq 1 ]; then
     record_skipped build_riscv "--no-build"
+    record_skipped build_k230 "--no-build"
 else
     run_step build_riscv "$ROOT/run.sh" build "$INSTANCE"
+    run_step build_k230 "$ROOT/run.sh" build "$K230_INSTANCE"
 fi
 
+cli_bin="$ws/bin/rhetsim"
+if [ -x "$cli_bin" ]; then
+    run_step cli_golden python3 "$ROOT/scripts/lib/check_cli_ux_p0.py" \
+        "$cli_bin" "$src" "$rhetsim_commit" "$pin_ref"
+else
+    record_skipped cli_golden "missing $cli_bin"
+fi
+
+run_step isa_compliance "$ROOT/run.sh" test isa "$INSTANCE"
+run_step spike_difftest "$ROOT/run.sh" test difftest "$INSTANCE"
 run_step boot "$ROOT/run.sh" test boot "$INSTANCE"
+run_step boot_no_jit "$ROOT/run.sh" test boot "$INSTANCE" -- --no-jit
 run_step boot_matrix "$ROOT/run.sh" test boot-matrix "$INSTANCE" --no-shell
+run_step smp_4_8_hart "$ROOT/run.sh" test smp "$INSTANCE" --harts 4,8 --runs 1
+run_step smp_mttcg_fast "$ROOT/run.sh" test smp "$INSTANCE" --harts 4 --runs 1 \
+    --mttcg --mttcg-mode fast
+run_step a2_cross_model cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-tests --test cli-cross_model
+run_step a3_qos cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-tests --test runtime-qos_runtime
 if [ -x "$ws/bin/rhetsim" ]; then
     run_step x86_smoke "$ROOT/run.sh" test x86 --sim "$ws/bin/rhetsim"
 else
@@ -154,6 +201,11 @@ if [ "$NO_BUILD" -eq 1 ]; then
 else
     run_step a5_compat "$ROOT/run.sh" test a5-closeout "$INSTANCE" \
         --source-ref "$expected_ref"
+fi
+if [ -x "$k230_ws/bin/rhetsim" ]; then
+    run_step k230_k4 "$ROOT/run.sh" test k230-k4 "$K230_INSTANCE" --no-build
+else
+    record_skipped k230_k4 "missing $k230_ws/bin/rhetsim"
 fi
 
 python3 - "$report_dir" "$INSTANCE" "$rhetsim_commit" "$platform_commit" \
@@ -210,6 +262,47 @@ criteria = {
         "fmt",
         "clippy",
         "workspace_tests",
+    ],
+    "static_arch_gates": [
+        "status_check",
+        "verify_lock",
+        "source_pin",
+        "invariants",
+        "invariants_self_test",
+        "control_flow_invariants",
+        "control_flow_invariants_self_test",
+        "layer_rule",
+        "layer_rule_self_test",
+        "dependency_rule",
+        "dependency_rule_self_test",
+        "architecture_self_test",
+        "architecture_contracts",
+        "a6_coverage",
+        "fmt",
+        "clippy",
+    ],
+    "dynamic_fixtures": [
+        "fixture_virtual_cpu",
+        "fixture_manifest_only_soc",
+        "fixture_same_isa_profile",
+        "fixture_plugin_ip_metadata",
+    ],
+    "regression_matrix": [
+        "workspace_tests",
+        "isa_compliance",
+        "spike_difftest",
+        "boot",
+        "boot_no_jit",
+        "boot_matrix",
+        "smp_4_8_hart",
+        "smp_mttcg_fast",
+        "build_k230",
+        "k230_k4",
+        "x86_smoke",
+        "a5_compat",
+        "a2_cross_model",
+        "a3_qos",
+        "cli_golden",
     ],
 }
 
@@ -290,6 +383,17 @@ lines.extend([
     f"`build_riscv`, `boot`, `boot_matrix`, `x86_smoke`, `a5_compat` | {exit_criteria['compatibility']} |",
     "| Status, lock, source pin, fmt, clippy, workspace tests and dependency rule pass | "
     f"`status_check`, `verify_lock`, `source_pin`, `fmt`, `clippy`, `workspace_tests` | {exit_criteria['code_quality']} |",
+    "",
+    "## D3 exit criteria",
+    "",
+    "| Criterion | Evidence | Status |",
+    "|---|---|---|",
+    "| Architecture/coupling gates: self-test + formal, layer/component deps, CPU-MOD invariants, no baseline | "
+    f"`invariants`, `invariants_self_test`, `control_flow_invariants`, `control_flow_invariants_self_test`, `layer_rule`, `layer_rule_self_test`, `dependency_rule`, `dependency_rule_self_test`, `architecture_self_test`, `architecture_contracts`, `a6_coverage` | {exit_criteria['static_arch_gates']} |",
+    "| Dynamic fixtures: virtual CPU, manifest-only SoC, same-ISA profile, plugin/IP metadata | "
+    f"`fixture_virtual_cpu`, `fixture_manifest_only_soc`, `fixture_same_isa_profile`, `fixture_plugin_ip_metadata` | {exit_criteria['dynamic_fixtures']} |",
+    "| Regression matrix: RISC-V ISA/difftest/SMP/MTTCG, K230 K4, x86+hetero, A5/A2/A3, CLI golden | "
+    f"`workspace_tests`, `isa_compliance`, `spike_difftest`, `boot`, `boot_no_jit`, `boot_matrix`, `smp_4_8_hart`, `smp_mttcg_fast`, `build_k230`, `k230_k4`, `x86_smoke`, `a5_compat`, `a2_cross_model`, `a3_qos`, `cli_golden` | {exit_criteria['regression_matrix']} |",
     "",
 ])
 with open(f"{report_dir}/cpu-mod-closeout.md", "w") as handle:

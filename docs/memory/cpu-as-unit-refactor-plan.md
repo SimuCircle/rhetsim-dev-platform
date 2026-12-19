@@ -2,8 +2,8 @@
 
 **记录日期：** 2026-12-18
 **对象：** `repos/rhetsim` pin `5ad37f3`，`rhetsim-dev-platform` 当前 `main`
-**状态：** P0/P1/P2 已完成；D2（cpu-arm）已于 2026-12-19 收口，证据见
-`d2-cpu-arm-closeout.md`；P3 门禁/夹具部分落地，待按 §8 完成收口。
+**状态：** P0/P1/P2/P3 已完成；D2（cpu-arm）与 D3（门禁/夹具/回归）已于
+2026-12-19 收口，证据见 `d2-cpu-arm-closeout.md` 与 `d3-closeout.md`。
 
 本文整理多轮讨论中的结论：对当前模拟器的客观评估、目标抽象（CPU 是
 更复杂的 Unit、平台不含架构特化）、当前差距，以及 P0–P3 重构清单与
@@ -1092,10 +1092,15 @@ P0（契约设计与落地）
   → P3（门禁/夹具/回归固化）
 ```
 
-当前状态（2026-12-19 更新）：**P0/P1/P2 已完成**；P2（D2 cpu-arm）
-验收见 `d2-cpu-arm-closeout.md`，CPU-MOD closeout 全部通过。
-P3 的静态架构门禁、虚拟 CPU 夹具与部分回归接线已落地，manifest-only SoC、
-同 ISA 新 profile 端到端测试及 closeout/CI 收口仍待完成。
+当前状态（2026-12-19 更新）：**P0/P1/P2/P3 已完成**。P2（D2 cpu-arm）
+验收见 `d2-cpu-arm-closeout.md`；P3（D3）静态架构门禁无豁免、虚拟 CPU /
+manifest-only SoC / 同 ISA 新 profile 夹具、RISC-V/x86/K230/hetero/A2/A3/CLI
+回归矩阵、sim/closeout 与 CI 接线及收口 evidence 见 `d3-closeout.md`。
+CPU-MOD / D3 closeout 报告位于
+`workspace/instances/riscv-virt/logs/cpu-mod-closeout/`。
+
+后续非 P3 清理项（锁策略、文档/CLI/模型语义、源码卫生等）按
+`post-review-work-plan-2026-12-18b.md` 的 D4 清单继续推进。
 
 **相关：** [[simulator-review-2026-12-18]]、
 [[simulator-architecture-code-review-2026-12-18]]、

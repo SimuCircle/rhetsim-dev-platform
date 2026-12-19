@@ -87,6 +87,27 @@ CPUs to reach `/init` and power off cleanly. Without assets the integration
 tests skip via `support::skip`; set `RHETSIM_REQUIRE_ARM64=1` to make missing
 assets a failure, or override `RHETSIM_ARM64_KERNEL` / `RHETSIM_ARM64_INITRD`.
 
+## CPU-as-unit gates and D3 closeout
+
+`./run.sh test cpu-mod-closeout` is the CPU-as-unit closeout gate. It runs the
+static architecture/dependency/CPU-MOD gates (self-test + formal), the three
+dynamic fixtures (virtual CPU, manifest-only SoC, same-ISA profile), plugin/IP
+metadata checks, CLI golden, `a6-coverage`, the RISC-V ISA/difftest/boot/no-JIT/
+SMP/MTTCG matrix, K230 K4, x86 KVM smoke, the A5 compatibility gate and the
+representative A2/A3 tests. The report is written to
+`workspace/instances/<instance>/logs/cpu-mod-closeout/cpu-mod-closeout.{json,md}`
+with an FNV-1a64 digest; closeout evidence is recorded in
+[`../memory/d3-closeout.md`](../memory/d3-closeout.md).
+
+`./run.sh test sim` runs the workspace tests and all static gates/self-tests
+(control-flow, CPU-MOD invariants, layer/component dependencies and architecture
+contracts). In CI, `.github/workflows/build.yml` runs those source gates,
+`cli-golden`, and the `cpu-fixtures` job; `.github/workflows/boot-matrix.yml`
+runs no-JIT boot, 4/8-hart SMP and 4-hart MTTCG-fast alongside ISA/difftest and
+the profile matrix. The full MTTCG matrix remains in the nightly/manual
+`mttcg.yml` workflow; K230 K4 stays in the self-hosted closeout because its
+SDK/image assets are not part of the hosted CI cache.
+
 ## K230 tests
 
 ```bash
@@ -104,6 +125,10 @@ assets a failure, or override `RHETSIM_ARM64_KERNEL` / `RHETSIM_ARM64_INITRD`.
 ./run.sh test k230-perf-bench   # K2/K7/K8 pipeline performance reports
 ```
 
+- The dual-core K230 boot tests (`k230-rtos`, `k230-official-rt`,
+  `k230-probe`, `k230-media`, `k230-ai`) default `RHETSIM_ARGS` to include
+  `--mttcg`: on x86-64 they run the fast MTTCG memory model, while other hosts
+  fall back to safe mode. Explicit `RHETSIM_ARGS` with `--mttcg` is preserved.
 - `test k230` boots the instance and checks the OpenSBI banner, the 223-source
   PLIC (208 external sources) with four contexts, `ttyS0`/`ttyS1`, the Linux
   memory map, and the `RHETSIM_INIT_*` markers.
@@ -257,10 +282,10 @@ under `soc/`. The `custom` profile always runs the instance's own manifest with
 the reference `riscv-virt` SoC DTB, independent of the profile the instance
 selected. Pass `--profiles "custom u74"` to narrow the matrix, `--no-shell` to
 skip the interactive check, and `--update-golden` to refresh signatures after an
-intentional boot change. CI runs the full matrix nightly and on pull requests
-that touch the platform scripts or lock file (`.github/workflows/boot-matrix.yml`);
-a simulator push can trigger it through a `repository_dispatch` of type
-`rhetsim-dev`.
+intentional boot change. CI runs the full matrix plus the no-JIT, 4/8-hart SMP
+and 4-hart MTTCG-fast steps nightly and on pull requests that touch the platform
+scripts or lock file (`.github/workflows/boot-matrix.yml`); a simulator push can
+trigger it through a `repository_dispatch` of type `rhetsim-dev`.
 
 `bench` runs the boot to `RHETSIM_INIT_OK` with `RHETSIM_JIT_STATS=1`, printing
 per-run wall time, guest steps, steps/s and the hart-0 JIT counters. Use

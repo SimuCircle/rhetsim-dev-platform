@@ -1,8 +1,9 @@
 name: mttcg
 
-# Opt-in MTTCG guard. The default boot-matrix workflow covers the sequential
-# path; this one runs the full workspace tests (including the cross-hart
-# atomics), the five-profile boot matrix on the MTTCG runtime, and a
+# Opt-in MTTCG guard. The required boot-matrix workflow covers the sequential
+# 4/8-hart path plus a 4-hart MTTCG-fast smoke; this workflow runs the full
+# workspace tests (including the cross-hart atomics), the five-profile boot
+# matrix on the MTTCG runtime, the 4-hart deterministic/safe guard, and a
 # report-only scaling benchmark. Dispatch it manually or let the nightly run.
 
 on:

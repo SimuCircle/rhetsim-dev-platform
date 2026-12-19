@@ -140,6 +140,14 @@ while [ $# -gt 0 ]; do
 done
 
 validate_instance_name "$INSTANCE"
+
+# The free-running boot engine defaults to the locked-bus reference mode;
+# these dual-core K230 tests need the fast MTTCG memory model to fit their
+# step/time budgets on x86-64. Keep an explicit RHETSIM_ARGS override intact.
+case " ${RHETSIM_ARGS:-} " in
+    *" --mttcg "*) ;;
+    *) export RHETSIM_ARGS="${RHETSIM_ARGS:+$RHETSIM_ARGS }--mttcg" ;;
+esac
 case "$REPEAT" in
     ''|*[!0-9]*) die "--repeat expects a positive integer" ;;
 esac

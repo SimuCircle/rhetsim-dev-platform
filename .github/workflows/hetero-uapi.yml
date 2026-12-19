@@ -25,10 +25,14 @@ jobs:
           COMPONENT_TOKEN: ${{ secrets.COMPONENT_TOKEN }}
         run: ./scripts/ci-git-auth.sh
 
-      - name: Fetch the rhetsim UAPI package
+      - name: Fetch the pinned rhetsim UAPI package
         run: |
-          git clone --depth 1 --branch dev \
-            https://github.com/hetworld/rhetsim.git "$RUNNER_TEMP/rhetsim"
+          ref="$(python3 scripts/lib/versions.py list | awk -F'|' '$1 == "rhetsim" { print $4 }')"
+          test -n "$ref"
+          git init -q "$RUNNER_TEMP/rhetsim"
+          git -C "$RUNNER_TEMP/rhetsim" fetch --depth 1 \
+            https://github.com/hetworld/rhetsim.git "$ref"
+          git -C "$RUNNER_TEMP/rhetsim" checkout -q FETCH_HEAD
 
       - name: Build example and UAPI assertions
         env:

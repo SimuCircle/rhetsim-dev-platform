@@ -93,6 +93,18 @@ jobs:
             exit 1
           fi
 
+      - name: Build SMP benchmark kernel
+        run: scripts/build-smp-kernel.sh --instance riscv-virt
+
+      - name: Linux boot without JIT
+        run: ./run.sh test boot riscv-virt -- --no-jit
+
+      - name: 4/8-hart SMP boot
+        run: ./run.sh test smp riscv-virt --harts 4,8 --runs 1
+
+      - name: 4-hart MTTCG boot (fast)
+        run: ./run.sh test smp riscv-virt --harts 4 --runs 1 --mttcg --mttcg-mode fast
+
       - name: ISA compliance (riscv-tests)
         run: ./run.sh test isa riscv-virt
 

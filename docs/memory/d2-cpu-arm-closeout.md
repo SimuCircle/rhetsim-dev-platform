@@ -92,9 +92,8 @@ HETERO_CC=<gcc-12-compatible> ./run.sh test cpu-mod-closeout
   subset 做差分测试，不是完整 Linux JIT 启动。
 - ARM 侧首版只验证到 2-hart；更多 CPU、PSCI/EL2、ACPI/OVMF 启动属于后续
   计划（见 `m6g-metal-arm64-ovmf-plan.md`）。
-- D3（门禁/动态夹具/回归矩阵固化）尚需按 `cpu-as-unit-refactor-plan.md`
-  §8 核对/补齐（例如 manifest-only SoC、同 ISA 新 profile 端到端测试、
-  CI closeout/golden 接线）；D4（锁策略/文档/CLI/模型语义/源码卫生）
+- D3（门禁/动态夹具/回归矩阵固化）已收口，证据见
+  [`d3-closeout.md`](d3-closeout.md)；D4（锁策略/文档/CLI/模型语义/源码卫生）
   尚未开始。
 - 本轮平台脚本修改与本文档尚未提交；提交后重新运行 closeout 会得到新的
   platform commit/digest。

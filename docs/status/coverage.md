@@ -1,6 +1,6 @@
 # 异构 SoC 建模覆盖矩阵
 
-> 状态：live 覆盖矩阵 · 2026-12-17（由 `./run.sh test a6-coverage` 校验）
+> 状态：live 覆盖矩阵 · 2026-12-19（由 `./run.sh test a6-coverage` 校验）
 >
 > 把 RhetSim 作为异构 SoC 建模平台的能力拆成可验证矩阵：每个参考拓扑一列，
 > 每个能力一行。`✗` 表示抽象缺口，`◐` 表示实现/扩展缺口，`✅` 表示当前抽象
@@ -192,6 +192,9 @@ FabricPort 与 `mpu0` TranslationDomain 见
   PMU/RAS/error injection 的 `◐` 标注；分层依赖方向由 rhetsim
   `scripts/check-layer-deps.sh` 与 `scripts/check-component-deps.sh` 门禁
   校验。
+- CPU-as-unit P0–P3 收口（静态架构门禁无豁免、虚拟 CPU / manifest-only SoC /
+  同 ISA 新 profile 夹具、RISC-V/x86/K230/hetero/A2/A3/CLI 回归与 CI 接线）
+  证据见 [`../memory/d3-closeout.md`](../memory/d3-closeout.md)。
 
 ## 3. 缺口与优先级
 

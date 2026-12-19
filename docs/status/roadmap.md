@@ -1,8 +1,8 @@
 # Roadmap and plans
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
-> Current focus: A0–A7, 5A/5B and CLI-UX P0–P2 complete; open platform phases
-> P3/P4/P7 and ecosystem follow-ups.
+> Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
+> complete; open platform phases P3/P4/P7 and ecosystem follow-ups.
 >
 > Platform release `v0.4.1`; pinned simulator `2d3cdf1e3d76`; status updated
 > 2026-12-19.
@@ -43,6 +43,8 @@ All architecture phases are complete:
 - **A0–A7**：契约与基线、Component/Manifest、Domain/Execution/Boundary、
   Component Kit、ModelDesc 模型族、横切能力、验证/证据门禁、生态与互操作。
 - **5A / 5B**：控制面抽取与 CPU 模块化收口。
+- **CPU-as-unit P0–P3（D1–D3）**：平台去架构特化门禁、动态夹具与回归矩阵
+  固化，证据见 [`../memory/d3-closeout.md`](../memory/d3-closeout.md)。
 - **CLI-UX P0–P2**：用户入口、测试前端、子命令/JSON/补全/QMP 与组件作者命令。
 
 Implementation evidence, digests, limitations and debugging notes are kept in

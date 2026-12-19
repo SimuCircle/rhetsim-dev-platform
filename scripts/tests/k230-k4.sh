@@ -60,7 +60,11 @@ done
 validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"
-if [ -e "$ws/src/rhetsim/.git" ]; then
+if [ -n "${RHETSIM_SRC:-}" ] && [ -f "$RHETSIM_SRC/Cargo.toml" ]; then
+    # Closeout callers pass the pinned/current worktree explicitly; prefer it
+    # over the instance worktree (mirrors a2/a3/a5 closeout behavior).
+    src="$RHETSIM_SRC"
+elif [ -e "$ws/src/rhetsim/.git" ]; then
     src="$ws/src/rhetsim"
 else
     src="${RHETSIM_SRC:-$REPOS_DIR/rhetsim}"

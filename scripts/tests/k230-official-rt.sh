@@ -26,7 +26,10 @@ source "$ROOT/scripts/lib/common.sh"
 
 INSTANCE="canmv-k230"
 BUILD=1
-STEPS="${BOOT_STEPS:-12000000000}"
+# The fast free-running engine reaches every marker (Linux login, IPCM,
+# demo prompt, census) within ~4e9 steps; 6e9 keeps margin without running
+# the idle capture loop to the old 12e9 wall-clock budget.
+STEPS="${BOOT_STEPS:-6000000000}"
 BOOT_TIMEOUT="${BOOT_TIMEOUT:-900}"
 IMAGE="${RHETSIM_K230_IMAGE:-$REPOS_DIR/k230-images/CanMV-K230_sdcard_v2.0_nncase_v2.10.0.img}"
 
@@ -54,6 +57,14 @@ while [ $# -gt 0 ]; do
 done
 
 validate_instance_name "$INSTANCE"
+
+# The free-running boot engine defaults to the locked-bus reference mode;
+# these dual-core K230 tests need the fast MTTCG memory model to fit their
+# step/time budgets on x86-64. Keep an explicit RHETSIM_ARGS override intact.
+case " ${RHETSIM_ARGS:-} " in
+    *" --mttcg "*) ;;
+    *) export RHETSIM_ARGS="${RHETSIM_ARGS:+$RHETSIM_ARGS }--mttcg" ;;
+esac
 [ "$BUILD" -eq 1 ] && "$ROOT/run.sh" build "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 require_dir "$ws"

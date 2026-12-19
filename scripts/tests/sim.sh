@@ -37,12 +37,26 @@ require_cmd cargo
 require_cmd python3
 
 if [ -f "$ROOT/scripts/lib/check_5a_invariants.py" ]; then
+    log "control-flow/registration/lock invariants self-test"
+    python3 "$ROOT/scripts/lib/check_5a_invariants.py" --self-test
     log "control-flow/registration/lock invariants in $src"
     python3 "$ROOT/scripts/lib/check_5a_invariants.py" "$src"
 fi
+if [ -f "$ROOT/scripts/lib/check_cpu_mod_invariants.py" ]; then
+    log "CPU-MOD invariants self-test"
+    python3 "$ROOT/scripts/lib/check_cpu_mod_invariants.py" --self-test
+    log "CPU-MOD invariants in $src"
+    python3 "$ROOT/scripts/lib/check_cpu_mod_invariants.py" "$src"
+fi
 if [ -x "$src/scripts/check-layer-deps.sh" ]; then
-    log "layer dependency rule in $src"
+    log "layer dependency rule self-test and check in $src"
+    "$src/scripts/check-layer-deps.sh" --self-test
     "$src/scripts/check-layer-deps.sh"
+fi
+if [ -x "$src/scripts/check-component-deps.sh" ]; then
+    log "component dependency rule self-test and check in $src"
+    "$src/scripts/check-component-deps.sh" --self-test
+    "$src/scripts/check-component-deps.sh"
 fi
 if [ -x "$src/scripts/check-arch-contracts.py" ]; then
     log "architecture contract gate in $src"
