@@ -36,19 +36,29 @@ MACHINE_NAMES = (
 QUOTED_MACHINE_RE = re.compile(
     r'"(?:' + "|".join(re.escape(name) for name in MACHINE_NAMES) + r')"'
 )
-LOCK_MISUSE_RE = re.compile(
-    # lock/read/write/get_mut with empty parens, or Condvar wait/wait_timeout
-    # with an argument, followed by panic/skip/remap handling. Recovery via
-    # unwrap_or_else(PoisonError::into_inner) / into_inner() is accepted.
-    r"\.(?:lock|read|write|get_mut)\(\)\s*\.(?:unwrap|expect|ok|map|map_err)\s*\("
-    r"|\.(?:wait|wait_timeout)\([^)]+\)\s*\.(?:unwrap|expect|ok|map|map_err)\s*\("
+LOCK_CALL = r"\.(?:lock|read|write|get_mut|try_lock)\s*\(\s*\)"
+LOCK_CALL_RE = re.compile(r"\.(?:lock|read|write|get_mut)\s*\(\s*\)")
+LOCK_HANDLING_RE = re.compile(
+    # Recovery via unwrap_or_else(PoisonError::into_inner) / into_inner()
+    # remains accepted because those names do not match this method list.
+    r"\s*\.\s*(?:unwrap|expect|ok|map_or|map_err|map)\s*\("
 )
+LOCK_OK_BIND_RE = re.compile(
+    r"\b(?:if\s+)?let\s+Ok\s*\([^)]*\)\s*=\s*[^;{}]*?" + LOCK_CALL,
+    re.S,
+)
+LOCK_MATCH_RE = re.compile(
+    r"\bmatch\s+[^;{}]*?" + LOCK_CALL,
+    re.S,
+)
+LOCK_TRY_RE = re.compile(r"\.try_lock\s*\(")
+CONDVAR_WAIT_RE = re.compile(r"\.(?:wait|wait_timeout)\s*\(")
 
 
-def _matching_brace(text: str, brace: int) -> int:
-    """Return the index just past the `}` matching the `{` at `brace`."""
+def _matching_delimiter(text: str, start: int, open_ch: str, close_ch: str) -> int:
+    """Return the index just past the delimiter matching `open_ch` at `start`."""
     depth = 0
-    i = brace
+    i = start
     in_line = False
     in_block = 0
     while i < len(text):
@@ -107,14 +117,45 @@ def _matching_brace(text: str, brace: int) -> int:
                     continue
             i += 1
             continue
-        if ch == "{":
+        if ch == open_ch:
             depth += 1
-        elif ch == "}":
+        elif ch == close_ch:
             depth -= 1
             if depth == 0:
                 return i + 1
         i += 1
     return len(text)
+
+
+def _matching_brace(text: str, brace: int) -> int:
+    """Return the index just past the `}` matching the `{` at `brace`."""
+    return _matching_delimiter(text, brace, "{", "}")
+
+
+def _matching_paren(text: str, paren: int) -> int:
+    """Return the index just past the `)` matching the `(` at `paren`."""
+    return _matching_delimiter(text, paren, "(", ")")
+
+
+def iter_lock_misuses(text: str):
+    """Yield `(offset, pattern_kind)` for each lock-policy bypass."""
+    found = []
+    for match in LOCK_OK_BIND_RE.finditer(text):
+        found.append((match.start(), "ok-binding"))
+    for match in LOCK_MATCH_RE.finditer(text):
+        found.append((match.start(), "match"))
+    for match in LOCK_TRY_RE.finditer(text):
+        found.append((match.start(), "try_lock"))
+    for match in LOCK_CALL_RE.finditer(text):
+        if LOCK_HANDLING_RE.match(text, match.end()):
+            found.append((match.start(), "direct"))
+    for match in CONDVAR_WAIT_RE.finditer(text):
+        end = _matching_paren(text, match.end() - 1)
+        if LOCK_HANDLING_RE.match(text, end):
+            found.append((match.start(), "condvar"))
+    found.sort()
+    for item in found:
+        yield item
 
 
 def strip_test_modules(text: str) -> str:
@@ -410,17 +451,18 @@ def check_lock_policy(src: Path, checks: Checks):
             if rel == "foundation/rhetsim-core/src/sync.rs":
                 continue
             scanned += 1
-            for match in LOCK_MISUSE_RE.finditer(flow):
-                lineno = flow.count("\n", 0, match.start()) + 1
-                line_start = flow.rfind("\n", 0, match.start()) + 1
-                line_end = flow.find("\n", match.end())
+            for offset, kind in iter_lock_misuses(flow):
+                lineno = flow.count("\n", 0, offset) + 1
+                line_start = flow.rfind("\n", 0, offset) + 1
+                line_end = flow.find("\n", offset)
                 if line_end < 0:
                     line_end = len(flow)
                 line = flow[line_start:line_end].strip()
                 if line.startswith("//"):
                     continue
                 checks.fail(
-                    f"{rel}:{lineno}: lock handling bypasses poison-recovery helpers: {line}"
+                    f"{rel}:{lineno}: lock handling bypasses poison-recovery helpers "
+                    f"({kind}): {line}"
                 )
     checks.notes.append(f"lock policy: scanned {scanned} production Rust files")
 
@@ -450,8 +492,22 @@ def run_self_test() -> int:
         (entry / "lib.rs").write_text("", encoding="utf-8")
         (entry / "locks.rs").write_text(
             "use std::sync::{Condvar, Mutex, MutexGuard};\n"
+            "use std::time::Duration;\n"
             "fn a(m: &mut Mutex<u8>) { let _ = m.get_mut().expect(\"x\"); }\n"
-            "fn b(c: &Condvar, g: MutexGuard<'_, u8>) { let _ = c.wait(g).expect(\"x\"); }\n",
+            "fn b(c: &Condvar, g: MutexGuard<'_, u8>) { let _ = c.wait(g).expect(\"x\"); }\n"
+            "fn c(m: &Mutex<u8>, c: &Condvar, g: MutexGuard<'_, u8>) {\n"
+            "    if let Ok(mut guard) = m.lock() { *guard += 1; }\n"
+            "    let Ok(guard) = m.lock() else { return; };\n"
+            "    match m.lock() { Ok(g) => drop(g), Err(_) => {} }\n"
+            "    let _ = m.lock().map_or(0, |g| *g);\n"
+            "    let _ = m.try_lock();\n"
+            "    let _ = c.wait_timeout(g, Duration::from_secs(1)).unwrap();\n"
+            "}\n"
+            "fn clean(m: &Mutex<u8>, c: &Condvar, g: MutexGuard<'_, u8>) {\n"
+            "    let _ = m.lock_or_recover();\n"
+            "    let _ = m.lock().unwrap_or_else(|e| e.into_inner());\n"
+            "    let _ = c.wait_or_recover(g);\n"
+            "}\n",
             encoding="utf-8",
         )
         checks = Checks()
@@ -459,16 +515,26 @@ def run_self_test() -> int:
         failures = checks.failures
         needles = {
             "machine name in entry flow": False,
-            "get_mut": False,
-            "wait": False,
+            "get_mut().expect": False,
+            "wait(g).expect": False,
+            "if let Ok": False,
+            "let Ok(guard)": False,
+            "match m.lock()": False,
+            "map_or": False,
+            "try_lock": False,
+            "wait_timeout": False,
         }
         for failure in failures:
-            if "machine name in entry flow" in failure:
-                needles["machine name in entry flow"] = True
-            if "get_mut" in failure:
-                needles["get_mut"] = True
-            if "wait" in failure:
-                needles["wait"] = True
+            for needle in needles:
+                if needle in failure:
+                    needles[needle] = True
+            if "lock_or_recover" in failure or "unwrap_or_else" in failure:
+                print(
+                    "check_5a_invariants self-test failed: accepted helper reported: "
+                    + failure,
+                    file=sys.stderr,
+                )
+                return 1
         missing = [name for name, found in needles.items() if not found]
         if missing:
             print(
