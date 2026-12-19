@@ -21,10 +21,10 @@ SoC、同 ISA 新 profile 与插件/IP 元数据）、RISC-V/x86/K230/hetero/A2/
 | D3-2 | rhetsim | `2d3cdf1e` | 组件语义 profile 表驱动 validation/SystemDescriber、Fixture A/B/C 与插件/IP 元数据 |
 | pin | dev-platform | `e43cdda` | `env/versions.toml` pin rhetsim `2d3cdf1e` |
 | D3-3 | rhetsim | `4731e935` | 修复 K230 双核 DTB overlay、PLIC 共享 source、stimecmp 唤醒与 fast 模式接线 |
+| D3-3 | dev-platform | `c80fdce` | closeout/CI/K230 fast 接线、D3 文档与状态更新 |
 
 rhetsim 本地 `dev` 与任务分支 `cpu-component-closeout` 已推进至 D3-3
-修复 `4731e935`；dev-platform pin 当前仍为 `2d3cdf1e`，待 D3-3 closeout
-前更新。
+修复 `4731e935`；dev-platform pin 已同步至 `4731e935`。
 
 ## 静态门禁与动态夹具
 

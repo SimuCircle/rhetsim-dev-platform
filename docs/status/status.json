@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "release": {
     "tag": "v0.4.1"
   },
@@ -116,7 +116,7 @@
   "pinned": {
     "linux": "c79441cdbdb3df1e3c7ea86ed58da15178d0e2b0",
     "opensbi": "d0139edf3168bb63df9b2a499e9031a1a8edd65e",
-    "rhetsim": "2d3cdf1e3d766a0d8413a8c3ba318b48cbe6c51b",
+    "rhetsim": "4731e935079b87d4e6f96b7eff855351d24096d3",
     "rhetsim-initramfs": "46a4e95637b4c40121228dd16006ce4e5a06631e"
   }
 }
