@@ -29,6 +29,7 @@ Common suites:
 ./run.sh test smp riscv-virt --harts 8 --mttcg --mttcg-mode fast
 ./run.sh test smp riscv-virt --harts 4 --sockets 2 --mttcg --mttcg-mode fast
 ./run.sh test x86                             # x86 KVM smoke boot (needs /dev/kvm)
+./run.sh test arm64-linux                     # ARM64 Linux Image + minimal initramfs to /init
 ./run.sh test npu-bench                       # N4 NPU benchmark report
 ./run.sh test k230                            # CanMV-K230 boot
 ./run.sh test dpu-bench x86-kvm-dpu           # D4 DPU VF benchmark + isolation report
@@ -72,6 +73,16 @@ Evidence/release/architecture gates use the same entry:
 `test sim` uses the instance worktree when present. The rhetsim `linux_boot`
 integration test skips when its sibling firmware/kernel artifacts are absent;
 use `test boot` for the platform-level boot check.
+
+`test arm64-linux` builds or reuses the cached ARM64 Linux `Image`
+(`scripts/build-arm64-kernel.sh`) and minimal static-`/init` initramfs
+(`scripts/build-arm64-initramfs.sh`) with the pinned cross toolchain, then runs
+the `cli-arm_linux_boot` test through the generic manifest/DTB/ShutdownSink
+platform path. The test checks EL1, MMU/exception handling, Generic Timer,
+GICv3, 8250 UART, the `/init` markers and clean poweroff. Without assets the
+integration test skips via `support::skip`; set `RHETSIM_REQUIRE_ARM64=1` to
+make missing assets a failure, or override `RHETSIM_ARM64_KERNEL` /
+`RHETSIM_ARM64_INITRD`.
 
 ## K230 tests
 

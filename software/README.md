@@ -14,6 +14,10 @@ stages them for guests.
   in rhetsim at
   `components/accel/rhetsim-accel-dpu/uapi/hetero_uapi.h` and
   `scripts/build-hetero-driver.sh` injects it into the cached build tree.
+- `arm64-linux/` — source for the minimal static ARM64 `/init` and its
+  `gen_init_cpio` spec. `scripts/build-arm64-initramfs.sh` compiles and packs
+  it with the pinned cross toolchain into a cached `initramfs.cpio`;
+  `scripts/build-arm64-kernel.sh` builds the matching ARM64 Linux `Image`.
 
 How the platform consumes this tree:
 
@@ -24,6 +28,9 @@ How the platform consumes this tree:
 - `scripts/tests/x86-smoke.sh` and `scripts/instance-run.sh` point
   `RHETSIM_RISCV_SOC_FIRMWARE` at `hetero/firmware/hetero.bin` for x86 runs;
   the CLI and manifest also accept an explicit firmware path.
+- `scripts/build-arm64-kernel.sh` and `scripts/build-arm64-initramfs.sh` cache
+  the ARM64 Linux assets under `workspace/shared/build/linux-arm64/`;
+  `./run.sh test arm64-linux` runs the generic-platform boot test against them.
 
 Keep the simulator (`repos/rhetsim`) and this software tree separate. The UAPI
 header is the shared contract between them.

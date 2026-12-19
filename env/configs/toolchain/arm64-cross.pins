@@ -1,0 +1,15 @@
+# Ubuntu 22.04 (jammy) AArch64 cross toolchain, pinned for reproducible host
+# extraction under workspace/shared/toolchain/.
+# Format: <sha256> <ubuntu-pool-relative-path>
+46a02bbd4c7a2dceb6fdb0d67f01333bddd7a3139ab7466e932e0a6ffd647ade pool/main/g/gcc-defaults/gcc-aarch64-linux-gnu_11.2.0-1ubuntu1_amd64.deb
+8067ffdac106be9e402fef7da99a3246868ad9b8e47b20fb124e592f4d03b78d pool/main/g/gcc-11-cross/cpp-11-aarch64-linux-gnu_11.2.0-17ubuntu1cross1_amd64.deb
+a494ba77c74b8b3088e82b257a01117b271319dbd083f2fbf45b402692235993 pool/main/g/gcc-11-cross/gcc-11-aarch64-linux-gnu_11.2.0-17ubuntu1cross1_amd64.deb
+7aa2308c649fbb0a4854b3c08e526ccde0051ca42a2017ed8396f80ac1c90059 pool/main/g/gcc-11-cross/gcc-11-aarch64-linux-gnu-base_11.2.0-17ubuntu1cross1_amd64.deb
+8eb857c9f6651c97a081afb35a08e282aa36a49f6e755be8d4959ccf2005eb7f pool/main/g/gcc-11-cross/gcc-11-cross-base_11.2.0-17ubuntu1cross1_all.deb
+d41f7d94f097338a82b0c0b2fb10a30d6eb4d39d1de8b0e51d8aa49d64016f29 pool/main/g/gcc-11-cross/libgcc-11-dev-arm64-cross_11.2.0-17ubuntu1cross1_all.deb
+482ca2b7bc44d6cf105c50bb162a4d8c1126ccb05a5da01aad54d221c7eeb3c2 pool/main/g/gcc-12-cross/gcc-12-cross-base_12-20220222-1ubuntu1cross1_all.deb
+595e10b9fed48e171721cbd8288aefb88942427d4c52e91375f3903564633472 pool/main/g/gcc-12-cross/libgcc-s1-arm64-cross_12-20220222-1ubuntu1cross1_all.deb
+6820c41c9e43076efbed55c0eb44d1fa734033eb6d5a56f2c8b3347128bc8435 pool/main/b/binutils/binutils-aarch64-linux-gnu_2.38-4ubuntu2.14_amd64.deb
+32b6264502998dd170d21eff60b6686be8c682012df18e6cc9fdffcf42c5faae pool/main/c/cross-toolchain-base/libc6-arm64-cross_2.35-0ubuntu1cross3_all.deb
+1c552b83243bc5ac6b1ac01078f2396d0f483e849ec0b577bce28e067f6bd65d pool/main/c/cross-toolchain-base/libc6-dev-arm64-cross_2.35-0ubuntu1cross3_all.deb
+5f62ce5bee284a4c02ecb68bddcd96334ed71eda7e87c1638fac47e4f58f098d pool/main/c/cross-toolchain-base/linux-libc-dev-arm64-cross_5.15.0-22.22cross3_all.deb
