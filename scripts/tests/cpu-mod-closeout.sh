@@ -112,17 +112,21 @@ run_step source_pin bash -c '
 run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-core -p rhetsim-kit -p rhetsim-tcg \
-    -p rhetsim-cpu-profile -p rhetsim-cpu-riscv -p rhetsim-cpu-arm \
+    -p rhetsim-cpu-riscv -p rhetsim-cpu-arm -p rhetsim-bus-pci \
     -p rhetsim-accel-dpu -p rhetsim-manifest -p rhetsim-dtb \
     -p rhetsim-runtime -p rhetsim-control -p rhetsim-cli -p rhetsim-builtin \
     --all-targets --no-deps -- -D warnings
 run_step invariants python3 "$ROOT/scripts/lib/check_cpu_mod_invariants.py" "$src"
+run_step architecture_self_test "$src/scripts/check-arch-contracts.py" --self-test
+run_step architecture_contracts "$src/scripts/check-arch-contracts.py"
 run_step workspace_tests "$ROOT/run.sh" test sim --instance "$INSTANCE"
 run_step dependency_rule "$src/scripts/check-component-deps.sh"
+run_step dependency_rule_self_test "$src/scripts/check-component-deps.sh" --self-test
 run_step host_backend_contract cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tcg --test host_backend
 run_step profile_contract cargo test --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-cpu-profile --test contract
+    -p rhetsim-tests --test unit-rhetsim-cpu-riscv-profile-tests \
+    --test unit-rhetsim-cpu-arm-profile-tests
 run_step riscv_tcg_contract cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-cpu-riscv --test tcg_contract
 run_step arm_tcg_contract cargo test --manifest-path "$src/Cargo.toml" \

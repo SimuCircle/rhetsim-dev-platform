@@ -44,6 +44,11 @@ if [ -x "$src/scripts/check-layer-deps.sh" ]; then
     log "layer dependency rule in $src"
     "$src/scripts/check-layer-deps.sh"
 fi
+if [ -x "$src/scripts/check-arch-contracts.py" ]; then
+    log "architecture contract gate in $src"
+    "$src/scripts/check-arch-contracts.py" --self-test
+    "$src/scripts/check-arch-contracts.py"
+fi
 log "rhetsim-test test in $src"
 log "note: the rhetsim linux_boot test may skip without sibling artifacts; use ./run.sh test boot for the platform boot"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$SHARED_DIR/cargo-target}"

@@ -247,6 +247,110 @@ def main() -> int:
             if needle in text:
                 failures.append(f"builtin boot façade still exports `{needle}`")
 
+    # 7. P0 acceptance closure (B7): generic machine-core control, catalog
+    #    driven overrides, DTB overlay, and no concrete platform adaptation.
+    boot_contract = src / "foundation" / "rhetsim-core" / "src" / "boot.rs"
+    if not boot_contract.is_file():
+        failures.append("missing foundation/rhetsim-core/src/boot.rs")
+    elif "pub trait MachineCoreControl" not in boot_contract.read_text(encoding="utf-8"):
+        failures.append("core boot.rs: missing MachineCoreControl contract")
+    behavior = src / "foundation" / "rhetsim-kit" / "src" / "behavior.rs"
+    if not behavior.is_file():
+        failures.append("missing foundation/rhetsim-kit/src/behavior.rs")
+    else:
+        text = behavior.read_text(encoding="utf-8")
+        for needle_text in ("pub enum AttachRole", "pub struct CompanionUnit", "pub attach:"):
+            if needle_text not in text:
+                failures.append(f"kit behavior.rs: missing `{needle_text}`")
+    system_desc = src / "foundation" / "rhetsim-kit" / "src" / "system_desc.rs"
+    if system_desc.is_file():
+        text = system_desc.read_text(encoding="utf-8")
+        if "fn bind_unit(" not in text:
+            failures.append("kit system_desc.rs: missing SystemDescSink::bind_unit hook")
+    overlay = src / "simulator" / "rhetsim-dtb" / "src" / "overlay.rs"
+    if not overlay.is_file():
+        failures.append("missing simulator/rhetsim-dtb/src/overlay.rs")
+    else:
+        text = overlay.read_text(encoding="utf-8")
+        if "pub struct DtbOverlay" not in text or "impl SystemDescSink for DtbOverlay" not in text:
+            failures.append("rhetsim-dtb overlay.rs: missing DtbOverlay SystemDescSink")
+    attach = src / "entry" / "rhetsim-cli" / "src" / "boot" / "platform" / "attach.rs"
+    if attach.is_file():
+        text = attach.read_text(encoding="utf-8")
+        for needle_text in (
+            "RiscvCpu",
+            "Clint",
+            "Plic",
+            "find_shared",
+            "find_pci_host",
+            "take_cpus",
+            "into_any(",
+            "downcast::<",
+            "rhetsim-cpu-riscv",
+        ):
+            if needle_text in text:
+                failures.append(f"CLI boot attach still uses `{needle_text}`")
+        if "as_machine_control(" not in text:
+            failures.append("CLI boot attach does not use MachineCoreControl")
+    boot_mod = src / "entry" / "rhetsim-cli" / "src" / "boot" / "mod.rs"
+    if boot_mod.is_file() and "find_shared" in boot_mod.read_text(encoding="utf-8"):
+        failures.append("entry boot module still exposes find_shared type downcast")
+    boot_prepare = src / "simulator" / "rhetsim-realizer" / "src" / "boot_prepare.rs"
+    if not boot_prepare.is_file():
+        failures.append("missing simulator/rhetsim-realizer/src/boot_prepare.rs")
+    else:
+        text = boot_prepare.read_text(encoding="utf-8")
+        for needle_text in (
+            "first_of_kind",
+            "plic_phandle",
+            "riscv,plic0",
+            '"rhetsim-',
+            "test@",
+        ):
+            if needle_text in text:
+                failures.append(f"boot_prepare still contains `{needle_text}`")
+        if "DtbOverlay" not in text or "apply_dtb_overlay" not in text:
+            failures.append("boot_prepare does not use the generic DtbOverlay path")
+    overrides = src / "simulator" / "rhetsim-control" / "src" / "manifest_overrides.rs"
+    if not overrides.is_file():
+        failures.append("missing simulator/rhetsim-control/src/manifest_overrides.rs")
+    else:
+        text = overrides.read_text(encoding="utf-8")
+        for needle_text in ("unit.kind ==", "unit.kind !=", "ensure_x86_machine_units", '"rhetsim-'):
+            if needle_text in text:
+                failures.append(f"manifest_overrides still contains kind logic `{needle_text}`")
+        if "AttachRole" not in text:
+            failures.append("manifest_overrides does not use catalog AttachRole metadata")
+    free_running = src / "simulator" / "rhetsim-control" / "src" / "free_running.rs"
+    if free_running.is_file():
+        text = free_running.read_text(encoding="utf-8")
+        if "BOUNDARY_VIEW_KIND" in text or "guard.kind() ==" in text:
+            failures.append("free_running still uses boundary unit kind judgment")
+        if "reset_on_domain_lifecycle" not in text:
+            failures.append("free_running does not honor Unit lifecycle reset policy")
+    execute = src / "simulator" / "rhetsim-control" / "src" / "execute.rs"
+    if execute.is_file():
+        text = execute.read_text(encoding="utf-8")
+        for needle_text in (".downcast::<", ".shared_handle(", "ensure_x86_machine_units"):
+            if needle_text in text:
+                failures.append(f"control execute still uses `{needle_text}`")
+        if "validate_with_catalog" not in text or "expand_with_catalog" not in text:
+            failures.append("control execute author path does not run through catalog")
+        if "find_any_pci_host" not in text:
+            failures.append("control execute does not use generic PCI host service lookup")
+    platform_model = src / "simulator" / "rhetsim-realizer" / "src" / "realizer" / "platform_model.rs"
+    if platform_model.is_file() and "pub services: SharedServices" not in platform_model.read_text(encoding="utf-8"):
+        failures.append("Platform does not expose SharedServices")
+    fixture = src / "tests" / "fixtures" / "virtual_cpu" / "src" / "lib.rs"
+    if not fixture.is_file():
+        failures.append("missing tests/fixtures/virtual_cpu fixture")
+    runtime_test = src / "tests" / "runtime" / "cpu_as_unit.rs"
+    if not runtime_test.is_file():
+        failures.append("missing tests/runtime/cpu_as_unit.rs virtual CPU acceptance test")
+    arch_gate = src / "scripts" / "check-arch-contracts.py"
+    if not arch_gate.is_file():
+        failures.append("missing scripts/check-arch-contracts.py static gate")
+
     if failures:
         print("Phase 5B CPU-MOD invariant check failed:")
         for failure in failures:
