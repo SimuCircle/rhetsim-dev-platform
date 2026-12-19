@@ -36,33 +36,32 @@ require_file "$src/Cargo.toml"
 require_cmd cargo
 require_cmd python3
 
-if [ -f "$ROOT/scripts/lib/check_5a_invariants.py" ]; then
-    log "control-flow/registration/lock invariants self-test"
-    python3 "$ROOT/scripts/lib/check_5a_invariants.py" --self-test
-    log "control-flow/registration/lock invariants in $src"
-    python3 "$ROOT/scripts/lib/check_5a_invariants.py" "$src"
-fi
-if [ -f "$ROOT/scripts/lib/check_cpu_mod_invariants.py" ]; then
-    log "CPU-MOD invariants self-test"
-    python3 "$ROOT/scripts/lib/check_cpu_mod_invariants.py" --self-test
-    log "CPU-MOD invariants in $src"
-    python3 "$ROOT/scripts/lib/check_cpu_mod_invariants.py" "$src"
-fi
-if [ -x "$src/scripts/check-layer-deps.sh" ]; then
-    log "layer dependency rule self-test and check in $src"
-    "$src/scripts/check-layer-deps.sh" --self-test
-    "$src/scripts/check-layer-deps.sh"
-fi
-if [ -x "$src/scripts/check-component-deps.sh" ]; then
-    log "component dependency rule self-test and check in $src"
-    "$src/scripts/check-component-deps.sh" --self-test
-    "$src/scripts/check-component-deps.sh"
-fi
-if [ -x "$src/scripts/check-arch-contracts.py" ]; then
-    log "architecture contract gate in $src"
-    "$src/scripts/check-arch-contracts.py" --self-test
-    "$src/scripts/check-arch-contracts.py"
-fi
+require_file "$ROOT/scripts/lib/check_5a_invariants.py"
+log "control-flow/registration/lock invariants self-test"
+python3 "$ROOT/scripts/lib/check_5a_invariants.py" --self-test
+log "control-flow/registration/lock invariants in $src"
+python3 "$ROOT/scripts/lib/check_5a_invariants.py" "$src"
+require_file "$ROOT/scripts/lib/check_cpu_mod_invariants.py"
+log "CPU-MOD invariants self-test"
+python3 "$ROOT/scripts/lib/check_cpu_mod_invariants.py" --self-test
+log "CPU-MOD invariants in $src"
+python3 "$ROOT/scripts/lib/check_cpu_mod_invariants.py" "$src"
+for gate in \
+    "$src/scripts/check-layer-deps.sh" \
+    "$src/scripts/check-component-deps.sh" \
+    "$src/scripts/check-arch-contracts.py"; do
+    require_file "$gate"
+    [ -x "$gate" ] || die "required gate script is not executable: $gate"
+done
+log "layer dependency rule self-test and check in $src"
+"$src/scripts/check-layer-deps.sh" --self-test
+"$src/scripts/check-layer-deps.sh"
+log "component dependency rule self-test and check in $src"
+"$src/scripts/check-component-deps.sh" --self-test
+"$src/scripts/check-component-deps.sh"
+log "architecture contract gate in $src"
+"$src/scripts/check-arch-contracts.py" --self-test
+"$src/scripts/check-arch-contracts.py"
 log "rhetsim-test test in $src"
 log "note: the rhetsim linux_boot test may skip without sibling artifacts; use ./run.sh test boot for the platform boot"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$SHARED_DIR/cargo-target}"

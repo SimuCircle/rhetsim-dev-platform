@@ -49,7 +49,7 @@ if [ ! -x "$cli_bin" ]; then
     if [ "${RHETSIM_A6_NO_BUILD:-0}" = "1" ]; then
         die "missing rhetsim binary: $cli_bin"
     fi
-    log "building rhetsim-cli for the A6 multi-instance gate"
+    log "building rhetsim for the A6 multi-instance gate"
     cargo build --manifest-path "$src/Cargo.toml" -p rhetsim-cli --bins
 fi
 require_file "$cli_bin"

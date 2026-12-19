@@ -3,7 +3,7 @@
 The release chain is split across two repositories:
 
 - **rhetsim-dev-platform** (this repository) publishes two assets:
-  - `rhetsim-cli-<version>-<arch>.tar.gz` → GitHub Release in
+  - `rhetsim-<version>-<arch>.tar.gz` → GitHub Release in
     `hetworld/rhetsim`;
   - `rhetsim-sdk-env-<version>.tar.gz` → GitHub Release in
     `hetworld/rhetsim-dev-platform`.
@@ -15,7 +15,7 @@ The dev-platform no longer assembles a complete SDK bundle.
 
 ## Release assets
 
-1. `rhetsim-cli-<version>-<arch>.tar.gz` (GitHub Release in
+1. `rhetsim-<version>-<arch>.tar.gz` (GitHub Release in
    `hetworld/rhetsim`): the simulator binary, README and `manifest.json`
    with source commit, build id, host architecture/glibc, runtime
    dependencies, artifact checksums, license and source reference.
@@ -41,7 +41,7 @@ never published. Images and firmware are referenced, never bundled.
 ## Versioning
 
 `env/sdk.toml` `[sdk] version` is the single version source for the release
-gate, dev-platform tag, env asset and rhetsim-cli asset. Scripts read it by
+gate, dev-platform tag, env asset and rhetsim CLI asset. Scripts read it by
 default; an explicit `--version` must match it. `docs/status/status.json`'s
 `release.tag` is only the generated status display of the latest platform
 release and must be aligned with this version when a release is cut. Scenario
@@ -84,7 +84,7 @@ official release directory untouched.
 Outputs:
 
 ```text
-workspace/dist/releases/rhetsim-cli-<version>-x86_64.tar.gz
+workspace/dist/releases/rhetsim-<version>-x86_64.tar.gz
 workspace/dist/releases/rhetsim-sdk-env-<version>.tar.gz
 ```
 

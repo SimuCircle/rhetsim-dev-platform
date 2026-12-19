@@ -86,7 +86,7 @@ Instance definitions are versioned; instance workspaces are not. You can delete
 Build entries are named by a short hash of their inputs:
 
 ```text
-workspace/shared/build/sim/<build-id>/rhetsim-cli
+workspace/shared/build/sim/<build-id>/rhetsim
 workspace/shared/build/firmware/<build-id>/fw_jump.bin
 workspace/shared/build/linux/<build-id>/Image
 workspace/shared/resources/initramfs/<id>/initramfs.cpio

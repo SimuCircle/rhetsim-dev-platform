@@ -118,7 +118,7 @@ Common instance configuration (`env/instances/<name>/instance.toml`):
   `--pci-virtio-blk`/`--pci-virtio-net`). Each virtio-pci function gets its own
   root port (`00:04.0`, `00:08.0`, ...); first INTx base is PLIC 32, second 36,
   etc. The DTB describes no MSI controller, so guests use legacy INTx.
-- **Quick mode**: `rhetsim-cli -machine virt -m 64M -smp 2 -bios ... -kernel ...
+- **Quick mode**: `rhetsim -machine virt -m 64M -smp 2 -bios ... -kernel ...
   -initrd ... -nographic` builds the manifest from presets and generates the
   DTB; see `rhetsim:docs/guides/quick-mode.md`.
 - **Reuse existing tree**: during migration, skip a full rebuild by linking an
@@ -288,7 +288,7 @@ prebuilt rootfs:
 
 `scripts/build-all.sh --instance <name>` runs, in order:
 
-1. `build-simulator.sh` — `cargo build --release --bin rhetsim-cli`.
+1. `build-simulator.sh` — `cargo build --release --bin rhetsim`.
 2. `build-firmware.sh` — OpenSBI `fw_jump.bin` for `generic`/RV64.
 3. `build-kernel.sh` — Linux 6.1 with the instance config, no embedded initramfs.
 4. Rootfs — copy the pinned/prebuilt `initramfs.cpio` from `rhetsim-initramfs`

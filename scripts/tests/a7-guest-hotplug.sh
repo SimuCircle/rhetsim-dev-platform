@@ -236,7 +236,7 @@ grep -q "unknown slot 'missing'" "$bad_action" \
 
 if "$ws/bin/rhetsim" "$manifest" --slot-action-at "9000:slot0:plug" \
     > "$work/cli-scope.log" 2>&1; then
-    die "rhetsim-cli accepted test-only --slot-action-at"
+    die "rhetsim accepted test-only --slot-action-at"
 fi
 grep -q -- "--slot-action-at" "$work/cli-scope.log" \
     || { cat "$work/cli-scope.log" >&2; die "missing test-only option diagnostic"; }

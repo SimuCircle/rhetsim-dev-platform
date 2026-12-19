@@ -11,7 +11,7 @@ are in [`build.md`](build.md); design details and measured results live in
   `scripts/tests/<suite>.sh`.
 - `rhetsim-test` (built from `tools/rhetsim-test`) is the simulator-side
   test/CI frontend; it shares options and control/execute with
-  `rhetsim-cli` but accepts test-only hooks and writes deterministic
+  `rhetsim` but accepts test-only hooks and writes deterministic
   JSON/Markdown reports. See `rhetsim:docs/guides/quick-mode.md`.
 - `./run.sh test smoke` checks repository/status/docs health; run it before
   commits. `./run.sh test container` validates the pinned container image

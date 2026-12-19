@@ -123,8 +123,6 @@ def check_cli(root: Path, manifest: dict, args) -> None:
         fail("missing host.runtime_dependencies")
     if not (root / "rhetsim").is_file():
         fail("missing rhetsim")
-    if not (root / "rhetsim").is_file():
-        fail("missing rhetsim")
     if (root / "rhetsim-test").exists():
         fail("rhetsim-test must not be in the CLI release asset")
 

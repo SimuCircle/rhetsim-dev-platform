@@ -2,7 +2,7 @@
 # A5 reference-topology preflight.
 #
 # Validates the DC-2/EM-2 reference manifests and their negative cases with
-# the built rhetsim-cli listings. It does not boot a full machine: the point
+# the built rhetsim listings. It does not boot a full machine: the point
 # is the manifest schema, capability routing, power/sequence metadata and
 # composite expansion.
 set -euo pipefail
@@ -37,7 +37,7 @@ if [ ! -x "$cli" ]; then
     if [ "$NO_BUILD" -eq 1 ]; then
         cli="$src/target/debug/rhetsim"
     else
-        log "building rhetsim-cli in $src"
+        log "building rhetsim in $src"
         cargo build --manifest-path "$src/Cargo.toml" -p rhetsim-cli
         cli="$src/target/debug/rhetsim"
     fi

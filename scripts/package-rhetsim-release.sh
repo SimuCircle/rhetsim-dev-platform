@@ -71,7 +71,6 @@ fi
 mkdir -p "$pkg"
 
 cp -f "$cli_real" "$pkg/rhetsim"
-cp -f "$cli_real" "$pkg/rhetsim"
 cp -f "$REPOS_DIR/rhetsim/LICENSE" "$pkg/LICENSE"
 cp -f "$REPOS_DIR/rhetsim/NOTICE" "$pkg/NOTICE"
 cat >"$pkg/README.md" <<EOF
@@ -91,8 +90,8 @@ Run a scenario or manifest with the matching firmware, kernel, initrd and DTB:
     ./rhetsim <platform.toml> --firmware fw_jump.bin --kernel Image \\
         --initrd initramfs.cpio --dtb platform.dtb --batch
 
-The package ships the unified `rhetsim` binary (the historical
-preferred).
+The package ships the unified `rhetsim` binary; the historical
+`rhetsim-cli` binary name is not included.
 EOF
 
 python3 "$ROOT/scripts/lib/write_release_manifest.py" \

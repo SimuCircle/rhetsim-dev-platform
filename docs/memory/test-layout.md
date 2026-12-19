@@ -56,8 +56,8 @@ cli-x86_kvm
 `CARGO_BIN_EXE_rhetsim` 只对 CLI 自己的 tests 生效。`tests/support::cli_bin()`：
 
 1. `RHETSIM_CLI_BIN` 环境变量；
-2. `target/{debug,release}/rhetsim-cli`；
-3. 都没有时在测试内执行一次 `cargo build -p rhetsim-cli --bin rhetsim-cli`。
+2. `target/{debug,release}/rhetsim`；
+3. 都没有时在测试内执行一次 `cargo build -p rhetsim-cli --bin rhetsim`。
 
 `tests/support::test_bin()` 同理用于 `rhetsim-test`（`RHETSIM_TEST_BIN` 或
 `cargo build -p rhetsim-test --bin rhetsim-test`）。

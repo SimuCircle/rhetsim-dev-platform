@@ -37,7 +37,7 @@ through a COW overlay, and the base image checksum is verified unchanged.
 
 options:
   --kernel <bzImage>     Kernel to boot (default: host bzImage, cached)
-  --sim <path>           rhetsim-cli binary (default: build the pinned one)
+  --sim <path>           rhetsim binary (default: build the pinned one)
   --rng-module <ko>      virtio-rng module to load in the guest
   --timeout <seconds>    Per-boot timeout (default: 120)
   --require-driver       Fail when the hetero driver/headers cannot be built
