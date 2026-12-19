@@ -73,28 +73,86 @@ def main() -> int:
             "direct CPU constructor outside CPU class factory",
         )
 
-    # 3. Generic profile crate: per-arch modules + generic descriptor/lookup.
-    for name in ("riscv.rs", "arm.rs", "aarch64.rs"):
-        if not (profile_src / name).is_file():
-            failures.append(f"missing CPU profile module: {name}")
-    profile_lib = (profile_src / "lib.rs").read_text(encoding="utf-8")
-    for needle in ("pub struct CpuProfileDesc", "pub fn lookup("):
-        if needle not in profile_lib:
-            failures.append(f"rhetsim-cpu-profile/src/lib.rs: missing `{needle}`")
+    # 3. Profile contract: profile tables are owned by CPU components; the
+    #    generic profile crate / CpuArch dispatch is gone.
+    if (src / "foundation" / "rhetsim-cpu-profile").exists():
+        failures.append("generic CPU profile crate remains: foundation/rhetsim-cpu-profile")
+    if (src / "components" / "cpu" / "rhetsim-cpu-riscv" / "src" / "frontend" / "profile.rs").exists():
+        failures.append(
+            "RISC-V profile module remains under frontend/: components/cpu/rhetsim-cpu-riscv/src/frontend/profile.rs"
+        )
+    riscv_profile = src / "components" / "cpu" / "rhetsim-cpu-riscv" / "src" / "profile.rs"
+    if not riscv_profile.is_file():
+        failures.append("missing component-owned RISC-V profile module: components/cpu/rhetsim-cpu-riscv/src/profile.rs")
+    else:
+        text = riscv_profile.read_text(encoding="utf-8")
+        for needle in (
+            "pub enum RiscvCpuType",
+            "fn aliases(",
+            "pub fn profile_descriptors(",
+            "ProfileDescriptor",
+        ):
+            if needle not in text:
+                failures.append(f"rhetsim-cpu-riscv/src/profile.rs: missing `{needle}`")
+    arm_profile = src / "components" / "cpu" / "rhetsim-cpu-arm" / "src" / "profile.rs"
+    if not arm_profile.is_file():
+        failures.append("missing reserved ARM profile module: components/cpu/rhetsim-cpu-arm/src/profile.rs")
+    else:
+        text = arm_profile.read_text(encoding="utf-8")
+        for needle in ("ArmProfileFamily", "pub fn profile_descriptors("):
+            if needle not in text:
+                failures.append(f"rhetsim-cpu-arm/src/profile.rs: missing `{needle}`")
+    kit_class = src / "foundation" / "rhetsim-kit" / "src" / "class.rs"
+    if not kit_class.is_file():
+        failures.append("missing component class contract: foundation/rhetsim-kit/src/class.rs")
+    else:
+        text = kit_class.read_text(encoding="utf-8")
+        for needle in (
+            "pub struct ProfileDescriptor",
+            "pub profiles: Vec<ProfileDescriptor>",
+        ):
+            if needle not in text:
+                failures.append(f"rhetsim-kit/src/class.rs: missing `{needle}`")
+    for kind in ("rhetsim-cpu-riscv", "rhetsim-cpu-arm"):
+        lib = src / "components" / "cpu" / kind / "src" / "lib.rs"
+        if lib.is_file() and ".profiles(" not in lib.read_text(encoding="utf-8"):
+            failures.append(f"{kind}: component class does not register profiles")
 
-    # 4. Manifest and DTB consume the generic profile interface, not the
-    #    RISC-V-specific selector type.
-    for rel_root in (
-        "simulator/rhetsim-manifest/src",
-        "simulator/rhetsim-dtb/src",
-    ):
+    # 4. Platform/foundation code does not depend on per-arch profile types or
+    #    the removed generic CpuArch dispatch.
+    generic_profile_re = re.compile(
+        r"\b(?:rhetsim_cpu_profile|CpuArch|CpuProfileDesc|from_unit_kind|has_profiles)\b"
+    )
+    for rel_root in ("simulator", "entry", "foundation"):
+        check_no_match(
+            failures,
+            src / rel_root,
+            src,
+            generic_profile_re,
+            "platform/foundation uses removed generic profile API",
+        )
+    for rel_root in ("simulator", "entry"):
         check_no_match(
             failures,
             src / rel_root,
             src,
             re.compile(r"\bRiscvCpuType\b"),
-            "manifest/DTB uses RiscvCpuType directly",
+            "platform uses RiscvCpuType directly",
         )
+    layers = src / "simulator" / "rhetsim-manifest" / "src" / "data" / "layers.rs"
+    if layers.is_file():
+        text = layers.read_text(encoding="utf-8")
+        if "materialize_cpu_profile" in text:
+            failures.append("manifest/layers.rs: layer cpu_profile still materialized into CPU units")
+    validator = src / "simulator" / "rhetsim-manifest" / "src" / "pipeline" / "validator.rs"
+    if validator.is_file():
+        text = validator.read_text(encoding="utf-8")
+        for needle in ("effective_profile", "check_x86_unit_config"):
+            if needle in text:
+                failures.append(f"validator.rs: platform profile/arch logic remains `{needle}`")
+    boot_plan = src / "entry" / "rhetsim-cli" / "src" / "boot" / "plan.rs"
+    if boot_plan.is_file() and "detect_root_arch" in boot_plan.read_text(encoding="utf-8"):
+        failures.append("boot/plan.rs: architecture root detection remains")
 
     # 5. System description is contract-driven: architecture DTB modules are
     #    gone and the DTB container is a generic SystemDescSink.
