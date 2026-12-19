@@ -96,16 +96,38 @@ def main() -> int:
             "manifest/DTB uses RiscvCpuType directly",
         )
 
-    # 5. Boot and DTB are dispatched per architecture.
+    # 5. System description is contract-driven: architecture DTB modules are
+    #    gone and the DTB container is a generic SystemDescSink.
+    contract = src / "foundation" / "rhetsim-kit" / "src" / "system_desc.rs"
+    if not contract.is_file():
+        failures.append("missing system description contract: foundation/rhetsim-kit/src/system_desc.rs")
+    else:
+        text = contract.read_text(encoding="utf-8")
+        for needle in ("pub trait SystemDescriber", "pub trait SystemDescSink", "pub struct SystemDescCtx"):
+            if needle not in text:
+                failures.append(f"system_desc.rs: missing `{needle}`")
     for rel in (
-        "entry/rhetsim-cli/src/boot/arch/mod.rs",
-        "entry/rhetsim-cli/src/boot/arch/riscv/mod.rs",
-        "entry/rhetsim-cli/src/boot/arch/riscv/child_dtb.rs",
         "simulator/rhetsim-dtb/src/riscv.rs",
         "simulator/rhetsim-dtb/src/aarch64.rs",
     ):
-        if not (src / rel).is_file():
-            failures.append(f"missing arch module: {rel}")
+        if (src / rel).exists():
+            failures.append(f"architecture DTB module remains: {rel}")
+    dtb_lib = src / "simulator" / "rhetsim-dtb" / "src" / "lib.rs"
+    if not dtb_lib.is_file():
+        failures.append("missing simulator/rhetsim-dtb/src/lib.rs")
+    else:
+        text = dtb_lib.read_text(encoding="utf-8")
+        if "impl SystemDescSink for DtbWriter" not in text:
+            failures.append("rhetsim-dtb: DtbWriter is not a SystemDescSink")
+        for needle in ("CpuArch", "rhetsim_cpu_profile"):
+            if needle in text:
+                failures.append(f"rhetsim-dtb: architecture coupling `{needle}` remains")
+    manifest_dtb = src / "simulator" / "rhetsim-manifest" / "src" / "plans" / "dtb.rs"
+    if manifest_dtb.is_file() and "riscv,isa" in manifest_dtb.read_text(encoding="utf-8"):
+        failures.append("manifest/plans/dtb.rs: platform still reads riscv,isa")
+    validator = src / "simulator" / "rhetsim-manifest" / "src" / "pipeline" / "validator.rs"
+    if validator.is_file() and "read_dts_isa" in validator.read_text(encoding="utf-8"):
+        failures.append("validator: platform still reads board DTS ISA")
 
     if failures:
         print("Phase 5B CPU-MOD invariant check failed:")
