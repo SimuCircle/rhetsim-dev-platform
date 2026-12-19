@@ -22,6 +22,7 @@ SoC、同 ISA 新 profile 与插件/IP 元数据）、RISC-V/x86/K230/hetero/A2/
 | pin | dev-platform | `e43cdda` | `env/versions.toml` pin rhetsim `2d3cdf1e` |
 | D3-3 | rhetsim | `4731e935` | 修复 K230 双核 DTB overlay、PLIC 共享 source、stimecmp 唤醒与 fast 模式接线 |
 | D3-3 | dev-platform | `c80fdce` | closeout/CI/K230 fast 接线、D3 文档与状态更新 |
+| pin | dev-platform | `1b270b4` | `env/versions.toml` pin rhetsim `4731e935` 并更新 status 快照 |
 
 rhetsim 本地 `dev` 与任务分支 `cpu-component-closeout` 已推进至 D3-3
 修复 `4731e935`；dev-platform pin 已同步至 `4731e935`。
@@ -84,7 +85,37 @@ D3-3 跑 K4 时暴露并修复了 P0/P1 重构后的 K230 双核回归：
 
 ## Closeout evidence
 
-<!-- D3_EVIDENCE -->
+执行：
+
+```bash
+PKG_CONFIG_PATH=<libslirp> HETERO_CC=<gcc-12-compatible> \
+  ./run.sh test cpu-mod-closeout riscv-virt \
+  --source-ref 4731e935079b87d4e6f96b7eff855351d24096d3
+```
+
+- 报告：`workspace/instances/riscv-virt/logs/cpu-mod-closeout/cpu-mod-closeout.{md,json}`
+- 结果：**passed**，digest `fnv1a64:6344fec586fc3ff0`
+- rhetsim：`4731e935079b87d4e6f96b7eff855351d24096d3`（tree clean）
+- platform：`1b270b4ebf5b6d6a5e27729bf7187eab27569c74`
+  （`platform_dirty=0`，pin、source 与 `env/versions.toml` 一致）
+- 41 个步骤全部 passed：静态门禁与 CPU-MOD/5A/layer/component/arch
+  合同（含各自 self-test）、`status_check`、`verify_lock`、`source_pin`、
+  `fmt`、`clippy`、`a6_coverage`、`workspace_tests`（123s）、4 组动态夹具、
+  host backend/profile/TCG/conformance 合同、`build_riscv`（79s）、
+  `build_k230`、`cli_golden`、`isa_compliance`、`spike_difftest`、`boot`、
+  `boot_no_jit`、`boot_matrix`、`smp_4_8_hart`、`smp_mttcg_fast`、
+  `a2_cross_model`、`a3_qos`、`x86_smoke`（145s）、`a5_compat`（582s）、
+  `k230_k4`（1807s）。
+- 9 项 exit criteria 全部 passed：`boot_dtb_dispatch`、`code_quality`、
+  `compatibility`、`cpu_ck`、`dynamic_fixtures`、`host_backend_seam`、
+  `profile_generalization`、`regression_matrix`、`static_arch_gates`。
+- K230 K4 报告：
+  `workspace/instances/canmv-k230/logs/k230-k4/k230-k4.{md,json}`；
+  result **passed**，digest `fnv1a64:5b96c5735415933f`，14/14 步骤
+  passed；RVV census 匹配冻结基线：AI 21 HIT / 0 TRAP
+  `04aec37ce0ea9c0febb6c5f493952c6f7bcc69adb5b0f92d3ceb2911ff81ae38`，
+  official RT-Smart 17 HIT / 0 TRAP
+  `989392f3c0915d28535cb031b7abae8aa229d4f463a2be17314f18d06d135a70`。
 
 ## CI 与回归矩阵边界
 
