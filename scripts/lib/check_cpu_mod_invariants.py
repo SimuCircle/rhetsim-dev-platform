@@ -81,9 +81,13 @@ def main() -> int:
         failures.append(
             "RISC-V profile module remains under frontend/: components/cpu/rhetsim-cpu-riscv/src/frontend/profile.rs"
         )
-    riscv_profile = src / "components" / "cpu" / "rhetsim-cpu-riscv" / "src" / "profile.rs"
+    riscv_profile = (
+        src / "components" / "cpu" / "rhetsim-cpu-riscv" / "src" / "isa" / "profile.rs"
+    )
     if not riscv_profile.is_file():
-        failures.append("missing component-owned RISC-V profile module: components/cpu/rhetsim-cpu-riscv/src/profile.rs")
+        failures.append(
+            "missing component-owned RISC-V profile module: components/cpu/rhetsim-cpu-riscv/src/isa/profile.rs"
+        )
     else:
         text = riscv_profile.read_text(encoding="utf-8")
         for needle in (
@@ -93,15 +97,27 @@ def main() -> int:
             "ProfileDescriptor",
         ):
             if needle not in text:
-                failures.append(f"rhetsim-cpu-riscv/src/profile.rs: missing `{needle}`")
-    arm_profile = src / "components" / "cpu" / "rhetsim-cpu-arm" / "src" / "profile.rs"
+                failures.append(f"rhetsim-cpu-riscv/src/isa/profile.rs: missing `{needle}`")
+    arm_profile = (
+        src / "components" / "cpu" / "rhetsim-cpu-arm" / "src" / "isa" / "profile.rs"
+    )
     if not arm_profile.is_file():
-        failures.append("missing reserved ARM profile module: components/cpu/rhetsim-cpu-arm/src/profile.rs")
+        failures.append(
+            "missing component-owned ARM profile module: components/cpu/rhetsim-cpu-arm/src/isa/profile.rs"
+        )
     else:
         text = arm_profile.read_text(encoding="utf-8")
-        for needle in ("ArmProfileFamily", "pub fn profile_descriptors("):
+        for needle in (
+            "ArmProfileFamily",
+            "pub enum ArmCpuType",
+            "pub fn profile_descriptors(",
+        ):
             if needle not in text:
-                failures.append(f"rhetsim-cpu-arm/src/profile.rs: missing `{needle}`")
+                failures.append(f"rhetsim-cpu-arm/src/isa/profile.rs: missing `{needle}`")
+    for kind in ("rhetsim-cpu-riscv", "rhetsim-cpu-arm"):
+        isa_mod = src / "components" / "cpu" / kind / "src" / "isa" / "mod.rs"
+        if isa_mod.is_file() and "pub mod profile;" not in isa_mod.read_text(encoding="utf-8"):
+            failures.append(f"{kind}: isa/mod.rs does not expose profile module")
     kit_class = src / "foundation" / "rhetsim-kit" / "src" / "class.rs"
     if not kit_class.is_file():
         failures.append("missing component class contract: foundation/rhetsim-kit/src/class.rs")
@@ -114,8 +130,10 @@ def main() -> int:
             if needle not in text:
                 failures.append(f"rhetsim-kit/src/class.rs: missing `{needle}`")
     for kind in ("rhetsim-cpu-riscv", "rhetsim-cpu-arm"):
-        lib = src / "components" / "cpu" / kind / "src" / "lib.rs"
-        if lib.is_file() and ".profiles(" not in lib.read_text(encoding="utf-8"):
+        class_file = src / "components" / "cpu" / kind / "src" / "system" / "class.rs"
+        if not class_file.is_file():
+            failures.append(f"{kind}: missing system/class.rs component class definition")
+        elif ".profiles(" not in class_file.read_text(encoding="utf-8"):
             failures.append(f"{kind}: component class does not register profiles")
 
     # 4. Platform/foundation code does not depend on per-arch profile types or

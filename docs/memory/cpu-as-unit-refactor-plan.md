@@ -2,7 +2,8 @@
 
 **记录日期：** 2026-12-18
 **对象：** `repos/rhetsim` pin `5ad37f3`，`rhetsim-dev-platform` 当前 `main`
-**状态：** 设计记录，尚未开始实现；P0 契约已给出草案，P1–P3 为待批准的分层设计。
+**状态：** P0/P1/P2 已完成；D2（cpu-arm）已于 2026-12-19 收口，证据见
+`d2-cpu-arm-closeout.md`；P3 门禁/夹具部分落地，待按 §8 完成收口。
 
 本文整理多轮讨论中的结论：对当前模拟器的客观评估、目标抽象（CPU 是
 更复杂的 Unit、平台不含架构特化）、当前差距，以及 P0–P3 重构清单与
@@ -1089,9 +1090,10 @@ P0（契约设计与落地）
   → P3（门禁/夹具/回归固化）
 ```
 
-当前状态：**仅完成讨论与设计记录，尚未开始实现**；本文不构成代码变更。
-P0 的 6 份契约（能力/角色、中断/定时器、启动资产与流程、系统描述、
-profile、控制面端点）是后续 P1/P2/P3 的前置接口。
+当前状态（2026-12-19 更新）：**P0/P1/P2 已完成**；P2（D2 cpu-arm）
+验收见 `d2-cpu-arm-closeout.md`，CPU-MOD closeout 全部通过。
+P3 的静态架构门禁、虚拟 CPU 夹具与部分回归接线已落地，manifest-only SoC、
+同 ISA 新 profile 端到端测试及 closeout/CI 收口仍待完成。
 
 **相关：** [[simulator-review-2026-12-18]]、
 [[simulator-architecture-code-review-2026-12-18]]、

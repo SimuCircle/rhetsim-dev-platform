@@ -460,9 +460,13 @@ require_sim 'power complete boundary=mbox0 side=a target=dpu0 action=reset seq=5
 require_sim 'power complete boundary=mbox1 side=a target=mcu0 action=off seq=4 result=denied state=on'
 require_sim 'power request denied: boundary=mbox0 side=a target=dpu0 action=suspend'
 dpu_entries="$(grep -acF "active child 'dpu0' entry" "$sim" || true)"
+dpu_reloads="$(grep -acF "active child 'dpu0' boot context reloaded" "$sim" || true)"
 mcu_entries="$(grep -acF "active child 'mcu0' entry" "$sim" || true)"
-[ "$dpu_entries" -eq 3 ] || { echo "expected 3 dpu0 entries, got $dpu_entries"; ok=0; }
+mcu_reloads="$(grep -acF "active child 'mcu0' boot context reloaded" "$sim" || true)"
+[ "$dpu_entries" -eq 1 ] || { echo "expected 1 dpu0 entry, got $dpu_entries"; ok=0; }
+[ "$dpu_reloads" -eq 2 ] || { echo "expected 2 dpu0 reloads, got $dpu_reloads"; ok=0; }
 [ "$mcu_entries" -eq 1 ] || { echo "expected 1 mcu0 entry, got $mcu_entries"; ok=0; }
+[ "$mcu_reloads" -eq 0 ] || { echo "expected 0 mcu0 reloads, got $mcu_reloads"; ok=0; }
 
 if [ "$ok" -ne 1 ]; then
     echo "---- tail of console.log ----"
