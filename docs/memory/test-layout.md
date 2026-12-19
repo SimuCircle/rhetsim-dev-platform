@@ -1,16 +1,25 @@
 ---
 name: test-layout
-description: 2026-12-10 测试布局：集成测试统一在根 tests/ 包（rhetsim-tests），单元测试内联在 src；target 命名、CLI 二进制定位与平台脚本映射
+description: 测试布局（2026-12-19 更新）：全部测试外置到根 tests/ 包（rhetsim-tests），源码不含 cfg(test)；所有测试经 rhetsim-test 启动；target 命名、CLI 二进制定位与平台脚本映射
 metadata:
   type: project
 ---
 
-# 测试布局：根 tests/ 包（2026-12-10）
+# 测试布局：根 tests/ 包（2026-12-10，2026-12-19 修订）
 
-**决策：** 所有集成测试从各 crate/组件的 `tests/` 迁移到仓库根 `tests/`
-（workspace 成员 `rhetsim-tests`）。单元测试仍内联在各 crate 的 `src`
-（`#[cfg(test)]`），不再有组件级 `tests/` 文件夹。
+**决策（2026-12-19）：** 源码不引用 test：业务 crate 的 `src/` 不含任何
+`#[cfg(test)]`、测试模块或测试 helper。所有测试代码都在根 `tests/` 包
+（workspace 成员 `rhetsim-tests`）下：
+- 原内联单元测试迁移到 `tests/unit/<package>/<module>/<tests>.rs`（target
+  `unit-<package>-<module>-<tests>`），作为普通测试 crate 通过公开 API 访问
+  被测 crate（必要内部项提升为 `pub`）；
+- 测试专用 CLI 选项元数据在 `tools/rhetsim-test/src/test_options.rs`，
+  `entry/rhetsim-cli/options.toml` 只保留用户 CLI 选项；
+- 所有测试统一经 `rhetsim-test test [--suite unit|integration|<prefix>]
+  [--filter ...]` 启动（构建 workspace 测试二进制并直接执行，汇总确定性
+  JSON/Markdown 报告），`./run.sh test sim` 也改走 `rhetsim-test test`。
 
+2026-12-10 的旧决策（集成测试在根 tests/，单元测试内联在 src）作废。
 ```text
 tests/
 ├── Cargo.toml          # rhetsim-tests；autotests = false，显式 [[test]]
@@ -38,7 +47,7 @@ cli-x86_kvm
 
 - 全部集成测试：`cargo test -p rhetsim-tests`
 - 单个 target：`cargo test -p rhetsim-tests --test manifest-profile`
-- 全 workspace（含单元测试）：`cargo test --workspace` / `./run.sh test sim`
+- 全 workspace（含单元测试）：`rhetsim-test test` / `./run.sh test sim`
 - 注意：`cargo test -p rhetsim-manifest` 现在只跑该 crate 的单元测试；
   集成测试统一在 `rhetsim-tests`。
 

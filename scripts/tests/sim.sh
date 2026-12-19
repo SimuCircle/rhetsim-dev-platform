@@ -16,8 +16,8 @@ while [ $# -gt 0 ]; do
         --instance) INSTANCE="$2"; shift 2 ;;
         --instance=*) INSTANCE="${1#*=}"; shift ;;
         --help|-h)
-            echo "usage: $0 [--instance NAME] [cargo test args...]"
-            echo "  runs cargo test --workspace in the simulator source"
+            echo "usage: $0 [--instance NAME] [rhetsim-test test args...]"
+            echo "  runs rhetsim-test test across the simulator workspace"
             exit 0
             ;;
         *) break ;;
@@ -44,7 +44,12 @@ if [ -x "$src/scripts/check-layer-deps.sh" ]; then
     log "layer dependency rule in $src"
     "$src/scripts/check-layer-deps.sh"
 fi
-log "cargo test --workspace in $src"
+log "rhetsim-test test in $src"
 log "note: the rhetsim linux_boot test may skip without sibling artifacts; use ./run.sh test boot for the platform boot"
-CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$SHARED_DIR/cargo-target}" \
-    cargo test --workspace --manifest-path "$src/Cargo.toml" "$@"
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$SHARED_DIR/cargo-target}"
+if [ -x "$ws/bin/rhetsim-test" ] && "$ws/bin/rhetsim-test" test --help 2>&1 | grep -q "rhetsim-test test"; then
+    "$ws/bin/rhetsim-test" test --manifest-path "$src/Cargo.toml" "$@"
+else
+    cargo run --quiet --manifest-path "$src/Cargo.toml" -p rhetsim-test --bin rhetsim-test -- \
+        test --manifest-path "$src/Cargo.toml" "$@"
+fi
