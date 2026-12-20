@@ -6,7 +6,7 @@
 [components.rhetsim]
 type = "git"
 url = "git@github.com:hetworld/rhetsim.git"
-ref = "fff229b86ae4fd41aace295f6659975a5f328dfc"
+ref = "98b5f1d97e30e9ea56b5e841e0b203dcc49ac43f"
 branch = "dev"
 path = "rhetsim"
 
