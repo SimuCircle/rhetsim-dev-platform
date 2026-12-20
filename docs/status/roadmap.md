@@ -4,10 +4,10 @@
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
 > complete; post-review D4 cleanup closed; open platform phases P3/P4/P7;
 > simulator-closeout track
-> (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC
-> done; GIC-CLOSE/UNIT-CAP 等 9 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
+> (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE
+> done; MSI-ROUTE/UNIT-CAP 等 8 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
-> Platform release `v0.4.1`; pinned simulator `731077478297`; status updated
+> Platform release `v0.4.1`; pinned simulator `cbb91fcee482`; status updated
 > 2026-12-20.
 
 | Phase | Status | Goal |
@@ -38,7 +38,7 @@
 | CPU-COMPLIANCE | Done | CPU 合规收口：非法编码严格 trap（JIT/解释器同路径）、总线错误转 guest 故障、未映射 CSR 与 mcounteren/scounteren trap、misa WARL、profile 门控 FP/XThead/CBO/RVV 宣称；JIT fast-TLB 去 unsafe 或原子化消除 MTTCG UB（依据 2026-12-20 模拟器评审） |
 | DIFFTEST-SPEC | Done | difftest 反哺：按规范测实现（去除把 Spike 调到实现的旗标与跳过）、覆盖 JIT、全 CSR/tval/内存比较；依赖 CPU-COMPLIANCE（依据 2026-12-20 模拟器评审） |
 | PLIC-SPEC | Done | PLIC 组件按 RISC-V PLIC 规范收口：源 ID 1..=1023 满配可达（修 N%32==0 最高源不可达；1024 配置按规范拒绝）、claim 清 pending/level 重挂/边沿 gateway、配置校验去 assert、MSI pulse 自清除；平台差异（K230 223 源及怪癖模式）仅经实例化配置声明，PLIC 默认纯规范语义；含 32/64/128/223/1023 与 1024 拒绝边界回归（依据 2026-12-20 模拟器评审） |
-| GIC-CLOSE | Planned | GICv3/CLINT/SEIP 收口：IROUTER affinity 解码、level SPI 重挂、跨 GICR/GICD 优先级、CTLR 位、CLINT 访问宽度、RISC-V mip.SEIP 归属、工厂配置校验去 assert（依据 2026-12-20 模拟器评审） |
+| GIC-CLOSE | Done | GICv3/CLINT/SEIP 收口：IROUTER affinity 解码、level SPI 重挂、跨 GICR/GICD 优先级、CTLR 位、CLINT 访问宽度、RISC-V mip.SEIP 归属、工厂配置校验去 assert（依据 2026-12-20 模拟器评审） |
 | MSI-ROUTE | Planned | 非 x86 MSI/MSI-X 真实路由：IrqDomain 接线生效、生产 virtio-pci 接通用 PciHost、addr/data 语义明确化；依赖 PLIC-SPEC 的 pulse 自清除（依据 2026-12-20 模拟器评审） |
 | VIRTIO-ROBUST | Planned | virtio 健壮性：坏描述符链错误完成不 wedge、feature 协商真实化（FEATURES_OK 校验与后端接收协商结果）、used-ring 屏障顺序与写错误处理、描述符/队列大小校验、EVENT_IDX、TX 长度上限（依据 2026-12-20 模拟器评审） |
 | CONTROL-CLOSE | Planned | 控制面收口：session 模式 boot 收尾与 graceful shutdown、批处理 evidence bundle、replay 上 CLI 并记录命令参数、时间模型单一权威（依据 2026-12-20 模拟器评审） |
