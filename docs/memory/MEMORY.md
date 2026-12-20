@@ -75,6 +75,7 @@
 - [CPU compliance](cpu-compliance.md) — CPU-COMPLIANCE closeout（严格 decode trap、总线错误转故障、CSR/misa WARL、FP/XThead/CBO/RVV 门控、MTTCG fast-TLB 去 unsafe）
 - [PLIC spec](plic-spec.md) — PLIC-SPEC closeout（源 1..=1023 满配、claim 清 pending/level 重挂/边沿 pulse、3-bit priority/threshold、配置校验无 assert）
 - [GIC close](gic-close.md) — GIC-CLOSE closeout（IROUTER affinity/CTLR、level SPI 重挂、跨 GICR/GICD 优先级、CLINT 访问宽度、SEIP 软件注入归属、配置校验无 assert）
+- [MSI route](msi-route.md) — MSI-ROUTE closeout（manifest IrqDomain route 接线、通用 PciHost virtio-pci、addr/data 语义、MSI-X mask/PBA/原子表写）
 - [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp
