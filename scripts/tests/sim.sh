@@ -49,7 +49,8 @@ python3 "$ROOT/scripts/lib/check_cpu_mod_invariants.py" "$src"
 for gate in \
     "$src/scripts/check-layer-deps.sh" \
     "$src/scripts/check-component-deps.sh" \
-    "$src/scripts/check-arch-contracts.py"; do
+    "$src/scripts/check-arch-contracts.py" \
+    "$src/scripts/check-doc-crates.py"; do
     require_file "$gate"
     [ -x "$gate" ] || die "required gate script is not executable: $gate"
 done
@@ -62,6 +63,9 @@ log "component dependency rule self-test and check in $src"
 log "architecture contract gate in $src"
 "$src/scripts/check-arch-contracts.py" --self-test
 "$src/scripts/check-arch-contracts.py"
+log "documentation crate gate in $src"
+"$src/scripts/check-doc-crates.py" --self-test
+"$src/scripts/check-doc-crates.py"
 log "rhetsim-test test in $src"
 log "note: the rhetsim linux_boot test may skip without sibling artifacts; use ./run.sh test boot for the platform boot"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$SHARED_DIR/cargo-target}"

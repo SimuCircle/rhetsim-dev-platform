@@ -60,6 +60,8 @@ jobs:
           repos/rhetsim/scripts/check-layer-deps.sh
           repos/rhetsim/scripts/check-component-deps.sh --self-test
           repos/rhetsim/scripts/check-component-deps.sh
+          python3 repos/rhetsim/scripts/check-doc-crates.py --self-test
+          python3 repos/rhetsim/scripts/check-doc-crates.py
           python3 scripts/lib/check_cpu_mod_invariants.py --self-test
           python3 scripts/lib/check_cpu_mod_invariants.py repos/rhetsim
 
