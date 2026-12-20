@@ -2,7 +2,7 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `42e9ca4f3aab` · updated 2026-12-20. Current focus: Post-A7 focus:
+> pinned `624ff4f853a0` · updated 2026-12-20. Current focus: Post-A7 focus:
 > remaining platform phases and ecosystem.
 >
 > Source of truth: `docs/status/status.json`; rendered by
