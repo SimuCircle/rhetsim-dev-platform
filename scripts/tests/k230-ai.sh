@@ -324,7 +324,7 @@ for ((run = 1; run <= REPEAT; run++)); do
             pairs=""
             [ -n "$KPU_FIDELITY" ] && pairs="rhetsim-accel-kpu=$KPU_FIDELITY"
             if [ -n "$AI2D_FIDELITY" ]; then
-                pairs="${pairs:+$pairs,}rhetsim-accel-ai2d=$AI2D_FIDELITY"
+                pairs="${pairs:+$pairs,}rhetsim-k230-ai2d=$AI2D_FIDELITY"
             fi
             printf -- '--fidelity-for %s' "$pairs"
         else

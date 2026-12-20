@@ -12,7 +12,7 @@ EXPECTED = {
     "rhetsim-intc-plic": None,
     "rhetsim-accel-npu": "gemm_across_models",
     "rhetsim-accel-kpu": "run_program_across_models",
-    "rhetsim-accel-ai2d": "run_tile_across_models",
+    "rhetsim-k230-ai2d": "run_tile_across_models",
     "rhetsim-cpu-riscv": None,
     "rhetsim-cpu-arm": None,
 }
