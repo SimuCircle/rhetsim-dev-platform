@@ -2,8 +2,8 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
-> complete; post-review D4 cleanup closed; open platform phases P3/P4/P7 and
-> ecosystem follow-ups.
+> complete; post-review D4 cleanup closed; open platform phases P3/P4/P7,
+> planned ARM-M6G/DPU-SAPPHIRE backlog and ecosystem follow-ups.
 >
 > Platform release `v0.4.1`; pinned simulator `fff229b86ae4`; status updated
 > 2026-12-20.
@@ -30,6 +30,8 @@
 | P6 | Done | QEMU 风格 quick CLI 与生成式 DTB |
 | P7 | In progress | JIT/SMP 性能：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 未合并 |
 | P8 | Done | x86 KVM 后端与异构 RISC-V PCIe SoC（M5-A–E2）；x86-kvm-dpu 全系统实例 |
+| ARM-M6G | Planned | M6g.metal ARM64 参考平台：Neoverse N1、OVMF + ACPI、fw_cfg MMIO/PSCI 与 AlmaLinux 10 aarch64（阶段 0–6） |
+| DPU-SAPPHIRE | Planned | Corundum NIC 建模与 Sapphire DPU 两阶段计划（阶段 0–5；现有 rhetsim-accel-dpu 能力已完成） |
 <!-- status:end -->
 
 > Live status is generated from [`status.json`](status.json). Architecture,
@@ -96,10 +98,24 @@ Open phases:
   [`../memory/jit-perf-tuning.md`](../memory/jit-perf-tuning.md) and
   [`../memory/jit-branches.md`](../memory/jit-branches.md).
 
+Planned backlog:
+
+- **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一 `QEMU_EFI.fd` +
+  OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；阶段 0–6，
+  见 [`../memory/m6g-metal-arm64-ovmf-plan.md`](../memory/m6g-metal-arm64-ovmf-plan.md)。
+- **DPU-SAPPHIRE — Corundum NIC + Sapphire DPU**：先建模 Corundum NIC，
+  再构建 Sapphire DPU；阶段 0–5，见
+  [`../memory/sapphire-dpu-plan.md`](../memory/sapphire-dpu-plan.md)。
+  现有 `rhetsim-accel-dpu` 已完成的能力和后续限制见
+  [`../memory/d2-vf-iommu.md`](../memory/d2-vf-iommu.md)、
+  [`../memory/d3-virtio-net.md`](../memory/d3-virtio-net.md)。
+
 ## 3. Next focus
 
 `status.json` records the current focus: the completed A0–A7 / 5A/5B /
-CLI-UX tracks are closed, and the remaining ecosystem work is:
+CLI-UX tracks are closed, the remaining platform phases are P3/P4/P7, and
+the planned backlog records ARM-M6G and DPU-SAPPHIRE. The remaining ecosystem
+work is:
 
 - real external simulator adapters (QEMU/SystemC/RTL process transport on top
   of the A7.3b boundary declarations);

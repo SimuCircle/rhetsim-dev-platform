@@ -15,6 +15,7 @@ A0–A7、5A/5B 与 CLI-UX P0–P2 已收口；当前阶段计划与剩余 open 
 - live 状态：只读 `docs/status/status.json`；`./run.sh status render` 生成
   `README.md`、`docs/status/roadmap.md`、`docs/memory/current-plan.md`
   的状态块，`./run.sh status check` 校验。
+- Planned backlog：ARM-M6G（`m6g-metal-arm64-ovmf-plan.md`）与 DPU-SAPPHIRE（`sapphire-dpu-plan.md`），在 `docs/status/roadmap.md` 与 `docs/status/status.json` 中登记。
 - 后续增强方向：真实外部模拟器适配器与 CXL/coherency 数据面。
 - 架构/设计文档已迁到模拟器仓库 `rhetsim:docs/INDEX.md`。
 

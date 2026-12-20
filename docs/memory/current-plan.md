@@ -3,7 +3,7 @@
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
 > pinned `fff229b86ae4` · updated 2026-12-20. Current focus: Post-A7 focus:
-> remaining platform phases and ecosystem.
+> platform phases, planned ARM/DPU plans and ecosystem.
 >
 > Source of truth: `docs/status/status.json`; rendered by
 > `./run.sh status render` into `README.md`, `docs/status/roadmap.md` and this
@@ -34,6 +34,19 @@
   CXL/coherency data planes; architecture/spec work belongs in the simulator
   repository (`rhetsim:docs/INDEX.md`), delivery evidence belongs in
   `docs/memory/`.
+
+## Planned backlog
+
+- **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一
+  `QEMU_EFI.fd` + OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；
+  阶段 0（OVMF 探针与决策）→ 阶段 6（回归收口），见
+  [`m6g-metal-arm64-ovmf-plan.md`](m6g-metal-arm64-ovmf-plan.md)。
+- **DPU-SAPPHIRE — Corundum NIC + Sapphire DPU**：先建模 Corundum NIC，
+  再构建 Sapphire DPU（RISC-V 控制面、SR-IOV/VF、ACL/流表、隧道、
+  加解密/压缩、QoS、遥测、virtio-net/blk）；阶段 0–5，见
+  [`sapphire-dpu-plan.md`](sapphire-dpu-plan.md)。现有
+  `rhetsim-accel-dpu` 已完成的 VF/IOMMU/virtio-net 能力及后续限制见
+  [`d2-vf-iommu.md`](d2-vf-iommu.md)、[`d3-virtio-net.md`](d3-virtio-net.md)。
 
 ## Plans and archives
 

@@ -1,6 +1,7 @@
 ---
 name: m6g-metal-arm64-ovmf-plan
 description: M6g.metal 实例与 ARM64 Graviton2/Neoverse N1 参考平台：统一 QEMU_EFI.fd、OVMF + ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64 qcow2 启动的需求、方案与开发计划
+status: planned
 metadata:
   type: project
 ---

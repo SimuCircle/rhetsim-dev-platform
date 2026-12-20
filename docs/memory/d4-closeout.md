@@ -112,8 +112,11 @@ D4-1 至 D4-3 各批次均执行了对应的 self-test、定向测试与格式/c
 
 ## 限制与后续
 
-- 剩余 18 处 `too_many_arguments` 多为 public API 或较大热点上下文，本轮
-  未继续拆分；热点文件的大规模拆分也保留为后续源码卫生工作。
+- D4 收口时记录的剩余 `too_many_arguments` 多为 public API 或较大热点上下文；
+  随后源码卫生后续已将其全部清零（清理时生产 16 处 + 测试 3 处），并完成
+  `monitor.rs`、`validator/boundaries.rs`、`boot/platform/attach.rs`、
+  `hooks.rs` 及 `boot_plan.rs` 的逻辑整理。热点文件继续按职责整理，
+  不再以行数作为拆分标准。
 - `rhetsim-tests` 全包 clippy 仍有既有、无关的 ARM MMU/GICv3 测试 lint；
   本轮只对修改 crate 与修改测试目标做 `-D warnings` 校验。
 - 本轮未额外重跑长时系统级 `boot`/`x86-smoke`/K230 K4 门禁；D4-4 变更

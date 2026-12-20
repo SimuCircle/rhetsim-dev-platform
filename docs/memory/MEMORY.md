@@ -28,12 +28,12 @@
 - [Architecture plan review](architecture-plan-review.md) — 2026-12-16 规划评审+源码核查：核心契约冻结正确；fidelity 证据义务/交叉校验/QoS/时钟粒度 A 组；依赖方向/双注册表/em1 adapter 源码对照
 - [Code/architecture review 2026-12-17](code-architecture-review-2026-12-17.md) — 当前代码 e7ea136 对照：主干已收敛；CLI RISC-V boot 双路径、simulator→tests 泄漏、确定性元数据、A1–A3/A4 遗留
 - [Source review 2026-12-17](source-review-2026-12-17.md) — 模拟器源码与源码架构评审：CLI boot 双路径、simulator→tests 泄漏、确定性元数据、遗留占位、巨型文件与门禁/测试盲区
-- [Post-review work plan 2026-12-17](post-review-work-plan-2026-12-17.md) — 阶段 0 架构决策（boot/EM-1）+ 10 步修复/契约/源码卫生工作计划
+- [Post-review work plan 2026-12-17](post-review-work-plan-2026-12-17.md) — 阶段 0 架构决策（boot/EM-1）+ 10 步修复/契约/源码卫生工作计划 [completed]
 - [Simulator review 2026-12-18](simulator-review-2026-12-18.md) — 10 步完成后评审（rhetsim e16b6b6）：simulator 层 kind 特判、boot 双路径、A1–A3 运行时门禁未闭合、锁漏网与门禁盲区
 - [Simulator architecture/code review 2026-12-18](simulator-architecture-code-review-2026-12-18.md) — 5ad37f3 全仓架构+代码评审：CLI 合并断裂、MemBus/DMA 安全未闭合、AI2D/NPU/SDHCI guest panic/OOM、MTTCG fence_epoch/冷 FENCE.I、A2/A3 语义缺口与元数据残余
-- [Post-review work plan 2026-12-18](post-review-work-plan-2026-12-18.md)
-- [Post-review work plan 2026-12-18b](post-review-work-plan-2026-12-18b.md) — 两份评审 + CPU-as-unit 合并总计划（方案 A：正确性 → CPU P0 契约 → 契约闭合 → 架构归位），阶段 A–D — 阶段 0 三项决策已定（A2/A3 先 B 后 A；kind 元数据按三条推荐锁定）+ 11 步：A1 门禁、A2/A3 文档诚实化→运行时接线、分层/双路径收敛、门禁盲区与源码卫生
-- [CPU as unit refactor plan](cpu-as-unit-refactor-plan.md) — CPU=复杂 Unit 的平台契约与 P0–P3 设计：P0 平台去架构特化契约、P1 cpu-riscv 归位、P2 cpu-arm 补齐、P3 门禁与验收
+- [Post-review work plan 2026-12-18](post-review-work-plan-2026-12-18.md) [completed]
+- [Post-review work plan 2026-12-18b](post-review-work-plan-2026-12-18b.md) — 两份评审 + CPU-as-unit 合并总计划（方案 A：正确性 → CPU P0 契约 → 契约闭合 → 架构归位），阶段 A–D — 阶段 0 三项决策已定（A2/A3 先 B 后 A；kind 元数据按三条推荐锁定）+ 11 步：A1 门禁、A2/A3 文档诚实化→运行时接线、分层/双路径收敛、门禁盲区与源码卫生 [completed]
+- [CPU as unit refactor plan](cpu-as-unit-refactor-plan.md) — CPU=复杂 Unit 的平台契约与 P0–P3 设计：P0 平台去架构特化契约、P1 cpu-riscv 归位、P2 cpu-arm 补齐、P3 门禁与验收 [completed]
 - [x86 builtin device units](x86-builtin-units.md) — step 8 PIO 契约、显式 x86 设备 ComponentClass Unit、KVM service unit、无 builtin_devices 旁路
 - [KVM pause/resume](kvm-pause-resume.md) — step 9 ExecutionScope 单一权威、backend pause 契约、flat bounded host slice、10s 默认
 - [Entry/control layering](entry-control-layering.md) — step 10 slot schema 归 manifest+foundation、CLI 生产依赖收敛、fixture 移出生产 catalog
@@ -69,7 +69,7 @@
 - [D2 cpu-arm closeout](d2-cpu-arm-closeout.md) — cpu-arm 契约等价与通用 boot 收口（D2-1..D2-6、ARM64 Linux 1/2-hart、CPU-MOD closeout digest）
 - [D3 closeout](d3-closeout.md) — P3 门禁/夹具/回归收口（静态门禁无豁免、Fixture A/B/C、closeout/CI 矩阵与 D3 digest）
 - [D4 closeout](d4-closeout.md) — 评审 D4 收口（锁策略/skip/CLI、文档与依赖门禁、模型语义、日志/工具与源码卫生）
-- [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划
+- [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp
 - [JIT performance tuning](jit-perf-tuning.md) — tiering/fast TLB/负链优化/page-level 实验
@@ -102,7 +102,7 @@
 
 ## 参考拓扑、边界与历史工作
 
-- [Sapphire DPU plan](sapphire-dpu-plan.md) — 先建模 Corundum NIC，再构建 Sapphire DPU（RISC-V 控制面、SR-IOV VF、ACL/流表、隧道、加解密/压缩、QoS、遥测、virtio-net/blk）
+- [Sapphire DPU plan](sapphire-dpu-plan.md) — 先建模 Corundum NIC，再构建 Sapphire DPU（RISC-V 控制面、SR-IOV VF、ACL/流表、隧道、加解密/压缩、QoS、遥测、virtio-net/blk）[planned]
 - [Heterogeneous RISC-V SoC](hetero-riscv-soc.md) — PCIe 4-hart RISC-V SoC、DMA/IOMMU/vDPA 全栈
 - [Hetero SoC instance](hetero-soc-instance.md) — x86-kvm-dpu instance 与内外 Linux 场景
 - [x86 KVM](x86-kvm.md) — bzImage/ACPI/SMP、OVMF/fw_cfg、virtio-iommu/PCI、qcow2/slirp

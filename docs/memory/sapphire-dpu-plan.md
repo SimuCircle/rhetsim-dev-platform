@@ -1,6 +1,7 @@
 ---
 name: sapphire-dpu-plan
 description: 先在 RhetSim 建模 Corundum FPGA NIC，再基于该 NIC 设计 Sapphire DPU 的两阶段需求、方案与开发计划
+status: planned
 metadata:
   type: project
 ---

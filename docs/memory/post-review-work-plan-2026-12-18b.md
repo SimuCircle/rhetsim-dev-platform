@@ -1,6 +1,7 @@
 ---
 name: post-review-work-plan-2026-12-18b
 description: 两份评审（12-17 全仓 + 12-18 架构/代码）与 CPU-as-unit 计划的合并总计划（方案 A 排序）：先修正确性/安全，再做 CPU-as-unit P0 契约（吸收元数据收尾），随后契约闭合与架构归位
+status: completed
 metadata:
   type: project
 ---

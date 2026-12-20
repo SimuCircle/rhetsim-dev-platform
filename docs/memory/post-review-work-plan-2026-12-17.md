@@ -1,6 +1,7 @@
 ---
 name: post-review-work-plan-2026-12-17
 description: 基于 2026-12-17 两份评审的后续工作计划：阶段 0 架构决策 + 10 步分层修复/契约补全/源码卫生
+status: completed
 metadata:
   type: project
 ---

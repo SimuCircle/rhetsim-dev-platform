@@ -1,6 +1,7 @@
 ---
 name: post-review-work-plan-2026-12-18
 description: 基于 2026-12-18 评审的后续修复工作计划：A2/A3 先 B 后 A（文档诚实化先行、运行时接线随后），kind 特判元数据方案待定；11 步覆盖契约门禁、分层/双路径收敛、运行时接线与源码卫生
+status: completed
 metadata:
   type: project
 ---

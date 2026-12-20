@@ -1,3 +1,11 @@
+---
+name: cpu-as-unit-refactor-plan
+description: CPU as complex Unit refactor plan
+status: completed
+metadata:
+  type: project
+---
+
 # CPU as complex Unit：平台契约与 P0–P3 重构设计
 
 **记录日期：** 2026-12-18

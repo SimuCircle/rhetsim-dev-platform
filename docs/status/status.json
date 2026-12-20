@@ -6,10 +6,10 @@
   },
   "platform": {
     "headline": "Architecture A0–A7, migration Phases 5A/5B, CLI-UX P0–P2 and post-review D4 cleanup complete",
-    "summary": "Closeout evidence, digests and implementation history live in `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression closeout and post-review D4 cleanup closeout); open platform phases are P3 (SDK consumer CI), P4 (release automation/isolation) and P7 (JIT/SMP follow-ups).",
-    "focus_title": "Post-A7 focus: remaining platform phases and ecosystem",
-    "focus": "Complete P3 (published SDK consumer CI) and P4 (release automation and isolation), decide the P7 page-level TB invalidation follow-ups, then pursue real external simulator adapters and CXL/coherency data planes. Details: `docs/status/roadmap.md`, `docs/status/coverage.md` and `docs/memory/`.",
-    "roadmap_focus": "A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2 complete; post-review D4 cleanup closed; open platform phases P3/P4/P7 and ecosystem follow-ups."
+    "summary": "Closeout evidence, digests and implementation history live in `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression closeout and post-review D4 cleanup closeout); open platform phases are P3 (SDK consumer CI), P4 (release automation/isolation) and P7 (JIT/SMP follow-ups); planned backlog includes ARM-M6G and DPU-SAPPHIRE.",
+    "focus_title": "Post-A7 focus: platform phases, planned ARM/DPU plans and ecosystem",
+    "focus": "Complete P3 (published SDK consumer CI) and P4 (release automation and isolation), decide the P7 page-level TB invalidation follow-ups, then pursue the planned ARM-M6G and DPU-SAPPHIRE backlog and real external simulator adapters / CXL-coherency data planes. Details: `docs/status/roadmap.md`, `docs/status/coverage.md` and `docs/memory/`.",
+    "roadmap_focus": "A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2 complete; post-review D4 cleanup closed; open platform phases P3/P4/P7, planned ARM-M6G/DPU-SAPPHIRE backlog and ecosystem follow-ups."
   },
   "phases": [
     {
@@ -111,6 +111,16 @@
       "id": "P8",
       "status": "Done",
       "goal": "x86 KVM 后端与异构 RISC-V PCIe SoC（M5-A–E2）；x86-kvm-dpu 全系统实例"
+    },
+    {
+      "id": "ARM-M6G",
+      "status": "Planned",
+      "goal": "M6g.metal ARM64 参考平台：Neoverse N1、OVMF + ACPI、fw_cfg MMIO/PSCI 与 AlmaLinux 10 aarch64（阶段 0–6）"
+    },
+    {
+      "id": "DPU-SAPPHIRE",
+      "status": "Planned",
+      "goal": "Corundum NIC 建模与 Sapphire DPU 两阶段计划（阶段 0–5；现有 rhetsim-accel-dpu 能力已完成）"
     }
   ],
   "pinned": {
