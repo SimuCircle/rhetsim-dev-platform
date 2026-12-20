@@ -10,7 +10,7 @@ import sys
 EXPECTED = {
     "rhetsim-io-uart": None,
     "rhetsim-intc-plic": None,
-    "rhetsim-accel-npu": "gemm_across_models",
+    "rhetsim-npu-selfdef": "gemm_across_models",
     "rhetsim-kpu-k230": "run_program_across_models",
     "rhetsim-k230-ai2d": "run_tile_across_models",
     "rhetsim-cpu-riscv": None,

@@ -24,7 +24,7 @@ descriptors.
 
 ## N4 performance model and benchmark
 
-`rhetsim-accel-npu` carries an analytical timing model (MAC issue, SRAM/DMA
+`rhetsim-npu-selfdef` carries an analytical timing model (MAC issue, SRAM/DMA
 bandwidth and latency, per-descriptor overhead, queue depth) exposed through
 read-only MMIO counters (0x040–0x097). `fast` (L0) has no timing; `balanced`
 (L2) overlaps compute and memory; `accurate` (L3) serializes them. Results are

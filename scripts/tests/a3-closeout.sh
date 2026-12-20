@@ -127,7 +127,7 @@ run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step template_fmt cargo fmt --manifest-path "$src/templates/timer/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-kit -p rhetsim-kit-macros -p rhetsim-component-conformance \
-    -p rhetsim-io-uart -p rhetsim-intc-plic -p rhetsim-accel-npu \
+    -p rhetsim-io-uart -p rhetsim-intc-plic -p rhetsim-npu-selfdef \
     -p rhetsim-mem-dram -p rhetsim-manifest -p rhetsim-cli -p rhetsim-kits \
     --all-targets --no-deps -- -D warnings
 run_step template_clippy cargo clippy \

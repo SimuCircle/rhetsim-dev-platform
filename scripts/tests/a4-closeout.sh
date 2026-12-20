@@ -139,7 +139,7 @@ run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-core -p rhetsim-kit -p rhetsim-component-conformance \
     -p rhetsim-kpu-k230 -p rhetsim-k230-ai2d -p rhetsim-kpu-k230-perf -p rhetsim-ai2d-k230-perf \
-    -p rhetsim-accel-npu -p rhetsim-gpgpu-hetero -p rhetsim-mem-dram \
+    -p rhetsim-npu-selfdef -p rhetsim-gpgpu-hetero -p rhetsim-mem-dram \
     -p rhetsim-manifest -p rhetsim-cli -p rhetsim-kits \
     --all-targets --no-deps -- -D warnings
 run_step workspace_tests "$ROOT/run.sh" test sim --instance "$INSTANCE"
