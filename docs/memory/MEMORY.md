@@ -77,6 +77,7 @@
 - [GIC close](gic-close.md) — GIC-CLOSE closeout（IROUTER affinity/CTLR、level SPI 重挂、跨 GICR/GICD 优先级、CLINT 访问宽度、SEIP 软件注入归属、配置校验无 assert）
 - [MSI route](msi-route.md) — MSI-ROUTE closeout（manifest IrqDomain route 接线、通用 PciHost virtio-pci、addr/data 语义、MSI-X mask/PBA/原子表写）
 - [Virtio robust](virtio-robust.md) — VIRTIO-ROBUST closeout（坏链/后端错误完成、used-ring 顺序与写失败、队列几何/大小校验、FEATURE/ACCESS_PLATFORM 协商、EVENT_IDX、长度上限与宿主 RX 有界队列）
+- [Control close](control-close.md) — CONTROL-CLOSE closeout（session boot 收尾与 graceful shutdown、批处理 evidence bundle 与 canonical 边界、主 CLI replay/命令参数/产物校验、SimClock 单一时间权威）
 - [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp

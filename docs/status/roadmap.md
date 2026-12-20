@@ -4,11 +4,11 @@
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
 > complete; post-review D4 cleanup closed; open platform phases P3/P4/P7;
 > simulator-closeout track
-> (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST
-> done; CONTROL-CLOSE/UNIT-CAP 等 6 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE
+> (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE
+> done; FAIL-CLOSED/UNIT-CAP 等 5 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE
 > 铺面后置.
 >
-> Platform release `v0.4.1`; pinned simulator `a4835fa34ef6`; status updated
+> Platform release `v0.4.1`; pinned simulator `58d5cdcf7cf5`; status updated
 > 2026-12-20.
 
 | Phase | Status | Goal |
@@ -42,7 +42,7 @@
 | GIC-CLOSE | Done | GICv3/CLINT/SEIP 收口：IROUTER affinity 解码、level SPI 重挂、跨 GICR/GICD 优先级、CTLR 位、CLINT 访问宽度、RISC-V mip.SEIP 归属、工厂配置校验去 assert（依据 2026-12-20 模拟器评审） |
 | MSI-ROUTE | Done | 非 x86 MSI/MSI-X 真实路由：IrqDomain 接线生效、生产 virtio-pci 接通用 PciHost、addr/data 语义明确化；依赖 PLIC-SPEC 的 pulse 自清除（依据 2026-12-20 模拟器评审） |
 | VIRTIO-ROBUST | Done | virtio 健壮性：坏描述符链错误完成不 wedge、feature 协商真实化（FEATURES_OK 校验与后端接收协商结果）、used-ring 屏障顺序与写错误处理、描述符/队列大小校验、EVENT_IDX、TX 长度上限（依据 2026-12-20 模拟器评审） |
-| CONTROL-CLOSE | Planned | 控制面收口：session 模式 boot 收尾与 graceful shutdown、批处理 evidence bundle、replay 上 CLI 并记录命令参数、时间模型单一权威（依据 2026-12-20 模拟器评审） |
+| CONTROL-CLOSE | Done | 控制面收口：session 模式 boot 收尾与 graceful shutdown、批处理 evidence bundle、replay 上 CLI 并记录命令参数、时间模型单一权威（依据 2026-12-20 模拟器评审） |
 | FAIL-CLOSED | Planned | Realizer/manifest fail-closed：未知 kind、漏 IRQ、map 失败升为错误；deny_unknown_fields 覆盖；语义错误带 file/line（依据 2026-12-20 模拟器评审） |
 | ACPI-DT-FIX | Planned | ACPI/DT 收口：XSDT 校验和与 FACS/FADT 补丁、PCI DT interrupt-cells 按控制器泛化、64 位 BAR 窗口（依据 2026-12-20 模拟器评审） |
 | KPU-ORACLE | Planned | KPU 功能/perf 单一语义 oracle：job trace 生产接入、end<start 与 failed_jobs 对齐、AI2D intr_mask 对齐、报告措辞与证据元数据一致（依据 2026-12-20 模拟器评审） |
