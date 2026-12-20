@@ -106,6 +106,11 @@ for f in "${scenario_files[@]}"; do
 done
 rm -f "$ws/bin/scenarios"/*.toml
 cp -f "${scenario_files[@]}" "$ws/bin/scenarios/"
+if [ -f "$ws/config/machine.toml" ]; then
+    cp -f "$ws/config/machine.toml" "$ws/bin/machine.toml"
+else
+    rm -f "$ws/bin/machine.toml"
+fi
 require_file "$ws/bin/scenarios/shell.toml"
 
 python3 - "$ws/bin/runtime.manifest.json" "$INSTANCE" "$(uname -r)" "$kernel" "$variant" "${scenarios[@]}" <<'PY'

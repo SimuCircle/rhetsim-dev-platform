@@ -17,7 +17,10 @@ devices = ["sapphire"]  # embedded DPU device project (platforms/device/dpu/sapp
 `x86-kvm` provides the host units (`cpu0`, `kvm-service0`, `pci0`, `com1`,
 etc.); `sapphire` provides the `rhetsim-dpu-sapphire` endpoint. Runtime asset
 paths (inner OS, disks, distribution images) stay in `instance.toml` and
-`scenarios/`.
+`scenarios/`. Build stages `machine.toml` as `bin/machine.toml`; scenario
+manifests and the generated distro run manifest are layered overlays that
+`extends = "../machine.toml"` (or the absolute machine path) and only add
+scenario-specific devices/boot fields.
 
 By default the x86 side boots **AlmaLinux** from a distribution image through
 OVMF, while the RISC-V side boots the project's **self-built Linux** bundle
@@ -117,8 +120,9 @@ tmux and writes the console to `logs/<run-id>/uart.log`.
 
 The instance build resolves the running host kernel (or `RHETSIM_X86_KERNEL`),
 builds a BusyBox ext4 rootfs with the hetero driver and the vDPA modules/tool
-when available, builds the M5-D inner OS bundle, and copies the scenario
-manifests into `bin/scenarios/`. The RISC-V toolchain, `dtc`, host kernel
+when available, builds the M5-D inner OS bundle, stages `machine.toml` as
+`bin/machine.toml`, and copies the scenario overlay manifests into
+`bin/scenarios/`. The RISC-V toolchain, `dtc`, host kernel
 modules and `/usr/sbin/vdpa` are required for the inner/vDPA scenarios. The
 distribution image and OVMF are host-local runtime inputs and are not build
 inputs; after editing them run `./run.sh update x86-kvm-dpu`.

@@ -402,16 +402,24 @@ ln -sfn "$RUN_ID" "$ws/logs/latest"
 
 if [ "$machine_type" = "x86-kvm" ] && [ -z "$MANIFEST" ]; then
     MANIFEST="$session/manifest.toml"
+    x86_machine_manifest=""
+    if [ "$DC1" -ne 1 ]; then
+        if [ -f "$ws/bin/machine.toml" ]; then
+            x86_machine_manifest="$ws/bin/machine.toml"
+        elif [ -f "$ws/config/machine.toml" ]; then
+            x86_machine_manifest="$ws/config/machine.toml"
+        fi
+    fi
     python3 - "$MANIFEST" "$distro_kernel" "$distro_initrd" "$distro_image" \
         "$distro_firmware" "$distro_memory" "$distro_append" "$distro_net" \
         "$distro_iommu" "$dpu_inner_os" "$distro_dpu_virtio" "$dpu_uart_log" \
-        "$dpu_uart_input" "$DC1" <<'PY'
+        "$dpu_uart_input" "$DC1" "$x86_machine_manifest" <<'PY'
 import json
 import re
 import sys
 
 (path, kernel, initrd, image, firmware, memory, append, net, iommu, dpu_inner_os,
- dpu_virtio, dpu_uart_log, dpu_uart_input, dc1) = sys.argv[1:]
+ dpu_virtio, dpu_uart_log, dpu_uart_input, dc1, machine_manifest) = sys.argv[1:]
 match = re.fullmatch(r"\s*(\d+)\s*([KMG]?)i?B?\s*", memory, re.IGNORECASE)
 if not match:
     raise SystemExit(f"invalid [distro] memory size: {memory!r}")
@@ -487,19 +495,25 @@ def device_lines(prefix, trailing_units=()):
             )
     return lines
 
+def dpu_config():
+    config = [("host", "cpu0")]
+    if dpu_inner_os:
+        config.extend(
+            [
+                ("inner_os", dpu_inner_os),
+                ("inner_uart_log", dpu_uart_log),
+                ("inner_uart_input", dpu_uart_input),
+            ]
+        )
+        if dpu_mode == "inner":
+            config.append(("virtio_inner", True))
+        elif dpu_mode in ("blk", "virtio_blk"):
+            config.append(("virtio_blk", True))
+    return config
+
 def dpu_unit_lines(prefix):
     if not dpu_inner_os:
         return []
-    config = [
-        ("host", "cpu0"),
-        ("inner_os", dpu_inner_os),
-        ("inner_uart_log", dpu_uart_log),
-        ("inner_uart_input", dpu_uart_input),
-    ]
-    if dpu_mode == "inner":
-        config.append(("virtio_inner", True))
-    elif dpu_mode in ("blk", "virtio_blk"):
-        config.append(("virtio_blk", True))
     lines = [
         "",
         f"[[{prefix}units]]",
@@ -508,7 +522,7 @@ def dpu_unit_lines(prefix):
         "",
         f"[{prefix}units.config]",
     ]
-    for key, value in config:
+    for key, value in dpu_config():
         lines.append(f"{key} = {json.dumps(value)}")
     return lines
 
@@ -529,7 +543,45 @@ if net:
 
 cpu_config = ["harts = 1"]
 
-if dc1 != "1":
+if dc1 != "1" and machine_manifest:
+    lines = [
+        f"extends = {json.dumps(machine_manifest)}",
+        'name = "x86-kvm-distro"',
+        "",
+        "[[devices]]",
+        'name = "x86-kvm-distro-devices"',
+    ]
+    units = list(device_units)
+    units.append(("dpu", "rhetsim-dpu-sapphire", dpu_config()))
+    for uid, kind, config in units:
+        lines.extend(
+            [
+                "",
+                "[[devices.units]]",
+                f"id = {json.dumps(uid)}",
+                f"kind = {json.dumps(kind)}",
+                "",
+                "[devices.units.config]",
+            ]
+        )
+        for key, value in config:
+            lines.append(f"{key} = {json.dumps(value)}")
+    if connections:
+        lines.extend(["", "[[devices.buses]]", 'kind = "irq"', 'id = "pci-irq"'])
+        for uid, irq in connections:
+            lines.extend(
+                [
+                    "",
+                    "[[devices.buses.connections]]",
+                    f"from = {json.dumps(uid)}",
+                    'to = "cpu0"',
+                    'port = "irq"',
+                    f"irq = {irq}",
+                ]
+            )
+    lines.extend(["", "[boot]"])
+    lines.extend(boot)
+elif dc1 != "1":
     lines = [
         'name = "x86-kvm-distro"',
         "",

@@ -1,3 +1,4 @@
+extends = "../machine.toml"
 name = "x86-kvm-dpu-virtio"
 
 [boot]
@@ -7,59 +8,57 @@ memory = { size = 536870912 }
 kernel = "../vmlinuz"
 console = true
 
-[[units]]
-id = "cpu0"
-kind = "rhetsim-cpu-x86"
-backend = "kvm"
+[[devices]]
+name = "x86-kvm-dpu-virtio-devices"
 
-[units.config]
-harts = 1
-
-[[units]]
+[[devices.units]]
 id = "virtio-blk0"
 kind = "rhetsim-io-virtio-blk-pci"
 
-[units.config]
+[devices.units.config]
 host = "cpu0"
 backend = "file"
 path = "../rootfs.img"
 
-[[units]]
+[[devices.units]]
 id = "virtio-console0"
 kind = "rhetsim-io-virtio-console-pci"
 
-[units.config]
+[devices.units.config]
 host = "cpu0"
 
-[[units]]
+[[devices.units]]
 id = "virtio-rng0"
 kind = "rhetsim-io-virtio-rng-pci"
 
-[units.config]
+[devices.units.config]
 host = "cpu0"
 
-[[units]]
+[[devices.units]]
 id = "dpu"
 kind = "rhetsim-dpu-sapphire"
 
-[units.config]
+[devices.units.config]
 host = "cpu0"
 virtio_blk = true
 
-[[buses]]
+[[devices.buses]]
 kind = "irq"
 id = "pci-irq"
-[[buses.connections]]
+
+[[devices.buses.connections]]
 from = "virtio-blk0"
 to = "cpu0"
 port = "irq"
 irq = 16
-[[buses.connections]]
+
+[[devices.buses.connections]]
 from = "virtio-console0"
 to = "cpu0"
 port = "irq"
 irq = 17
-[[buses.connections]]
+
+[[devices.buses.connections]]
 from = "virtio-rng0"
 to = "cpu0"
 port = "irq"
