@@ -3,7 +3,8 @@
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
 > complete; post-review D4 cleanup closed; open platform phases P3/P4/P7,
-> planned ARM-M6G/DPU-SAPPHIRE backlog and ecosystem follow-ups.
+> planned ARM-M6G/DPU-SAPPHIRE/PLIC-SPEC/UNIT-CAP backlog and ecosystem
+> follow-ups.
 >
 > Platform release `v0.4.1`; pinned simulator `fff229b86ae4`; status updated
 > 2026-12-20.
@@ -32,6 +33,8 @@
 | P8 | Done | x86 KVM 后端与异构 RISC-V PCIe SoC（M5-A–E2）；x86-kvm-dpu 全系统实例 |
 | ARM-M6G | Planned | M6g.metal ARM64 参考平台：Neoverse N1、OVMF + ACPI、fw_cfg MMIO/PSCI 与 AlmaLinux 10 aarch64（阶段 0–6） |
 | DPU-SAPPHIRE | Planned | Corundum NIC 建模与 Sapphire DPU 两阶段计划（阶段 0–5；现有 rhetsim-accel-dpu 能力已完成） |
+| PLIC-SPEC | Planned | PLIC 组件按 RISC-V PLIC 规范收口：1024 源满配可达（修 N%32==0 最高源不可达）、claim 清 pending/level 重挂/边沿 gateway、配置校验去 assert、MSI pulse 自清除；平台差异（K230 223 源及怪癖模式）仅经实例化配置声明，PLIC 默认纯规范语义；含 32/64/128/1024/223 边界回归（依据 2026-12-20 模拟器评审） |
+| UNIT-CAP | Planned | Unit 能力注册表收口：Unit trait 收窄为生命周期+身份，横切能力改经 capability<T> 注册表查询，UnitCaps 从已注册视图派生，吸收 into_any/shared_handle/into_mttcg_hart 逃生口；新增能力不再改 Unit 本体，配“Unit 方法数不增长”棘轮门禁；迁移 62 个 impl 与 31 个调用点，插件 ABI 不受影响（依据 2026-12-20 模拟器评审） |
 <!-- status:end -->
 
 > Live status is generated from [`status.json`](status.json). Architecture,

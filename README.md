@@ -11,15 +11,16 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > implementation history live in `docs/memory/` (including the CPU-as-unit D3
 > gate/fixture/regression closeout and post-review D4 cleanup closeout); open
 > platform phases are P3 (SDK consumer CI), P4 (release automation/isolation)
-> and P7 (JIT/SMP follow-ups); planned backlog includes ARM-M6G and
-> DPU-SAPPHIRE.
+> and P7 (JIT/SMP follow-ups); planned backlog includes ARM-M6G, DPU-SAPPHIRE,
+> PLIC-SPEC and UNIT-CAP (PLIC 规范收口与 Unit 能力注册表收口，源于 2026-12-20 模拟器评审).
 >
 > **Current focus: Post-A7 focus: platform phases, planned ARM/DPU plans and
 > ecosystem.** Complete P3 (published SDK consumer CI) and P4 (release
 > automation and isolation), decide the P7 page-level TB invalidation
-> follow-ups, then pursue the planned ARM-M6G and DPU-SAPPHIRE backlog and
-> real external simulator adapters / CXL-coherency data planes. Details:
-> `docs/status/roadmap.md`, `docs/status/coverage.md` and `docs/memory/`.
+> follow-ups, then pursue the planned ARM-M6G, DPU-SAPPHIRE, PLIC-SPEC and
+> UNIT-CAP backlog and real external simulator adapters / CXL-coherency data
+> planes. Details: `docs/status/roadmap.md`, `docs/status/coverage.md` and
+> `docs/memory/`.
 >
 > Platform release `v0.4.1`; pinned simulator `fff229b86ae4`; status updated
 > 2026-12-20.
