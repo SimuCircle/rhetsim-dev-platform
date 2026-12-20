@@ -88,6 +88,7 @@ def main():
         "rhetsim ip remove",
         "rhetsim ip list",
         "--schema",
+        "--arch <arch>",
         "-machine <name>",
         "-nographic",
         "--batch",
@@ -215,14 +216,16 @@ def main():
     virt = by_name.get("riscv-virt")
     check(virt is not None, "list-machines JSON missing riscv-virt")
     check(virt.get("aliases") == ["virt"], "riscv-virt aliases")
+    check(virt.get("arch") == "riscv64", "riscv-virt arch")
     check(virt.get("default_cpu") == "virt", "riscv-virt default_cpu")
     check(virt.get("default") is True, "riscv-virt default marker")
     check(bool(virt.get("description")), "riscv-virt description")
     x86 = by_name.get("x86-kvm")
     check(x86 is not None, "list-machines JSON missing x86-kvm")
     check(x86.get("aliases") == ["x86"], "x86-kvm aliases")
+    check(x86.get("arch") == "x86_64", "x86-kvm arch")
     check(x86.get("default_cpu") is None, "x86-kvm default_cpu should be null")
-    check(x86.get("default") is False, "x86-kvm default marker")
+    check(x86.get("default") is True, "x86-kvm default marker for x86_64")
     check(bool(x86.get("description")), "x86-kvm description")
 
     # --- streams and exit codes ------------------------------------------
@@ -233,6 +236,7 @@ def main():
         (["--batch"], 2, "missing manifest path"),
         (["--batch", "/nonexistent/rhetsim-manifest.toml"], 1, "rhetsim: error:"),
         (["-machine", "x86-kvm"], 2, "requires -kernel"),
+        (["-m", "64M"], 2, "missing architecture"),
         (
             ["-machine", "x86-kvm", "-kernel", "/nonexistent/rhetsim-payload.bin"],
             1,
