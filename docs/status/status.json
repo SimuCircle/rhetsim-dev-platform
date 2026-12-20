@@ -6,10 +6,10 @@
   },
   "platform": {
     "headline": "Architecture A0–A7, migration Phases 5A/5B, CLI-UX P0–P2 and post-review D4 cleanup complete",
-    "summary": "Closeout evidence, digests and implementation history live in `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression closeout and post-review D4 cleanup closeout); open platform phases are P3 (SDK consumer CI), P4 (release automation/isolation) and P7 (JIT/SMP follow-ups); simulator-closeout track (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC、CPU-COMPLIANCE 已收口，见 `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`；DIFFTEST-SPEC、PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE、FAIL-CLOSED、ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2 共 11 条 planned，源于 2026-12-20 模拟器评审) 排在最前，铺面 ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。",
+    "summary": "Closeout evidence, digests and implementation history live in `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression closeout and post-review D4 cleanup closeout); open platform phases are P3 (SDK consumer CI), P4 (release automation/isolation) and P7 (JIT/SMP follow-ups); simulator-closeout track (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC、CPU-COMPLIANCE、DIFFTEST-SPEC 已收口，见 `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`、`docs/memory/spike-difftest.md`；PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE、FAIL-CLOSED、ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2 共 10 条 planned，源于 2026-12-20 模拟器评审) 排在最前，铺面 ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。",
     "focus_title": "Post-A7 focus: simulator closeout track (收敛与深入优先), then platform expansion",
-    "focus": "Complete P3 (published SDK consumer CI) and P4 (release automation and isolation), decide the P7 page-level TB invalidation follow-ups, then continue the simulator-closeout backlog from the 2026-12-20 review (GUEST-HARDEN, PLUGIN-HARDEN, MEMBUS-SPEC and CPU-COMPLIANCE done; PLIC/virtio/interrupt spec closure, control-plane completion, fail-closed realizer, KPU oracle, Unit capability registry, hotplug H2) before platform expansion ARM-M6G/DPU-SAPPHIRE and real external simulator adapters / CXL-coherency data planes. Details: `docs/status/roadmap.md`, `docs/status/coverage.md`, `docs/reviews/2026-12-20-simulator-review.md` and `docs/memory/`.",
-    "roadmap_focus": "A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2 complete; post-review D4 cleanup closed; open platform phases P3/P4/P7; simulator-closeout track (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE done; DIFFTEST-SPEC/PLIC-SPEC/UNIT-CAP 等 11 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置."
+    "focus": "Complete P3 (published SDK consumer CI) and P4 (release automation and isolation), decide the P7 page-level TB invalidation follow-ups, then continue the simulator-closeout backlog from the 2026-12-20 review (GUEST-HARDEN, PLUGIN-HARDEN, MEMBUS-SPEC, CPU-COMPLIANCE and DIFFTEST-SPEC done; PLIC/virtio/interrupt spec closure, control-plane completion, fail-closed realizer, KPU oracle, Unit capability registry, hotplug H2) before platform expansion ARM-M6G/DPU-SAPPHIRE and real external simulator adapters / CXL-coherency data planes. Details: `docs/status/roadmap.md`, `docs/status/coverage.md`, `docs/reviews/2026-12-20-simulator-review.md` and `docs/memory/`.",
+    "roadmap_focus": "A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2 complete; post-review D4 cleanup closed; open platform phases P3/P4/P7; simulator-closeout track (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC done; PLIC-SPEC/UNIT-CAP 等 10 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置."
   },
   "phases": [
     {
@@ -134,7 +134,7 @@
     },
     {
       "id": "DIFFTEST-SPEC",
-      "status": "Planned",
+      "status": "Done",
       "goal": "difftest 反哺：按规范测实现（去除把 Spike 调到实现的旗标与跳过）、覆盖 JIT、全 CSR/tval/内存比较；依赖 CPU-COMPLIANCE（依据 2026-12-20 模拟器评审）"
     },
     {
@@ -201,7 +201,7 @@
   "pinned": {
     "linux": "c79441cdbdb3df1e3c7ea86ed58da15178d0e2b0",
     "opensbi": "d0139edf3168bb63df9b2a499e9031a1a8edd65e",
-    "rhetsim": "2c9a0654ee4a4b12a8d18bf3af1d2188b045ad36",
+    "rhetsim": "e4d5df30380d8e67b486072db8b4e6fc05de7876",
     "rhetsim-initramfs": "46a4e95637b4c40121228dd16006ce4e5a06631e"
   }
 }

@@ -80,7 +80,7 @@
 - [JIT experiment branches](jit-branches.md) — page-level 分支现状与已合并/丢失分支
 - [MTTCG](mttcg.md) — 空闲 hart 线程、work clock、4/8-hart 扩展；MttcgHart/MttcgPlatform
 - [CPU topology sockets](cpu-topology.md) — cpu-map socket 分组、Linux package/cluster
-- [Spike difftest](spike-difftest.md) — p-test trace 比较、ISA/skip 原因
+- [Spike difftest](spike-difftest.md) — DIFFTEST-SPEC closeout（profile ISA、全 CSR/tval/内存比较、解释器锁步 + JIT 终态对拍、3 项 profile 排除）
 
 ## K230
 

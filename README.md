@@ -12,24 +12,24 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > gate/fixture/regression closeout and post-review D4 cleanup closeout); open
 > platform phases are P3 (SDK consumer CI), P4 (release automation/isolation)
 > and P7 (JIT/SMP follow-ups); simulator-closeout track
-> (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC、CPU-COMPLIANCE 已收口，见
-> `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`；DIFFTEST-SPEC、PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE、FAIL-CLOSED、ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2
-> 共 11 条 planned，源于 2026-12-20 模拟器评审) 排在最前，铺面 ARM-M6G/DPU-SAPPHIRE
+> (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC、CPU-COMPLIANCE、DIFFTEST-SPEC 已收口，见
+> `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`、`docs/memory/spike-difftest.md`；PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE、FAIL-CLOSED、ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2
+> 共 10 条 planned，源于 2026-12-20 模拟器评审) 排在最前，铺面 ARM-M6G/DPU-SAPPHIRE
 > 后置；当前目标是收敛和深入，不是扩张功能。
 >
 > **Current focus: Post-A7 focus: simulator closeout track (收敛与深入优先), then
 > platform expansion.** Complete P3 (published SDK consumer CI) and P4
 > (release automation and isolation), decide the P7 page-level TB invalidation
 > follow-ups, then continue the simulator-closeout backlog from the 2026-12-20
-> review (GUEST-HARDEN, PLUGIN-HARDEN, MEMBUS-SPEC and CPU-COMPLIANCE done;
-> PLIC/virtio/interrupt spec closure, control-plane completion, fail-closed
-> realizer, KPU oracle, Unit capability registry, hotplug H2) before platform
-> expansion ARM-M6G/DPU-SAPPHIRE and real external simulator adapters /
-> CXL-coherency data planes. Details: `docs/status/roadmap.md`,
-> `docs/status/coverage.md`, `docs/reviews/2026-12-20-simulator-review.md` and
-> `docs/memory/`.
+> review (GUEST-HARDEN, PLUGIN-HARDEN, MEMBUS-SPEC, CPU-COMPLIANCE and
+> DIFFTEST-SPEC done; PLIC/virtio/interrupt spec closure, control-plane
+> completion, fail-closed realizer, KPU oracle, Unit capability registry,
+> hotplug H2) before platform expansion ARM-M6G/DPU-SAPPHIRE and real external
+> simulator adapters / CXL-coherency data planes. Details:
+> `docs/status/roadmap.md`, `docs/status/coverage.md`,
+> `docs/reviews/2026-12-20-simulator-review.md` and `docs/memory/`.
 >
-> Platform release `v0.4.1`; pinned simulator `2c9a0654ee4a`; status updated
+> Platform release `v0.4.1`; pinned simulator `e4d5df30380d`; status updated
 > 2026-12-20.
 <!-- status:end -->
 

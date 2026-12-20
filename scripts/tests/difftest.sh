@@ -4,8 +4,11 @@
 # Spike is built from a pinned commit into workspace/shared/spike/ (cached) and
 # the pinned riscv-tests p-tests are reused from ./run.sh test isa. The Rust
 # integration test replays every test in the interpreter and compares the
-# privilege level, PC, instruction and architectural writes against Spike's
-# --log-commits output.
+# privilege level, PC, instruction, architectural writes, CSR writes, trap
+# cause/epc/tval and memory writes against Spike's verbose commit log, then
+# checks that the JIT matches the interpreter's final state and memory. The
+# Spike ISA defaults to the virt CPU profile's dts_isa; no extra flags are added
+# to accommodate implementation differences.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -16,7 +19,7 @@ INSTANCE="$DEFAULT_INSTANCE"
 SPIKE_REF="${SPIKE_REF:-6e18887745c63f33048e4be3d880c65a72aad0df}"
 SPIKE_URL="${SPIKE_URL:-https://github.com/riscv-software-src/riscv-isa-sim.git}"
 RISCV_TESTS_REF="${RISCV_TESTS_REF:-1b3f8bd665d79e5985753a558dae4e3718e2edc8}"
-ISA="${RHETSIM_SPIKE_ISA:-rv64gc_zba_zbb_zbc_zbs_svnapot_smrnmi_zicclsm}"
+ISA="${RHETSIM_SPIKE_ISA:-}"
 
 usage() {
     cat <<EOF
@@ -24,7 +27,8 @@ usage: $0 [instance] [--instance NAME] [--ref COMMIT] [--isa ISA]
           [--isa-tests DIR]
   Builds the pinned Spike at workspace/shared/spike/<ref>/, ensures the
   riscv-tests p-tests are built, and runs the instruction-level difftest.
-  RHETSIM_SPIKE and RHETSIM_ISA_TESTS are set automatically.
+  RHETSIM_SPIKE and RHETSIM_ISA_TESTS are set automatically. --isa (or
+  RHETSIM_SPIKE_ISA) overrides the default virt profile ISA string.
 EOF
 }
 
@@ -106,9 +110,19 @@ if [ -z "$ISA_TESTS" ]; then
 fi
 require_dir "$ISA_TESTS"
 
-log "running Spike difftest (isa: $ISA)"
-(
-    cd "$sim_src"
-    RHETSIM_SPIKE="$spike" RHETSIM_ISA_TESTS="$ISA_TESTS" RHETSIM_SPIKE_ISA="$ISA" \
-        cargo test -p rhetsim-tests --test components-cpu-riscv-spike_difftest -- --nocapture
-)
+if [ -n "$ISA" ]; then
+    log "running Spike difftest (isa: $ISA)"
+    (
+        cd "$sim_src"
+        RHETSIM_SPIKE="$spike" RHETSIM_ISA_TESTS="$ISA_TESTS" RHETSIM_SPIKE_ISA="$ISA" \
+            cargo test -p rhetsim-tests --test components-cpu-riscv-spike_difftest -- --nocapture
+    )
+else
+    unset RHETSIM_SPIKE_ISA
+    log "running Spike difftest (isa: virt profile dts_isa)"
+    (
+        cd "$sim_src"
+        RHETSIM_SPIKE="$spike" RHETSIM_ISA_TESTS="$ISA_TESTS" \
+            cargo test -p rhetsim-tests --test components-cpu-riscv-spike_difftest -- --nocapture
+    )
+fi
