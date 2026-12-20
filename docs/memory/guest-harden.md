@@ -47,8 +47,6 @@ metadata:
   --all-targets -- -D warnings`、`cargo test --workspace`、定向测试
   （KPU 24、guest_harden 14）以及 `check-component-deps.sh`/
   `check-layer-deps.sh`/`check-doc-crates.py` 的 self-test 与正式检查。
-- 既有未变：`check_arch_contracts.py` 在 `layers.rs` 的 platform kind
-  字面量检查失败（本次未触碰该文件，非本项引入）。
 
 ## 提交
 
