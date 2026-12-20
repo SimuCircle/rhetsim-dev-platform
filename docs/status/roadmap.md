@@ -7,7 +7,7 @@
 > (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE
 > done; MSI-ROUTE/UNIT-CAP 等 8 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
-> Platform release `v0.4.1`; pinned simulator `cbb91fcee482`; status updated
+> Platform release `v0.4.1`; pinned simulator `bb08ec999b34`; status updated
 > 2026-12-20.
 
 | Phase | Status | Goal |
