@@ -5,7 +5,7 @@
 > complete; post-review D4 cleanup closed; open platform phases P3/P4/P7 and
 > ecosystem follow-ups.
 >
-> Platform release `v0.4.1`; pinned simulator `67ed81abc1df`; status updated
+> Platform release `v0.4.1`; pinned simulator `5e0572d7834c`; status updated
 > 2026-12-20.
 
 | Phase | Status | Goal |
