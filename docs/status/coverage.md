@@ -175,8 +175,10 @@ FabricPort 与 `mpu0` TranslationDomain 见
   检查、组件注册 exactly-once 链接检查（依赖 + `pub use` anchor + 唯一注册
   符号，配 `rhetsim-builtin` 运行时复查）和锁 poisoning 策略检查；接入
   `test sim`、`a6-closeout` 与 `build.yml` 的 `source-gates` job。KVM 测试在
-  KVM runner 通过 `RHETSIM_REQUIRE_KVM=1` 变为必跑门禁（缺 `/dev/kvm` 直接
-  失败），`x86-smoke.yml` 增跑 KVM CLI/monitor/组件集成测试。热点文件按职责
+  无 `/dev/kvm` 的主机仍可跳过；本地需要强制校验时设置
+  `RHETSIM_REQUIRE_KVM=1`（缺 `/dev/kvm` 直接失败）。GitHub 托管 runner 没有
+  `/dev/kvm`，x86 KVM smoke 与 KVM CLI/monitor/组件集成测试仅本地运行。
+  热点文件按职责
   拆分（CLI boot platform、RISC-V CPU 执行/向量/FP/THead、manifest validator、
   x86 KVM memory/regs/services/SMP、control session commands/evidence）；
   生产锁统一改用 `rhetsim-core::sync` 的 poison-recovery helpers；插件 ABI

@@ -29,7 +29,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > `docs/status/coverage.md`, `docs/reviews/2026-12-20-simulator-review.md` and
 > `docs/memory/`.
 >
-> Platform release `v0.4.1`; pinned simulator `7eb8779cbbdb`; status updated
+> Platform release `v0.4.1`; pinned simulator `386c449a0fdd`; status updated
 > 2026-12-20.
 <!-- status:end -->
 

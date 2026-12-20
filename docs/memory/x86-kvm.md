@@ -325,12 +325,10 @@ that runs the suite on both sides of an ACPI reset (the inner batch/match
 markers must appear twice). `--require-driver` /
 `X86_SMOKE_REQUIRE_DRIVER=1` makes missing gcc-12 or kernel headers fatal
 instead of silently skipping the module. The test skips without `/dev/kvm`.
-The `x86-smoke` workflow (dev-platform
-`02ed010`) runs it on a self-hosted runner labeled `self-hosted, linux,
-x86_64, kvm`; the nightly schedule is gated by the repository variable
-`X86_SMOKE_ENABLED=true`, and manual dispatch can validate a newly registered
-runner. The runner needs `libslirp-dev`/`libglib2.0-dev` (checked by a
-workflow step).
+GitHub-hosted runners do not expose `/dev/kvm`, so the x86 KVM smoke is
+local-only and not part of GitHub Actions. A local host running it needs
+read/write `/dev/kvm`, `mke2fs`, `qemu-img`, `dpkg-deb`, a static BusyBox,
+`libslirp-dev`/`libglib2.0-dev` and the Rust toolchain.
 
 ## Construction layering (2026-12-10)
 

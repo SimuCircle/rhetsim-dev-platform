@@ -169,14 +169,14 @@ override it and `--keep` to retain logs under
 `workspace/shared/test/x86-smoke`. Without `/dev/kvm` the test skips with exit
 code 0.
 
-The `x86-smoke` workflow (`.github/workflows/x86-smoke.yml`) runs this test on
-a self-hosted runner labeled `self-hosted, linux, x86_64, kvm`, because
-GitHub-hosted runners do not expose `/dev/kvm`. The nightly schedule is
-opt-in through the repository variable `X86_SMOKE_ENABLED=true`; manual
-dispatch always queues so a new runner can be validated. The runner user must
-be able to read and write `/dev/kvm` and have `mke2fs`, `qemu-img`,
-`dpkg-deb`, a static BusyBox and the Rust toolchain installed. Smoke logs are
-uploaded as the `x86-smoke-logs` artifact.
+The x86 KVM smoke is local-only: GitHub-hosted runners do not expose
+`/dev/kvm`, so it is not run by GitHub Actions. Run it on a host that can read
+and write `/dev/kvm` and has `mke2fs`, `qemu-img`, `dpkg-deb`, a static
+BusyBox and the Rust toolchain installed. `RHETSIM_REQUIRE_KVM=1` turns a
+missing `/dev/kvm` into a failure instead of a skip, and
+`X86_SMOKE_REQUIRE_DRIVER=1` makes missing gcc-12 or kernel headers fatal.
+The related KVM integration tests (`cli-x86_kvm`, `cli-monitor` and the x86
+component tests) likewise run on local KVM hosts rather than hosted CI.
 
 ## JIT, MTTCG and SMP benchmarks
 

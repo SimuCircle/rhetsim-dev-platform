@@ -7,7 +7,7 @@
 > MEMBUS-SPEC/CPU-COMPLIANCE/PLIC-SPEC/UNIT-CAP 等 13 条 planned，收敛与深入优先),
 > ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
-> Platform release `v0.4.1`; pinned simulator `7eb8779cbbdb`; status updated
+> Platform release `v0.4.1`; pinned simulator `386c449a0fdd`; status updated
 > 2026-12-20.
 
 | Phase | Status | Goal |

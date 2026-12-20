@@ -518,9 +518,9 @@ not need the hetero driver module.
 M5-D adds two more boots (`--m5d <bundle>` / `--build-m5d`): the outer init
 waits 90 s (`RHETSIM_X86_SMOKE_M5D_WAIT/DONE`), then the same vdb check runs;
 the inner UART log must contain `M5D_SERVICE_READY` and `M5D_SERVICE_CMD`.
-The bundle is built by `scripts/build-inner-os.sh --m5d`; CI gates it with
-`X86_SMOKE_M5D_ENABLED=true` and additionally needs `fdtget`/`fdtput`,
-`gen_init_cpio` and the soft-float musl toolchain.
+The bundle is built by `scripts/build-inner-os.sh --m5d`; the opt-in local
+smoke (`--build-m5d` / `X86_SMOKE_BUILD_M5D=1`) additionally needs
+`fdtget`/`fdtput`, `gen_init_cpio` and the soft-float musl toolchain.
 
 M5-E1 adds two opt-in boots (`--iommu` / `X86_SMOKE_IOMMU=1`) for
 `--riscv-soc-iommu` and manifest `riscv_soc_iommu`. Assertions are
@@ -546,10 +546,11 @@ plus the outer `RHETSIM_X86_SMOKE_INNER_OS_{WAIT,DONE}` markers. The manifest
 boot passes `--time 200000000000`. Without a bundle the boot is skipped.
 
 `.github/workflows/hetero-uapi.yml` compiles the example and ABI assertions
-on a stock runner; `x86-smoke.yml` sets `X86_SMOKE_REQUIRE_DRIVER=1` and
-checks gcc-12 plus kernel headers on the self-hosted runner. Inner-OS smoke
-is opt-in through the `X86_SMOKE_INNER_OS_ENABLED=true` repository variable
-(it also needs `riscv64-linux-gnu-gcc` and `dtc`).
+on a stock runner. x86 KVM smoke is local-only (GitHub-hosted runners have no
+`/dev/kvm`); local runs enabling `X86_SMOKE_REQUIRE_DRIVER=1` require gcc-12
+plus kernel headers. Inner-OS smoke is opt-in through `--inner-os` /
+`--build-inner-os` (or `X86_SMOKE_INNER_OS_DIR` / `X86_SMOKE_BUILD_INNER_OS=1`)
+and also needs `riscv64-linux-gnu-gcc` and `dtc`.
 
 Note that `vma->vm_flags` is read-only in 6.8: use `vm_flags_set()` in
 `mmap`. `dma_mmap_coherent()` treats `vm_pgoff` as an offset into the
