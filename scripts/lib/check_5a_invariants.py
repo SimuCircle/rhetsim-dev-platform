@@ -273,20 +273,33 @@ def check_control_flow_routing(src: Path, checks: Checks):
     execute_calls = count(r"rhetsim_control::execute::execute\s*\(")
     if execute_calls != 1:
         checks.fail(
-            f"entry must call rhetsim_control::execute::execute once in run_document_inner; found {execute_calls}"
+            f"entry must call rhetsim_control::execute::execute once in the run_document flow; found {execute_calls}"
         )
-    if count(r"rhetsim_control::execute::execute\s*\(", lib_rs) != 1:
-        checks.fail("execute::execute must live in entry lib.rs run_document_inner")
+    run_document_rs = "entry/rhetsim-cli/src/run_document.rs"
+    execute_in_flow = count(r"rhetsim_control::execute::execute\s*\(", lib_rs) + count(
+        r"rhetsim_control::execute::execute\s*\(", run_document_rs
+    )
+    if execute_in_flow != 1:
+        checks.fail(
+            "execute::execute must live in the run_document flow "
+            "(entry lib.rs run_document_inner or run_document.rs)"
+        )
 
     # Backend selection: the runtime asks the realized unit/class, and the CLI
     # only inspects manifest unit.backend declarations (document_uses_kvm_backend).
-    scheduler = src / "simulator/rhetsim-runtime/src/scheduler.rs"
-    if not scheduler.is_file():
+    # The scheduler lives either as scheduler.rs or as a scheduler/ module tree.
+    sched_file = src / "simulator/rhetsim-runtime/src/scheduler.rs"
+    sched_dir = src / "simulator/rhetsim-runtime/src/scheduler"
+    sched_texts = []
+    if sched_file.is_file():
+        sched_texts.append(strip_test_modules(sched_file.read_text(encoding="utf-8")))
+    if sched_dir.is_dir():
+        for path in sorted(sched_dir.rglob("*.rs")):
+            sched_texts.append(strip_test_modules(path.read_text(encoding="utf-8")))
+    if not sched_texts:
         checks.fail("missing runtime scheduler source")
-    else:
-        scheduler_text = strip_test_modules(scheduler.read_text(encoding="utf-8"))
-        if "unit.execution_backend()" not in scheduler_text:
-            checks.fail("runtime scheduler does not select backends via unit.execution_backend()")
+    elif not any("unit.execution_backend()" in text for text in sched_texts):
+        checks.fail("runtime scheduler does not select backends via unit.execution_backend()")
 
     lib_flow = files[lib_rs]
     span = find_function_span(lib_flow, "document_uses_kvm_backend")
@@ -330,6 +343,23 @@ def check_backend_machine_isolation(src: Path, checks: Checks):
     ):
         for path, rel, flow in iter_rust_files(src, subdir):
             if rel == "simulator/rhetsim-control/src/builtin_presets.rs":
+                continue
+            if rel == "simulator/rhetsim-manifest/src/data/embedded_platforms.rs":
+                # Exempt the embedded platform/device tables: machine names
+                # appear only as passive data plus pure name-lookup helpers.
+                # Guard: the module must stay decoupled from simulator layers
+                # (no control-flow or registration sneaking in).
+                for needle in (
+                    "rhetsim_control",
+                    "rhetsim_realizer",
+                    "rhetsim_runtime",
+                    "rhetsim_cli",
+                ):
+                    if needle in flow:
+                        checks.fail(
+                            f"{rel}: embedded platform table must stay passive data "
+                            f"(found simulator-layer reference: {needle})"
+                        )
                 continue
             for lineno, line in enumerate(flow.splitlines(), 1):
                 if QUOTED_MACHINE_RE.search(line) and not line.strip().startswith("//"):
