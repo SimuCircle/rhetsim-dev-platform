@@ -370,13 +370,29 @@ k230 媒体合成帧、misc 桩均有文档明示。
 
 ## 8. 后续计划关联
 
-- `PLIC-SPEC`（`docs/status/status.json`，2026-12-20 纳入）：本报告
-  §3/§5.2/§5.5 的 PLIC 最高源可达性、claim/pending/gateway 语义、
-  配置校验、MSI pulse 自清除，及"PLIC 本体按规范、平台特例仅经
-  实例化配置声明"的设计决定。
-- `UNIT-CAP`（`docs/status/status.json`，2026-12-20 纳入）：本报告
-  §2 的 Unit god-trait 问题——能力注册表收口、caps 派生、吸收
-  downcast 逃生口、棘轮门禁防方法增长；影响面实测 62 个 impl /
-  31 个调用点，插件 ABI 不耦合。
-- 其余条目（CPU 合规、guest 硬化、控制面收尾等）尚未入计划，按
-  §7 优先级排序后可逐条纳入。
+2026-12-20 全部纳入计划（`docs/status/status.json`，均为 Planned，
+收敛与深入优先，铺面后置）。本报告发现 → 计划条目对账：
+
+- 问题 1/2/3/12 → `CPU-COMPLIANCE`（非法编码 trap、总线错误转故障、
+  fast-TLB 去 unsafe、CSR/misa/profile 门控）
+- 问题 4 → `GUEST-HARDEN`（guest 算术与分配硬化 + fuzz）
+- 问题 5 → `PLIC-SPEC`（1024 源可达、claim/pending/gateway、
+  配置校验、pulse 自清除；平台特例仅经实例化配置）
+- 问题 6 → `PLIC-SPEC`（pulse 端）+ `MSI-ROUTE`（IrqDomain 接线、
+  生产 virtio-pci 接 PciHost）
+- 问题 7 → `VIRTIO-ROBUST`
+- 问题 8 → `CONTROL-CLOSE`（session 收尾、evidence bundle、replay、
+  时间单一权威）
+- 问题 9 → `FAIL-CLOSED`
+- 问题 10 → `MEMBUS-SPEC`
+- 问题 11 → `GIC-CLOSE`（GICv3/CLINT/SEIP + 工厂校验）
+- 问题 13 → `KPU-ORACLE`
+- 问题 14 → `HOTPLUG-H2`
+- 问题 15 → `ACPI-DT-FIX`
+- 问题 16 → `PLUGIN-HARDEN`
+- §2 god-trait → `UNIT-CAP`（并入死代码清理）
+- §4/§5.1 difftest 逃生口 → `DIFFTEST-SPEC`（依赖 CPU-COMPLIANCE）
+
+**明确不纳入**：ITS/IMSIC/addr-data 解码、IOMMU 升 SMMUv3、
+coherence/DRAM timing 真模型；ARM-M6G/DPU-SAPPHIRE 铺面后置
+（仍 Planned，排在收口线之后）。
