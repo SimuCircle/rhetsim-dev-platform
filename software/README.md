@@ -12,7 +12,7 @@ stages them for guests.
 - `hetero/guest/` — the x86 guest PCI driver, examples and ABI assertions.
   The canonical UAPI header is not kept here: it lives with the device model
   in rhetsim at
-  `components/accel/rhetsim-accel-dpu/uapi/hetero_uapi.h` and
+  `components/accel/rhetsim-dpu-sapphire/uapi/hetero_uapi.h` and
   `scripts/build-hetero-driver.sh` injects it into the cached build tree.
 - `arm64-linux/` — source for the minimal static ARM64 `/init` and its
   `gen_init_cpio` spec. `scripts/build-arm64-initramfs.sh` compiles and packs

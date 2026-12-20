@@ -48,7 +48,7 @@
 | UNIT-CAP | Planned | Unit 能力注册表收口：Unit trait 收窄为生命周期+身份，横切能力改经 capability<T> 注册表查询，UnitCaps 从已注册视图派生，吸收 into_any/shared_handle/into_mttcg_hart 逃生口；新增能力不再改 Unit 本体，配“Unit 方法数不增长”棘轮门禁；迁移 62 个 impl 与 31 个调用点，插件 ABI 不受影响；随路清理死代码（SimClock/vm_exit/unit_thread/bus-pci 旧模型/MemSpace）（依据 2026-12-20 模拟器评审） |
 | HOTPLUG-H2 | Planned | H2 热插拔与 slot 不变式：H2+ready gate、生产 E1 路径、VF 受 presence/power 门控、root-port secondary bus 权威化、热插拔子设备接入真实 IrqRouter（依据 2026-12-20 模拟器评审） |
 | ARM-M6G | Planned | M6g.metal ARM64 参考平台：Neoverse N1、OVMF + ACPI、fw_cfg MMIO/PSCI 与 AlmaLinux 10 aarch64（阶段 0–6）；收敛与深入优先，铺面后置 |
-| DPU-SAPPHIRE | Planned | Corundum NIC 建模与 Sapphire DPU 两阶段计划（阶段 0–5；现有 rhetsim-accel-dpu 能力已完成）；收敛与深入优先，铺面后置 |
+| DPU-SAPPHIRE | Planned | Corundum NIC 建模与 Sapphire DPU 两阶段计划（阶段 0–5；现有 rhetsim-dpu-sapphire 能力已完成）；收敛与深入优先，铺面后置 |
 <!-- status:end -->
 
 > Live status is generated from [`status.json`](status.json). Architecture,
@@ -123,7 +123,7 @@ Planned backlog:
 - **DPU-SAPPHIRE — Corundum NIC + Sapphire DPU**：先建模 Corundum NIC，
   再构建 Sapphire DPU；阶段 0–5，见
   [`../memory/sapphire-dpu-plan.md`](../memory/sapphire-dpu-plan.md)。
-  现有 `rhetsim-accel-dpu` 已完成的能力和后续限制见
+  现有 `rhetsim-dpu-sapphire` 已完成的能力和后续限制见
   [`../memory/d2-vf-iommu.md`](../memory/d2-vf-iommu.md)、
   [`../memory/d3-virtio-net.md`](../memory/d3-virtio-net.md)。
 

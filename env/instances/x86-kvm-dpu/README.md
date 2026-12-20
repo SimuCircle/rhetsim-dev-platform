@@ -15,7 +15,7 @@ rhetsim:platforms/device/dpu/sapphire/
 └── soc/sapphire.toml
 ```
 
-That SoC declares the x86 KVM machine core plus the `rhetsim-accel-dpu`
+That SoC declares the x86 KVM machine core plus the `rhetsim-dpu-sapphire`
 endpoint; runtime asset paths (inner OS, disks, distribution images) stay in
 `instance.toml` and `scenarios/`.
 

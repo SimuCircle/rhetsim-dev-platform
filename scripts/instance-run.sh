@@ -504,7 +504,7 @@ def dpu_unit_lines(prefix):
         "",
         f"[[{prefix}units]]",
         'id = "dpu"',
-        'kind = "rhetsim-accel-dpu"',
+        'kind = "rhetsim-dpu-sapphire"',
         "",
         f"[{prefix}units.config]",
     ]

@@ -126,7 +126,7 @@ run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-core -p rhetsim-kit -p rhetsim-tcg \
     -p rhetsim-cpu-riscv -p rhetsim-cpu-arm -p rhetsim-bus-pci \
-    -p rhetsim-accel-dpu -p rhetsim-manifest -p rhetsim-dtb \
+    -p rhetsim-dpu-sapphire -p rhetsim-manifest -p rhetsim-dtb \
     -p rhetsim-runtime -p rhetsim-control -p rhetsim-cli -p rhetsim-builtin \
     --all-targets --no-deps -- -D warnings
 run_step invariants python3 "$ROOT/scripts/lib/check_cpu_mod_invariants.py" "$src"

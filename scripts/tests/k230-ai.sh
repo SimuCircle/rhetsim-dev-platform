@@ -322,7 +322,7 @@ for ((run = 1; run <= REPEAT; run++)); do
         --big-core-firmware "$rt_bundle/fw_payload.bin" \
         $(if [ -n "$KPU_FIDELITY" ] || [ -n "$AI2D_FIDELITY" ]; then
             pairs=""
-            [ -n "$KPU_FIDELITY" ] && pairs="rhetsim-accel-kpu=$KPU_FIDELITY"
+            [ -n "$KPU_FIDELITY" ] && pairs="rhetsim-kpu-k230=$KPU_FIDELITY"
             if [ -n "$AI2D_FIDELITY" ]; then
                 pairs="${pairs:+$pairs,}rhetsim-k230-ai2d=$AI2D_FIDELITY"
             fi

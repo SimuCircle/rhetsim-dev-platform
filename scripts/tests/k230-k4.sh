@@ -111,13 +111,13 @@ run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy env CARGO_TARGET_DIR="$CARGO_TARGET_DIR" \
     cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-cpu-riscv -p rhetsim-tcg -p rhetsim-misc-k230 -p rhetsim-io-mailbox \
-    -p rhetsim-io-k230-media -p rhetsim-accel-kpu -p rhetsim-perf-kpu \
+    -p rhetsim-io-k230-media -p rhetsim-kpu-k230 -p rhetsim-kpu-k230-perf \
     -p rhetsim-k230-ai2d -p rhetsim-ai2d-k230-perf \
     --all-targets --no-deps -- -D warnings
 run_step unit_tests env CARGO_TARGET_DIR="$CARGO_TARGET_DIR" \
     cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-cpu-riscv -p rhetsim-tcg -p rhetsim-misc-k230 -p rhetsim-io-mailbox \
-    -p rhetsim-io-k230-media -p rhetsim-accel-kpu -p rhetsim-perf-kpu \
+    -p rhetsim-io-k230-media -p rhetsim-kpu-k230 -p rhetsim-kpu-k230-perf \
     -p rhetsim-k230-ai2d -p rhetsim-ai2d-k230-perf
 
 if [ "$BUILD" -eq 1 ]; then

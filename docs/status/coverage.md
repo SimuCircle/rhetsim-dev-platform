@@ -25,7 +25,7 @@ SoC（Local scope）；跨域经 composite-owned `pcie_function` boundary。参�
   guest RAM/firmware flash 不是 Unit，无 `builtin_devices` 旁路；guest RAM
   经 `HostMemory` target + `DmaPortGuestMem` 暴露，flat payload 走有界
   host slice 并由 ExecutionScope 单一权威管理 pause/resume。
-- `rhetsim-accel-dpu` 是 composite PCIe endpoint ComponentClass（展开 `dpu`
+- `rhetsim-dpu-sapphire` 是 composite PCIe endpoint ComponentClass（展开 `dpu`
   子域与 `dpu.pf` `pcie_function` boundary）；child domain 含真实 units
   （cpu0..3、DRAM、CLINT、PLIC、UART、virtio SRAM、service、doorbell/
   hostwin 等），由通用 FreeRunning scope/lifecycle 驱动（无 `DpuRunGate`）；

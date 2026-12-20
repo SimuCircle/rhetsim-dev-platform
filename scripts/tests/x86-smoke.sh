@@ -949,7 +949,7 @@ host = "cpu0"
 
 [[units]]
 id = "dpu"
-kind = "rhetsim-accel-dpu"
+kind = "rhetsim-dpu-sapphire"
 
 [units.config]
 host = "cpu0"
@@ -1049,7 +1049,7 @@ host = "cpu0"
 
 [[units]]
 id = "dpu"
-kind = "rhetsim-accel-dpu"
+kind = "rhetsim-dpu-sapphire"
 
 [units.config]
 host = "cpu0"
@@ -1171,7 +1171,7 @@ host = "cpu0"
 
 [[units]]
 id = "dpu"
-kind = "rhetsim-accel-dpu"
+kind = "rhetsim-dpu-sapphire"
 
 [units.config]
 host = "cpu0"
@@ -1290,7 +1290,7 @@ host = "cpu0"
 
 [[units]]
 id = "dpu"
-kind = "rhetsim-accel-dpu"
+kind = "rhetsim-dpu-sapphire"
 
 [units.config]
 host = "cpu0"
@@ -1399,7 +1399,7 @@ host = "cpu0"
 
 [[units]]
 id = "dpu"
-kind = "rhetsim-accel-dpu"
+kind = "rhetsim-dpu-sapphire"
 
 [units.config]
 host = "cpu0"
@@ -1501,7 +1501,7 @@ host = "cpu0"
 
 [[units]]
 id = "dpu"
-kind = "rhetsim-accel-dpu"
+kind = "rhetsim-dpu-sapphire"
 
 [units.config]
 host = "cpu0"

@@ -137,7 +137,7 @@ run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-core -p rhetsim-kit -p rhetsim-component-conformance \
     -p rhetsim-manifest -p rhetsim-runtime -p rhetsim-cli -p rhetsim-builtin \
-    -p rhetsim-control -p rhetsim-bus-pci -p rhetsim-accel-dpu -p rhetsim-cpu-x86 \
+    -p rhetsim-control -p rhetsim-bus-pci -p rhetsim-dpu-sapphire -p rhetsim-cpu-x86 \
     -p rhetsim-accel-npu -p rhetsim-mem-dram -p rhetsim-mem-sram \
     -p rhetsim-misc-composite-npu \
     --all-targets --no-deps -- -D warnings
@@ -156,7 +156,7 @@ run_step component_boundary_tests cargo test --manifest-path "$src/Cargo.toml" \
 run_step pci_flr cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-bus-pci function_level_reset
 run_step dpu_flr cargo test --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-accel-dpu guest_pf_flr
+    -p rhetsim-dpu-sapphire guest_pf_flr
 run_step npu_dma_port cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test components-accel-npu-dma_port
 run_step composite_npu_class cargo test --manifest-path "$src/Cargo.toml" \

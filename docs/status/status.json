@@ -195,7 +195,7 @@
     {
       "id": "DPU-SAPPHIRE",
       "status": "Planned",
-      "goal": "Corundum NIC 建模与 Sapphire DPU 两阶段计划（阶段 0–5；现有 rhetsim-accel-dpu 能力已完成）；收敛与深入优先，铺面后置"
+      "goal": "Corundum NIC 建模与 Sapphire DPU 两阶段计划（阶段 0–5；现有 rhetsim-dpu-sapphire 能力已完成）；收敛与深入优先，铺面后置"
     }
   ],
   "pinned": {

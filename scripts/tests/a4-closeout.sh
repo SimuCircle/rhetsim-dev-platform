@@ -138,7 +138,7 @@ run_step source_pin bash -c '
 run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-core -p rhetsim-kit -p rhetsim-component-conformance \
-    -p rhetsim-accel-kpu -p rhetsim-k230-ai2d -p rhetsim-perf-kpu -p rhetsim-ai2d-k230-perf \
+    -p rhetsim-kpu-k230 -p rhetsim-k230-ai2d -p rhetsim-kpu-k230-perf -p rhetsim-ai2d-k230-perf \
     -p rhetsim-accel-npu -p rhetsim-gpgpu-hetero -p rhetsim-mem-dram \
     -p rhetsim-manifest -p rhetsim-cli -p rhetsim-kits \
     --all-targets --no-deps -- -D warnings
@@ -160,7 +160,7 @@ fi
 run_step list_units "$ws/bin/rhetsim" --list-units --json --schema
 run_step list_units_check bash -c '
     log="$1/list_units.log"
-    grep -q "\"kind\": \"rhetsim-accel-kpu\"" "$log" || { echo "KPU descriptor missing"; exit 1; }
+    grep -q "\"kind\": \"rhetsim-kpu-k230\"" "$log" || { echo "KPU descriptor missing"; exit 1; }
     grep -q "\"kind\": \"rhetsim-k230-ai2d\"" "$log" || { echo "AI2D descriptor missing"; exit 1; }
     grep -q "\"kind\": \"rhetsim-gpgpu-hetero\"" "$log" || { echo "GPGPU descriptor missing"; exit 1; }
     grep -q "performance-analytical" "$log" || { echo "KPU model names missing"; exit 1; }
@@ -184,7 +184,7 @@ run_step fidelity_alias bash -c '
 name = "legacy"
 [[units]]
 id = "kpu0"
-kind = "rhetsim-accel-kpu"
+kind = "rhetsim-kpu-k230"
 [units.config]
 model = "performance"
 EOF
@@ -202,7 +202,7 @@ run_step fidelity_for bash -c '
 name = "fidelity"
 [[units]]
 id = "kpu0"
-kind = "rhetsim-accel-kpu"
+kind = "rhetsim-kpu-k230"
 fidelity = "functional"
 [[units]]
 id = "ai2d0"
@@ -210,7 +210,7 @@ kind = "rhetsim-k230-ai2d"
 fidelity = "functional"
 EOF
     out="$("$bin" "$tmp/fidelity.toml" --print-expanded \
-        --fidelity-for rhetsim-accel-kpu=approximate 2>/dev/null)"
+        --fidelity-for rhetsim-kpu-k230=approximate 2>/dev/null)"
     printf "%s\n" "$out"
     grep -q "fidelity = \"approximate\"" <<<"$out" || { echo "per-kind override missing"; exit 1; }
     rm -rf "$tmp"
