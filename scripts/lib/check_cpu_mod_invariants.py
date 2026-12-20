@@ -6,11 +6,26 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from typing import Optional
 
 
 def strip_tests(text: str) -> str:
     match = re.search(r"^[ \t]*#\[cfg\(test\)\]", text, re.MULTILINE)
     return text[: match.start()] if match else text
+
+
+def module_text(src: Path, rel: str) -> Optional[str]:
+    """Read a source module that may live as a file, a directory tree, or both
+    (module root file plus submodule directory next to it)."""
+    path = src / rel
+    parts = []
+    if path.is_file():
+        parts.append(path.read_text(encoding="utf-8"))
+    dir_path = path.with_suffix("")
+    if dir_path.is_dir():
+        for child in sorted(dir_path.rglob("*.rs")):
+            parts.append(f"// module {child.name}\n" + child.read_text(encoding="utf-8"))
+    return "\n".join(parts) if parts else None
 
 
 def check_no_match(failures, root: Path, src: Path, pattern: re.Pattern, label: str):
@@ -252,13 +267,12 @@ def check_root(src: Path) -> list[str]:
     monitor = src / "entry" / "rhetsim-cli" / "src" / "monitor.rs"
     if monitor.is_file() and "uart0" in monitor.read_text(encoding="utf-8"):
         failures.append("CLI monitor still hardcodes the uart0 console id")
-    x86_devices = src / "components" / "cpu" / "rhetsim-cpu-x86" / "src" / "devices.rs"
-    if not x86_devices.is_file():
+    x86_devices_text = module_text(src, "components/cpu/rhetsim-cpu-x86/src/devices.rs")
+    if x86_devices_text is None:
         failures.append("missing x86 devices source")
     else:
-        text = x86_devices.read_text(encoding="utf-8")
         for needle in ("ComponentRole::Console", "ComponentRole::ShutdownSink"):
-            if needle not in text:
+            if needle not in x86_devices_text:
                 failures.append(f"x86 devices: missing `{needle}` role")
     if (src / "entry" / "rhetsim-builtin" / "src" / "boot.rs").is_file():
         text = (src / "entry" / "rhetsim-builtin" / "src" / "boot.rs").read_text(encoding="utf-8")
@@ -293,9 +307,8 @@ def check_root(src: Path) -> list[str]:
         text = overlay.read_text(encoding="utf-8")
         if "pub struct DtbOverlay" not in text or "impl SystemDescSink for DtbOverlay" not in text:
             failures.append("rhetsim-dtb overlay.rs: missing DtbOverlay SystemDescSink")
-    attach = src / "entry" / "rhetsim-cli" / "src" / "boot" / "platform" / "attach.rs"
-    if attach.is_file():
-        text = attach.read_text(encoding="utf-8")
+    attach_text = module_text(src, "entry/rhetsim-cli/src/boot/platform/attach.rs")
+    if attach_text is not None:
         for needle_text in (
             "RiscvCpu",
             "Clint",
@@ -307,9 +320,9 @@ def check_root(src: Path) -> list[str]:
             "downcast::<",
             "rhetsim-cpu-riscv",
         ):
-            if needle_text in text:
+            if needle_text in attach_text:
                 failures.append(f"CLI boot attach still uses `{needle_text}`")
-        if "as_machine_control(" not in text:
+        if "as_machine_control(" not in attach_text:
             failures.append("CLI boot attach does not use MachineCoreControl")
     boot_mod = src / "entry" / "rhetsim-cli" / "src" / "boot" / "mod.rs"
     if boot_mod.is_file() and "find_shared" in boot_mod.read_text(encoding="utf-8"):
@@ -347,15 +360,14 @@ def check_root(src: Path) -> list[str]:
             failures.append("free_running still uses boundary unit kind judgment")
         if "reset_on_domain_lifecycle" not in text:
             failures.append("free_running does not honor Unit lifecycle reset policy")
-    execute = src / "simulator" / "rhetsim-control" / "src" / "execute.rs"
-    if execute.is_file():
-        text = execute.read_text(encoding="utf-8")
+    execute_text = module_text(src, "simulator/rhetsim-control/src/execute.rs")
+    if execute_text is not None:
         for needle_text in (".downcast::<", ".shared_handle(", "ensure_x86_machine_units"):
-            if needle_text in text:
+            if needle_text in execute_text:
                 failures.append(f"control execute still uses `{needle_text}`")
-        if "validate_with_catalog" not in text or "expand_with_catalog" not in text:
+        if "validate_with_catalog" not in execute_text or "expand_with_catalog" not in execute_text:
             failures.append("control execute author path does not run through catalog")
-        if "find_any_pci_host" not in text:
+        if "find_any_pci_host" not in execute_text:
             failures.append("control execute does not use generic PCI host service lookup")
     platform_model = src / "simulator" / "rhetsim-realizer" / "src" / "realizer" / "platform_model.rs"
     if platform_model.is_file() and "pub services: SharedServices" not in platform_model.read_text(encoding="utf-8"):
