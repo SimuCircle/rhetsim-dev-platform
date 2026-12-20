@@ -5,7 +5,7 @@ description = "RV64IMA, 2 harts, Linux 6.1 + BusyBox initramfs"
 worktrees = ["rhetsim"]
 
 [platform]
-# CPU/platform profile: custom | advanced | u74 | c908-full. `custom` uses this
+# CPU/platform profile: custom | advanced | u74 | c908. `custom` uses this
 # instance's platform.toml; the others resolve to a reference machine under
 # platforms/cpu/{embedded,server}/ and are flattened to bin/<manifest>,
 # with the machine's SoC DTB copied to bin/<dtb>.

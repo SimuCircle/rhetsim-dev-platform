@@ -150,9 +150,9 @@ platform_stem() {
     case "$1" in
         custom) printf 'riscv-virt' ;;
         advanced) printf 'riscv-virt-advanced' ;;
-        u74|c908-full) printf '%s' "$1" ;;
+        u74|c908) printf '%s' "$1" ;;
         canmv-k230) printf 'k230' ;;
-        *) die "unknown platform profile '$1' (expected custom, advanced, u74, c908-full or canmv-k230)" ;;
+        *) die "unknown platform profile '$1' (expected custom, advanced, u74, c908 or canmv-k230)" ;;
     esac
 }
 
@@ -164,10 +164,10 @@ platform_machine_dir() {
     case "$profile" in
         custom) printf '%s/platforms/cpu/embedded/riscv-virt' "$src" ;;
         u74) printf '%s/platforms/cpu/embedded/visionfive2' "$src" ;;
-        c908-full) printf '%s/platforms/cpu/embedded/c908-full' "$src" ;;
+        c908) printf '%s/platforms/cpu/embedded/c908' "$src" ;;
         canmv-k230) printf '%s/platforms/cpu/embedded/canmv-k230' "$src" ;;
         advanced) printf '%s/platforms/cpu/server/riscv-virt-advanced' "$src" ;;
-        *) die "unknown platform profile '$profile' (expected custom, advanced, u74, c908-full or canmv-k230)" ;;
+        *) die "unknown platform profile '$profile' (expected custom, advanced, u74, c908 or canmv-k230)" ;;
     esac
 }
 

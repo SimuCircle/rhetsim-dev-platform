@@ -82,7 +82,7 @@ Instance definitions live in `env/instances/`:
 
 | Instance | Definition | Notes |
 |---|---|---|
-| `riscv-virt` | `env/instances/riscv-virt/` | Default RISC-V virt (custom, advanced, u74, c908-full profiles) |
+| `riscv-virt` | `env/instances/riscv-virt/` | Default RISC-V virt (custom, advanced, u74, c908 profiles) |
 | `riscv-virt-advanced` | [`env/instances/riscv-virt-advanced/README.md`](../../env/instances/riscv-virt-advanced/README.md) | Advanced CPU profile with F/D + `CONFIG_FPU=y` |
 | `x86-kvm` | [`env/instances/x86-kvm/README.md`](../../env/instances/x86-kvm/README.md) | Host-only x86 KVM VM (OVMF/distro or BusyBox platform) |
 | `x86-kvm-dpu` | [`env/instances/x86-kvm-dpu/README.md`](../../env/instances/x86-kvm-dpu/README.md) | x86 KVM host + heterogeneous RISC-V PCIe endpoint |
@@ -91,7 +91,7 @@ Instance definitions live in `env/instances/`:
 Common instance configuration (`env/instances/<name>/instance.toml`):
 
 - **Platform profile**: `[platform] profile` selects `custom` (instance
-  `platform.toml`), `advanced`, `u74`, `c908-full` or `canmv-k230`. Reference
+  `platform.toml`), `advanced`, `u74`, `c908` or `canmv-k230`. Reference
   profiles resolve to a machine directory in the simulator source
   (`platforms/cpu/...`); `build` flattens the selected `machine.toml` to
   `bin/<manifest>` and copies its SoC DTB to `bin/<dtb>`. `start` uses those by

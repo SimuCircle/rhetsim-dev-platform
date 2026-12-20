@@ -264,7 +264,7 @@ Spike lacks Sdtrig triggers, stores the instruction word in `mtval` for illegal
 instructions, honours writes that clear bits in `misa`, and its `time` CSR does
 not advance in the default configuration.
 
-`test boot-matrix` boots every CPU profile (`custom`, `u74`, `c908-full`,
+`test boot-matrix` boots every CPU profile (`custom`, `u74`, `c908`,
 `advanced`) with the reference machine/DTB from the simulator source tree and
 checks each run for:
 
@@ -277,7 +277,7 @@ checks each run for:
 
 New reference profiles resolve to machine directories in the instance
 worktree: `embedded/riscv-virt`, `embedded/visionfive2` (u74),
-`embedded/c908-full` and `server/riscv-virt-advanced`, each with its SoC files
+`embedded/c908` and `server/riscv-virt-advanced`, each with its SoC files
 under `soc/`. The `custom` profile always runs the instance's own manifest with
 the reference `riscv-virt` SoC DTB, independent of the profile the instance
 selected. Pass `--profiles "custom u74"` to narrow the matrix, `--no-shell` to
