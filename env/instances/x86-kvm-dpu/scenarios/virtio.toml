@@ -3,7 +3,7 @@ name = "x86-kvm-dpu-virtio"
 
 [boot]
 route = "platform"
-append = "console=ttyS0 earlycon=uart8250,io,0x3f8,115200n8 nokaslr root=/dev/vda rw rootwait rootfstype=ext4 init=/init rhetsim.scenario=virtio"
+append = "console=ttyS0 earlycon=uart8250,io,0x3f8,115200n8 nokaslr no_timer_check root=/dev/vda rw rootwait rootfstype=ext4 init=/init rhetsim.scenario=virtio"
 memory = { size = 536870912 }
 kernel = "../vmlinuz"
 console = true
