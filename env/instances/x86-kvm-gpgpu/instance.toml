@@ -1,0 +1,31 @@
+name = "x86-kvm-gpgpu"
+description = "x86 KVM host with the heterogeneous GPGPU device"
+
+# The layered host machine is defined in machine.toml (x86-kvm CPU platform +
+# embedded hetero GPGPU device project). Build stages machine.toml into
+# bin/machine.toml and scenario manifests extend it.
+[machine]
+type = "x86-kvm"
+variant = "plain"
+tmux = "false"
+
+[source]
+worktrees = ["rhetsim"]
+
+[run]
+boot = "platform"
+scenario = "boot"
+time_ns = "3600000000000"
+max_reboots = "3"
+
+# Host-local distribution image, used when booting with --distro.
+[distro]
+image = "/home/leo/leo/file/img/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2"
+firmware = "/home/leo/leo/workspace/rhetsim-dev-platform/workspace/shared/firmware/ovmf/OVMF.fd"
+kernel = "/home/leo/leo/file/img/almalinux-boot/vmlinuz-5.14.0-741.22.1.el9_9.x86_64"
+initrd = "/home/leo/leo/file/img/almalinux-boot/initramfs-5.14.0-741.22.1.el9_9.x86_64.img"
+memory = "2G"
+append = "root=UUID=a5b96a44-a273-44af-9517-d2e57b4e87ad rw console=ttyS0,115200n8 console=hvc0 rd.driver.pre=virtio_console init=/bin/bash selinux=0 no_timer_check biosdevname=0 net.ifnames=0"
+
+[net]
+backend = "user"

@@ -552,7 +552,8 @@ if dc1 != "1" and machine_manifest:
         'name = "x86-kvm-distro-devices"',
     ]
     units = list(device_units)
-    units.append(("dpu", "rhetsim-dpu-sapphire", dpu_config()))
+    if dpu_inner_os:
+        units.append(("dpu", "rhetsim-dpu-sapphire", dpu_config()))
     for uid, kind, config in units:
         lines.extend(
             [

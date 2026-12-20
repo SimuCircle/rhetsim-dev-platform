@@ -1,0 +1,57 @@
+extends = "../machine.toml"
+name = "x86-kvm-gpgpu-reboot"
+
+[boot]
+route = "platform"
+append = "console=ttyS0 earlycon=uart8250,io,0x3f8,115200n8 nokaslr no_timer_check root=/dev/vda rw rootwait rootfstype=ext4 init=/init rhetsim.scenario=reboot"
+memory = { size = 536870912 }
+kernel = "../vmlinuz"
+console = true
+
+[[devices]]
+name = "x86-kvm-gpgpu-reboot-devices"
+
+[[devices.units]]
+id = "virtio-blk0"
+kind = "rhetsim-io-virtio-blk-pci"
+
+[devices.units.config]
+host = "cpu0"
+backend = "file"
+path = "../rootfs.img"
+
+[[devices.units]]
+id = "virtio-console0"
+kind = "rhetsim-io-virtio-console-pci"
+
+[devices.units.config]
+host = "cpu0"
+
+[[devices.units]]
+id = "virtio-rng0"
+kind = "rhetsim-io-virtio-rng-pci"
+
+[devices.units.config]
+host = "cpu0"
+
+[[devices.buses]]
+kind = "irq"
+id = "pci-irq"
+
+[[devices.buses.connections]]
+from = "virtio-blk0"
+to = "cpu0"
+port = "irq"
+irq = 16
+
+[[devices.buses.connections]]
+from = "virtio-console0"
+to = "cpu0"
+port = "irq"
+irq = 17
+
+[[devices.buses.connections]]
+from = "virtio-rng0"
+to = "cpu0"
+port = "irq"
+irq = 18
