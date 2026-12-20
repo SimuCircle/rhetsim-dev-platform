@@ -7,7 +7,7 @@
 > (GUEST-HARDEN/CPU-COMPLIANCE/PLIC-SPEC/UNIT-CAP 等 15 条，收敛与深入优先),
 > ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
-> Platform release `v0.4.1`; pinned simulator `213c6c984e9d`; status updated
+> Platform release `v0.4.1`; pinned simulator `1ed62ad4b3c6`; status updated
 > 2026-12-20.
 
 | Phase | Status | Goal |
