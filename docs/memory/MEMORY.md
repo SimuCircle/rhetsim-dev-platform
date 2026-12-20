@@ -72,6 +72,7 @@
 - [Guest harden](guest-harden.md) — GUEST-HARDEN closeout（NPU/GPGPU/KPU/io-dma/virtqueue/virtio-iommu checked 算术与有界分配、对抗性 fuzz）
 - [Plugin harden](plugin-harden.md) — PLUGIN-HARDEN closeout（宿主侧 entry/vtable catch_unwind、host 回调与 RhErrorV1 有界校验、严格 SemVer/ABI 策略）
 - [MemBus spec](membus-spec.md) — MEMBUS-SPEC closeout（未对齐不绕过越界/权限、atomic 双权限、strict overlap/Shadow、U128 显式拒绝）
+- [CPU compliance](cpu-compliance.md) — CPU-COMPLIANCE closeout（严格 decode trap、总线错误转故障、CSR/misa WARL、FP/XThead/CBO/RVV 门控、MTTCG fast-TLB 去 unsafe）
 - [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp

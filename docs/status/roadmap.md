@@ -3,11 +3,12 @@
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
 > complete; post-review D4 cleanup closed; open platform phases P3/P4/P7;
-> simulator-closeout track (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC done;
-> CPU-COMPLIANCE/PLIC-SPEC/UNIT-CAP 等 12 条 planned，收敛与深入优先),
+> simulator-closeout track
+> (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE done;
+> DIFFTEST-SPEC/PLIC-SPEC/UNIT-CAP 等 11 条 planned，收敛与深入优先),
 > ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
-> Platform release `v0.4.1`; pinned simulator `e52d0f98c9d3`; status updated
+> Platform release `v0.4.1`; pinned simulator `2c9a0654ee4a`; status updated
 > 2026-12-20.
 
 | Phase | Status | Goal |
@@ -35,7 +36,7 @@
 | GUEST-HARDEN | Done | guest 可控算术与分配硬化：NPU 输出分配上限、GPGPU VRAM 溢出、KPU 卷积溢出索引、io-dma 裸加、virtqueue 地址 checked 算术与维度上限，配对抗性 fuzz（依据 2026-12-20 模拟器评审） |
 | PLUGIN-HARDEN | Done | 插件边界硬化：宿主侧 entry/vtable 调用 catch_unwind、host 回调长度/指针与错误 buffer 校验、严格 SemVer 2.0.0 与 ABI 兼容策略（依据 2026-12-20 模拟器评审） |
 | MEMBUS-SPEC | Done | MemBus 授权语义收口：未对齐访问不绕过越界/权限检查、atomic_rmw/cas 要求读权限、map 执行文档声称的 strict overlap、U128 语义实现或显式拒绝（依据 2026-12-20 模拟器评审） |
-| CPU-COMPLIANCE | Planned | CPU 合规收口：非法编码严格 trap（JIT/解释器同路径）、总线错误转 guest 故障、未映射 CSR trap、misa WARL、profile 门控 FP/XThead/RVV 宣称；JIT fast-TLB 去 unsafe 或原子化消除 MTTCG UB（依据 2026-12-20 模拟器评审） |
+| CPU-COMPLIANCE | Done | CPU 合规收口：非法编码严格 trap（JIT/解释器同路径）、总线错误转 guest 故障、未映射 CSR 与 mcounteren/scounteren trap、misa WARL、profile 门控 FP/XThead/CBO/RVV 宣称；JIT fast-TLB 去 unsafe 或原子化消除 MTTCG UB（依据 2026-12-20 模拟器评审） |
 | DIFFTEST-SPEC | Planned | difftest 反哺：按规范测实现（去除把 Spike 调到实现的旗标与跳过）、覆盖 JIT、全 CSR/tval/内存比较；依赖 CPU-COMPLIANCE（依据 2026-12-20 模拟器评审） |
 | PLIC-SPEC | Planned | PLIC 组件按 RISC-V PLIC 规范收口：1024 源满配可达（修 N%32==0 最高源不可达）、claim 清 pending/level 重挂/边沿 gateway、配置校验去 assert、MSI pulse 自清除；平台差异（K230 223 源及怪癖模式）仅经实例化配置声明，PLIC 默认纯规范语义；含 32/64/128/1024/223 边界回归（依据 2026-12-20 模拟器评审） |
 | GIC-CLOSE | Planned | GICv3/CLINT/SEIP 收口：IROUTER affinity 解码、level SPI 重挂、跨 GICR/GICD 优先级、CTLR 位、CLINT 访问宽度、RISC-V mip.SEIP 归属、工厂配置校验去 assert（依据 2026-12-20 模拟器评审） |

@@ -6,10 +6,10 @@
   },
   "platform": {
     "headline": "Architecture A0–A7, migration Phases 5A/5B, CLI-UX P0–P2 and post-review D4 cleanup complete",
-    "summary": "Closeout evidence, digests and implementation history live in `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression closeout and post-review D4 cleanup closeout); open platform phases are P3 (SDK consumer CI), P4 (release automation/isolation) and P7 (JIT/SMP follow-ups); simulator-closeout track (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC 已收口，见 `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`；CPU-COMPLIANCE、DIFFTEST-SPEC、PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE、FAIL-CLOSED、ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2 共 12 条 planned，源于 2026-12-20 模拟器评审) 排在最前，铺面 ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。",
+    "summary": "Closeout evidence, digests and implementation history live in `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression closeout and post-review D4 cleanup closeout); open platform phases are P3 (SDK consumer CI), P4 (release automation/isolation) and P7 (JIT/SMP follow-ups); simulator-closeout track (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC、CPU-COMPLIANCE 已收口，见 `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`；DIFFTEST-SPEC、PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE、FAIL-CLOSED、ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2 共 11 条 planned，源于 2026-12-20 模拟器评审) 排在最前，铺面 ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。",
     "focus_title": "Post-A7 focus: simulator closeout track (收敛与深入优先), then platform expansion",
-    "focus": "Complete P3 (published SDK consumer CI) and P4 (release automation and isolation), decide the P7 page-level TB invalidation follow-ups, then continue the simulator-closeout backlog from the 2026-12-20 review (GUEST-HARDEN, PLUGIN-HARDEN and MEMBUS-SPEC done; CPU compliance, PLIC/virtio/interrupt spec closure, control-plane completion, fail-closed realizer, KPU oracle, Unit capability registry, hotplug H2) before platform expansion ARM-M6G/DPU-SAPPHIRE and real external simulator adapters / CXL-coherency data planes. Details: `docs/status/roadmap.md`, `docs/status/coverage.md`, `docs/reviews/2026-12-20-simulator-review.md` and `docs/memory/`.",
-    "roadmap_focus": "A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2 complete; post-review D4 cleanup closed; open platform phases P3/P4/P7; simulator-closeout track (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC done; CPU-COMPLIANCE/PLIC-SPEC/UNIT-CAP 等 12 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置."
+    "focus": "Complete P3 (published SDK consumer CI) and P4 (release automation and isolation), decide the P7 page-level TB invalidation follow-ups, then continue the simulator-closeout backlog from the 2026-12-20 review (GUEST-HARDEN, PLUGIN-HARDEN, MEMBUS-SPEC and CPU-COMPLIANCE done; PLIC/virtio/interrupt spec closure, control-plane completion, fail-closed realizer, KPU oracle, Unit capability registry, hotplug H2) before platform expansion ARM-M6G/DPU-SAPPHIRE and real external simulator adapters / CXL-coherency data planes. Details: `docs/status/roadmap.md`, `docs/status/coverage.md`, `docs/reviews/2026-12-20-simulator-review.md` and `docs/memory/`.",
+    "roadmap_focus": "A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2 complete; post-review D4 cleanup closed; open platform phases P3/P4/P7; simulator-closeout track (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE done; DIFFTEST-SPEC/PLIC-SPEC/UNIT-CAP 等 11 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置."
   },
   "phases": [
     {
@@ -129,8 +129,8 @@
     },
     {
       "id": "CPU-COMPLIANCE",
-      "status": "Planned",
-      "goal": "CPU 合规收口：非法编码严格 trap（JIT/解释器同路径）、总线错误转 guest 故障、未映射 CSR trap、misa WARL、profile 门控 FP/XThead/RVV 宣称；JIT fast-TLB 去 unsafe 或原子化消除 MTTCG UB（依据 2026-12-20 模拟器评审）"
+      "status": "Done",
+      "goal": "CPU 合规收口：非法编码严格 trap（JIT/解释器同路径）、总线错误转 guest 故障、未映射 CSR 与 mcounteren/scounteren trap、misa WARL、profile 门控 FP/XThead/CBO/RVV 宣称；JIT fast-TLB 去 unsafe 或原子化消除 MTTCG UB（依据 2026-12-20 模拟器评审）"
     },
     {
       "id": "DIFFTEST-SPEC",
@@ -201,7 +201,7 @@
   "pinned": {
     "linux": "c79441cdbdb3df1e3c7ea86ed58da15178d0e2b0",
     "opensbi": "d0139edf3168bb63df9b2a499e9031a1a8edd65e",
-    "rhetsim": "e52d0f98c9d38d7ebd351503771b34a6ee5d4f29",
+    "rhetsim": "2c9a0654ee4a4b12a8d18bf3af1d2188b045ad36",
     "rhetsim-initramfs": "46a4e95637b4c40121228dd16006ce4e5a06631e"
   }
 }
