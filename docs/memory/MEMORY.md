@@ -79,6 +79,7 @@
 - [Virtio robust](virtio-robust.md) — VIRTIO-ROBUST closeout（坏链/后端错误完成、used-ring 顺序与写失败、队列几何/大小校验、FEATURE/ACCESS_PLATFORM 协商、EVENT_IDX、长度上限与宿主 RX 有界队列）
 - [Control close](control-close.md) — CONTROL-CLOSE closeout（session boot 收尾与 graceful shutdown、批处理 evidence bundle 与 canonical 边界、主 CLI replay/命令参数/产物校验、SimClock 单一时间权威）
 - [Fail closed](fail-closed.md) — FAIL-CLOSED closeout（realizer 未知 kind/漏 IRQ/map 失败硬错误、manifest deny_unknown_fields 全覆盖、语义 diagnostics file:line、cpu_profile 元数据对齐与 PLIC footprint 修正）
+- [ACPI-DT-FIX](acpi-dt-fix.md) — ACPI-DT-FIX closeout（fw_cfg XSDT 校验和、FACS 保留/FADT 指针、PCI DT interrupt-map 按控制器泛化、mask 0xf800/7、64 位 prefetchable 窗口）
 - [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp

@@ -4,12 +4,11 @@
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
 > complete; post-review D4 cleanup closed; open platform phases P3/P4/P7;
 > simulator-closeout track
-> (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED
-> done; ACPI-DT-FIX/UNIT-CAP 等 4 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE
-> 铺面后置.
+> (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX
+> done; KPU-ORACLE/UNIT-CAP 等 3 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
-> Platform release `v0.4.1`; pinned simulator `727ef8210632`; status updated
-> 2026-12-20.
+> Platform release `v0.4.1`; pinned simulator `690c5e96de46`; status updated
+> 2026-12-21.
 
 | Phase | Status | Goal |
 |---|---|---|
@@ -44,7 +43,7 @@
 | VIRTIO-ROBUST | Done | virtio 健壮性：坏描述符链错误完成不 wedge、feature 协商真实化（FEATURES_OK 校验与后端接收协商结果）、used-ring 屏障顺序与写错误处理、描述符/队列大小校验、EVENT_IDX、TX 长度上限（依据 2026-12-20 模拟器评审） |
 | CONTROL-CLOSE | Done | 控制面收口：session 模式 boot 收尾与 graceful shutdown、批处理 evidence bundle、replay 上 CLI 并记录命令参数、时间模型单一权威（依据 2026-12-20 模拟器评审） |
 | FAIL-CLOSED | Done | Realizer/manifest fail-closed：未知 kind、漏 IRQ、map 失败升为错误；deny_unknown_fields 覆盖；语义错误带 file/line（依据 2026-12-20 模拟器评审） |
-| ACPI-DT-FIX | Planned | ACPI/DT 收口：XSDT 校验和与 FACS/FADT 补丁、PCI DT interrupt-cells 按控制器泛化、64 位 BAR 窗口（依据 2026-12-20 模拟器评审） |
+| ACPI-DT-FIX | Done | ACPI/DT 收口：XSDT 校验和与 FACS/FADT 补丁、PCI DT interrupt-cells 按控制器泛化、64 位 BAR 窗口（依据 2026-12-20 模拟器评审） |
 | KPU-ORACLE | Planned | KPU 功能/perf 单一语义 oracle：job trace 生产接入、end<start 与 failed_jobs 对齐、AI2D intr_mask 对齐、报告措辞与证据元数据一致（依据 2026-12-20 模拟器评审） |
 | UNIT-CAP | Planned | Unit 能力注册表收口：Unit trait 收窄为生命周期+身份，横切能力改经 capability<T> 注册表查询，UnitCaps 从已注册视图派生，吸收 into_any/shared_handle/into_mttcg_hart 逃生口；新增能力不再改 Unit 本体，配“Unit 方法数不增长”棘轮门禁；迁移 62 个 impl 与 31 个调用点，插件 ABI 不受影响；随路清理死代码（SimClock/vm_exit/unit_thread/bus-pci 旧模型/MemSpace）（依据 2026-12-20 模拟器评审） |
 | HOTPLUG-H2 | Planned | H2 热插拔与 slot 不变式：H2+ready gate、生产 E1 路径、VF 受 presence/power 门控、root-port secondary bus 权威化、热插拔子设备接入真实 IrqRouter（依据 2026-12-20 模拟器评审） |
