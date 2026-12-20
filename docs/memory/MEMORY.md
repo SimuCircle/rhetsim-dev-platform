@@ -70,6 +70,7 @@
 - [D3 closeout](d3-closeout.md) — P3 门禁/夹具/回归收口（静态门禁无豁免、Fixture A/B/C、closeout/CI 矩阵与 D3 digest）
 - [D4 closeout](d4-closeout.md) — 评审 D4 收口（锁策略/skip/CLI、文档与依赖门禁、模型语义、日志/工具与源码卫生）
 - [Guest harden](guest-harden.md) — GUEST-HARDEN closeout（NPU/GPGPU/KPU/io-dma/virtqueue/virtio-iommu checked 算术与有界分配、对抗性 fuzz）
+- [Plugin harden](plugin-harden.md) — PLUGIN-HARDEN closeout（宿主侧 entry/vtable catch_unwind、host 回调与 RhErrorV1 有界校验、严格 SemVer/ABI 策略）
 - [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp
