@@ -8,7 +8,7 @@
 > done; FAIL-CLOSED/UNIT-CAP 等 5 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE
 > 铺面后置.
 >
-> Platform release `v0.4.1`; pinned simulator `58d5cdcf7cf5`; status updated
+> Platform release `v0.4.1`; pinned simulator `e7f5a9cd`; status updated
 > 2026-12-20.
 
 | Phase | Status | Goal |
