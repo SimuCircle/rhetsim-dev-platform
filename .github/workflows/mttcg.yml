@@ -117,7 +117,7 @@ jobs:
           ./run.sh test smp riscv-virt --harts 4 --runs 2 --mttcg --mttcg-mode fast
           ./run.sh test smp riscv-virt --harts 4 --runs 1 --mttcg --mttcg-mode safe --check-dtb-guard
 
-      - name: MTTCG boot matrix (custom, U74, C908 base/full, advanced)
+      - name: MTTCG boot matrix (custom, U74, C908)
         run: BOOT_MATRIX_MTTCG=1 ./run.sh test boot-matrix riscv-virt --no-shell
         env:
           BOOT_TIMEOUT: "240"

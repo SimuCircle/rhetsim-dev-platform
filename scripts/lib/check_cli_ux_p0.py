@@ -196,8 +196,6 @@ def main():
     for needle in [
         "riscv-virt",
         "virt",
-        "riscv-virt-advanced",
-        "advanced",
         "canmv-k230",
         "c908",
         "visionfive2",
@@ -211,7 +209,7 @@ def main():
     machines_json = run(binary, ["--list-machines", "--json"])
     expect_rc0(machines_json, "--list-machines --json")
     entries = json.loads(machines_json.stdout)
-    check(isinstance(entries, list) and len(entries) >= 5, "list-machines JSON shape")
+    check(isinstance(entries, list) and len(entries) >= 4, "list-machines JSON shape")
     by_name = {entry["name"]: entry for entry in entries}
     virt = by_name.get("riscv-virt")
     check(virt is not None, "list-machines JSON missing riscv-virt")

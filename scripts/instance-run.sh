@@ -669,7 +669,13 @@ if [ "$machine_type" = "x86-kvm" ]; then
     fi
 else
     cmd=("$BIN" "$MANIFEST" --firmware "$FIRMWARE" --kernel "$KERNEL" --dtb "$DTB")
-    [ -z "$INITRD" ] || cmd+=(--initrd "$INITRD")
+    if [ "$boot_mode" = "distro" ]; then
+        # Always pass --initrd (possibly empty) so a manifest default cannot
+        # pull the platform initramfs into a distribution boot.
+        cmd+=(--initrd "$INITRD")
+    elif [ -n "$INITRD" ]; then
+        cmd+=(--initrd "$INITRD")
+    fi
     [ ${#distro_args[@]} -eq 0 ] || cmd+=("${distro_args[@]}")
     [ ${#run_args[@]} -eq 0 ] || cmd+=("${run_args[@]}")
     if [ "$batch" -eq 1 ]; then

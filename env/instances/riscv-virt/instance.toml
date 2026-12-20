@@ -1,14 +1,14 @@
 name = "riscv-virt"
-description = "RV64IMA, 2 harts, Linux 6.1 + BusyBox initramfs"
+description = "RV64 (virt CPU profile), 2 harts, Linux 6.1 + BusyBox initramfs or Ubuntu 22.04 distro"
 
 [source]
 worktrees = ["rhetsim"]
 
 [platform]
-# CPU/platform profile: custom | advanced | u74 | c908. `custom` uses this
-# instance's platform.toml; the others resolve to a reference machine under
-# platforms/cpu/{embedded,server}/ and are flattened to bin/<manifest>,
-# with the machine's SoC DTB copied to bin/<dtb>.
+# CPU/platform profile: custom | u74 | c908. `custom` uses this instance's
+# platform.toml (NPU + QEMU-virt devices); the others resolve to a reference
+# machine under platforms/cpu/{embedded,server}/ and are flattened to
+# bin/<manifest>, with the machine's SoC DTB copied to bin/<dtb>.
 profile = "custom"
 manifest = "platform.toml"
 dtb = "riscv-virt.dtb"
@@ -20,3 +20,27 @@ fragments = ["smp-2hart.config", "initramfs.config"]
 [run]
 jit = true
 trace = ["int", "plic"]
+# Default boot mode is the built platform kernel/initramfs. Use `--distro`
+# to boot the Ubuntu image declared in [distro] instead.
+boot = "platform"
+# Allow guest reboot requests to restart the machine up to three times.
+max_reboots = "3"
+
+[distro]
+# Host-local runtime inputs; build materializes fw_jump.distro.bin from
+# fdt_addr. Edit these then run ./run.sh update riscv-virt (and rebuild when
+# fdt_addr changes).
+image = "/home/leo/leo/file/img/ubuntu-22.04-server-cloudimg-riscv64.img"
+kernel = "/home/leo/leo/file/img/ubuntu2204-boot/vmlinuz"
+memory = "2G"
+fdt_addr = "0x90000000"
+append = "console=ttyS0 earlycon=sbi root=/dev/vda1 rw rootwait init=/bin/bash"
+# Attach the root disk through virtio-mmio (the standard QEMU virt transport).
+transport = "mmio"
+
+[net]
+# One NIC: transport = "mmio" (virtio-mmio); backend: null, loopback,
+# user (slirp), socket-* or tap[:NAME]. User mode provides 10.0.2.0/24
+# (guest 10.0.2.15, gateway 10.0.2.2).
+transport = "mmio"
+backend = "user"

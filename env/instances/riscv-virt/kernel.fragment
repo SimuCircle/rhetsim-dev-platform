@@ -3,6 +3,11 @@
 CONFIG_SMP=y
 CONFIG_NR_CPUS=64
 
+# The virt CPU profile advertises F/D, but the base defconfig sets
+# CONFIG_FPU=n. Enable it so the kernel saves/restores FP state and lp64d
+# userlands (distribution rootfs images) can run.
+CONFIG_FPU=y
+
 # NPU KMD (P1 N2): module loading. The base defconfig disables modules.
 CONFIG_MODULES=y
 CONFIG_MODULE_UNLOAD=y
@@ -14,7 +19,18 @@ CONFIG_MODULE_COMPRESS_NONE=y
 CONFIG_DEVTMPFS=y
 CONFIG_DEVTMPFS_MOUNT=y
 
-# PCIe native hotplug (A7.4b guest slot test).
+# Networking: virtio-net over virtio-mmio or virtio-pci.
+CONFIG_NET=y
+CONFIG_NETDEVICES=y
+CONFIG_ETHERNET=y
+CONFIG_VIRTIO_MMIO=y
+CONFIG_VIRTIO_NET=y
+CONFIG_INET=y
+CONFIG_PACKET=y
+CONFIG_UNIX=y
+
+# QEMU-virt PCIe host bridge (ECAM at 0x3000_0000), native hotplug and
+# virtio-pci. The guest uses the root port's INTx line.
 CONFIG_PCI=y
 CONFIG_PCI_HOST_GENERIC=y
 CONFIG_PCIEPORTBUS=y

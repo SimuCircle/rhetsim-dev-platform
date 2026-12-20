@@ -4,7 +4,7 @@
 # The base /init is preserved as /init.base; the new /init insmods npu.ko,
 # prints the RHETSIM_NPU_KMD_* markers (and runs the query/GEMM tests) when
 # the device is present, then execs the original init. Machines without the
-# NPU (U74/C908/advanced profiles) stay silent, so boot-signature goldens do
+# NPU-disabled profiles (U74/C908) stay silent, so boot-signature goldens do
 # not depend on the overlay.
 set -euo pipefail
 

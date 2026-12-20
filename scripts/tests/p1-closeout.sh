@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # P1 closeout: full validation matrix and evidence report.
 #
-# Runs the Rust gates, the riscv-virt and riscv-virt-advanced boots, the
-# boot matrix, the x86 KVM smoke suite, the heterogeneous-SoC scenarios and
+# Runs the Rust gates, the riscv-virt boot, the boot matrix, the x86 KVM
+# smoke suite, the heterogeneous-SoC scenarios and
 # the NPU/DPU evidence gate. Every step is logged under
 # <instance>/logs/p1-closeout/ and the summary is written to
 # p1-closeout.{json,md}; the script exits non-zero if any step failed.
@@ -19,7 +19,6 @@ source "$ROOT/scripts/lib/common.sh"
 INSTANCE="$DEFAULT_INSTANCE"
 SKIP_X86=0
 SKIP_MATRIX=0
-SKIP_ADVANCED=0
 SKIP_HETERO=0
 SKIP_NPU=0
 STEP_TIMEOUT="${P1_CLOSEOUT_STEP_TIMEOUT:-1800}"
@@ -29,14 +28,13 @@ while [ $# -gt 0 ]; do
         --instance=*) INSTANCE="${1#*=}"; shift ;;
         --skip-x86) SKIP_X86=1; shift ;;
         --skip-matrix) SKIP_MATRIX=1; shift ;;
-        --skip-advanced) SKIP_ADVANCED=1; shift ;;
         --skip-hetero) SKIP_HETERO=1; shift ;;
         --skip-npu) SKIP_NPU=1; shift ;;
         --step-timeout) STEP_TIMEOUT="$2"; shift 2 ;;
         --step-timeout=*) STEP_TIMEOUT="${1#*=}"; shift ;;
         --help|-h)
             echo "usage: $0 [--instance NAME] [--skip-x86] [--skip-matrix]"
-            echo "          [--skip-advanced] [--skip-hetero] [--skip-npu]"
+            echo "          [--skip-hetero] [--skip-npu]"
             echo "          [--step-timeout SEC]"
             echo "  runs the P1 closeout matrix and writes"
             echo "  <instance>/logs/p1-closeout/p1-closeout.{json,md}"
@@ -98,10 +96,6 @@ run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step workspace_tests "$ROOT/run.sh" test sim
 run_step build "$ROOT/run.sh" build "$INSTANCE"
 run_step boot_riscv_virt "$ROOT/run.sh" test boot "$INSTANCE"
-if [ "$SKIP_ADVANCED" -eq 0 ]; then
-    run_step build_advanced "$ROOT/run.sh" build riscv-virt-advanced
-    run_step boot_riscv_virt_advanced "$ROOT/run.sh" test boot riscv-virt-advanced
-fi
 if [ "$SKIP_MATRIX" -eq 0 ]; then
     run_step boot_matrix "$ROOT/run.sh" test boot-matrix "$INSTANCE" --no-shell
 fi

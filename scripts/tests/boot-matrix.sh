@@ -11,7 +11,7 @@ source "$ROOT/scripts/lib/common.sh"
 INSTANCE="$DEFAULT_INSTANCE"
 TIMEOUT="${BOOT_TIMEOUT:-180}"
 STEPS="${BOOT_STEPS:-200000000}"
-PROFILES="custom u74 c908 advanced"
+PROFILES="custom u74 c908"
 SHELL_CHECK=1
 UPDATE_GOLDEN=0
 MTTCG="${BOOT_MATRIX_MTTCG:-0}"
@@ -20,7 +20,7 @@ MTTCG_MODE="${BOOT_MATRIX_MTTCG_MODE:-}"
 usage() {
     cat <<EOF
 usage: $0 [instance] [--instance NAME] [--timeout SEC] [--steps N]
-          [--profiles "custom u74 c908 advanced"] [--no-shell] [--update-golden]
+          [--profiles "custom u74 c908"] [--no-shell] [--update-golden]
           [--mttcg] [--mttcg-mode safe|fast]
   --mttcg: boot every profile with the opt-in MTTCG runtime
           (or set BOOT_MATRIX_MTTCG=1 / BOOT_MATRIX_MTTCG_MODE=safe|fast)

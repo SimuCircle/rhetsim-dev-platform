@@ -139,10 +139,11 @@ workspace/instances/<name>/
 - `./run.sh start <name> --batch` runs non-interactively and writes
   `workspace/instances/<name>/logs/<run-id>/uart.log`.
 - An instance can declare a distribution boot in `[distro]` and select it with
-  `[run] boot = "distro"`; `./run.sh start <name>` then boots that image as a
-  virtio-mmio disk without the platform initramfs, and `build` materializes the
-  matching `bin/fw_jump.distro.bin`. `--platform` selects the built
-  kernel/initramfs instead. See `env/instances/riscv-virt-advanced/README.md`.
+  `[run] boot = "distro"` or `--distro`; `./run.sh start <name> --distro` then
+  boots that image (virtio-mmio or virtio-pci) without the platform initramfs,
+  and `build` materializes the matching `bin/fw_jump.distro.bin`. `--platform`
+  selects the built kernel/initramfs instead. See
+  `env/instances/riscv-virt/README.md`.
 - `./run.sh test boot <name>` boots Linux and asserts the `RHETSIM_INIT_OK` marker.
   Pass simulator flags after `--`, e.g. `./run.sh test boot <name> -- --no-jit`.
 - `./run.sh test sim` runs `cargo test --workspace` in the instance's

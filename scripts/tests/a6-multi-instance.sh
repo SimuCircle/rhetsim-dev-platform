@@ -2,8 +2,8 @@
 # A6 multi-instance gate: start the reference instance set, validate each
 # evidence bundle, and prove duplicate component kinds stay independent.
 #
-# Reference instances default to riscv-virt, riscv-virt-advanced and
-# canmv-k230. A missing instance workspace or platform manifest is reported as
+# Reference instances default to riscv-virt and canmv-k230. A missing
+# instance workspace or platform manifest is reported as
 # skipped and makes the gate partial (exit 3 unless --allow-partial). The boot
 # table is stripped because these are deterministic platform monitor sessions,
 # not firmware boots.
@@ -15,7 +15,7 @@ source "$ROOT/scripts/lib/common.sh"
 
 INSTANCE="${A6_INSTANCE:-riscv-virt}"
 ALLOW_PARTIAL=0
-REFERENCE_INSTANCES="${A6_REFERENCE_INSTANCES:-riscv-virt riscv-virt-advanced canmv-k230}"
+REFERENCE_INSTANCES="${A6_REFERENCE_INSTANCES:-riscv-virt canmv-k230}"
 while [ $# -gt 0 ]; do
     case "$1" in
         --instance) INSTANCE="$2"; shift 2 ;;

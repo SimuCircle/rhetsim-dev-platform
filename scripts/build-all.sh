@@ -85,7 +85,8 @@ else
     # A distribution boot needs the FDT above a full-size kernel; build the
     # variant selected by [distro] fdt_addr alongside the default firmware.
     fw_distro=""
-    if [ "$(instance_run_boot "$INSTANCE")" = "distro" ]; then
+    distro_image="$(instance_distro_get "$INSTANCE" image)"
+    if [ "$(instance_run_boot "$INSTANCE")" = "distro" ] || [ -n "$distro_image" ]; then
         distro_fdt_addr="$(instance_distro_get "$INSTANCE" fdt_addr 0x90000000)"
         fw_distro="$(FW_JUMP_FDT_ADDR="$distro_fdt_addr" "$ROOT/scripts/build-firmware.sh" "${fw_patches[@]}" | tail -n1)"
     fi

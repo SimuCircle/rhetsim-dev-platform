@@ -28,10 +28,8 @@ MACHINE_NAMES = (
     "canmv-k230",
     "k230",
     "riscv-virt",
-    "riscv-virt-advanced",
     "visionfive2",
     "virt",
-    "advanced",
 )
 QUOTED_MACHINE_RE = re.compile(
     r'"(?:' + "|".join(re.escape(name) for name in MACHINE_NAMES) + r')"'

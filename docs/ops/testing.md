@@ -22,7 +22,7 @@ Common suites:
 ```bash
 ./run.sh test sim                              # rhetsim-test test in src/rhetsim
 ./run.sh test boot riscv-virt -- --no-jit     # boot test with simulator flags
-./run.sh test boot-matrix riscv-virt          # custom, U74, C908 base/full, advanced
+./run.sh test boot-matrix riscv-virt          # custom, U74, C908
 ./run.sh test isa riscv-virt                  # riscv-tests through JIT + interpreter
 ./run.sh test difftest riscv-virt             # instruction-level diff against Spike
 ./run.sh test smp riscv-virt --harts 4        # quick-mode 4-hart boot (shared max-hart kernel)
@@ -264,8 +264,8 @@ Spike lacks Sdtrig triggers, stores the instruction word in `mtval` for illegal
 instructions, honours writes that clear bits in `misa`, and its `time` CSR does
 not advance in the default configuration.
 
-`test boot-matrix` boots every CPU profile (`custom`, `u74`, `c908`,
-`advanced`) with the reference machine/DTB from the simulator source tree and
+`test boot-matrix` boots every CPU profile (`custom`, `u74`, `c908`) with the
+reference machine/DTB from the simulator source tree and
 checks each run for:
 
 - the `Linux version` and `RHETSIM_INIT_*` markers,
@@ -276,9 +276,8 @@ checks each run for:
 - an interactive shell (`RHETSIM_SHELL_OK` and the `/proc/cpuinfo` ISA line).
 
 New reference profiles resolve to machine directories in the instance
-worktree: `embedded/riscv-virt`, `embedded/visionfive2` (u74),
-`embedded/c908` and `server/riscv-virt-advanced`, each with its SoC files
-under `soc/`. The `custom` profile always runs the instance's own manifest with
+worktree: `embedded/riscv-virt`, `embedded/visionfive2` (u74) and
+`embedded/c908`, each with its SoC files under `soc/`. The `custom` profile always runs the instance's own manifest with
 the reference `riscv-virt` SoC DTB, independent of the profile the instance
 selected. Pass `--profiles "custom u74"` to narrow the matrix, `--no-shell` to
 skip the interactive check, and `--update-golden` to refresh signatures after an

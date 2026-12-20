@@ -144,15 +144,14 @@ instance_built_profile() {
 print(json.load(open(sys.argv[1])).get("platform_profile", ""))' "$file" 2>/dev/null || true
 }
 
-# Reference SoC profile names are riscv-virt-<profile>; the custom profile
-# uses the simulator's plain riscv-virt DTB.
+# Reference profile stems: the custom profile uses the simulator's plain
+# riscv-virt DTB; the others map to their reference SoC profile.
 platform_stem() {
     case "$1" in
         custom) printf 'riscv-virt' ;;
-        advanced) printf 'riscv-virt-advanced' ;;
         u74|c908) printf '%s' "$1" ;;
         canmv-k230) printf 'k230' ;;
-        *) die "unknown platform profile '$1' (expected custom, advanced, u74, c908 or canmv-k230)" ;;
+        *) die "unknown platform profile '$1' (expected custom, u74, c908 or canmv-k230)" ;;
     esac
 }
 
@@ -166,8 +165,7 @@ platform_machine_dir() {
         u74) printf '%s/platforms/cpu/embedded/visionfive2' "$src" ;;
         c908) printf '%s/platforms/cpu/embedded/c908' "$src" ;;
         canmv-k230) printf '%s/platforms/cpu/embedded/canmv-k230' "$src" ;;
-        advanced) printf '%s/platforms/cpu/server/riscv-virt-advanced' "$src" ;;
-        *) die "unknown platform profile '$profile' (expected custom, advanced, u74, c908 or canmv-k230)" ;;
+        *) die "unknown platform profile '$profile' (expected custom, u74, c908 or canmv-k230)" ;;
     esac
 }
 
