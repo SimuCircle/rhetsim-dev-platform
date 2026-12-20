@@ -331,7 +331,7 @@ def check_backend_machine_isolation(src: Path, checks: Checks):
         "simulator/rhetsim-manifest/src",
     ):
         for path, rel, flow in iter_rust_files(src, subdir):
-            if rel.endswith("/providers.rs"):
+            if rel == "simulator/rhetsim-control/src/builtin_presets.rs":
                 continue
             for lineno, line in enumerate(flow.splitlines(), 1):
                 if QUOTED_MACHINE_RE.search(line) and not line.strip().startswith("//"):
