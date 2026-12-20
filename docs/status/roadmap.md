@@ -3,11 +3,11 @@
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
 > complete; post-review D4 cleanup closed; open platform phases P3/P4/P7;
-> planned simulator-closeout track
-> (GUEST-HARDEN/CPU-COMPLIANCE/PLIC-SPEC/UNIT-CAP 等 15 条，收敛与深入优先),
-> ARM-M6G/DPU-SAPPHIRE 铺面后置.
+> simulator-closeout track (GUEST-HARDEN done;
+> PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/PLIC-SPEC/UNIT-CAP 等 14 条
+> planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
-> Platform release `v0.4.1`; pinned simulator `506fd7d40be3`; status updated
+> Platform release `v0.4.1`; pinned simulator `45957f10e26d`; status updated
 > 2026-12-20.
 
 | Phase | Status | Goal |
@@ -32,7 +32,7 @@
 | P6 | Done | QEMU 风格 quick CLI 与生成式 DTB |
 | P7 | In progress | JIT/SMP 性能：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 未合并 |
 | P8 | Done | x86 KVM 后端与异构 RISC-V PCIe SoC（M5-A–E2）；x86-kvm-dpu 全系统实例 |
-| GUEST-HARDEN | Planned | guest 可控算术与分配硬化：NPU 输出分配上限、GPGPU VRAM 溢出、KPU 卷积溢出索引、io-dma 裸加、virtqueue 地址 checked 算术与维度上限，配对抗性 fuzz（依据 2026-12-20 模拟器评审） |
+| GUEST-HARDEN | Done | guest 可控算术与分配硬化：NPU 输出分配上限、GPGPU VRAM 溢出、KPU 卷积溢出索引、io-dma 裸加、virtqueue 地址 checked 算术与维度上限，配对抗性 fuzz（依据 2026-12-20 模拟器评审） |
 | PLUGIN-HARDEN | Planned | 插件边界硬化：宿主侧 entry/vtable 调用 catch_unwind、host 回调长度/指针校验、semver 明确策略（依据 2026-12-20 模拟器评审） |
 | MEMBUS-SPEC | Planned | MemBus 授权语义收口：未对齐访问不绕过越界/权限检查、atomic_rmw/cas 要求读权限、map 执行文档声称的 strict overlap、U128 语义实现或显式拒绝（依据 2026-12-20 模拟器评审） |
 | CPU-COMPLIANCE | Planned | CPU 合规收口：非法编码严格 trap（JIT/解释器同路径）、总线错误转 guest 故障、未映射 CSR trap、misa WARL、profile 门控 FP/XThead/RVV 宣称；JIT fast-TLB 去 unsafe 或原子化消除 MTTCG UB（依据 2026-12-20 模拟器评审） |
