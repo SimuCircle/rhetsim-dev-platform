@@ -26,7 +26,7 @@ release assets consumed by `rhetsim-software-dev-platform`.
 > data planes. Details: `docs/status/roadmap.md`, `docs/status/coverage.md`,
 > `docs/reviews/2026-12-20-simulator-review.md` and `docs/memory/`.
 >
-> Platform release `v0.4.1`; pinned simulator `027f32f424c1`; status updated
+> Platform release `v0.4.1`; pinned simulator `6c666f12de2a`; status updated
 > 2026-12-20.
 <!-- status:end -->
 
