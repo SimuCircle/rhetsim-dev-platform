@@ -331,18 +331,17 @@ optional toolchain the build logs a warning and keeps the base initramfs;
 
 ## Important details
 
-- The default CPU is `rhetsim-rv64imac` (I/M/A/C + S/U + Zicsr/Zifencei/Sstc,
-  no F/D), so user space must use the `lp64` soft-float ABI. RISC-V CPU units
-  choose a profile with `cpu_type`: `rhetsim-rv64imac` (default),
-  `rhetsim-rv64-advanced` (every implemented standard extension, including
-  F/D), `sifive-u74`, `thead-c908`, or `thead-c908-full` (C908 plus Smepmp and
-  XThead vendor extensions). All registered profiles are fully implemented; the
-  CLI rejects a profile whose declared extensions are not implemented.
-  A distro `riscv64-linux-gnu` toolchain defaults to `lp64d` and will fault;
-  use the sysroot's `musl-gcc` for target programs. `rhetsim-rv64-advanced`
-  advertises F/D, but the default kernel is built with `CONFIG_FPU=n`; enable
-  FPU in the kernel (and use an lp64d userland) before expecting floating-point
-  code to run.
+- RISC-V CPU units choose a profile with `cpu_type`: `virt` (default, the
+  implemented standard extensions including F/D), `u74` (SiFive U74),
+  `c908` (T-Head C908, aligned with QEMU `thead-c908`, including Smepmp and
+  XThead vendor extensions), or `c908v` (`c908` plus RVV 1.0, aligned with QEMU
+  `thead-c908v`). All registered profiles are fully implemented; the CLI
+  rejects a profile whose declared extensions are not implemented. The default
+  `riscv-virt` kernel is built with `CONFIG_FPU=n`, so its user space must use
+  the `lp64` soft-float ABI; a distro `riscv64-linux-gnu` toolchain defaults to
+  `lp64d` and will fault; use the sysroot's `musl-gcc` for target programs.
+  `virt` advertises F/D, but enable FPU in the kernel (and use an lp64d
+  userland) before expecting floating-point code to run.
 - The optional sysroot built by `tools/toolchain/` is static-only
   (`make install SHARED_LIBS=`); it has no `libc.so`, matching the static user
   space. `musl-gcc` generates its specs file from `lib/musl-gcc.specs.in` at run

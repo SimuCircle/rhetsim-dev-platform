@@ -92,7 +92,7 @@ id = "cpu0"
 kind = "rhetsim-cpu-riscv"
 [domains.units.config]
 mem_base = 0x80000000
-cpu_type = "rhetsim-rv64imac"
+cpu_type = "virt"
 
 [[domains.buses]]
 kind = "mem"

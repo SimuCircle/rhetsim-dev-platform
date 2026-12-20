@@ -195,14 +195,12 @@ def main():
     for needle in [
         "riscv-virt",
         "virt",
-        "rhetsim-rv64imac",
         "riscv-virt-advanced",
         "advanced",
-        "rhetsim-rv64-advanced",
         "canmv-k230",
-        "thead-c908",
+        "c908",
         "visionfive2",
-        "sifive-u74",
+        "u74",
         "x86-kvm",
         "x86",
         "(default)",
@@ -217,7 +215,7 @@ def main():
     virt = by_name.get("riscv-virt")
     check(virt is not None, "list-machines JSON missing riscv-virt")
     check(virt.get("aliases") == ["virt"], "riscv-virt aliases")
-    check(virt.get("default_cpu") == "rhetsim-rv64imac", "riscv-virt default_cpu")
+    check(virt.get("default_cpu") == "virt", "riscv-virt default_cpu")
     check(virt.get("default") is True, "riscv-virt default marker")
     check(bool(virt.get("description")), "riscv-virt description")
     x86 = by_name.get("x86-kvm")

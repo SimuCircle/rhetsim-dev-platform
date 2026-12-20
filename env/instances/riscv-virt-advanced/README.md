@@ -2,11 +2,12 @@
 
 RISC-V `riscv-virt` instance using the simulator's `advanced` reference
 platform: two harts with the complete standard CPU profile
-(`rhetsim-rv64-advanced`, including F/D), a Linux kernel built with
+(`virt`, including F/D), a Linux kernel built with
 `CONFIG_FPU=y`, and the prebuilt BusyBox initramfs.
 
 Use it when a guest needs floating point (for example an lp64d distribution
-rootfs). The default `riscv-virt` instance is `rv64imac` (no F/D).
+rootfs). The default `riscv-virt` instance uses the same `virt` CPU profile with a
+`CONFIG_FPU=n` kernel.
 
 The instance boots the distribution image declared in `[distro]` by default;
 `--platform` selects the built BusyBox image instead:
