@@ -2,16 +2,16 @@
 
 Machine layer definition for the GPGPU project.
 
-The device project's board and SoC layers live in the simulator repository:
+The layered host machine definition is `machine.toml` (`name = "x86-kvm-gpgpu"`),
+a composition-only glue layer over embedded simulator instances:
 
-```text
-rhetsim:platforms/device/gpgpu/hetero/
-├── board.toml
-└── soc/hetero.toml
+```toml
+arch = "x86_64"
+board = "x86-kvm"      # embedded CPU platform host board (platforms/cpu/server/x86-kvm)
+devices = ["hetero"]   # embedded GPGPU device project (platforms/device/gpgpu/hetero)
 ```
 
-This dev-platform directory owns the host machine layer (`machine.toml`,
-`name = "x86-kvm-gpgpu"`) and its `[boot]` description; it references the
-`hetero` board from the simulator source tree. The machine is not yet wired to
-an instance build or scenario; add the runnable instance definition here when
-that integration lands.
+`x86-kvm` provides the host units (`cpu0`, `kvm-service0`, `pci0`, `com1`,
+etc.); `hetero` provides the `rhetsim-gpgpu-hetero` device. The machine is not
+yet wired to an instance build or scenario; add the runnable instance
+definition here when that integration lands.
