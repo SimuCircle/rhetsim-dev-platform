@@ -94,7 +94,7 @@ HETERO_CC=<gcc-12-compatible> ./run.sh test cpu-mod-closeout
   计划（见 `m6g-metal-arm64-ovmf-plan.md`）。
 - D3（门禁/动态夹具/回归矩阵固化）已收口，证据见
   [`d3-closeout.md`](d3-closeout.md)；D4（锁策略/文档/CLI/模型语义/源码卫生）
-  尚未开始。
+  已收口，证据见 [`d4-closeout.md`](d4-closeout.md)。
 - 本轮平台脚本修改与本文档尚未提交；提交后重新运行 closeout 会得到新的
   platform commit/digest。
 

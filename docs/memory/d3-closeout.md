@@ -144,9 +144,10 @@ PKG_CONFIG_PATH=<libslirp> HETERO_CC=<gcc-12-compatible> \
   ISA 执行基线；新增不同扩展组合仍需实现对应执行语义，不是只加字符串。
 - K230 K4 与完整 A2/A3/A6/A7 closeout 仍是独立重门禁；D3 closeout 通过
   代表性子集和既有 `a5_compat` 覆盖兼容路径。
-- D4（锁策略、文档/CLI 漂移、模型语义与源码卫生）尚未开始。
+- D4（锁策略、文档/CLI 漂移、模型语义与源码卫生）已完成，证据见
+  [`d4-closeout.md`](d4-closeout.md)。
 
 ## 相关
 
-`cpu-as-unit-refactor-plan.md`、`d2-cpu-arm-closeout.md`、
+`cpu-as-unit-refactor-plan.md`、`d2-cpu-arm-closeout.md`、`d4-closeout.md`、
 `post-review-work-plan-2026-12-18b.md`、`docs/status/coverage.md`。

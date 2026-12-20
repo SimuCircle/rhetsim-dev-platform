@@ -2,7 +2,8 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
-> complete; open platform phases P3/P4/P7 and ecosystem follow-ups.
+> complete; post-review D4 cleanup closed; open platform phases P3/P4/P7 and
+> ecosystem follow-ups.
 >
 > Platform release `v0.4.1`; pinned simulator `f2a7a566ac30`; status updated
 > 2026-12-20.
@@ -45,6 +46,9 @@ All architecture phases are complete:
 - **5A / 5B**：控制面抽取与 CPU 模块化收口。
 - **CPU-as-unit P0–P3（D1–D3）**：平台去架构特化门禁、动态夹具与回归矩阵
   固化，证据见 [`../memory/d3-closeout.md`](../memory/d3-closeout.md)。
+- **Post-review D4 cleanup**：锁策略/CLI/test 行为、文档与依赖门禁漂移、
+  模型语义漂移与源码卫生，证据见
+  [`../memory/d4-closeout.md`](../memory/d4-closeout.md)。
 - **CLI-UX P0–P2**：用户入口、测试前端、子命令/JSON/补全/QMP 与组件作者命令。
 
 Implementation evidence, digests, limitations and debugging notes are kept in
@@ -61,6 +65,7 @@ Implementation evidence, digests, limitations and debugging notes are kept in
   [`../memory/a7-external-boundaries.md`](../memory/a7-external-boundaries.md)、
   [`../memory/a7-slot-resources.md`](../memory/a7-slot-resources.md)、
   [`../memory/a7-guest-hotplug.md`](../memory/a7-guest-hotplug.md)
+- D4：[`../memory/d4-closeout.md`](../memory/d4-closeout.md)
 - CLI-UX：[`../memory/cli-ux-p1-closeout.md`](../memory/cli-ux-p1-closeout.md)、
   [`../memory/cli-ux-p2a.md`](../memory/cli-ux-p2a.md)、
   [`../memory/cli-ux-p2b.md`](../memory/cli-ux-p2b.md)、

@@ -194,7 +194,9 @@ FabricPort 与 `mpu0` TranslationDomain 见
   校验。
 - CPU-as-unit P0–P3 收口（静态架构门禁无豁免、虚拟 CPU / manifest-only SoC /
   同 ISA 新 profile 夹具、RISC-V/x86/K230/hetero/A2/A3/CLI 回归与 CI 接线）
-  证据见 [`../memory/d3-closeout.md`](../memory/d3-closeout.md)。
+  证据见 [`../memory/d3-closeout.md`](../memory/d3-closeout.md)。评审 D4
+  收口（锁策略/CLI/test、文档与依赖门禁、模型语义/源码卫生）证据见
+  [`../memory/d4-closeout.md`](../memory/d4-closeout.md)。
 
 ## 3. 缺口与优先级
 

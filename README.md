@@ -6,11 +6,12 @@ initramfs, run isolated instances, and publish the rhetsim and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
-> **Status: Architecture A0–A7, migration Phases 5A/5B and CLI-UX P0–P2
-> complete.** Closeout evidence, digests and implementation history live in
-> `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression
-> closeout); open platform phases are P3 (SDK consumer CI), P4 (release
-> automation/isolation) and P7 (JIT/SMP follow-ups).
+> **Status: Architecture A0–A7, migration Phases 5A/5B, CLI-UX P0–P2 and
+> post-review D4 cleanup complete.** Closeout evidence, digests and
+> implementation history live in `docs/memory/` (including the CPU-as-unit D3
+> gate/fixture/regression closeout and post-review D4 cleanup closeout); open
+> platform phases are P3 (SDK consumer CI), P4 (release automation/isolation)
+> and P7 (JIT/SMP follow-ups).
 >
 > **Current focus: Post-A7 focus: remaining platform phases and ecosystem.**
 > Complete P3 (published SDK consumer CI) and P4 (release automation and
