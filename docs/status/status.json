@@ -6,10 +6,10 @@
   },
   "platform": {
     "headline": "Architecture A0–A7, migration Phases 5A/5B, CLI-UX P0–P2 and post-review D4 cleanup complete",
-    "summary": "Closeout evidence, digests and implementation history live in `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression closeout and post-review D4 cleanup closeout); open platform phases are P3 (SDK consumer CI), P4 (release automation/isolation) and P7 (JIT/SMP follow-ups); simulator-closeout track (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC、CPU-COMPLIANCE、DIFFTEST-SPEC、PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE 已收口，见 `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`、`docs/memory/spike-difftest.md`、`docs/memory/plic-spec.md`、`docs/memory/gic-close.md`、`docs/memory/msi-route.md`、`docs/memory/virtio-robust.md`、`docs/memory/control-close.md`；FAIL-CLOSED、ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2 共 5 条 planned，源于 2026-12-20 模拟器评审) 排在最前，铺面 ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。",
+    "summary": "Closeout evidence, digests and implementation history live in `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression closeout and post-review D4 cleanup closeout); open platform phases are P3 (SDK consumer CI), P4 (release automation/isolation) and P7 (JIT/SMP follow-ups); simulator-closeout track (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC、CPU-COMPLIANCE、DIFFTEST-SPEC、PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE、FAIL-CLOSED 已收口，见 `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`、`docs/memory/spike-difftest.md`、`docs/memory/plic-spec.md`、`docs/memory/gic-close.md`、`docs/memory/msi-route.md`、`docs/memory/virtio-robust.md`、`docs/memory/control-close.md`、`docs/memory/fail-closed.md`；ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2 共 4 条 planned，源于 2026-12-20 模拟器评审) 排在最前，铺面 ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。",
     "focus_title": "Post-A7 focus: simulator closeout track (收敛与深入优先), then platform expansion",
-    "focus": "Complete P3 (published SDK consumer CI) and P4 (release automation and isolation), decide the P7 page-level TB invalidation follow-ups, then continue the simulator-closeout backlog from the 2026-12-20 review (GUEST-HARDEN, PLUGIN-HARDEN, MEMBUS-SPEC, CPU-COMPLIANCE, DIFFTEST-SPEC, PLIC-SPEC, GIC-CLOSE, MSI-ROUTE, VIRTIO-ROBUST and CONTROL-CLOSE done; fail-closed realizer, ACPI/DT fixes, KPU oracle, Unit capability registry, hotplug H2) before platform expansion ARM-M6G/DPU-SAPPHIRE and real external simulator adapters / CXL-coherency data planes. Details: `docs/status/roadmap.md`, `docs/status/coverage.md`, `docs/reviews/2026-12-20-simulator-review.md` and `docs/memory/`.",
-    "roadmap_focus": "A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2 complete; post-review D4 cleanup closed; open platform phases P3/P4/P7; simulator-closeout track (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE done; FAIL-CLOSED/UNIT-CAP 等 5 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置."
+    "focus": "Complete P3 (published SDK consumer CI) and P4 (release automation and isolation), decide the P7 page-level TB invalidation follow-ups, then continue the simulator-closeout backlog from the 2026-12-20 review (GUEST-HARDEN, PLUGIN-HARDEN, MEMBUS-SPEC, CPU-COMPLIANCE, DIFFTEST-SPEC, PLIC-SPEC, GIC-CLOSE, MSI-ROUTE, VIRTIO-ROBUST, CONTROL-CLOSE and FAIL-CLOSED done; ACPI/DT fixes, KPU oracle, Unit capability registry, hotplug H2) before platform expansion ARM-M6G/DPU-SAPPHIRE and real external simulator adapters / CXL-coherency data planes. Details: `docs/status/roadmap.md`, `docs/status/coverage.md`, `docs/reviews/2026-12-20-simulator-review.md` and `docs/memory/`.",
+    "roadmap_focus": "A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2 complete; post-review D4 cleanup closed; open platform phases P3/P4/P7; simulator-closeout track (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED done; ACPI-DT-FIX/UNIT-CAP 等 4 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置."
   },
   "phases": [
     {
@@ -164,7 +164,7 @@
     },
     {
       "id": "FAIL-CLOSED",
-      "status": "Planned",
+      "status": "Done",
       "goal": "Realizer/manifest fail-closed：未知 kind、漏 IRQ、map 失败升为错误；deny_unknown_fields 覆盖；语义错误带 file/line（依据 2026-12-20 模拟器评审）"
     },
     {
@@ -201,7 +201,7 @@
   "pinned": {
     "linux": "c79441cdbdb3df1e3c7ea86ed58da15178d0e2b0",
     "opensbi": "d0139edf3168bb63df9b2a499e9031a1a8edd65e",
-    "rhetsim": "e7f5a9cd",
+    "rhetsim": "727ef82106325cd5a35373818e60b6335e4b9fe9",
     "rhetsim-initramfs": "46a4e95637b4c40121228dd16006ce4e5a06631e"
   }
 }

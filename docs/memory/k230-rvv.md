@@ -84,6 +84,8 @@ metadata:
   声明 `cpu_type`/`isa` 的 CPU unit；每个 CPU 的**有效 profile**按
   `cpu_type → isa → 层默认 → rhetsim-rv64imac` 解析，必须 `parse` +
   `ensure_implemented`。不同 CPU 可用不同 profile。
+  （2026-12-20 FAIL-CLOSED 更新：此行为已移除；层 `cpu_profile`/`isa` 仅作
+  兼容元数据保留，不注入 CPU unit config，见 `docs/architecture/manifest-composition.md`。）
 - **DTB 校验**：SoC `isa` 是公共基线（normalize 后必须 ⊆ 每个 CPU 节点的
   `riscv,isa`）；每个节点的 ISA 必须 ⊆ 该核有效 profile 的 `dts_isa`
   （不允许 over-claim；少报允许）。节点按 `reg` 映射到 unit，缺 reg 时按
