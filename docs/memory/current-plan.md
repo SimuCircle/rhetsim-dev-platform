@@ -3,7 +3,7 @@
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
 > pinned `fff229b86ae4` · updated 2026-12-20. Current focus: Post-A7 focus:
-> platform phases, planned ARM/DPU plans and ecosystem.
+> simulator closeout track (收敛与深入优先), then platform expansion.
 >
 > Source of truth: `docs/status/status.json`; rendered by
 > `./run.sh status render` into `README.md`, `docs/status/roadmap.md` and this
