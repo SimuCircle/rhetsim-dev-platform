@@ -39,7 +39,7 @@ metadata:
 - `MemBus` 新增 `read_bytes/write_bytes(addr, …, initiator)`（按映射边界
   拆分，走 checker 与 `read_bulk/write_bulk`）；新增
   `TraceCategory::Mmio`。
-- 清单 `platforms/reference/embedded/canmv-k230/soc/k230.toml`：新增
+- 清单 `platforms/cpu/embedded/canmv-k230/soc/k230.toml`：新增
   `kpu-l2`/`sram0`（`rhetsim-mem-sram`）、`kpu0`/`ai2d0`，`sys-bus`
   initiators 增加两设备，IRQ 连接 189/191。
 - 启动路径 `boot_riscv_linux`（`apps/rhetsim-cli/src/main.rs`）手工创建

@@ -39,7 +39,7 @@ arch/glibc/runtime deps、artifact checksums、license、source）。
 - `env/` 全部实例定义（riscv-virt、riscv-virt-advanced、canmv-k230、
   x86-kvm、x86-kvm-dpu；instances/configs/patches/sdk.toml/versions.toml）；
 - `scripts/`（去掉 `tests/` 与已迁移的 package/publish 脚本）、`tools/`、
-  `software/npu/`（默认构建的 KMD overlay 源）、`platforms/reference/`
+  `software/npu/`（默认构建的 KMD overlay 源）、`platforms/`
   （rhetsim 参考 manifest/DTB，custom profile 构建需要）；
 - `run.sh`；manifest 记录组件 pins、每个实例的 config digest 与外部资源
   引用 + sha256（x86 镜像/OVMF、advanced 的 ubuntu 镜像/vmlinuz；镜像与
@@ -67,8 +67,8 @@ arch/glibc/runtime deps、artifact checksums、license、source）。
 - 实例 `workspace/instances/<name>/src/rhetsim` worktree 会落后于 pin，
   build-all 优先用它；gate 必须 `RHETSIM_SRC=repos/rhetsim`，否则
   provenance 拒绝过期模拟器（本次先构建出 dd9cd5b 失败）。
-- custom profile 构建仍读 rhetsim 的 `platforms/reference/.../soc/*.dtb`；
-  env 资产必须带 `platforms/reference`。
+- custom profile 构建仍读 rhetsim 的 `platforms/cpu/.../soc/*.dtb`；
+  env 资产必须带 `platforms`。
 - 默认内核 `CONFIG_MODULES=y`，build-all 会 overlay `software/npu`；
   env 资产必须带该目录，否则软件仓库构建失败。
 - `scripts/lib/release_pack.sh` 的 epoch 在无 HEAD 的新仓库上会返回空，

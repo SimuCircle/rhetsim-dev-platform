@@ -36,7 +36,7 @@ SoC（Local scope）；跨域经 composite-owned `pcie_function` boundary。参�
 
 Domain(ap) 为 Arm AP，Domain(scp) 为可执行 RISC-V 子域；`mhu0` Channel 承载
 `power_on scp → wait_ready → release root`；SMMU/ITS/Composite NPU 见
-`platforms/reference/server/dc2-ap-scp/manifest.toml`。
+`tests/fixtures/manifests/dc2-ap-scp/manifest.toml`。
 
 - 限制：无 SCP firmware/SCMI/MHU 硬件模型；SMMU 无命令队列/ATS/PRI，ITS 无
   LPI/vGIC；DC-2 不做整机启动。`smmu0`/`its0` 是 manifest 级 test double。
@@ -44,8 +44,8 @@ Domain(ap) 为 Arm AP，Domain(scp) 为可执行 RISC-V 子域；`mhu0` Channel 
 ### DC-3：Host + CXL 内存/加速器
 
 Host、CXL memory/device 与 ExternalDomain 的结构声明见
-`platforms/reference/server/dc3-cxl/manifest.toml`；chiplet die-to-die 参考见
-`platforms/reference/server/chiplet-d2d/manifest.toml`（A7.3b 声明、校验与
+`tests/fixtures/manifests/dc3-cxl/manifest.toml`；chiplet die-to-die 参考见
+`tests/fixtures/manifests/chiplet-d2d/manifest.toml`（A7.3b 声明、校验与
 确定性 loopback test double）。
 
 - 限制：CXL.io/mem/cache 数据面、HDM 实际 decode、CoherencyDomain/CXL.cache
@@ -55,7 +55,7 @@ Host、CXL memory/device 与 ExternalDomain 的结构声明见
 ### EM-1：K230（Linux 小核 + RT-Smart 大核 + KPU/AI2D）
 
 Root=soc，含 little/big 执行域、IPCM Channel、媒体链与 KPU/AI2D；参考
-`platforms/reference/embedded/canmv-k230/`，实现与限制见
+`platforms/cpu/embedded/canmv-k230/`，实现与限制见
 [`../memory/k230-k4-closeout.md`](../memory/k230-k4-closeout.md) 和
 [`../memory/em-1-k230-domains.md`](../memory/em-1-k230-domains.md)。
 
@@ -69,7 +69,7 @@ Root=soc，含 little/big 执行域、IPCM Channel、媒体链与 KPU/AI2D；参
 Root=SoC（应用核 + NPU + SRAM + DRAM），mcu 为 `initial_power = "off"` 的
 RISC-V 子域，经 `mbox0` Channel 完成 `power_on mcu → wait_ready`；`noc0`
 FabricPort 与 `mpu0` TranslationDomain 见
-`platforms/reference/embedded/em2-mcu-soc/manifest.toml`。
+`tests/fixtures/manifests/em2-mcu-soc/manifest.toml`。
 
 - 限制：NoC 无仲裁/QoS 执行，MPU 无页表，MCU 固件不在当前交付范围；
   EM-2 不做整机启动。

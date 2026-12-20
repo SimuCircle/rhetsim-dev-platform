@@ -29,7 +29,7 @@ The dev-platform no longer assembles a complete SDK bundle.
    - `tools/`: optional maintainer toolchain/initramfs recipes;
    - `software/npu/`: platform-owned guest driver sources used by the default
      build;
-   - `platforms/reference/`: rhetsim reference platform manifests and DTBs
+   - `platforms/`: rhetsim platform manifests and DTBs (`cpu/` reference machines and `device/` project board/SoC layers)
      (needed to build instances without a simulator source checkout);
    - `run.sh`;
    - `manifest.json`: component pins, per-instance config digests and

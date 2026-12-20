@@ -44,8 +44,8 @@ if [ ! -x "$cli" ]; then
 fi
 require_file "$cli"
 
-dc2="$src/platforms/reference/server/dc2-ap-scp/manifest.toml"
-em2="$src/platforms/reference/embedded/em2-mcu-soc/manifest.toml"
+dc2="$src/tests/fixtures/manifests/dc2-ap-scp/manifest.toml"
+em2="$src/tests/fixtures/manifests/em2-mcu-soc/manifest.toml"
 require_file "$dc2"
 require_file "$em2"
 

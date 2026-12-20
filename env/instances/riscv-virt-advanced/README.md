@@ -24,7 +24,7 @@ The distribution kernel needs a larger step budget than the CLI default
 a minute. The platform boot test uses the default budget.
 
 At build time the simulator flattens
-`platforms/reference/server/riscv-virt-advanced/machine.toml` into
+`platforms/cpu/server/riscv-virt-advanced/machine.toml` into
 `bin/platform.toml` and copies its SoC DTB
 (`soc/riscv-virt-advanced.dtb`) to `bin/riscv-virt.dtb`.
 

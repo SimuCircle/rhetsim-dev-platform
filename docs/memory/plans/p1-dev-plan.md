@@ -121,7 +121,7 @@ E 使能层（6 周）
   确认后冻结 v0.1；
 - **验收**：bare-metal 测试提交 GEMM，结果与标量 golden 一致；
   DMA/IRQ/错误路径通过。
-- 触点：新 crate、`platforms/reference/embedded/riscv-virt`（DT 节点）。
+- 触点：新 crate、`platforms/cpu/embedded/riscv-virt`（DT 节点）。
 
 ### N2 NPU Linux 固件 + KMD（3 周）
 

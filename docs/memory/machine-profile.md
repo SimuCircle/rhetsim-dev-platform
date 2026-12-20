@@ -13,7 +13,7 @@ preset 也只是把这些参考配置（含 DTB 字节）在编译期嵌入为�
 存在每 machine 的启动路径或代码 handler。
 
 ```text
-platforms/reference/embedded/canmv-k230/
+platforms/cpu/embedded/canmv-k230/
 ├── machine.toml          profile = "k230"; profile_file = "profile.toml"
 ├── profile.toml          纯数据：aux_uart、stop markers、perf labels
 └── board.toml / soc/…

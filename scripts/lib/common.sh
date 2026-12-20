@@ -157,16 +157,16 @@ platform_stem() {
 }
 
 # Reference machine directory for a platform profile. Machines live under the
-# embedded/server/hetero reference classes; the custom profile still uses the
+# cpu/{embedded,server} reference classes; the custom profile still uses the
 # riscv-virt machine for its reference SoC DTB.
 platform_machine_dir() {
     local src="$1" profile="$2"
     case "$profile" in
-        custom) printf '%s/platforms/reference/embedded/riscv-virt' "$src" ;;
-        u74) printf '%s/platforms/reference/embedded/visionfive2' "$src" ;;
-        c908-full) printf '%s/platforms/reference/embedded/c908-full' "$src" ;;
-        canmv-k230) printf '%s/platforms/reference/embedded/canmv-k230' "$src" ;;
-        advanced) printf '%s/platforms/reference/server/riscv-virt-advanced' "$src" ;;
+        custom) printf '%s/platforms/cpu/embedded/riscv-virt' "$src" ;;
+        u74) printf '%s/platforms/cpu/embedded/visionfive2' "$src" ;;
+        c908-full) printf '%s/platforms/cpu/embedded/c908-full' "$src" ;;
+        canmv-k230) printf '%s/platforms/cpu/embedded/canmv-k230' "$src" ;;
+        advanced) printf '%s/platforms/cpu/server/riscv-virt-advanced' "$src" ;;
         *) die "unknown platform profile '$profile' (expected custom, advanced, u74, c908-full or canmv-k230)" ;;
     esac
 }

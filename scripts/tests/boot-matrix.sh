@@ -57,7 +57,7 @@ load_instance_env "$INSTANCE"
 # Reference platform manifests live with the simulator source: prefer the
 # instance worktree, then the shared component checkout.
 sim_src="$ws/src/rhetsim"
-[ -d "$sim_src/platforms/reference" ] || sim_src="$REPOS_DIR/rhetsim"
+[ -d "$sim_src/platforms/cpu" ] || sim_src="$REPOS_DIR/rhetsim"
 
 golden_dir="$ENV_DIR/configs/golden/boot"
 mkdir -p "$golden_dir"

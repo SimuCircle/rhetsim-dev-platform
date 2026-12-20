@@ -66,9 +66,9 @@ fi
 # Reference platform manifests and DTBs are generated from the rhetsim source
 # tree; ship them so an external rhetsim can build instances without a
 # simulator checkout (set RHETSIM_SRC to the env root).
-require_dir "$REPOS_DIR/rhetsim/platforms/reference"
+require_dir "$REPOS_DIR/rhetsim/platforms/cpu"
 mkdir -p "$pkg/platforms"
-cp -a "$REPOS_DIR/rhetsim/platforms/reference" "$pkg/platforms/reference"
+cp -a "$REPOS_DIR/rhetsim/platforms/." "$pkg/platforms/"
 # Build recipes only: tests and the SDK packaging/publishing scripts live in
 # the software platform, not in the env asset.
 rm -rf "$pkg/scripts/tests" \
@@ -83,7 +83,7 @@ Environment contract and build recipes for the RhetSim SDK software platform.
 - env version: \`$VERSION\`
 - license: Apache-2.0 (Copyright 2026 OpenFunTech; HetWorld Community)
 - attribution: see NOTICE
-- instances: $(find "$pkg/env/instances" -mindepth 1 -maxdepth 1 -type d -printf '%f ' | sed 's/ $//')
+- instances: $(find "$pkg/env/instances" -mindepth 2 -maxdepth 2 -name instance.toml -printf '%h\n' | xargs -r -n1 basename | sort | tr '\n' ' ' | sed 's/ $//')
 
 Layout:
 - env/            component pins (versions.toml), sdk contract (sdk.toml),
@@ -91,7 +91,8 @@ Layout:
 - scripts/        build/create/fetch orchestration (tests excluded)
 - tools/          optional toolchain/initramfs maintainer recipes
 - software/npu/   platform-owned guest driver sources used by the default build
-- platforms/      rhetsim reference platform manifests and DTBs
+- platforms/      rhetsim platform manifests and DTBs (cpu/ reference machines,
+                  device/ project board/SoC layers)
 - run.sh          command entry
 - LICENSE, NOTICE Apache-2.0 text and copyright/community attribution
 

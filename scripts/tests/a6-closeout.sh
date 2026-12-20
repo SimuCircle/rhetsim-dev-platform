@@ -185,7 +185,7 @@ if have_files \
 else
     record_skipped boot "missing instance boot assets"
 fi
-if [ -x "$ws/bin/rhetsim" ] && [ -d "$src/platforms/reference" ]; then
+if [ -x "$ws/bin/rhetsim" ] && [ -d "$src/platforms/cpu" ]; then
     run_step boot_matrix "$ROOT/run.sh" test boot-matrix "$INSTANCE" --no-shell
 else
     record_skipped boot_matrix "missing instance binary or reference platforms"

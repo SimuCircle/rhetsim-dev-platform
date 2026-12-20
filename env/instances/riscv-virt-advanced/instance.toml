@@ -6,7 +6,7 @@ worktrees = ["rhetsim"]
 
 [platform]
 # `advanced` selects the simulator's reference machine
-# platforms/reference/server/riscv-virt-advanced/: two harts with the complete
+# platforms/cpu/server/riscv-virt-advanced/: two harts with the complete
 # standard CPU profile (rv64imafdc_...), so an lp64d userland can run. The build
 # flattens machine.toml to platform.toml and copies the SoC DTB to
 # riscv-virt.dtb, the standard names the run/test scripts expect.

@@ -37,7 +37,7 @@ metadata:
 - `components/misc/rhetsim-misc-k230/src/regs.rs`：`K230Regs`，配置
   `base/size/readback`；零模式读 0、忽略写；回环模式按字锁存并支持
   字节访问。
-- `platforms/reference/embedded/canmv-k230/board.toml`：11 个单元与
+- `platforms/cpu/embedded/canmv-k230/board.toml`：11 个单元与
   `[[buses.targets]]` 窗口。
 - CLI 注册 `rhetsim-misc-k230-regs` kind，并注意 K230 启动走的是
   `boot_riscv_linux` 的**手工装配路径**：它只映射显式构造的设备，

@@ -93,7 +93,7 @@ Common instance configuration (`env/instances/<name>/instance.toml`):
 - **Platform profile**: `[platform] profile` selects `custom` (instance
   `platform.toml`), `advanced`, `u74`, `c908-full` or `canmv-k230`. Reference
   profiles resolve to a machine directory in the simulator source
-  (`platforms/reference/...`); `build` flattens the selected `machine.toml` to
+  (`platforms/cpu/...`); `build` flattens the selected `machine.toml` to
   `bin/<manifest>` and copies its SoC DTB to `bin/<dtb>`. `start` uses those by
   default; `RHETSIM_MANIFEST` / `RHETSIM_DTB` override.
 - **Boot target**: `[run] boot = "platform"` (default) boots the built
@@ -216,7 +216,7 @@ harts, 512 MiB DRAM at `0x0`, a 223-source PLIC at `0xf00000000`, CLINT at
 `0xf04000000`, and UART0/UART3 at `0x91400000`/`0x91403000` (DesignWare UARTs
 with 32-bit-spaced registers, `earlycon=uart8250,mmio32,0x91400000`). The
 definition selects `[platform] profile = "canmv-k230"`, flattening
-`platforms/reference/embedded/canmv-k230/machine.toml` to `bin/platform.toml`
+`platforms/cpu/embedded/canmv-k230/machine.toml` to `bin/platform.toml`
 and copying `soc/k230.dtb` to `bin/k230.dtb`.
 
 The vendor K230 SDK is not part of `./run.sh fetch`: place a v2.0 checkout at

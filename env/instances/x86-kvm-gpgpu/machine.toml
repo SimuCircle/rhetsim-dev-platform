@@ -1,0 +1,12 @@
+# x86 KVM host machine layer for the GPGPU project. The board and SoC layers
+# (`hetero`) live in the simulator project:
+#   rhetsim:platforms/device/gpgpu/hetero/
+# Boot assets, memory and boot options are owned by this machine layer.
+name = "x86-kvm-gpgpu"
+board = "../../../repos/rhetsim/platforms/device/gpgpu/hetero/board.toml"
+
+[boot]
+route = "platform"
+memory = { size = 67108864 }
+console = true
+acpi = true

@@ -30,7 +30,7 @@ harts for the topology checks.
 `build` installs the vendor OpenSBI payload (with the kernel embedded at
 `0x08000000 + 0x200000`) as `bin/fw_jump.bin`, copies the SoC DTB to
 `bin/k230.dtb`, and flattens
-`platforms/reference/embedded/canmv-k230/machine.toml` to
+`platforms/cpu/embedded/canmv-k230/machine.toml` to
 `bin/platform.toml`. `start` loads firmware at `0x08000000`, kernel at
 `0x08200000`, DTB at `0x0a000000` and initramfs at `0x0a100000`.
 

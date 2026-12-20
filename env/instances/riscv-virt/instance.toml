@@ -7,7 +7,7 @@ worktrees = ["rhetsim"]
 [platform]
 # CPU/platform profile: custom | advanced | u74 | c908-full. `custom` uses this
 # instance's platform.toml; the others resolve to a reference machine under
-# platforms/reference/{embedded,server}/ and are flattened to bin/<manifest>,
+# platforms/cpu/{embedded,server}/ and are flattened to bin/<manifest>,
 # with the machine's SoC DTB copied to bin/<dtb>.
 profile = "custom"
 manifest = "platform.toml"

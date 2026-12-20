@@ -11,7 +11,7 @@ metadata:
 ## 背景与目标
 
 在 `rhetsim-dev-platform` 创建一个名为 `M6g.metal` 的实例/工作区，并在
-`rhetsim` 模拟器的 `platforms/reference/` 下按 AWS Graviton2 / M6g.metal
+`rhetsim` 模拟器的 `platforms/cpu/` 下按 AWS Graviton2 / M6g.metal
 画像新增参考平台：
 
 - 实例：`M6g.metal` → `env/instances/M6g.metal/`，通过
@@ -34,10 +34,10 @@ metadata:
   - `env/instances/M6g.metal/README.md`
   - 必要的 `env.sh`
 - 模拟器新增参考平台：
-  - `platforms/reference/server/m6g-metal/machine.toml`（`name = "m6g-metal"`）
-  - `platforms/reference/server/m6g-metal/board.toml`（DRAM、UART、fw_cfg、
+  - `platforms/cpu/server/m6g-metal/machine.toml`（`name = "m6g-metal"`）
+  - `platforms/cpu/server/m6g-metal/board.toml`（DRAM、UART、fw_cfg、
     flash、PCIe/virtio 等板级资源，指向 `soc/graviton2.toml`）
-  - `platforms/reference/server/m6g-metal/soc/graviton2.toml`
+  - `platforms/cpu/server/m6g-metal/soc/graviton2.toml`
     （`name = "graviton2"`，CPU、GICv3、memory bus 等）
 - 平台 profile 名称为 `m6g-metal`。
 
@@ -220,7 +220,7 @@ ARM/QEMU virt 使用 MMIO fw_cfg，需要新增通用支持：
     `cpus`、`memory_mb`，以及 `[distro] image`、`firmware` 等
   - `README.md` 说明启动方式、默认配置、镜像与固件路径
 - `scripts/lib/common.sh`：
-  - 注册 `m6g-metal` profile → `platforms/reference/server/m6g-metal`
+  - 注册 `m6g-metal` profile → `platforms/cpu/server/m6g-metal`
   - 让 ACPI/OVMF 平台的 DTB 为可选（不再强制解析
     `platform_reference_dtb`）
   - 读取实例 cpus/memory 配置
@@ -282,7 +282,7 @@ env/instances/M6g.metal/instance.toml
   - 启动阶段 ACPI 文件注入接口（通用服务，避免平台层 ARM 特判）
   - PL011 UART 组件（或 UART 组件 PL011 模式）
   - 必要 flash/变量区、RTC、PCIe/virtio-blk 接线
-- `platforms/reference/server/m6g-metal/`：
+- `platforms/cpu/server/m6g-metal/`：
   - machine `m6g-metal`、SoC `graviton2`、CPU `neoverse-n1`
   - machine 声明 ACPI/OVMF 启动，不要求 guest DTB
 
@@ -364,7 +364,7 @@ firmware = "workspace/shared/firmware/ovmf-arm64/<build-id>/QEMU_EFI.fd"
 - 实现 PSCI HVC：`CPU_ON`/`CPU_OFF`/`AFFINITY_INFO`/`SYSTEM_OFF`/
   `SYSTEM_RESET`
 - 补齐 PL011 UART、flash/变量区、必要的 RTC/PCIe/virtio-blk 设备
-- 新增 `platforms/reference/server/m6g-metal/`（machine `m6g-metal`、
+- 新增 `platforms/cpu/server/m6g-metal/`（machine `m6g-metal`、
   SoC `graviton2`、CPU `neoverse-n1`）
 - 验收：
   - 平台 manifest flatten/validate 通过
