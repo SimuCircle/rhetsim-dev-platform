@@ -1,0 +1,12 @@
+# x86 KVM host machine layer for the Sapphire DPU project. The board and SoC
+# layers live in the simulator project:
+#   rhetsim:platforms/device/dpu/sapphire/
+# Boot assets, memory and boot options are owned by this machine layer.
+name = "x86-kvm-dpu"
+board = "../../../repos/rhetsim/platforms/device/dpu/sapphire/board.toml"
+
+[boot]
+route = "platform"
+memory = { size = 67108864 }
+console = true
+acpi = true

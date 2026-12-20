@@ -5,6 +5,20 @@ definition lives here; `./run.sh create x86-kvm-dpu` materializes the
 instance under `workspace/instances/x86-kvm-dpu/`, where all build
 artifacts, run logs and session state live.
 
+The layered host machine definition is `machine.toml` (`name = "x86-kvm-dpu"`),
+referencing the Sapphire DPU project's board and SoC layers in the simulator
+repository:
+
+```text
+rhetsim:platforms/device/dpu/sapphire/
+├── board.toml
+└── soc/sapphire.toml
+```
+
+That SoC declares the x86 KVM machine core plus the `rhetsim-accel-dpu`
+endpoint; runtime asset paths (inner OS, disks, distribution images) stay in
+`instance.toml` and `scenarios/`.
+
 By default the x86 side boots **AlmaLinux** from a distribution image through
 OVMF, while the RISC-V side boots the project's **self-built Linux** bundle
 with the M5-D inner virtio service. The built BusyBox scenarios remain
