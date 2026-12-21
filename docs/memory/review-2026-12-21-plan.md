@@ -55,6 +55,8 @@ VF/secondary-bus/hotplug 真实环境项，按收敛与深入优先拆为 6 个�
 
 ## 批次 3：CONTROL-REGRESS（评审 §3.4 + HOTPLUG-H2 遗留）
 
+> 状态：已完成（2026-12-21，rhetsim `7e29f531`，见 [[control-regress]]）。
+
 - session 模式 hotplug 单一推进点，completion 进入 Session
   event/timeline/`slots.history`。
 - slot template validator 校验模板组件具备 `SlotEndpoint` capability。
@@ -100,4 +102,4 @@ VF/secondary-bus/hotplug 真实环境项，按收敛与深入优先拆为 6 个�
 
 相关：`docs/reviews/2026-12-21-simulator-review.md`、[[guest-harden]]、[[cpu-compliance]]、
 [[control-close]]、[[hotplug-h2]]、[[guest-harden-2]]（批次 1 收口）、
-[[cpu-compliance-2]]（批次 2 收口）。
+[[cpu-compliance-2]]（批次 2 收口）、[[control-regress]]（批次 3 收口）。
