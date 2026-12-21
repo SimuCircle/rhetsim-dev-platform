@@ -44,6 +44,8 @@ VF/secondary-bus/hotplug 真实环境项，按收敛与深入优先拆为 6 个�
 
 ## 批次 2：CPU-COMPLIANCE-2（评审 §3.2）
 
+> 状态：已完成（2026-12-21，rhetsim `a084b5c5`，见 [[cpu-compliance-2]]）。
+
 - RISC-V：`mideleg` WARL、`MPP=2` WARL 与页表 U/SUM 检查、MPRV trap 到 M
   清位、LR/SC reservation 失效/size/value 校验、AMO 对齐、Sv39 规范地址、
   保留 SYSTEM 编码、bitmanip/profile 门控、snapshot CSR 字段、`c908v` V 位。
@@ -97,4 +99,5 @@ VF/secondary-bus/hotplug 真实环境项，按收敛与深入优先拆为 6 个�
 - 受影响 A7/组件门禁按需回归。
 
 相关：`docs/reviews/2026-12-21-simulator-review.md`、[[guest-harden]]、[[cpu-compliance]]、
-[[control-close]]、[[hotplug-h2]]、[[guest-harden-2]]（批次 1 收口）。
+[[control-close]]、[[hotplug-h2]]、[[guest-harden-2]]（批次 1 收口）、
+[[cpu-compliance-2]]（批次 2 收口）。

@@ -333,9 +333,10 @@ optional toolchain the build logs a warning and keeps the base initramfs;
 - RISC-V CPU units choose a profile with `cpu_type`: `virt` (default, the
   implemented standard extensions including F/D), `u74` (SiFive U74),
   `c908` (T-Head C908, aligned with QEMU `thead-c908`, including Smepmp and
-  XThead vendor extensions), or `c908v` (`c908` plus RVV 1.0, aligned with QEMU
-  `thead-c908v`). All registered profiles are fully implemented; the CLI
-  rejects a profile whose declared extensions are not implemented. The default
+  XThead vendor extensions), or `c908v` (`c908` `partial` RVV 1.0 subset,
+  aligned with QEMU `thead-c908v`; V is not advertised in `riscv,isa`). The
+  CLI rejects a profile whose declared extensions are neither implemented nor
+  explicitly recorded as partial. The default
   `riscv-virt` kernel is built with `CONFIG_FPU=n`, so its user space must use
   the `lp64` soft-float ABI; a distro `riscv64-linux-gnu` toolchain defaults to
   `lp64d` and will fault; use the sysroot's `musl-gcc` for target programs.
