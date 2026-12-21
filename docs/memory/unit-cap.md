@@ -153,7 +153,8 @@ Unit impl 与调用点，保持插件 ABI v1 不变；随路清理死代码
     已无存量），`--self-test` 增加负例。
   - `UNIT-001` 保持 `Unit` trait 9 方法锁定；dev-platform
     `check_cpu_mod_invariants.py` 增加 `UnitCapsSchema` 导出检查。
-- **不做**：`OmniError → RhetError` 不并入本批（与能力注册无关）；
+- **其他**：`OmniError → RhetError` 不并入本批，已作为独立
+  `error-rename` 轮完成（`a9536b15`，见 `docs/memory/error-rename.md`）；
   capability `extra` 逃生口暂不提供（10 个位均有视图）；
   wrapper Unit 手工转发保持现状。
 

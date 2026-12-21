@@ -82,6 +82,7 @@
 - [ACPI-DT-FIX](acpi-dt-fix.md) — ACPI-DT-FIX closeout（fw_cfg XSDT 校验和、FACS 保留/FADT 指针、PCI DT interrupt-map 按控制器泛化、mask 0xf800/7、64 位 prefetchable 窗口）
 - [KPU-ORACLE](kpu-oracle.md) — KPU-ORACLE closeout（job trace 生产接入与 function 报告 oracle、end<start/failed_jobs 对齐、AI2D intr_mask/无 bus 对齐、报告措辞与证据元数据一致）
 - [UNIT-CAP](unit-cap.md) — UNIT-CAP closeout（Unit trait 身份+生命周期、unit::unit_capabilities! schema 与 UnitCapsSchema/declared_caps、class .unit_caps 派生、UnitCaps::of 单一入口、conformance role/caps 校验、UNIT-001/002 棘轮、死代码清理）
+- [error rename](error-rename.md) — OmniError/OmniResult → RhetError/RhetResult 独立机械重命名（保留别名，插件 ABI 不变）
 - [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp
