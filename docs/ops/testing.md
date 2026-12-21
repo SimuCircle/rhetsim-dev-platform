@@ -72,7 +72,11 @@ Evidence/release/architecture gates use the same entry:
 
 `test sim` uses the instance worktree when present. The rhetsim `linux_boot`
 integration test skips when its sibling firmware/kernel artifacts are absent;
-use `test boot` for the platform-level boot check.
+use `test boot` for the platform-level boot check. Tests report skips through
+`tests/support::skip` into `RHETSIM_SKIP_REPORT`; when `RHETSIM_SKIP_ALLOW`
+is set only those comma-separated labels may skip (empty forbids all skips).
+CI jobs assert the report with `scripts/check-skip-report.py` so unexpected
+skips fail instead of passing silently.
 
 `test arm64-linux` builds or reuses the cached ARM64 Linux `Image`
 (`scripts/build-arm64-kernel.sh`) and minimal static-`/init` initramfs
@@ -84,8 +88,9 @@ spin-table SMP test additionally checks DTB CPU nodes and release addresses,
 the second GICv3 redistributor, `CPU1: Booted secondary processor`, SGI/IPI
 delivery and system-wide alternatives under `stop_machine`, and expects both
 CPUs to reach `/init` and power off cleanly. Without assets the integration
-tests skip via `support::skip`; set `RHETSIM_REQUIRE_ARM64=1` to make missing
-assets a failure, or override `RHETSIM_ARM64_KERNEL` / `RHETSIM_ARM64_INITRD`.
+tests skip via `support::skip` when allowed; set `RHETSIM_REQUIRE_ARM64=1`
+(or a CI allowlist omitting the arm64 labels) to make missing assets a
+failure, or override `RHETSIM_ARM64_KERNEL` / `RHETSIM_ARM64_INITRD`.
 
 ## CPU-as-unit gates and D3 closeout
 
@@ -104,9 +109,12 @@ with an FNV-1a64 digest; closeout evidence is recorded in
 contracts). In CI, `.github/workflows/build.yml` runs those source gates,
 `cli-golden`, and the `cpu-fixtures` job; `.github/workflows/boot-matrix.yml`
 runs no-JIT boot, 4/8-hart SMP and 4-hart MTTCG-fast alongside ISA/difftest and
-the profile matrix. The full MTTCG matrix remains in the nightly/manual
-`mttcg.yml` workflow; K230 K4 stays in the self-hosted closeout because its
-SDK/image assets are not part of the hosted CI cache.
+the profile matrix. `mttcg.yml` records the sim skip report and asserts it
+against an explicit allowlist; the rhetsim repository's own CI runs ISA and
+Spike difftest in a dedicated job with no skips allowed. The full MTTCG matrix
+remains in the nightly/manual `mttcg.yml` workflow; K230 K4 stays in the
+self-hosted closeout because its SDK/image assets are not part of the hosted CI
+cache.
 
 ## K230 tests
 
@@ -245,7 +253,9 @@ shared virtual clock and is also diagnostic only. `--no-pin` skips the BusyBox
 `test isa` fetches the pinned `riscv-tests` repository into
 `workspace/shared/isa-tests/<ref>/`, builds the `rv64*-p-*` tests with the Linux
 RISC-V cross toolchain, and runs each test through both the JIT and the
-interpreter. Covered groups are `rv64ui/uc/um/ua/uf/ud`,
+interpreter. It exports `RHETSIM_SKIP_ALLOW=""` so a missing asset or env
+wiring fails instead of skipping. `test difftest` enforces the same no-skip
+rule. Covered groups are `rv64ui/uc/um/ua/uf/ud`,
 `rv64uzba/zbb/zbc/zbs`, `rv64ssvnapot`, `rv64si` and `rv64mi`, and all pass
 under both engines. `KNOWN_FP_GAPS` in
 `tests/components/cpu-riscv/isa_compliance.rs` is an empty escape hatch for

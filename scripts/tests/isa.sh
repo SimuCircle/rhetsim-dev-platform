@@ -94,6 +94,8 @@ fi
 log "running riscv-tests (JIT + interpreter)"
 (
     cd "$sim_src"
-    RHETSIM_ISA_TESTS="$isa" cargo test -p rhetsim-tests \
+    # Normative suite: RHETSIM_SKIP_ALLOW="" makes any skip fail the test,
+    # so missing assets or env wiring cannot turn this into a silent pass.
+    RHETSIM_ISA_TESTS="$isa" RHETSIM_SKIP_ALLOW="" cargo test -p rhetsim-tests \
         --test components-cpu-riscv-isa_compliance -- --nocapture
 )

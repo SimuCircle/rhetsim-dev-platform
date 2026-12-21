@@ -69,6 +69,8 @@ VF/secondary-bus/hotplug 真实环境项，按收敛与深入优先拆为 6 个�
 
 ## 批次 4：SKIP-AS-PASS 收口（评审 §3.8）
 
+> 状态：已完成（2026-12-21，rhetsim `be70669f`，见 [[skip-as-pass]]）。
+
 - 统一 skip 语义：CI 设置 `RHETSIM_SKIP_REPORT`，只允许显式白名单 skip；
   规范/difftest/KVM 测试在对应 job 真实运行。
 - 修门禁盲区：`is_model()` 前缀、ARCH-001 kind 正则、层与 fixture 覆盖。
@@ -102,4 +104,5 @@ VF/secondary-bus/hotplug 真实环境项，按收敛与深入优先拆为 6 个�
 
 相关：`docs/reviews/2026-12-21-simulator-review.md`、[[guest-harden]]、[[cpu-compliance]]、
 [[control-close]]、[[hotplug-h2]]、[[guest-harden-2]]（批次 1 收口）、
-[[cpu-compliance-2]]（批次 2 收口）、[[control-regress]]（批次 3 收口）。
+[[cpu-compliance-2]]（批次 2 收口）、[[control-regress]]（批次 3 收口）、
+[[skip-as-pass]]（批次 4 收口）。

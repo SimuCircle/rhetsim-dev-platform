@@ -33,6 +33,24 @@ jobs:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
       options: --user root
+    env:
+      # The container runner has no /dev/kvm and no external ISA/difftest or
+      # ARM64 assets. Only these explicit skips may be recorded; the skip
+      # report is asserted below.
+      RHETSIM_SKIP_ALLOW: >-
+        isa_compliance,spike_difftest,linux_boot,opensbi_boot,dpu_child,
+        arm64_linux_boot,arm64_linux_smp_boot,pit_irq0,
+        x86 KVM CLI test,x86 KVM CLI exit sink test,
+        x86 KVM manifest test,x86 KVM manifest MMIO test,
+        x86 KVM manifest bzImage test,x86 KVM manifest RISC-V SoC test,
+        x86 KVM expanded manifest test,x86 KVM manifest virtio-net test,
+        x86 KVM manifest virtio-blk test,x86 KVM manifest virtio-iommu test,
+        x86 KVM IRQ route test,x86 KVM PIT test,x86 KVM long-mode test,
+        x86 KVM irqchip test,x86 KVM UART test,x86 KVM smoke test,
+        x86 KVM slice test,x86 KVM repeated slice test,x86 KVM SMP stop test,
+        x86 KVM max-exit test,x86 KVM poweroff test,x86 KVM reset test,
+        x86 KVM MMIO test,x86 KVM bzImage test,
+        monitor CLI test,dev monitor CLI test,monitor guest poweroff CLI test
     steps:
       - uses: actions/checkout@v4
 
@@ -102,6 +120,10 @@ jobs:
           # statistics are queryable from the run artifacts.
           RHETSIM_SKIP_REPORT: ${{ github.workspace }}/skip-report.tsv
         run: ./run.sh test sim
+
+      - name: Check skip report
+        if: always()
+        run: python3 repos/rhetsim/scripts/check-skip-report.py --allow "$RHETSIM_SKIP_ALLOW" skip-report.tsv
 
       - name: Upload skip report
         if: always()

@@ -114,7 +114,9 @@ if [ -n "$ISA" ]; then
     log "running Spike difftest (isa: $ISA)"
     (
         cd "$sim_src"
+        # Normative suite: RHETSIM_SKIP_ALLOW="" forbids silent skips.
         RHETSIM_SPIKE="$spike" RHETSIM_ISA_TESTS="$ISA_TESTS" RHETSIM_SPIKE_ISA="$ISA" \
+            RHETSIM_SKIP_ALLOW="" \
             cargo test -p rhetsim-tests --test components-cpu-riscv-spike_difftest -- --nocapture
     )
 else
@@ -122,7 +124,7 @@ else
     log "running Spike difftest (isa: virt profile dts_isa)"
     (
         cd "$sim_src"
-        RHETSIM_SPIKE="$spike" RHETSIM_ISA_TESTS="$ISA_TESTS" \
+        RHETSIM_SPIKE="$spike" RHETSIM_ISA_TESTS="$ISA_TESTS" RHETSIM_SKIP_ALLOW="" \
             cargo test -p rhetsim-tests --test components-cpu-riscv-spike_difftest -- --nocapture
     )
 fi

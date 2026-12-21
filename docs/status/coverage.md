@@ -174,10 +174,14 @@ FabricPort 与 `mpu0` TranslationDomain 见
   `run_document -> execute`、backend 经 `unit.execution_backend()` 声明选择
   检查、组件注册 exactly-once 链接检查（依赖 + `pub use` anchor + 唯一注册
   符号，配 `rhetsim-builtin` 运行时复查）和锁 poisoning 策略检查；接入
-  `test sim`、`a6-closeout` 与 `build.yml` 的 `source-gates` job。KVM 测试在
-  无 `/dev/kvm` 的主机仍可跳过；本地需要强制校验时设置
-  `RHETSIM_REQUIRE_KVM=1`（缺 `/dev/kvm` 直接失败）。GitHub 托管 runner 没有
-  `/dev/kvm`，x86 KVM smoke 与 KVM CLI/monitor/组件集成测试仅本地运行。
+  `test sim`、`a6-closeout` 与 `build.yml` 的 `source-gates` job。skip 统一
+  经 `tests/support::skip` 记入 `RHETSIM_SKIP_REPORT`，`RHETSIM_SKIP_ALLOW`
+  只放行显式白名单；`check-skip-report.py` 断言 CI 报告，rhetsim CI 的
+  `cpu-compliance` job 与 `isa`/`difftest` 脚本以空白名单强制规范/Spike
+  测试真实运行。KVM 测试在无 `/dev/kvm` 的主机仍可显式跳过；本地需要强制
+  校验时设置 `RHETSIM_REQUIRE_KVM=1`（缺 `/dev/kvm` 直接失败）。GitHub 托管
+  runner 没有 `/dev/kvm`，其白名单显式列出 KVM skip；x86 KVM smoke 与 KVM
+  CLI/monitor/组件集成测试在具备 `/dev/kvm` 的本地/受管主机运行。
   热点文件按职责
   拆分（CLI boot platform、RISC-V CPU 执行/向量/FP/THead、manifest validator、
   x86 KVM memory/regs/services/SMP、control session commands/evidence）；
