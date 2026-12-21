@@ -80,6 +80,8 @@ VF/secondary-bus/hotplug 真实环境项，按收敛与深入优先拆为 6 个�
 
 ## 批次 5：DEVICE/IOMMU 与中断/FDT/ACPI（评审 §3.3、§3.6）
 
+> 状态：已完成（2026-12-21，rhetsim `ab9e60df`，见 [[device-iommu-irq]]）。
+
 - virtio-iommu MAP flags、DPU iommu 强制翻译与读写权限、INTx 不再使用
   guest 可写 Interrupt Line、`COMMAND.MEMORY_ENABLE`、内存目标 checked
   偏移、generic PciHost+IOMMU stream 绑定。
@@ -105,4 +107,4 @@ VF/secondary-bus/hotplug 真实环境项，按收敛与深入优先拆为 6 个�
 相关：`docs/reviews/2026-12-21-simulator-review.md`、[[guest-harden]]、[[cpu-compliance]]、
 [[control-close]]、[[hotplug-h2]]、[[guest-harden-2]]（批次 1 收口）、
 [[cpu-compliance-2]]（批次 2 收口）、[[control-regress]]（批次 3 收口）、
-[[skip-as-pass]]（批次 4 收口）。
+[[skip-as-pass]]（批次 4 收口）、[[device-iommu-irq]]（批次 5 收口）。

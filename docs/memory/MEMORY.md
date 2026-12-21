@@ -90,6 +90,7 @@
 - [CPU-COMPLIANCE-2 closeout](cpu-compliance-2.md) — 批次 2 RISC-V 特权/原子/Sv39/解码/snapshot/c908v 与 ARM WFI/halt/JIT 分歧收口
 - [CONTROL-REGRESS closeout](control-regress.md) — 批次 3 控制面回归收口（hotplug 单步进、SlotEndpoint 校验、graceful poweroff、IP replay/batch evidence、RunDir/observed、batch run-time/steps/slots、SIGINT、QMP reset、seed/ip.toml）
 - [SKIP-AS-PASS closeout](skip-as-pass.md) — 批次 4 skip 白名单/CI 断言、ISA/Spike 无 skip job、component/arch/layer 门禁盲区、文档漂移与 KPU/virtio/PCI/disk/PciHost+IOMMU 测试补齐
+- [DEVICE/IOMMU and IRQ/FDT/ACPI closeout](device-iommu-irq.md) — 批次 5 virtio-iommu 权限/DPU 强制翻译、INTx/COMMAND.MEMORY_ENABLE/内存 checked、generic PciHost+IOMMU stream 绑定、GICv3 group/EOI/并发/typed config、ARM active-child、DT/FDT 与 x86 ACPI 对齐
 - [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp
