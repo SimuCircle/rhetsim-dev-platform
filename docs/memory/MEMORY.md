@@ -85,6 +85,8 @@
 - [error rename](error-rename.md) — OmniError/OmniResult → RhetError/RhetResult 独立机械重命名（保留别名，插件 ABI 不变）
 - [HOTPLUG-H2 plan](hotplug-h2-plan.md) — HOTPLUG-H2 实施方案：slot 不变式/VF 门控/真实 IRQ 接线、生产 E1、HotplugContainer、ready gate 与 H2 child-domain 热插拔 [completed]
 - [HOTPLUG-H2 closeout](hotplug-h2.md) — HOTPLUG-H2 收口（slot 不变式、生产 E1、HotplugContainer/ReadyGate、domain templates/H2 child-domain 热插拔与门禁）
+- [Review 2026-12-21 follow-up plan](review-2026-12-21-plan.md) — 2026-12-21 评审后续 6 批次计划：GUEST-HARDEN-2、CPU-COMPLIANCE-2、CONTROL-REGRESS、SKIP-AS-PASS、DEVICE/IRQ、时间/MTTCG [in_progress]
+- [GUEST-HARDEN-2 closeout](guest-harden-2.md) — 批次 1 guest 可控 OOM/卡死收口（DPU blk、KPU replay、AI2D pending、virtio-net、io-dma、console、MemChecker）
 - [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp
