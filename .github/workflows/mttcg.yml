@@ -28,7 +28,7 @@ jobs:
     # The dev image provides libslirp, dtc, the RISC-V cross toolchain and
     # Rust; Containerfile changes are validated by container.yml.
     container:
-      image: ghcr.io/hetworld/rhetsim-dev-platform:latest
+      image: ghcr.io/simucircle/rhetsim-dev-platform:latest
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}

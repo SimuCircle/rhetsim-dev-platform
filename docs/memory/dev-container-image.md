@@ -44,9 +44,10 @@ metadata:
   便于 `./run.sh fetch`。KVM 默认不传（Docker Desktop 无 `/dev/kvm`）。
 - `.github/workflows/container.yml` 在 push/PR 构建镜像并跑冒烟门禁；`main`
   上还用 `GITHUB_TOKEN`（`packages: write`）发布
-  `ghcr.io/hetworld/rhetsim-dev-platform:latest` 与 `:sha-<short>`。GHCR
-  package 需在 GitHub 设置里改为 public，外部无凭据才能拉取；同仓库
-  workflow 可用 `GITHUB_TOKEN` 登录拉私有包。
+  `ghcr.io/simucircle/rhetsim-dev-platform:latest` 与 `:sha-<short>`（按
+  当前 `GITHUB_REPOSITORY` 小写生成）。GHCR package 需在 GitHub 设置里改为
+  public，外部无凭据才能拉取；同仓库 workflow 可用 `GITHUB_TOKEN` 登录拉
+  私有包。
 - `boot-matrix` 与 `mttcg` 已改为 `container:` 使用该镜像（`--user root`、
   `GITHUB_TOKEN` credentials），删除了每轮的 apt 安装和 rustup 步骤。
   `build`/`hetero-uapi` 仍留在宿主 runner 上，保持一个不依赖镜像的独立

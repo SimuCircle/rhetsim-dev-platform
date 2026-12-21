@@ -77,8 +77,9 @@ have no `/dev/kvm`; on Linux add `"runArgs": ["--device=/dev/kvm"]` if needed.
 
 `.github/workflows/container.yml` builds the image with Buildx and runs the
 smoke gate on push and pull request. On `main` it also publishes
-`ghcr.io/hetworld/rhetsim-dev-platform:latest` and `:sha-<short>` using the
-run's `GITHUB_TOKEN` (`packages: write`).
+`ghcr.io/simucircle/rhetsim-dev-platform:latest` and `:sha-<short>` (the
+lowercased `GITHUB_REPOSITORY` path) using the run's `GITHUB_TOKEN`
+(`packages: write`).
 
 Make the GHCR package public (GitHub → package settings → visibility) if
 consumers should pull it without credentials; same-repository workflows can
