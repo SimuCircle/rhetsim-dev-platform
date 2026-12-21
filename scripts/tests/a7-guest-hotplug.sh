@@ -101,11 +101,11 @@ cat >> "$manifest" <<'TOML'
 
 [[templates]]
 id = "virtio-slot"
-kind = "rhetsim-misc-hotplug-virtio-pci"
+kind = "rhetsim-io-virtio-blk-pci"
 
 [templates.config]
-device = "blk"
-disk_bytes = 8192
+backend = "memory"
+size = 8192
 
 [[slots]]
 id = "slot0"
@@ -145,6 +145,7 @@ i=0
 while [ ! -e /dev/vda ] && [ $i -lt 25 ]; do sleep 1; i=$((i+1)); done
 if [ -e /dev/vda ] && [ -e /sys/bus/pci/devices/0000:01:00.0/driver ]; then echo HOTPLUG_POWERON_OK; else echo HOTPLUG_POWERON_FAIL; fi
 echo HOTPLUG_GUEST_END
+busybox poweroff -f
 SH
 
 run_scenario() {

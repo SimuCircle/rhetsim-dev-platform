@@ -60,7 +60,7 @@ run_log clippy cargo clippy --manifest-path "$src/Cargo.toml" \
 run_log core_tests cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-core --lib
 run_log hotplug_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-hotplug -p rhetsim-bus-pci -p rhetsim-virtio \
-    -p rhetsim-misc-hotplug-virtio-pci
+    -p rhetsim-virtio-blk -p rhetsim-misc-hotplug-virtio-pci
 run_log slot_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test manifest-slots --test cli-slots --test cli-hotplug
 run_log cli_build cargo build --manifest-path "$src/Cargo.toml" -p rhetsim-cli --bins
@@ -77,7 +77,11 @@ name = "a7-slot-resources-gate"
 
 [[templates]]
 id = "virtio"
-kind = "rhetsim-misc-hotplug-virtio-pci"
+kind = "rhetsim-io-virtio-blk-pci"
+
+[templates.config]
+backend = "memory"
+size = 4096
 
 [[slots]]
 id = "slot0"
@@ -116,7 +120,7 @@ run_log validate "$cli_bin" validate "$manifest"
 grep -q 'valid: a7-slot-resources-gate' "$report_dir/validate.log"
 run_log inspect_expanded "$cli_bin" inspect "$manifest" --print-expanded
 grep -q 'domain = "root"' "$report_dir/inspect_expanded.log"
-grep -q 'kind = "rhetsim-misc-hotplug-virtio-pci"' "$report_dir/inspect_expanded.log"
+grep -q 'kind = "rhetsim-io-virtio-blk-pci"' "$report_dir/inspect_expanded.log"
 
 bad_manifest="$work/bad-domain.toml"
 sed 's/domain = "root"/domain = "missing"/' "$manifest" > "$bad_manifest"

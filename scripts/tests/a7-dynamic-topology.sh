@@ -98,6 +98,12 @@ kind = "rhetsim-mem-dram"
 [units.config]
 base = 2147483648
 size = 1048576
+
+[[buses]]
+kind = "mem"
+id = "sys-bus"
+initiators = []
+targets = []
 TOML
 run_log validate "$cli_bin" validate "$manifest"
 grep -q 'valid: a7-slot-gate' "$report_dir/validate.log"
