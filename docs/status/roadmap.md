@@ -4,10 +4,10 @@
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
 > complete; post-review D4 cleanup closed; open platform phases P3/P4/P7;
 > simulator-closeout track
-> (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE
-> done; UNIT-CAP/HOTPLUG-H2 等 2 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
+> (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP
+> done; HOTPLUG-H2 等 1 条 planned，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
-> Platform release `v0.4.1`; pinned simulator `d13476bdae5c`; status updated
+> Platform release `v0.4.1`; pinned simulator `10272616cea7`; status updated
 > 2026-12-21.
 
 | Phase | Status | Goal |
@@ -45,7 +45,7 @@
 | FAIL-CLOSED | Done | Realizer/manifest fail-closed：未知 kind、漏 IRQ、map 失败升为错误；deny_unknown_fields 覆盖；语义错误带 file/line（依据 2026-12-20 模拟器评审） |
 | ACPI-DT-FIX | Done | ACPI/DT 收口：XSDT 校验和与 FACS/FADT 补丁、PCI DT interrupt-cells 按控制器泛化、64 位 BAR 窗口（依据 2026-12-20 模拟器评审） |
 | KPU-ORACLE | Done | KPU 功能/perf 单一语义 oracle：job trace 生产接入、end<start 与 failed_jobs 对齐、AI2D intr_mask 对齐、报告措辞与证据元数据一致（依据 2026-12-20 模拟器评审） |
-| UNIT-CAP | Planned | Unit 能力注册表收口：Unit trait 收窄为生命周期+身份，横切能力改经 capability<T> 注册表查询，UnitCaps 从已注册视图派生，吸收 into_any/shared_handle/into_mttcg_hart 逃生口；新增能力不再改 Unit 本体，配“Unit 方法数不增长”棘轮门禁；迁移 62 个 impl 与 31 个调用点，插件 ABI 不受影响；随路清理死代码（SimClock/vm_exit/unit_thread/bus-pci 旧模型/MemSpace）（依据 2026-12-20 模拟器评审） |
+| UNIT-CAP | Done | Unit 能力注册表收口：Unit trait 收窄为生命周期+身份，横切能力改经 capability<T> 注册表查询，UnitCaps 从已注册视图派生，吸收 into_any/shared_handle/into_mttcg_hart 逃生口；新增能力不再改 Unit 本体，配“Unit 方法数不增长”棘轮门禁；迁移 62 个 impl 与 31 个调用点，插件 ABI 不受影响；随路清理死代码（SimClock/vm_exit/unit_thread/bus-pci 旧模型/MemSpace）（依据 2026-12-20 模拟器评审） |
 | HOTPLUG-H2 | Planned | H2 热插拔与 slot 不变式：H2+ready gate、生产 E1 路径、VF 受 presence/power 门控、root-port secondary bus 权威化、热插拔子设备接入真实 IrqRouter（依据 2026-12-20 模拟器评审） |
 | ARM-M6G | Planned | M6g.metal ARM64 参考平台：Neoverse N1、OVMF + ACPI、fw_cfg MMIO/PSCI 与 AlmaLinux 10 aarch64（阶段 0–6）；收敛与深入优先，铺面后置 |
 | DPU-SAPPHIRE | Planned | Corundum NIC 建模与 Sapphire DPU 两阶段计划（阶段 0–5；现有 rhetsim-dpu-sapphire 能力已完成）；收敛与深入优先，铺面后置 |

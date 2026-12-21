@@ -234,10 +234,25 @@ def check_root(src: Path) -> list[str]:
     unit_src = src / "foundation" / "rhetsim-core" / "src" / "unit.rs"
     if unit_src.is_file():
         text = unit_src.read_text(encoding="utf-8")
-        if "fn shutdown_sink(" not in text:
-            failures.append("core unit.rs: missing Unit::shutdown_sink accessor")
+        if "fn shutdown_sink(" in text:
+            failures.append("core unit.rs: legacy Unit::shutdown_sink accessor remains")
         if "fn reset_requested(" in text:
             failures.append("core unit.rs: concrete Unit::reset_requested remains")
+        if "pub use crate::capability::" not in text:
+            failures.append("core unit.rs: missing capability registry exports")
+    capability_src = src / "foundation" / "rhetsim-core" / "src" / "capability.rs"
+    if not capability_src.is_file():
+        failures.append("missing foundation/rhetsim-core/src/capability.rs")
+    else:
+        text = capability_src.read_text(encoding="utf-8")
+        for needle in (
+            "pub trait UnitCapabilities",
+            "pub trait UnitCapsSchema",
+            "pub struct CapabilityTable",
+            "ShutdownSinkCapability",
+        ):
+            if needle not in text:
+                failures.append(f"core capability.rs: missing `{needle}`")
     sifive = src / "components" / "misc" / "rhetsim-misc-sifive-test" / "src" / "lib.rs"
     if not sifive.is_file():
         failures.append("missing SiFiveTest component source")
@@ -322,8 +337,10 @@ def check_root(src: Path) -> list[str]:
         ):
             if needle_text in attach_text:
                 failures.append(f"CLI boot attach still uses `{needle_text}`")
-        if "as_machine_control(" not in attach_text:
-            failures.append("CLI boot attach does not use MachineCoreControl")
+        if "as_machine_control(" in attach_text:
+            failures.append("CLI boot attach still uses legacy as_machine_control()")
+        if "MachineCoreControlCapability" not in attach_text or "capability_mut::<" not in attach_text:
+            failures.append("CLI boot attach does not query MachineCoreControlCapability")
     boot_mod = src / "entry" / "rhetsim-cli" / "src" / "boot" / "mod.rs"
     if boot_mod.is_file() and "find_shared" in boot_mod.read_text(encoding="utf-8"):
         failures.append("entry boot module still exposes find_shared type downcast")
@@ -438,7 +455,14 @@ def self_test() -> int:
                 "pub trait ShutdownSink {}\n"
             ),
             "foundation/rhetsim-core/src/unit.rs": (
-                "pub trait Unit { fn shutdown_sink(&self); }\n"
+                "pub use crate::capability::{CapabilityTable, ShutdownSinkCapability};\n"
+                "pub trait Unit {}\n"
+            ),
+            "foundation/rhetsim-core/src/capability.rs": (
+                "pub trait UnitCapabilities {}\n"
+                "pub trait UnitCapsSchema {}\n"
+                "pub struct CapabilityTable;\n"
+                "pub struct ShutdownSinkCapability;\n"
             ),
             "foundation/rhetsim-core/src/boot.rs": "pub trait MachineCoreControl {}\n",
             "simulator/rhetsim-dtb/src/lib.rs": (
@@ -470,7 +494,7 @@ def self_test() -> int:
             "simulator/rhetsim-manifest/src/pipeline/validator.rs": "pub fn validate() {}\n",
             "simulator/rhetsim-manifest/src/plans/dtb.rs": "pub fn dtb() {}\n",
             "entry/rhetsim-cli/src/boot/platform/attach.rs": (
-                "fn attach() { as_machine_control(); }\n"
+                "fn attach() { let _ = capability_mut::<MachineCoreControlCapability>(); }\n"
             ),
             "entry/rhetsim-cli/src/boot/mod.rs": "pub mod plan;\npub mod platform;\n",
             "entry/rhetsim-cli/src/boot/plan.rs": "pub fn plan() {}\n",
@@ -553,7 +577,7 @@ def self_test() -> int:
                 "boot attach contract",
                 "entry/rhetsim-cli/src/boot/platform/attach.rs",
                 "fn attach() {}\n",
-                "CLI boot attach does not use MachineCoreControl",
+                "CLI boot attach does not query MachineCoreControlCapability",
             ),
             (
                 "execute type escape",

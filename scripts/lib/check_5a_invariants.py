@@ -10,7 +10,7 @@ tree in regular CI without building a platform. It enforces:
   names (machine providers are the only place that knows machine names);
 * quick, manifest and scenario sources all resolve through rhetsim-control and
   share the single run_document -> rh etsim_control::execute::execute path;
-* backend selection goes through unit/class declarations (`execution_backend`)
+* backend selection goes through unit/class declarations (`ExecutionBackendCapability`)
   rather than CLI machine dispatch;
 * every component registration crate is linked into rhetsim-builtin exactly
   once (dependency + `pub use` anchor + unique registration symbols);
@@ -298,8 +298,10 @@ def check_control_flow_routing(src: Path, checks: Checks):
             sched_texts.append(strip_test_modules(path.read_text(encoding="utf-8")))
     if not sched_texts:
         checks.fail("missing runtime scheduler source")
-    elif not any("unit.execution_backend()" in text for text in sched_texts):
-        checks.fail("runtime scheduler does not select backends via unit.execution_backend()")
+    elif not any("ExecutionBackendCapability" in text for text in sched_texts):
+        checks.fail(
+            "runtime scheduler does not select backends via ExecutionBackendCapability"
+        )
 
     lib_flow = files[lib_rs]
     span = find_function_span(lib_flow, "document_uses_kvm_backend")
