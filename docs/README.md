@@ -50,6 +50,7 @@
 | [`memory/MEMORY.md`](memory/MEMORY.md) | 项目知识库索引（一行一条短 hook） |
 | [`memory/current-plan.md`](memory/current-plan.md) | 当前执行队列 |
 | [`reviews/2026-12-20-simulator-review.md`](reviews/2026-12-20-simulator-review.md) | 2026-12-20 模拟器源码评审报告（7 子系统 Critical/Major 清单） |
+| [`reviews/2026-12-21-simulator-review.md`](reviews/2026-12-21-simulator-review.md) | 2026-12-21 模拟器源码评审报告（`a9536b15` 收口复核与遗留问题清单） |
 | [`memory/plans/`](memory/plans/) | 早期计划与草案（非规范性） |
 | [`memory/archive/`](memory/archive/) | 归档流水、旧 roadmap/work-plan、被取代笔记；不参与链接检查 |
 
