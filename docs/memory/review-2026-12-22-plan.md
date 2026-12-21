@@ -49,6 +49,8 @@ metadata:
 
 ## 批次 2：调度 / 预算 / PMP 正确性（评审 §3.2.4–§3.2.7）
 
+> 状态：已完成（2026-12-22，rhetsim `00c21d9d` + `b938ebc4` + `0bdc8ef0`，见 [[review-2026-12-22-b2]]）。
+
 - event-driven 调度器 `stop()` 后不推进到 deadline，按实际结束时间返回。
 - JIT 执行遵守 `exec`/`SliceBudget` 指令预算（块截断或退回解释器），
   `commit` 不再静默吞超支；覆盖 JIT/解释器预算边界测试。
@@ -100,4 +102,5 @@ metadata:
 
 相关：`docs/reviews/2026-12-22-simulator-review.md`、
 `docs/reviews/2026-12-21-simulator-review.md`、[[review-2026-12-21-plan]]、
-[[accel-timing-mttcg]]（上一轮收口）、[[review-2026-12-22-b1]]（批次 1 收口）。
+[[accel-timing-mttcg]]（上一轮收口）、[[review-2026-12-22-b1]]（批次 1 收口）、
+[[review-2026-12-22-b2]]（批次 2 收口）。
