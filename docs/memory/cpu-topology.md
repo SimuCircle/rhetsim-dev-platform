@@ -30,7 +30,7 @@ expose the sysfs attribute.
 Without a cpu-map, `store_cpu_topology()` falls back to `package_id = 0`
 (NUMA off), `core_id = cpuid`, `thread_id = -1`, `cluster_id = -1`.
 
-Verified with a quick-mode 4-hart/2-socket MTTCG fast boot:
+Verified with a quick-mode 4-hart/2-socket MTTCG boot (fast label removed; safe path):
 
 ```text
 physical_package_id: 0 0 1 1
@@ -42,7 +42,7 @@ Quick mode uses `-smp <n>,sockets=<n>` (sockets must divide the hart count;
 both caps are 64). The shared kernel variant and the default instance kernel
 carry `CONFIG_NR_CPUS=64`, so changing the hart count does not rebuild the
 kernel. `test smp --sockets S` passes the option through; `./run.sh test smp
---harts 4 --sockets 2 --mttcg --mttcg-mode fast` exercises it.
+--harts 4 --sockets 2 --mttcg --mttcg-mode safe` exercises it.
 
 Landed in rhetsim `dev` `9a6aa08`; dev-platform `test smp --sockets` in
 `89b47d9`; pin bump `7a2e4d2`. Manifest-mode boots that pass an external DTB

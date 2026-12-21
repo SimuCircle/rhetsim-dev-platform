@@ -1,7 +1,7 @@
 ---
 name: review-2026-12-21-plan
 description: 2026-12-21 模拟器源码评审后续计划（6 批次）：GUEST-HARDEN-2、CPU-COMPLIANCE-2、CONTROL-REGRESS、SKIP-AS-PASS、DEVICE/IRQ 与时间/MTTCG
-status: in_progress
+status: completed
 metadata:
   type: project
 ---
@@ -91,6 +91,8 @@ VF/secondary-bus/hotplug 真实环境项，按收敛与深入优先拆为 6 个�
 
 ## 批次 6：加速器一致性与时间/MTTCG（评审 §3.7、§3.5）
 
+> 状态：已完成（2026-12-21，rhetsim `dc829c09` + `3c6c96fa`，见 [[accel-timing-mttcg]]）。
+
 - KPU PDP 通道计数、`TimingKind` 与 fidelity 对齐、AI2D 失败语义、
   NPU `dma_port` fail-closed、media/misc typed config。
 - `MttcgMode::Fast` 真正实现或移除虚假 fast 宣称、`ExecutionBackend::exec`
@@ -107,4 +109,5 @@ VF/secondary-bus/hotplug 真实环境项，按收敛与深入优先拆为 6 个�
 相关：`docs/reviews/2026-12-21-simulator-review.md`、[[guest-harden]]、[[cpu-compliance]]、
 [[control-close]]、[[hotplug-h2]]、[[guest-harden-2]]（批次 1 收口）、
 [[cpu-compliance-2]]（批次 2 收口）、[[control-regress]]（批次 3 收口）、
-[[skip-as-pass]]（批次 4 收口）、[[device-iommu-irq]]（批次 5 收口）。
+[[skip-as-pass]]（批次 4 收口）、[[device-iommu-irq]]（批次 5 收口）、
+[[accel-timing-mttcg]]（批次 6 收口）。

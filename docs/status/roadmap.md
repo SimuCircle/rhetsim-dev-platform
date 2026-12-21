@@ -7,8 +7,8 @@
 > (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2
 > done，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
-> Platform release `v0.4.1`; pinned simulator `ab9e60df6171`; status updated
-> 2026-12-21.
+> Platform release `v0.4.1`; pinned simulator `3c6c96fa9880`; status updated
+> 2026-12-22.
 
 | Phase | Status | Goal |
 |---|---|---|

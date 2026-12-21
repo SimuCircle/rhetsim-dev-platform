@@ -184,8 +184,8 @@ run_step boot "$ROOT/run.sh" test boot "$INSTANCE"
 run_step boot_no_jit "$ROOT/run.sh" test boot "$INSTANCE" -- --no-jit
 run_step boot_matrix "$ROOT/run.sh" test boot-matrix "$INSTANCE" --no-shell
 run_step smp_4_8_hart "$ROOT/run.sh" test smp "$INSTANCE" --harts 4,8 --runs 1
-run_step smp_mttcg_fast "$ROOT/run.sh" test smp "$INSTANCE" --harts 4 --runs 1 \
-    --mttcg --mttcg-mode fast
+run_step smp_mttcg "$ROOT/run.sh" test smp "$INSTANCE" --harts 4 --runs 1 \
+    --mttcg --mttcg-mode safe
 run_step a2_cross_model cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test cli-cross_model
 run_step a3_qos cargo test --manifest-path "$src/Cargo.toml" \
@@ -295,7 +295,7 @@ criteria = {
         "boot_no_jit",
         "boot_matrix",
         "smp_4_8_hart",
-        "smp_mttcg_fast",
+        "smp_mttcg",
         "build_k230",
         "k230_k4",
         "x86_smoke",
@@ -393,7 +393,7 @@ lines.extend([
     "| Dynamic fixtures: virtual CPU, manifest-only SoC, same-ISA profile, plugin/IP metadata | "
     f"`fixture_virtual_cpu`, `fixture_manifest_only_soc`, `fixture_same_isa_profile`, `fixture_plugin_ip_metadata` | {exit_criteria['dynamic_fixtures']} |",
     "| Regression matrix: RISC-V ISA/difftest/SMP/MTTCG, K230 K4, x86+hetero, A5/A2/A3, CLI golden | "
-    f"`workspace_tests`, `isa_compliance`, `spike_difftest`, `boot`, `boot_no_jit`, `boot_matrix`, `smp_4_8_hart`, `smp_mttcg_fast`, `build_k230`, `k230_k4`, `x86_smoke`, `a5_compat`, `a2_cross_model`, `a3_qos`, `cli_golden` | {exit_criteria['regression_matrix']} |",
+    f"`workspace_tests`, `isa_compliance`, `spike_difftest`, `boot`, `boot_no_jit`, `boot_matrix`, `smp_4_8_hart`, `smp_mttcg`, `build_k230`, `k230_k4`, `x86_smoke`, `a5_compat`, `a2_cross_model`, `a3_qos`, `cli_golden` | {exit_criteria['regression_matrix']} |",
     "",
 ])
 with open(f"{report_dir}/cpu-mod-closeout.md", "w") as handle:

@@ -1,7 +1,7 @@
 name: mttcg
 
 # Opt-in MTTCG guard. The required boot-matrix workflow covers the sequential
-# 4/8-hart path plus a 4-hart MTTCG-fast smoke; this workflow runs the full
+# 4/8-hart path plus a 4-hart MTTCG smoke; this workflow runs the full
 # workspace tests (including the cross-hart atomics), the five-profile boot
 # matrix on the MTTCG runtime, the 4-hart deterministic/safe guard, and a
 # report-only scaling benchmark. Dispatch it manually or let the nightly run.
@@ -136,7 +136,7 @@ jobs:
       - name: 4-hart SMP boot gate
         run: |
           ./run.sh test smp riscv-virt --harts 4 --runs 2
-          ./run.sh test smp riscv-virt --harts 4 --runs 2 --mttcg --mttcg-mode fast
+          ./run.sh test smp riscv-virt --harts 4 --runs 2 --mttcg --mttcg-mode safe
           ./run.sh test smp riscv-virt --harts 4 --runs 1 --mttcg --mttcg-mode safe --check-dtb-guard
 
       - name: MTTCG boot matrix (custom, U74, C908)

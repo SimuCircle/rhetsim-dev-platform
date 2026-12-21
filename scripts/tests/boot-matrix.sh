@@ -21,9 +21,9 @@ usage() {
     cat <<EOF
 usage: $0 [instance] [--instance NAME] [--timeout SEC] [--steps N]
           [--profiles "custom u74 c908"] [--no-shell] [--update-golden]
-          [--mttcg] [--mttcg-mode safe|fast]
+          [--mttcg] [--mttcg-mode safe]
   --mttcg: boot every profile with the opt-in MTTCG runtime
-          (or set BOOT_MATRIX_MTTCG=1 / BOOT_MATRIX_MTTCG_MODE=safe|fast)
+          (or set BOOT_MATRIX_MTTCG=1 / BOOT_MATRIX_MTTCG_MODE=safe)
 EOF
 }
 

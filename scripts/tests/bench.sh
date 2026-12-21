@@ -52,7 +52,7 @@ while [ $# -gt 0 ]; do
         --iterations=*) ITERATIONS="${1#*=}"; ITER_SET=1; shift ;;
         --help|-h)
             echo "usage: $0 [--instance NAME] [--runs N] [--steps N] [--timeout SEC] [--no-jit]"
-            echo "          [--mttcg] [--mttcg-mode safe|fast] [--mttcg-slice N]"
+            echo "          [--mttcg] [--mttcg-mode safe] [--mttcg-slice N]"
             echo "          [--mttcg-clock div|aggregate]"
             echo "          [--compute|--compute-smp] [--iterations N]"
             echo "          [--intbench [--harts LIST] [--no-pin]]"

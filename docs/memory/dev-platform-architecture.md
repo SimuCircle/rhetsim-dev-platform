@@ -145,7 +145,7 @@ os = "baremetal"        # 固件构建
 - SDK 范围尽早定：固定 Image + 用户态/initramfs + 内核模块，还是允许
   自定义内核；后者需要匹配的 headers、`.config`、`Module.symvers`。
 - consumer-side CI 必须存在；发布包坏了要能被发现。
-- 调试能力随 SDK 交付：UART log、`--trace`、`--no-jit`、`rhetsim-dbg`。
+- 调试能力随 SDK 交付：UART log、`--trace`、`--no-jit`、monitor/QMP（独立交互调试器未随仓库交付）。
 - 构建逻辑留在 dev-platform；软件平台只做“组合 + 分发”。
 
 ## 待定

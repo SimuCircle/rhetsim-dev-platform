@@ -1,6 +1,6 @@
 ---
 name: mttcg
-description: "Opt-in free-running MTTCG: div work clock, WakeHub, safe/fast memory, 4/8-hart scaling, integer benchmark"
+description: "Opt-in free-running MTTCG: div work clock, WakeHub, safe locked-bus memory, 4/8-hart scaling, integer benchmark"
 metadata:
   node_type: memory
   type: project
@@ -20,7 +20,7 @@ requested.
 ## Usage
 
 ```bash
-./run.sh start <instance> --batch --steps 200000000 --mttcg            # fast on x86-64
+./run.sh start <instance> --batch --steps 200000000 --mttcg            # locked-bus safe mode
 ./run.sh start <instance> --batch --mttcg --mttcg-mode safe            # locked-bus reference
 ./run.sh start <instance> --batch --mttcg --mttcg-slice 4096           # scheduling slice
 ./run.sh start <instance> --batch --mttcg --mttcg-clock aggregate      # pre-div clock semantics
@@ -29,17 +29,18 @@ requested.
 ./run.sh bench --compute-smp --iterations 50000 --runs 5 [--mttcg]     # two concurrent loops
 ./run.sh bench --intbench --harts 1,2,4,8 --runs 5 --iterations 200000 --mttcg
 ./run.sh test smp riscv-virt --harts 4 --runs 5 [--check-dtb-guard]
-./run.sh test smp riscv-virt --harts 8 --mttcg --mttcg-mode fast
+./run.sh test smp riscv-virt --harts 8 --mttcg --mttcg-mode safe
 BOOT_MATRIX_MTTCG=1 ./run.sh test boot-matrix --no-shell               # five-profile MTTCG matrix
 ```
 
 Boot documents (including active children and scripted inputs) now always run
 through the Scheduler free-running scopes with `PlatformHooks`; there is no
 separate sequential boot loop. Default boot uses safe mode (bus memory, 1024
-instruction engine slices) and `--mttcg` enables fast-mode eligibility (raw
-DRAM + host atomics) and clock/slice tuning; `--trace exec|cpu` disables the
-JIT and fast mode, `--no-jit` remains allowed. Non-boot platform documents
-keep the deterministic quantum loop.
+instruction engine slices) and `--mttcg` enables free-running clock/slice
+tuning. The former direct-DRAM fast mode was removed on 2026-12-21 (rhetsim
+`3c6c96fa`): `--mttcg-mode fast` is rejected and MTTCG always uses the
+locked-bus safe path. `--trace exec|cpu` disables the JIT, `--no-jit` remains
+allowed. Non-boot platform documents keep the deterministic quantum loop.
 
 ## Runtime architecture
 
@@ -86,14 +87,11 @@ keep the deterministic quantum loop.
 
 ## Memory model
 
-- **fast** (default on x86-64 with the JIT): `Dram::enable_mttcg_raw()` creates
-  a `DirectMemory` view; plain accesses use unaligned raw reads/writes, bulk
-  copies are raw, and AMO/LR/SC use host `AtomicU8/16/32/64` CAS loops. The JIT
-  fast TLB and direct-DRAM pointer stay enabled. The buffer must be 8-byte
-  aligned; otherwise the CLI falls back to safe mode.
-- **safe**: no direct-DRAM pointer; every guest access goes through
-  `MemBus` -> `Dram` locks, with `MemTarget::atomic_*` serialized under the
-  Dram write lock. It is the correctness reference and the non-x86-64 fallback.
+- **safe**: the only supported MTTCG mode. No direct-DRAM pointer; every guest
+  access goes through `MemBus` -> `Dram` locks, with `MemTarget::atomic_*`
+  serialized under the Dram write lock. The old `fast` label (raw direct-DRAM
+  + host atomics) never enabled a real raw path in MTTCG and was removed on
+  2026-12-21 (rhetsim `3c6c96fa`); `--mttcg-mode fast` is now rejected.
 - **AtomicMonitor** (`components/cpu/rhetsim-cpu-riscv/src/smp.rs`): all
   AMO/LR/SC execution is serialized by one mutex. AMO bumps an epoch; LR records
   `(pa, size, value, epoch)`; SC fails if the epoch changed (spurious failure is
@@ -104,9 +102,8 @@ keep the deterministic quantum loop.
   MTTCG, and the JIT exits the block (`EXIT_FENCE`) when its MTTCG flag is set.
   Guest `FENCE.I` bumps a shared epoch; each hart checks it at the existing
   1024-instruction IRQ poll and drops its JIT cache.
-- Fast mode accepts the QEMU-style contract: plain generated accesses and host
-  atomics are not a formally sound Rust memory model, validated on x86-64
-  (aligned accesses do not tear). Safe mode is used elsewhere.
+- Single-thread JIT fast-TLB direct-memory remains a deterministic-scope
+  optimization only; `enable_mttcg` clears the direct-memory handle.
 - **Lesson**: making interpreter-executed FENCE.I flush the JIT cache in the
   sequential path caused +47% compiles and ~10% boot regression. The flush is
   gated on MTTCG; compiled FENCE.I exits still flush in both modes. A
@@ -123,27 +120,27 @@ deterministic `-icount` mode requires single-threaded TCG.
 
 RhetSim keeps `--mttcg` explicit because:
 
-1. boot defaults to safe free-running slices; `--mttcg` opts into fast mode
-   and tuning, while deterministic non-boot documents keep lock-step ordering
-   for ISA/JIT parity, Spike replay and exact counts;
-2. fast mode is still a QEMU-style experimental contract (raw shared DRAM +
-   host atomics, validated on x86-64 with the boot device set and 2/4/8 harts);
+1. boot defaults to safe free-running slices; `--mttcg` opts into MTTCG
+   clock/slice tuning, while deterministic non-boot documents keep lock-step
+   ordering for ISA/JIT parity, Spike replay and exact counts;
+2. MTTCG uses the locked-bus safe memory path only (the old fast label was
+   removed on 2026-12-21, rhetsim `3c6c96fa`);
 3. the Linux boot is single-hart, so default MTTCG adds host threads and
    clock/atomic overhead without a latency win; the measured 1.29-2.1x is
    parallel-guest throughput;
 4. MTTCG changes guest-visible time (shared CLINT `mtime` instead of per-hart
    instruction counts) and WFI/interrupt/UART ordering;
-5. `--trace exec|cpu` disables the JIT and fast mode; deterministic non-boot
-   documents still use the quantum loop.
+5. `--trace exec|cpu` disables the JIT; deterministic non-boot documents
+   still use the quantum loop.
 
 The switch is analogous to QEMU's `thread=multi`, not to `-smp`: it selects the
 runtime, while `-smp`/manifest CPU units select the guest hart count.
 
 Future default policy: once devices have an MTTCG-safety classification (or
-unified MMIO serialization), the fast-mode memory contract is hardened, and
-MTTCG-aware tests exist, select MTTCG automatically for SMP manifests (single
-hart stays sequential) and keep `--no-mttcg`/`--mttcg-mode safe` as escape
-hatches, mirroring QEMU's default-multi-with-fallbacks model.
+unified MMIO serialization) and MTTCG-aware tests exist, select MTTCG
+automatically for SMP manifests (single hart stays sequential) and keep
+`--no-mttcg` as the escape hatch, mirroring QEMU's
+default-multi-with-fallbacks model.
 
 ## >2 harts
 
@@ -161,7 +158,7 @@ hatches, mirroring QEMU's default-multi-with-fallbacks model.
   busy-spin in `wait_for_coldboot` before parking, so the 8-hart boot needs a
   larger budget than 2 harts; `smp-boot` defaults to 1B steps and still stops
   early at INIT_OK.
-- 4-hart is the CI correctness gate (ST, MTTCG fast, MTTCG safe); 8-hart is
+- 4-hart is the CI correctness gate (ST, MTTCG safe; the old fast label was removed); 8-hart is
   measured locally on the 8-vCPU host and is report-only in CI.
 - **Integer benchmark**: `tools/bench/rhetsim-bench.c` is an original
   Dhrystone/CoreMark-style freestanding RV64 program (LCG, table/pointer chase,
@@ -179,7 +176,7 @@ hatches, mirroring QEMU's default-multi-with-fallbacks model.
 
 2-hart, median of 5, default `div` clock:
 
-| Metric | ST sequential | MTTCG fast |
+| Metric | ST sequential | MTTCG (old fast label; locked-bus path) |
 |---|---:|---:|
 | Linux boot | 2920 ms | **2122 ms** |
 | 1 guest awk loop, 50k iters | 4526 ms | — |
@@ -227,8 +224,8 @@ better); the two-loop 50k compute medians of 5 at 1024/2048/4096 were
 
 ## Validation
 
-- 4-hart ST 5/5 and MTTCG fast 5/5, safe 2/2; 8-hart ST 3/3 and MTTCG fast
-  3/3; all reach `RHETSIM_INIT_OK` with `smp: Brought up ... N CPUs`, N
+- 4-hart ST 5/5 and MTTCG 5/5 (old fast label; locked-bus path), safe 2/2;
+  8-hart ST 3/3 and MTTCG 3/3; all reach `RHETSIM_INIT_OK` with `smp: Brought up ... N CPUs`, N
   `/proc/interrupts` columns and non-decreasing timer/PLIC counts.
 - The DTB guard rejects an N-CPU manifest with the 2-CPU instance DTB.
 - `mttcg_atomics` covers 2 and 4 harts (AMO add and LR/SC increments, JIT and
@@ -266,12 +263,12 @@ better); the two-loop 50k compute medians of 5 at 1024/2048/4096 were
 - The 2026-12-10 migration (`5926913`) moved the engine out of the CLI.
   `MttcgTuning` carries the timebase/idle policy that used to be CLI
   constants. Regression check: `test smp riscv-virt --harts 2 --mttcg
-  --mttcg-mode safe|fast` (both pass); `cargo test -p rhetsim-runtime
-  --lib mttcg` covers engine lifecycle and mode selection.
+  --mttcg-mode safe`; `cargo test -p rhetsim-runtime --lib mttcg` covers
+  engine lifecycle, budget enforcement and safe-mode resolution.
 
 **Why:** the design, the clock-mode trade-off and the measured scaling/limits
-are not obvious from the code; the FENCE.I gating and the safe/fast split are
-easy to regress.
+are not obvious from the code; the FENCE.I gating and the locked-bus MTTCG
+memory path are easy to regress.
 **How to apply:** use `--mttcg` only for SMP throughput work; keep the default
 sequential path untouched; rerun the intbench table and the 5-profile matrix
 after memory, clock, WFI or JIT changes. See [[jit-perf-tuning]],

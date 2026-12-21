@@ -26,8 +26,8 @@ Common suites:
 ./run.sh test isa riscv-virt                  # riscv-tests through JIT + interpreter
 ./run.sh test difftest riscv-virt             # instruction-level diff against Spike
 ./run.sh test smp riscv-virt --harts 4        # quick-mode 4-hart boot (shared max-hart kernel)
-./run.sh test smp riscv-virt --harts 8 --mttcg --mttcg-mode fast
-./run.sh test smp riscv-virt --harts 4 --sockets 2 --mttcg --mttcg-mode fast
+./run.sh test smp riscv-virt --harts 8 --mttcg --mttcg-mode safe
+./run.sh test smp riscv-virt --harts 4 --sockets 2 --mttcg --mttcg-mode safe
 ./run.sh test x86                             # x86 KVM smoke boot (needs /dev/kvm)
 ./run.sh test arm64-linux                     # ARM64 Linux Image + minimal initramfs to /init
 ./run.sh test npu-bench                       # N4 NPU benchmark report
@@ -108,7 +108,7 @@ with an FNV-1a64 digest; closeout evidence is recorded in
 (control-flow, CPU-MOD invariants, layer/component dependencies and architecture
 contracts). In CI, `.github/workflows/build.yml` runs those source gates,
 `cli-golden`, and the `cpu-fixtures` job; `.github/workflows/boot-matrix.yml`
-runs no-JIT boot, 4/8-hart SMP and 4-hart MTTCG-fast alongside ISA/difftest and
+runs no-JIT boot, 4/8-hart SMP and 4-hart MTTCG alongside ISA/difftest and
 the profile matrix. `mttcg.yml` records the sim skip report and asserts it
 against an explicit allowlist; the rhetsim repository's own CI runs ISA and
 Spike difftest in a dedicated job with no skips allowed. The full MTTCG matrix
@@ -135,8 +135,9 @@ cache.
 
 - The dual-core K230 boot tests (`k230-rtos`, `k230-official-rt`,
   `k230-probe`, `k230-media`, `k230-ai`) default `RHETSIM_ARGS` to include
-  `--mttcg`: on x86-64 they run the fast MTTCG memory model, while other hosts
-  fall back to safe mode. Explicit `RHETSIM_ARGS` with `--mttcg` is preserved.
+  `--mttcg`: they run the safe locked-bus MTTCG memory model on all hosts (the
+  former direct-DRAM fast mode was removed). Explicit `RHETSIM_ARGS` with
+  `--mttcg` is preserved.
 - `test k230` boots the instance and checks the OpenSBI banner, the 223-source
   PLIC (208 external sources) with four contexts, `ttyS0`/`ttyS1`, the Linux
   memory map, and the `RHETSIM_INIT_*` markers.
@@ -203,10 +204,9 @@ of the awk loop.
 
 `--mttcg` opts the boot into the free-running MTTCG runtime (one host thread per
 hart, a work-driven CLINT clock, WFI parking and CLINT/PLIC/UART/stdin wake
-hooks). It is off by default; the sequential loop is unchanged. The default
-`fast` mode on x86-64 with the JIT keeps the direct-DRAM fast TLB and uses a raw
-shared DRAM with host atomics; `--mttcg-mode safe` keeps the locked-bus memory
-path (the non-x86 fallback and correctness reference). `--mttcg-slice N` sets
+hooks). It is off by default; the sequential loop is unchanged. `--mttcg-mode
+safe` selects the locked-bus memory path; the former direct-DRAM fast mode was
+removed and passing `fast` is rejected (MTTCG always uses `safe`). `--mttcg-slice N` sets
 the scheduling slice (default 1024 instructions). `--mttcg-clock div` (default)
 divides each slice's clock contribution by the number of running harts so the
 guest timer rate does not grow with N; `--mttcg-clock aggregate` restores the
@@ -292,7 +292,7 @@ the reference `riscv-virt` SoC DTB, independent of the profile the instance
 selected. Pass `--profiles "custom u74"` to narrow the matrix, `--no-shell` to
 skip the interactive check, and `--update-golden` to refresh signatures after an
 intentional boot change. CI runs the full matrix plus the no-JIT, 4/8-hart SMP
-and 4-hart MTTCG-fast steps nightly and on pull requests that touch the platform
+and 4-hart MTTCG steps nightly and on pull requests that touch the platform
 scripts or lock file (`.github/workflows/boot-matrix.yml`); a simulator push can
 trigger it through a `repository_dispatch` of type `rhetsim-dev`.
 

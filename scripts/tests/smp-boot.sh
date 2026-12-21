@@ -29,7 +29,7 @@ CHECK_DTB_GUARD=0
 usage() {
     cat <<EOF
 usage: $0 [instance] [--instance NAME] [--harts LIST] [--sockets N] [--runs N]
-          [--steps N] [--timeout SEC] [--mttcg] [--mttcg-mode safe|fast]
+          [--steps N] [--timeout SEC] [--mttcg] [--mttcg-mode safe]
           [--mttcg-clock div|aggregate] [--no-jit] [--kernel PATH] [--check-dtb-guard]
 
   Boots the shared CONFIG_NR_CPUS=64 kernel in quick mode with -smp N for each N
@@ -75,9 +75,10 @@ done
 
 [ "$MTTCG" -eq 1 ] || [ -z "$MTTCG_MODE" ] || die "--mttcg-mode requires --mttcg"
 [ "$MTTCG" -eq 1 ] || [ -z "$MTTCG_CLOCK" ] || die "--mttcg-clock requires --mttcg"
-case "${MTTCG_MODE:-fast}" in
-    fast|safe) ;;
-    *) die "--mttcg-mode must be 'fast' or 'safe'" ;;
+case "${MTTCG_MODE:-safe}" in
+    safe) ;;
+    fast) die "--mttcg-mode fast was removed (MTTCG always uses the locked memory path); use 'safe'" ;;
+    *) die "--mttcg-mode must be 'safe'" ;;
 esac
 case "${MTTCG_CLOCK:-aggregate}" in
     div|aggregate) ;;
@@ -123,7 +124,7 @@ extra=()
 [ -n "$MTTCG_CLOCK" ] && extra+=(--mttcg-clock "$MTTCG_CLOCK")
 [ "$NO_JIT" -eq 1 ] && extra+=(--no-jit)
 mode="st"
-[ "$MTTCG" -eq 1 ] && mode="mttcg-${MTTCG_MODE:-default}"
+[ "$MTTCG" -eq 1 ] && mode="mttcg-${MTTCG_MODE:-safe}"
 suffix=""
 [ -n "$SOCKETS" ] && suffix="-sockets$SOCKETS"
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
@@ -206,7 +207,7 @@ guard_check() {
     log "DTB guard rejected ${n}-CPU manifest + 2-CPU DTB as expected"
 }
 
-log "SMP boot test: instance=$INSTANCE harts=[${hart_list[*]}] runs=$RUNS mttcg=$MTTCG mode=${MTTCG_MODE:-default} sockets=${SOCKETS:-none}"
+log "SMP boot test: instance=$INSTANCE harts=[${hart_list[*]}] runs=$RUNS mttcg=$MTTCG mode=${MTTCG_MODE:-safe} sockets=${SOCKETS:-none}"
 for n in "${hart_list[@]}"; do
     smp_arg="$n"
     [ -n "$SOCKETS" ] && smp_arg="$n,sockets=$SOCKETS"
