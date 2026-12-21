@@ -71,6 +71,8 @@ metadata:
 
 ## 批次 4：生命周期、控制面与资源上限（评审 §3.4–§3.6）
 
+> 状态：已完成（2026-12-22，rhetsim `45c9f5c2` + `014484cd` + `8da49ffd` + `d4446ffc` + `66b57853`，见 [[review-2026-12-22-b4]]）。
+
 - DPU/PCI/virtio/热插拔：FLR 取消在途 DMA、保留 manifest 静态 IrqDomain
   路由、virtio-pci 启用 FLR、PCI 只读配置字段写掩码、64-bit BAR 提交点
   校验、PowerOff quiesce/回滚、virtio status=0 完整复位、H2 卸载清理
@@ -105,4 +107,5 @@ metadata:
 相关：`docs/reviews/2026-12-22-simulator-review.md`、
 `docs/reviews/2026-12-21-simulator-review.md`、[[review-2026-12-21-plan]]、
 [[accel-timing-mttcg]]（上一轮收口）、[[review-2026-12-22-b1]]（批次 1 收口）、
-[[review-2026-12-22-b2]]（批次 2 收口）、[[review-2026-12-22-b3]]（批次 3 收口）。
+[[review-2026-12-22-b2]]（批次 2 收口）、[[review-2026-12-22-b3]]（批次 3 收口）、
+[[review-2026-12-22-b4-plan]]（批次 4 实施计划）、[[review-2026-12-22-b4]]（批次 4 收口）。

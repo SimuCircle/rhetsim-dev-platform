@@ -90,6 +90,7 @@
 - [Review 2026-12-22 batch 1 closeout](review-2026-12-22-b1.md) — 批次 1 紧急小修：单 hart direct-DRAM 数据竞争、DPU blk 畸形链、inner virtio 非阻塞状态机、热插拔 detach INTx
 - [Review 2026-12-22 batch 2 closeout](review-2026-12-22-b2.md) — 批次 2 调度/预算/PMP：event-driven stop 时间、混合 scope 排空、JIT exec 预算与 SliceBudget overrun、PMP 区间相交
 - [Review 2026-12-22 batch 3 closeout](review-2026-12-22-b3.md) — 批次 3 插件 ABI 边界：class 表 stride/总范围上限、ops 原始字节校验与 Option 空指针安全、C 头/Rust/宿主角色集合对齐
+- [Review 2026-12-22 batch 4 closeout](review-2026-12-22-b4.md) — 批次 4 生命周期/控制面/资源上限：PCI/DPU/virtio FLR 与 BAR/掩码、热插拔 PW1/H2 清理、控制面/CPU 状态、JIT/DMA 上限
 - [GUEST-HARDEN-2 closeout](guest-harden-2.md) — 批次 1 guest 可控 OOM/卡死收口（DPU blk、KPU replay、AI2D pending、virtio-net、io-dma、console、MemChecker）
 - [CPU-COMPLIANCE-2 closeout](cpu-compliance-2.md) — 批次 2 RISC-V 特权/原子/Sv39/解码/snapshot/c908v 与 ARM WFI/halt/JIT 分歧收口
 - [CONTROL-REGRESS closeout](control-regress.md) — 批次 3 控制面回归收口（hotplug 单步进、SlotEndpoint 校验、graceful poweroff、IP replay/batch evidence、RunDir/observed、batch run-time/steps/slots、SIGINT、QMP reset、seed/ip.toml）
