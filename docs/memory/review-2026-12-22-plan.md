@@ -60,6 +60,8 @@ metadata:
 
 ## 批次 3：插件 ABI 边界（评审 §3.3）
 
+> 状态：已完成（2026-12-22，rhetsim `1c886915` + `38ce9850`，见 [[review-2026-12-22-b3]]）。
+
 - class 表 stride 上限与 `class_count * stride` 总表范围/`isize::MAX`
   校验，畸形/截断插件安全失败。
 - `RhUnitOpsV1.create/destroy` 空指针安全：改 `Option<fn>` 或原始字节
@@ -103,4 +105,4 @@ metadata:
 相关：`docs/reviews/2026-12-22-simulator-review.md`、
 `docs/reviews/2026-12-21-simulator-review.md`、[[review-2026-12-21-plan]]、
 [[accel-timing-mttcg]]（上一轮收口）、[[review-2026-12-22-b1]]（批次 1 收口）、
-[[review-2026-12-22-b2]]（批次 2 收口）。
+[[review-2026-12-22-b2]]（批次 2 收口）、[[review-2026-12-22-b3]]（批次 3 收口）。
