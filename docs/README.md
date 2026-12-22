@@ -8,6 +8,11 @@
 > 模拟器文档索引：`rhetsim:docs/INDEX.md`（架构入口
 > `rhetsim:docs/architecture/overview.md`）。
 >
+> 文档分工：**现行规划/计划**在 [`plans/`](plans/README.md)（编号规范
+> v1.0 frozen，含顶层规划、顶层计划、决策台账与子项目计划）；**live 状态**
+> 在 [`status/status.json`](status/status.json)；操作手册在 [`ops/`](ops/architecture.md)；
+> 历史收口、证据与调试经验在 [`memory/`](memory/MEMORY.md)。
+>
 > **建议从这里开始：** [`project-map.md`](project-map.md) — 一页总图（社区/项目、发布场景、路线与状态、文档导航）。
 
 ## 1. 状态与计划
@@ -15,10 +20,10 @@
 | 文档 | 用途 |
 |---|---|
 | [`project-map.md`](project-map.md) | 一页总图：社区/项目、发布场景、路线与状态、文档导航入口 |
-| [`plans/README.md`](plans/README.md) | 计划体系入口：层级定义、模板、编号规则与计划注册表 |
-| [`plans/roadmap.md`](plans/roadmap.md) | 顶层发布规划（`PLAN-REL`）：6 个场景、版本列车、`REL-M0`–`REL-M8` |
-| [`plans/master-plan.md`](plans/master-plan.md) | 顶层计划（`PLAN-MASTER`）：工作流、里程碑执行细节、验收门、依赖/风险与子计划映射 |
-| [`plans/decisions.md`](plans/decisions.md) | 决策台账（`DEC-001`–`DEC-006`，原 D1–D6） |
+| [`plans/README.md`](plans/README.md) | 计划体系入口：层级定义、模板、编号规范 v1.0（frozen）与计划注册表 |
+| [`plans/roadmap.md`](plans/roadmap.md) | 顶层发布规划（`PLAN-REL`，proposed）：6 个场景、版本列车、`REL-M0`–`REL-M8` |
+| [`plans/master-plan.md`](plans/master-plan.md) | 顶层计划（`PLAN-MASTER`，proposed）：工作流、里程碑执行细节、验收门、依赖/风险与子计划映射 |
+| [`plans/decisions.md`](plans/decisions.md) | 决策台账（`DEC-001`–`DEC-006`，原 D1–D6，当前 pending） |
 | [`plans/projects/dpu.md`](plans/projects/dpu.md) | DPU 子项目计划（`PLAN-DPU`）：Sapphire 代际路线与退出标准 |
 | [`plans/projects/dpu-requirements.md`](plans/projects/dpu-requirements.md) | DPU 需求/方案背景（`PLAN-DPU-REQ`）：Corundum NIC + Sapphire DPU 需求 |
 | [`plans/projects/arm-m6g.md`](plans/projects/arm-m6g.md) | ARM server 子项目计划（`PLAN-ARM-M6G`）：M6g.metal / OVMF / ACPI |
@@ -65,7 +70,7 @@
 | [`reviews/2026-12-20-simulator-review.md`](reviews/2026-12-20-simulator-review.md) | 2026-12-20 模拟器源码评审报告（7 子系统 Critical/Major 清单） |
 | [`reviews/2026-12-21-simulator-review.md`](reviews/2026-12-21-simulator-review.md) | 2026-12-21 模拟器源码评审报告（`a9536b15` 收口复核与遗留问题清单） |
 | [`reviews/2026-12-22-simulator-review.md`](reviews/2026-12-22-simulator-review.md) | 2026-12-22 模拟器源码评审报告（`3c6c96fa` 复核与新一轮 Critical/High 清单） |
-| [`memory/plans/`](memory/plans/) | 早期计划与草案（非规范性） |
+| [`memory/plans/`](memory/plans/) | 早期计划与草案（非规范性）；含 GPGPU ISA 设计输入（`PLAN-GPGPU-ISA`） |
 | [`memory/archive/`](memory/archive/) | 归档流水、旧 roadmap/work-plan、被取代笔记；不参与链接检查 |
 
 `docs/memory/` 是非规范性历史记录：收口、调试经验、实现限制与非显性事实；
@@ -83,9 +88,11 @@
    （`docs/memory/plans/*`，以及根目录文件名含 `plan`/`roadmap`/`vision`/
    `strategy` 且非 `review`/`current-plan` 的文档）必须有 `status`，取值
    `proposed / planned / active / completed / superseded / archived / parked`；
-   review/closeout/调试笔记不强制。`MEMORY.md` 只保留一行短 hook，所有非
-   archive memory 文档必须被索引，末尾状态标签若存在必须与 frontmatter 一致；
-   过时或重复记录合并/归档到 `memory/archive/` 或 `memory/plans/`，不保留重复正文。
+   review/closeout/调试笔记不强制。`docs/plans/**` 的计划文档（`README.md`/
+   `decisions.md` 除外）同样必须有 `status` 与 `plan_id`（`PLAN-<AREA>[-<ROLE>]`）。
+   `MEMORY.md` 只保留一行短 hook，所有非 archive memory 文档必须被索引，末尾
+   状态标签若存在必须与 frontmatter 一致；过时或重复记录合并/归档到
+   `memory/archive/` 或 `memory/plans/`，不保留重复正文。
 4. **语言口径**：英文 `README.md` 是 GitHub 默认入口，与 `README.zh-CN.md`
    同步维护；内部计划、状态与知识库以中文文档为准；运行状态以
    `docs/status/status.json` 为准。
@@ -97,7 +104,9 @@
    `rhetsim:docs/...` 跨仓库引用存在性。跨仓库引用使用 `rhetsim:` /
    `rhetsim-dev-platform:` 前缀，不参与本地链接解析。
 
-现行规划/计划的层级、模板与编号规则见 [`plans/README.md`](plans/README.md)；
-`memory/` 保留历史工作包、收口记录与归档。
+现行规划/计划的层级、模板、编号规范（v1.0 frozen）与计划注册表见
+[`plans/README.md`](plans/README.md)；待决事项见
+[`plans/decisions.md`](plans/decisions.md)；`memory/` 保留历史工作包、收口
+记录与归档。
 
 新增非 memory 文档时，请在本页登记并运行 `./run.sh status check`。
