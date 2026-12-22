@@ -135,12 +135,34 @@ Dry run (default, no `gh` required):
 ```bash
 ./scripts/package-rhetsim-release.sh --version <version> --dry-run-publish
 ./scripts/package-sdk-env.sh --version <version> --dry-run-publish
+./scripts/publish-release.sh --version <version>
 ```
 
-Actual publication is a manual step after `gh auth login`; the dry run prints
-the exact `gh release create` command with the target commit. The dev-platform
-tag `v<version>` identifies the producing source commit; the GitHub release
-tag in the software platform is separate release metadata.
+`./scripts/publish-release.sh --version <version> --execute` publishes both
+GitHub Releases, creating them or uploading the assets to an existing
+`v<version>` release with `--clobber`; it expects `GH_TOKEN` with
+`Contents: write` on `SimuCircle/rhetsim` and `SimuCircle/rhetsim-dev-platform`.
+The dev-platform tag `v<version>` identifies the producing source commit; the
+GitHub release tag in the software platform is separate release metadata.
+
+### Automated release workflow
+
+`.github/workflows/release.yml` runs the full release chain in the dev
+container (`ghcr.io/simucircle/rhetsim-dev-platform:latest`):
+
+- `push` of a `v*` tag: verifies the tag matches `env/sdk.toml`, fetches
+  pinned sources, builds and boots `riscv-virt`, runs the SDK release gate,
+  uploads the assets/evidence as workflow artifacts, pushes the annotated
+  dev-platform tag and publishes both GitHub Releases.
+- `workflow_dispatch`: optional `version` input must match `env/sdk.toml`
+  (empty uses the file); `publish` defaults to `false` (gate + artifacts).
+  Set `publish=true` to push the tag and publish.
+
+Publishing requires a `RELEASE_TOKEN` repository secret (fine-grained PAT with
+`Contents: Read and write` on `SimuCircle/rhetsim` and
+`SimuCircle/rhetsim-dev-platform`); `COMPONENT_TOKEN` remains optional for
+private component sources. The workflow uploads
+`rhetsim-release-v<version>` artifacts regardless of `publish`.
 
 ## GPL compliance and distribution rules
 
@@ -156,5 +178,6 @@ tag in the software platform is separate release metadata.
 - The software platform's consumer gate downloads a released asset, builds
   the example and boots/runs it before announcing a release; the GitHub
   workflow is `.github/workflows/consumer.yml` in that repository.
-- CI automation for packaging/publishing (P4) is not implemented; package on a
-  build host.
+- CI automation for packaging/publishing is provided by
+  `.github/workflows/release.yml`; local packaging remains available on a
+  build host for dry runs and recovery.

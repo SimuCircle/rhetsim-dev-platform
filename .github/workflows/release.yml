@@ -4,30 +4,151 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: SDK env version (for example 0.3.1)
-        required: true
-        default: 0.3.1
+        description: "SDK env version (optional; must match env/sdk.toml)"
+        required: false
+        default: ""
+      publish:
+        description: "Publish assets to GitHub Releases after the gate passes"
+        type: boolean
+        required: false
+        default: false
   push:
     tags:
       - "v*"
 
+permissions:
+  contents: write
+  packages: read
+
 jobs:
-  package:
+  release:
     runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    container:
+      image: ghcr.io/simucircle/rhetsim-dev-platform:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+      options: --user root
+    env:
+      INPUT_VERSION: ${{ github.event.inputs.version }}
+      INPUT_PUBLISH: ${{ github.event.inputs.publish }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git identity and component repository access
+        env:
+          COMPONENT_TOKEN: ${{ secrets.COMPONENT_TOKEN }}
+        run: |
+          git config --global user.name "RhetSim Release Bot"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          ./scripts/ci-git-auth.sh
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+
+      - name: Resolve release version and publish flag
+        id: meta
+        run: |
+          version="$(python3 scripts/lib/instance.py --file env/sdk.toml --default "" sdk version)"
+          test -n "$version" || { echo "::error::env/sdk.toml has no [sdk] version"; exit 1; }
+          requested="${INPUT_VERSION:-}"
+          if [ -n "$requested" ] && [ "$requested" != "$version" ]; then
+            echo "::error::release version '$requested' does not match env/sdk.toml ('$version')"
+            exit 1
+          fi
+          publish=false
+          case "$GITHUB_REF" in
+            refs/tags/v*)
+              tag_version="${GITHUB_REF#refs/tags/v}"
+              if [ "$tag_version" != "$version" ]; then
+                echo "::error::tag v$tag_version does not match env/sdk.toml ('$version')"
+                exit 1
+              fi
+              publish=true
+              ;;
+          esac
+          if [ "${INPUT_PUBLISH:-false}" = "true" ]; then
+            publish=true
+          fi
+          {
+            echo "version=$version"
+            echo "publish=$publish"
+          } >> "$GITHUB_OUTPUT"
+          echo "release version=$version publish=$publish"
+
+      - name: Check publish credentials
+        if: steps.meta.outputs.publish == 'true'
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          if [ -z "$RELEASE_TOKEN" ]; then
+            echo "::error::RELEASE_TOKEN secret is required to publish GitHub Releases"
+            exit 1
+          fi
+
+      - name: Restore component and build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            repos
+            workspace/shared
+          key: release-${{ runner.os }}-${{ hashFiles('env/versions.toml') }}
+          restore-keys: |
+            release-${{ runner.os }}-
+
+      - name: Take ownership of restored caches
+        run: |
+          for dir in "$GITHUB_WORKSPACE/repos" "$GITHUB_WORKSPACE/workspace"; do
+            if [ -d "$dir" ]; then chown -R root:root "$dir"; fi
+          done
 
       - name: Check the repository
         run: scripts/tests/smoke.sh
 
-      - name: Packaging note
-        run: |
-          echo "Release assets need a build host with the full stack."
-          echo "Run on that host:"
-          echo "  ./run.sh test sdk-release --version ${VERSION:-0.3.1} --instance riscv-virt --tag"
-          echo "then dry-run and publish manually:"
-          echo "  ./scripts/package-rhetsim-release.sh --version ${VERSION:-0.3.1} --dry-run-publish"
-          echo "  ./scripts/package-sdk-env.sh --version ${VERSION:-0.3.1} --dry-run-publish"
-          echo "Automated packaging/publishing is P4; the assets are consumed by rhet-sim-software-dev-platform."
+      - name: Fetch pinned sources
+        run: ./run.sh fetch
+
+      - name: Verify lock
+        run: ./run.sh verify-lock
+
+      - name: Create riscv-virt instance
+        run: ./run.sh create riscv-virt --force
+
+      - name: Run SDK release gate
         env:
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          PUBLISH: ${{ steps.meta.outputs.publish }}
+        run: |
+          tag_args=()
+          if [ "$PUBLISH" = "true" ]; then
+            tag_args+=(--tag)
+          fi
+          ./run.sh test sdk-release --version "$VERSION" --instance riscv-virt \
+            "${tag_args[@]}"
+
+      - name: Upload release artifacts and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhetsim-release-v${{ steps.meta.outputs.version }}
+          path: |
+            workspace/dist/releases/rhetsim-${{ steps.meta.outputs.version }}-*.tar.gz
+            workspace/dist/releases/rhetsim-${{ steps.meta.outputs.version }}-*.tar.gz.sha256
+            workspace/dist/releases/rhetsim-sdk-env-${{ steps.meta.outputs.version }}.tar.gz
+            workspace/dist/releases/rhetsim-sdk-env-${{ steps.meta.outputs.version }}.tar.gz.sha256
+            workspace/instances/riscv-virt/logs/sdk-release/
+          if-no-files-found: warn
+
+      - name: Push release tag
+        if: steps.meta.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: git push origin "refs/tags/v$VERSION"
+
+      - name: Publish GitHub Releases
+        if: steps.meta.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: ./scripts/publish-release.sh --version "$VERSION" --execute

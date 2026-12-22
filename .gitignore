@@ -4,6 +4,7 @@
 
 # Instances, build caches and release artifacts
 /workspace/
+/rhetsim-runs/
 
 # Local Claude settings
 .claude/settings.local.json

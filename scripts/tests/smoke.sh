@@ -46,6 +46,7 @@ for f in \
     docs/memory/MEMORY.md \
     scripts/package-rhetsim-release.sh \
     scripts/package-sdk-env.sh \
+    scripts/publish-release.sh \
     scripts/tests/sdk-release.sh \
     scripts/lib/verify_release_manifest.py; do
     check_file "$f"
