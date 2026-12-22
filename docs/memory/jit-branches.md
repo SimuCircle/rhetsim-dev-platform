@@ -1,6 +1,6 @@
 ---
 name: jit-branches
-description: "Unmerged Rhetsim JIT/MTTCG experiment branches: page-level live, old chaining/opt/tier-up refs lost"
+description: "Unmerged Rhetsim JIT/MTTCG experiment branches: page-level invalidation stopped/archived (2026-12-23), old chaining/opt/tier-up refs lost"
 metadata:
   node_type: memory
   type: project
@@ -17,11 +17,18 @@ guard + divided clock, 4-hart atomics and quick-mode docs). The dev-platform
 pin is `9a6aa08` and its `main` is `7a2e4d2`, pushed (kernel NR_CPUS=64,
 `test smp --sockets`, pin bump).
 
+> **2026-12-23 P7 decision:** stop page-level TB invalidation. The experiment
+> stays archived as `origin/jit-page-invalidation` (`d7edaa0`) and must not be
+> merged without a new correctness design. Current pin is `b42d33e8`; the
+> branch predates the `rhetsim-tcg`/`engine/jit` split and uses the removed
+> `components/cpu/rhetsim-cpu-riscv/src/{cpu,jit}.rs` layout. Rationale and
+> the refreshed baseline are in [[jit-perf-tuning]].
+
 ## Unmerged and still present
 
 | Branch | Commit | Ahead of `dev` | Experiment | Result / decision |
 |---|---|---|---|---|
-| `jit-page-invalidation` | `d7edaa0` | 1 commit | Page-level FENCE.I invalidation: TBs record their guest physical pages; a per-engine code/dirty page bitmap routes stores to code pages through the slow path and FENCE.I invalidates only blocks on dirty pages (MTTCG keeps full invalidation). | Same-window boot 2876 → 2842 ms (~1.2%), compiles 6221 → 5733 (-7.8%), compile time 598 → 559 ms, fast-cache misses -13%, slow stores +21%; compute within noise. A code-VA remap without a store to the new page is not covered; a guard that full-flushes after SFENCE.VMA/satp costs +17% boot (compiles 9156). **Not merged**; kept for reference. |
+| `jit-page-invalidation` | `d7edaa0` | 1 commit | Page-level FENCE.I invalidation: TBs record their guest physical pages; a per-engine code/dirty page bitmap routes stores to code pages through the slow path and FENCE.I invalidates only blocks on dirty pages (MTTCG keeps full invalidation). | **Stopped/archived (2026-12-23 P7):** historical same-window boot 2876 → 2842 ms (~1.2%), compiles 6221 → 5733 (-7.8%), compile time 598 → 559 ms, fast-cache misses -13%, slow stores +21%; compute within noise. A code-VA remap without a store to the new page is not covered; a guard that full-flushes after SFENCE.VMA/satp costs +17% boot (compiles 9156). Branch uses the pre-refactor `cpu.rs`/`jit.rs` layout and cannot be rebased directly onto the current `rhetsim-tcg` engine. **Do not merge/rebuild without a new design; keep only as reference.** |
 
 Inspect without disturbing `dev`:
 
@@ -77,13 +84,14 @@ into local `main`; there is no unmerged dev-platform branch.
 - Task branches are kept after merging; they are not deleted unless asked.
 - Local experiment branches are not pushed unless asked; `dev`/`main` are
   pushed in batches.
-- The page-level branch is the only live unmerged experiment; re-measure with
-  `./run.sh bench --runs 5` and `--compute/--compute-smp` before any decision
-  to merge it.
+- The page-level branch is archived with a stop decision (2026-12-23); do not
+  re-open it merely to recover its ~1.2% historical boot delta. Any new
+  invalidation work needs a correctness design covering VA remap-without-store
+  and a fresh baseline.
 
 **Why:** the branch/commit references in the older perf notes can be mistaken
 for live refs; most are gone after the host switch, and the page-level branch
-is easy to miss because it is local-only.
+now exists only as the archived `origin/jit-page-invalidation` ref.
 **How to apply:** check this file before trying to resume a JIT experiment;
 use [[jit-perf-tuning]] for the measurements and [[current-plan]] for the
 next-work list.

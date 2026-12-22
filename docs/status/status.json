@@ -8,7 +8,7 @@
     "headline": "Architecture A0–A7, migration Phases 5A/5B, CLI-UX P0–P2, P4 release automation/runtime isolation, post-review D4 cleanup and 2026-12-22 simulator review closeouts complete",
     "summary": "Closeout evidence, digests and implementation history live in `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression closeout, post-review D4 cleanup closeout and P4 release automation/runtime isolation closeout); open platform phases are P3 (SDK consumer CI) and P7 (JIT/SMP follow-ups); simulator-closeout track (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC、CPU-COMPLIANCE、DIFFTEST-SPEC、PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE、FAIL-CLOSED、ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2 已收口，见 `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`、`docs/memory/spike-difftest.md`、`docs/memory/plic-spec.md`、`docs/memory/gic-close.md`、`docs/memory/msi-route.md`、`docs/memory/virtio-robust.md`、`docs/memory/control-close.md`、`docs/memory/fail-closed.md`、`docs/memory/acpi-dt-fix.md`、`docs/memory/kpu-oracle.md`、`docs/memory/unit-cap.md`、`docs/memory/hotplug-h2.md`；2026-12-20 模拟器评审与 2026-12-22 评审 5 批次均已全部收口，见 `docs/memory/review-2026-12-22-plan.md` 与 `review-2026-12-22-b1.md`–`review-2026-12-22-b5.md`) 已完成，铺面 ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。",
     "focus_title": "Post-A7 focus: platform follow-ups P3/P7 (收敛与深入优先), then platform expansion",
-    "focus": "Complete P3 (published SDK consumer CI), decide the P7 page-level TB invalidation follow-ups, then platform expansion ARM-M6G/DPU-SAPPHIRE and real external simulator adapters / CXL-coherency data planes. The 2026-12-20 and 2026-12-22 simulator-closeout tracks are complete (see `docs/memory/guest-harden.md`, `docs/memory/hotplug-h2.md`, `docs/memory/review-2026-12-22-plan.md` and `review-2026-12-22-b1.md`–`b5.md`). Details: `docs/status/roadmap.md`, `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and `docs/memory/`.",
+    "focus": "Complete P3 (published SDK consumer CI), close the P7 baseline/performance follow-ups (page-level invalidation stopped/archived), then platform expansion ARM-M6G/DPU-SAPPHIRE and real external simulator adapters / CXL-coherency data planes. The 2026-12-20 and 2026-12-22 simulator-closeout tracks are complete (see `docs/memory/guest-harden.md`, `docs/memory/hotplug-h2.md`, `docs/memory/review-2026-12-22-plan.md` and `review-2026-12-22-b1.md`–`b5.md`). Details: `docs/status/roadmap.md`, `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and `docs/memory/`.",
     "roadmap_focus": "A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2 complete; post-review D4 cleanup closed; P4 release automation/runtime isolation closed; open platform phases P3/P7; simulator-closeout track (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2 与 2026-12-22 评审 5 批次 done，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置."
   },
   "phases": [
@@ -105,7 +105,7 @@
     {
       "id": "P7",
       "status": "In progress",
-      "goal": "JIT/SMP 性能：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 未合并"
+      "goal": "JIT/SMP 性能与基准：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 已决定停止并归档实验分支；当前 pin 已刷新基线并跟进 safe free-running/MTTCG 路径性能 drift"
     },
     {
       "id": "P8",

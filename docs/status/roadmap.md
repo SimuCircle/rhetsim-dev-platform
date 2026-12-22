@@ -30,7 +30,7 @@
 | P4 | Done | 发布自动化与运行隔离：release workflow/publish-release.sh、validation-only dispatch、per-instance 端口分配、cgroup 限制、bwrap/OCI sandbox 与 isolation gate 完成 |
 | P5 | Done | 模拟器 CPU profiles M1–M4 与 SoC/Board/Machine 拓扑 M5 |
 | P6 | Done | QEMU 风格 quick CLI 与生成式 DTB |
-| P7 | In progress | JIT/SMP 性能：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 未合并 |
+| P7 | In progress | JIT/SMP 性能与基准：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 已决定停止并归档实验分支；当前 pin 已刷新基线并跟进 safe free-running/MTTCG 路径性能 drift |
 | P8 | Done | x86 KVM 后端与异构 RISC-V PCIe SoC（M5-A–E2）；x86-kvm-dpu 全系统实例 |
 | GUEST-HARDEN | Done | guest 可控算术与分配硬化：NPU 输出分配上限、GPGPU VRAM 溢出、KPU 卷积溢出索引、io-dma 裸加、virtqueue 地址 checked 算术与维度上限，配对抗性 fuzz（依据 2026-12-20 模拟器评审） |
 | PLUGIN-HARDEN | Done | 插件边界硬化：宿主侧 entry/vtable 调用 catch_unwind、host 回调长度/指针与错误 buffer 校验、严格 SemVer 2.0.0 与 ABI 兼容策略（依据 2026-12-20 模拟器评审） |
@@ -111,9 +111,10 @@ Open phases:
   builds the example and boots it is still pending. Release details:
   [`../ops/release.md`](../ops/release.md).
 - **P7 — JIT/SMP performance**：tiering, fast TLB, WFI fast-forward, TB cache
-  merge, MTTCG and 4/8-hart support are done. Page-level TB invalidation was
-  attempted but not merged (remap-without-store coverage and correctness
-  guard cost); see
+  merge, MTTCG and 4/8-hart support are done. Page-level TB invalidation is
+  stopped/archived (2026-12-23) after the remap-without-store gap and the ~17%
+  guard cost; the current-pin baseline was refreshed and a safe
+  free-running/MTTCG performance-drift follow-up is open. See
   [`../memory/jit-perf-tuning.md`](../memory/jit-perf-tuning.md) and
   [`../memory/jit-branches.md`](../memory/jit-branches.md).
 

@@ -1,6 +1,6 @@
 ---
 name: mttcg
-description: "Opt-in free-running MTTCG: div work clock, WakeHub, safe locked-bus memory, 4/8-hart scaling, integer benchmark"
+description: "Free-running boot scopes + MTTCG policy: default safe locked-bus path on multi-hart roots, div work clock, WakeHub, 4/8-hart scaling, integer benchmark, 2026-12-23 baseline drift"
 metadata:
   node_type: memory
   type: project
@@ -36,11 +36,23 @@ BOOT_MATRIX_MTTCG=1 ./run.sh test boot-matrix --no-shell               # five-pr
 Boot documents (including active children and scripted inputs) now always run
 through the Scheduler free-running scopes with `PlatformHooks`; there is no
 separate sequential boot loop. Default boot uses safe mode (bus memory, 1024
-instruction engine slices) and `--mttcg` enables free-running clock/slice
-tuning. The former direct-DRAM fast mode was removed on 2026-12-21 (rhetsim
+instruction engine slices, `div` clock) and `--mttcg` exercises the same
+clock/slice knobs. In current pin `b42d33e8`, `root.rs` sets
+`MttcgConfig.enabled = prep.mttcg_active || root_multi`, so a multi-hart root
+(the 2-hart `riscv-virt` instance) runs the threaded MTTCG safe path by
+default. The former direct-DRAM fast mode was removed on 2026-12-21 (rhetsim
 `3c6c96fa`): `--mttcg-mode fast` is rejected and MTTCG always uses the
 locked-bus safe path. `--trace exec|cpu` disables the JIT, `--no-jit` remains
 allowed. Non-boot platform documents keep the deterministic quantum loop.
+
+**2026-12-23 baseline note:** `7a2c0180` disables the direct-memory fast TLB
+for all threaded free-running boot harts (regardless of `MttcgConfig.enabled`),
+so current default 2-hart boot/measurements are much slower than the
+2026-11-30 historical results below: boot 58.8 s / 80.7M steps and compute
+17.3 s on the current host/pin (`b42d33e8`). See [[jit-perf-tuning]] for the
+current baseline, same-host cached-binary comparison and the P7 follow-up to
+recover safe throughput. Treat the tables in this file as historical data from
+the earlier host/commit.
 
 ## Runtime architecture
 
@@ -103,7 +115,9 @@ allowed. Non-boot platform documents keep the deterministic quantum loop.
   Guest `FENCE.I` bumps a shared epoch; each hart checks it at the existing
   1024-instruction IRQ poll and drops its JIT cache.
 - Single-thread JIT fast-TLB direct-memory remains a deterministic-scope
-  optimization only; `enable_mttcg` clears the direct-memory handle.
+  optimization only; since `7a2c0180` every threaded free-running boot hart
+  drops the direct-memory handle before worker threads start, regardless of
+  whether shared-monitor policy `MttcgConfig.enabled` is true.
 - **Lesson**: making interpreter-executed FENCE.I flush the JIT cache in the
   sequential path caused +47% compiles and ~10% boot regression. The flush is
   gated on MTTCG; compiled FENCE.I exits still flush in both modes. A
@@ -172,7 +186,7 @@ default-multi-with-fallbacks model.
   against `tools/bench/selftest.expected`, runs one unrecorded warmup round,
   then medians of the timed rounds and checks every worker checksum/CPU.
 
-## Results (2026-11-30, 8-vCPU Intel Core Ultra 5 225H, x86-64)
+## Results (2026-11-30, historical: 8-vCPU Intel Core Ultra 5 225H, x86-64; pre-`7a2c0180` baseline)
 
 2-hart, median of 5, default `div` clock:
 
@@ -242,7 +256,8 @@ better); the two-loop 50k compute medians of 5 at 1024/2048/4096 were
 
 ## Limits / next
 
-- Fast mode is x86-64 only; aarch64 would need guest-fence/host-ordering work.
+- Fast mode has been removed (2026-12-21); safe locked-bus is the only MTTCG
+  mode. The historical fast-mode results are retained only as pre-removal data.
 - Free-running scheduling is nondeterministic; tests must compare markers,
   checksums and medians, never exact step counts or full UART logs.
 - 8-hart job wall is ~2.6x because each benchmark round starts eight guest
@@ -269,7 +284,8 @@ better); the two-loop 50k compute medians of 5 at 1024/2048/4096 were
 **Why:** the design, the clock-mode trade-off and the measured scaling/limits
 are not obvious from the code; the FENCE.I gating and the locked-bus MTTCG
 memory path are easy to regress.
-**How to apply:** use `--mttcg` only for SMP throughput work; keep the default
-sequential path untouched; rerun the intbench table and the 5-profile matrix
-after memory, clock, WFI or JIT changes. See [[jit-perf-tuning]],
-[[linux-boot-smp]] and [[current-plan]].
+**How to apply:** remember that multi-hart root boot already enters the
+threaded MTTCG safe path; use `--mttcg-clock`/`--mttcg-slice` only for tuning
+and rerun the current baseline plus the 5-profile matrix after memory, clock,
+WFI or JIT changes. Treat the 2026-11-30 results as historical; see
+[[jit-perf-tuning]], [[linux-boot-smp]] and [[current-plan]].

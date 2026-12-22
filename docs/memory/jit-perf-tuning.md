@@ -267,5 +267,40 @@ chain>=64 hang and had only ~4% upside at chain=16. MTTCG slice tuning is done
 (default 1024 retained). The Dhrystone/CoreMark-style port is
 `bench --intbench`.
 
+## 2026-12-23 P7 decision and current baseline
+
+- **Page-level TB invalidation: stopped/archived.** The only experiment ref is
+  `origin/jit-page-invalidation` (`d7edaa0`, based on `6c87b3d`); local has no
+  branch ref. It predates the `foundation/rhetsim-tcg` + `engine/jit` split,
+  its historical upside was ~1.2% boot with compute in noise, and its
+  correctness gap (code-VA remap without a store to the code page) still needs
+  an SFENCE.VMA/satp flush guard that cost ~17% boot. Keep the remote ref as
+  reference; do not merge/rebase without a new correctness design.
+- **Current pin baseline** (`b42d33e8`, release binary, current VMware host):
+  - `./run.sh bench --runs 1 --steps 200000000`: **58.8 s**, 80.7M steps
+    (1.37M steps/s); JIT hart0: `execs=1,288,415 compiles=11,823
+    invalidations=1,843 compile_ms=299.0 fast_hits=1,317,123
+    fast_misses=21,467,518 slow_loads=1,495,304 slow_stores=1,125,468
+    sfence=6 satp=8`.
+  - `./run.sh bench --compute --runs 1 --iterations 10000`: **17.3 s**
+    (`execs=4,413,258 compiles=59,434 compile_ms=3263.4`).
+  - The 2-hart boot log reports `MTTCG: 2 free-running harts, mode=safe,
+    clock=div, slice=1024 instructions`. In current `root.rs`,
+    `MttcgConfig.enabled = prep.mttcg_active || root_multi`, so a multi-hart
+    root enters the threaded MTTCG safe path by default.
+- **Same-host comparison**: cached pre-Dec22 binary `a9536b` (in
+  `workspace/shared/build/sim/`, gitignored) took 20.3 s for the same boot
+  command (79.0M steps); on an equal 20M-step boot it took 6.3 s vs 10.5 s for
+  `b42d33e8` (~1.7x).  `3c6c96fa` removed MTTCG fast mode and `7a2c0180`
+  disabled the direct-memory fast TLB for all threaded free-running boot harts
+  (even when `MttcgConfig.enabled` is false), so every guest RAM access goes
+  through synchronized MemBus. The historical ~3 s boot / ~1.0 s compute
+  numbers above were measured on an earlier host/commit and are not the
+  current baseline.
+- **P7 follow-up while open**: recover default 2-hart boot/compute throughput
+  without reintroducing data races on the threaded memory path; record medians
+  and host details here after any change. Do not use page-level invalidation
+  as the vehicle.
+
 **Why:** the performance state and the negative result are not in git history yet, and the numbers/variables are easy to lose.
 **How to apply:** re-measure with the same benchmark after any JIT change; keep `RHETSIM_JIT_STATS` instrumentation for A/B runs. See [[dev-platform-architecture]] for how these builds feed the planned SDK.

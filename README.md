@@ -31,12 +31,12 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。
 >
 > **Current focus: Post-A7 focus: platform follow-ups P3/P7 (收敛与深入优先), then
-> platform expansion.** Complete P3 (published SDK consumer CI), decide the P7
-> page-level TB invalidation follow-ups, then platform expansion
-> ARM-M6G/DPU-SAPPHIRE and real external simulator adapters / CXL-coherency
-> data planes. The 2026-12-20 and 2026-12-22 simulator-closeout tracks are
-> complete (see `docs/memory/guest-harden.md`, `docs/memory/hotplug-h2.md`,
-> `docs/memory/review-2026-12-22-plan.md` and
+> platform expansion.** Complete P3 (published SDK consumer CI), close the P7
+> baseline/performance follow-ups (page-level invalidation stopped/archived),
+> then platform expansion ARM-M6G/DPU-SAPPHIRE and real external simulator
+> adapters / CXL-coherency data planes. The 2026-12-20 and 2026-12-22
+> simulator-closeout tracks are complete (see `docs/memory/guest-harden.md`,
+> `docs/memory/hotplug-h2.md`, `docs/memory/review-2026-12-22-plan.md` and
 > `review-2026-12-22-b1.md`–`b5.md`). Details: `docs/status/roadmap.md`,
 > `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and
 > `docs/memory/`.

@@ -105,8 +105,8 @@
 - [M6g.metal ARM64 OVMF/ACPI plan](../plans/projects/arm-m6g.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp
-- [JIT performance tuning](jit-perf-tuning.md) — tiering/fast TLB/负链优化/page-level 实验
-- [JIT experiment branches](jit-branches.md) — page-level 分支现状与已合并/丢失分支
+- [JIT performance tuning](jit-perf-tuning.md) — tiering/fast TLB/负链优化/page-level 停止决策与 2026-12-23 基线
+- [JIT experiment branches](jit-branches.md) — page-level 分支归档决策与已合并/丢失分支
 - [MTTCG](mttcg.md) — 空闲 hart 线程、work clock、4/8-hart 扩展；MttcgHart/MttcgPlatform
 - [CPU topology sockets](cpu-topology.md) — cpu-map socket 分组、Linux package/cluster
 - [Spike difftest](spike-difftest.md) — DIFFTEST-SPEC closeout（profile ISA、全 CSR/tval/内存比较、解释器锁步 + JIT 终态对拍、3 项 profile 排除）
