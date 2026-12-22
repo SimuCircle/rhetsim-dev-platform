@@ -1,0 +1,249 @@
+# 计划体系（Plans）
+
+> 状态：生效中 · 2026-12-22
+>
+> 本目录管理 RhetSim 的**现行规划与计划**。本文件定义计划分类、各层边界、
+> 模板、编号规则和计划注册表；具体计划正文放在本目录下。
+>
+> 本文件是规则与导航，不是状态源：运行状态以
+> [`status.json`](../status/status.json) 为准；技术契约与设计规范在模拟器仓库
+> `rhetsim:docs/`；历史收口与调试经验在 [`docs/memory/`](../memory/MEMORY.md)。
+
+## 1. 层级总览
+
+计划按“从宏观到执行”单层派生：
+
+```text
+愿景 / 战略（Vision / Strategy）        为什么做、长期成为什么
+        │
+        ▼
+顶层规划（Release Roadmap）             做哪些场景、发哪些版本、何时、边界
+        │
+        ▼
+顶层计划（Master Plan）                 如何达成：工作流、里程碑分解、依赖、验收门
+        │
+        ▼
+子项目计划（Project Plans）             每条产品线具体怎么做
+        │
+        ▼
+工作包 / 批次计划（Work Packages）      一次性任务/评审/重构的实施方案
+```
+
+| 层级 | 回答的问题 | 时间尺度 | 变更节奏 | 编号空间 |
+|---|---|---|---|---|
+| **1. 愿景 / 战略** | 为什么做、什么算成功、长期方向 | 3–5 年/长期 | 极少变更；可 `parked` 保留 | 不编号，文档名 + `status` |
+| **2. 顶层规划（Roadmap）** | 做哪些场景、版本列车、高层里程碑、范围与非目标 | 12–24 个月 | 规划级变更（里程碑/范围） | `REL-M0`…`REL-M8` 等计划前缀编号 |
+| **3. 顶层计划（Master Plan）** | 每个里程碑怎么拆工作流、依赖/关键路径、交付物与验收门、资源/风险、Owner | 一个发布周期 | 按里程碑滚动复审 | 引用 `REL-M<n>` + 工作流/需求编号 |
+| **4. 子项目计划（Project Plans）** | DPU/GPGPU/ARM/RISC-V/RDMA 等各自的技术路线、契约、工作包、验收 | 项目周期 | 在顶层计划边界内迭代 | `PLAN-<AREA>` + `<AREA>-M/S<n>` |
+| **5. 工作包 / 批次计划** | 一次评审、重构、spike 的具体改动步骤 | 天–周 | 完成即归档 | `REV-<YYYYMMDD>[-B<n>]` / `WP-*` |
+
+**不属于计划层级、但每层都引用的两套东西：**
+
+- **执行状态层**：[`status.json`](../status/status.json) →
+  [`status/roadmap.md`](../status/roadmap.md)、
+  [`memory/current-plan.md`](../memory/current-plan.md)。它回答“现在实际做到哪”，
+  不写计划正文；计划也不抄状态百分比。
+- **证据 / 记录层**：[`reviews/`](../reviews/)、`memory/` 下的 closeout、限制、
+  调试经验与归档。它为里程碑验收提供证据，不作为计划编号对象。
+
+核心规则是**单向派生**：下层引用上层的编号与范围，不反向修改上层；上层范围
+变化（例如场景、版本顺序变化）必须触发下层复审。决策单独记录（`DEC-###`，
+见 [`memory/MEMORY.md`](../memory/MEMORY.md) 后续决策台账；当前 `D1–D6`
+在顶层规划中待迁移）。
+
+## 2. 各层职责与边界
+
+| 层级 | 应包含 | 不应包含 |
+|---|---|---|
+| **愿景 / 战略** | 初心与原则、定位、长期目标、成功标准、parked 的战略方向 | 里程碑排期、任务拆分、当前状态 |
+| **顶层规划（Roadmap）** | 发布场景与优先级、版本列车（如 v0.1/v0.5/v0.8/v0.9/v1.0）、高层里程碑与目标时间窗、范围/non-goals、成功指标、待决策点 | 详细 WBS/任务清单、每项验收脚本、逐周排期、实现设计 |
+| **顶层计划（Master Plan）** | 工作流（含公共底座/发布工程水平工作流）、里程碑分解、交付物与验收门、依赖与关键路径、资源与估算假设、风险、Owner、子计划映射、变更控制 | 某个设备的寄存器/接口细节、具体代码改法、单次评审批次步骤 |
+| **子项目计划（Project Plans）** | 项目范围与目标（引用 roadmap/master）、技术路线与契约、工作包与里程碑、跨项目接口/依赖、详细验收标准与 demo/证据、风险、排期 | 重定义顶层规划的场景/时间线、重复抄写其他子计划内容 |
+| **工作包 / 批次计划** | 背景、范围、步骤/提交拆分、验证方法、退出条件、回滚/风险 | 作为长期路线或顶层承诺；完成后只留历史记录 |
+
+## 3. 目录结构与迁移状态
+
+目标布局：
+
+```text
+docs/
+  reference/vision.md              # 愿景（长期）
+  plans/
+    README.md                      # 本文件：规则 + 模板 + 注册表
+    roadmap.md                     # 顶层规划（由 release-roadmap 收敛）
+    master-plan.md                 # 顶层计划
+    projects/
+      dpu.md                       # DPU（Sapphire/Corundum）
+      gpgpu.md                     # Sagora GPGPU
+      arm-m6g.md                   # ARM server（M6g.metal）
+      riscv-server.md              # RISC-V server（Spinel）
+      rdma.md                      # VIRTIO-RDMA / GPUDirect / 多卡
+    strategy/                      # 战略（parked/历史）
+  status/                          # live 状态（status.json 及生成物）
+  reviews/                         # 评审报告
+  memory/                          # 收口、调试经验、历史工作包与归档
+```
+
+**当前迁移状态（2026-12-22）：** 这是第一步，现行计划文档仍在
+`docs/memory/`，由上表注册表记录“当前文档 → 规划落点”；后续迁移时同步更新
+链接、`plan_id` frontmatter 和 `MEMORY.md` 索引。历史 completed 计划与工作包
+不搬入 `plans/`，保留在 `memory/`（必要时归档到 `memory/archive/`）。
+
+## 4. 编号规则
+
+### 4.1 格式
+
+| 对象 | 格式 | 示例 | 说明 |
+|---|---|---|---|
+| 计划文档 ID | `PLAN-<AREA>[-<SEQ>]` | `PLAN-REL`、`PLAN-MASTER`、`PLAN-DPU`、`PLAN-ARM-M6G`、`PLAN-RVSRV`、`PLAN-RDMA` | 计划文档 frontmatter 写 `plan_id`，并在本文件注册表登记 |
+| 顶层规划里程碑 | `REL-M<n>` | `REL-M0`…`REL-M8` | 仅顶层规划/顶层计划使用；当前 `release-roadmap.md` 暂写 `M0–M8`，迁移时统一 |
+| 子项目里程碑 | `<AREA>-M<n>` | `DPU-M0`…`DPU-M5` | 必须带计划前缀；在注册表映射到 `REL-M<n>` |
+| 子项目阶段 | `<AREA>-S<n>` | `ARM-S0`…`ARM-S6` | m6g 阶段 0–6 的稳定编号 |
+| 工作包 / 评审批次 | `REV-<YYYYMMDD>` / `-B<n>`；`WP-<YYYYMMDD>-<n>` | `REV-20261222-B1` | 一次性任务；完成即归档，不进入长期编号空间 |
+| 决策 | `DEC-<NNN>` | `DEC-001` | 全局递增、不可变；被替代写 `superseded by DEC-xxx`；当前 `D1–D6` 迁移为 `DEC-001`…`DEC-006` |
+| 发布场景 | `1–6`；`6.1 / 6.2 / 6.3` | 场景 6.3 | **6 个发布场景（1–6），场景 6 含 6.1/6.2/6.3，6.3 不是独立场景 7** |
+
+规则：
+
+1. **不复用**：编号作废后不回收；范围变化用新编号或 `superseded` 注明替代者。
+2. **子计划必须带前缀**：`DPU-M0` 不能写成裸 `M0`；跨文档只引用 `REL-M<n>`
+   或带前缀的编号。
+3. **场景编号与计划里程碑分开**：场景属于发布范围（`1–6 / 6.1–6.3`），里程碑
+   属于进度管理（`REL-M<n>`）。
+4. **历史编号冻结**：`A0–A7`、`5A/5B`、`P0–P8`、`CLI-UX P0–P2`、`K0–K8`、
+   `D1–D4`、`H2`、`b1–b5` 等保留原义、不再新增；新文档引用时加限定词
+   （如 `Platform P3`、`CLI-UX P1`），避免与同名编号混淆。
+5. **不建裸 `M` 新用法**：新计划一律带 `PLAN-` / 区域前缀；历史文档中的
+   `M0–M5` / `M0–M8` 在迁移时一并改写。
+
+### 4.2 现行编号冲突处理
+
+| 冲突 | 处理 |
+|---|---|
+| `dpu-roadmap.md` 的 `M0–M5` vs 顶层发布 `M0–M8` | 顶层保留 `REL-M0`…`REL-M8`；DPU 本地里程碑改 `DPU-M0`…`DPU-M5`，并在注册表映射（`DPU-M0` 契约冻结→`REL-M0`；`DPU-M1` Gen1 bring-up→`REL-M2–REL-M3`；`DPU-M2` Gen1 验收→`REL-M3`；`DPU-M3` Gen2 基础→2b 后置；`DPU-M4` Gen2 集成→2a 部分 `REL-M5`；`DPU-M5` Gen3 探索→post-v1.0 长期路线） |
+| 顶层规划里的 `D1–D6` 决策 vs 历史 `D1–D4` 工作包 | 新决策统一 `DEC-001`…`DEC-006`；历史 `D1–D4` 冻结为 legacy，不再用于新决策 |
+| `CLI-UX P0–P2` vs 平台 `P0–P8` | 两者均为 legacy；新文档写全称（`Platform P3`、`CLI-UX P1`） |
+| 评审批次 `b1–b5` | 仅限 `review-2026-12-22-*` 上下文内使用；新评审用 `REV-<YYYYMMDD>[-B<n>]` |
+
+## 5. 计划注册表
+
+### 5.1 现行 / 规划中的计划
+
+| Plan ID | 层级 | 状态 | 当前文档 | 规划落点 | 备注 |
+|---|---|---|---|---|---|
+| `PLAN-REL` | 顶层规划 | proposed | [`../../memory/release-roadmap.md`](../memory/release-roadmap.md) | `docs/plans/roadmap.md` | 待拆分出顶层计划；M0–M8 暂写裸 M，迁移时改 `REL-M0`…`REL-M8`；M0 决策 D1–D6 待确认 |
+| `PLAN-MASTER` | 顶层计划 | planned | —（待创建） | `docs/plans/master-plan.md` | 从 `PLAN-REL` 拆出工作流、验收门、依赖/资源/风险与子计划映射 |
+| `PLAN-DPU` | 子项目计划 | active | [`../../memory/dpu-roadmap.md`](../memory/dpu-roadmap.md) | `docs/plans/projects/dpu.md` | 维护 DPU Gen1/Gen2 范围与 exit criteria；本地里程碑改 `DPU-M0`…`DPU-M5`；对应 `REL-M2–M3`（Gen1）、`REL-M5`（2a），2b 后置 Preview |
+| `PLAN-DPU-REQ` | 子项目需求背景 | planned | [`../../memory/sapphire-dpu-plan.md`](../memory/sapphire-dpu-plan.md) | `docs/plans/projects/dpu.md`（或需求附录） | Corundum NIC/Sapphire 需求与契约素材；不定义发布时间线，范围以 `PLAN-DPU` + `PLAN-REL` 为准 |
+| `PLAN-ARM-M6G` | 子项目计划 | planned | [`../../memory/m6g-metal-arm64-ovmf-plan.md`](../memory/m6g-metal-arm64-ovmf-plan.md) | `docs/plans/projects/arm-m6g.md` | 阶段 0–6 改 `ARM-S0`…`ARM-S6`；对应 `REL-M6` |
+| `PLAN-GPG-ISA` | GPGPU 设计输入 | proposed | [`../../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | `docs/plans/projects/gpgpu.md`（引用） | RVV + Xgpu 草案；与 Sagora GPGPU ISA/ABI 的关系待 `DEC` 决策 |
+| `PLAN-ARCH` | 架构工作入口 | active | [`../../memory/architecture-work-plan.md`](../memory/architecture-work-plan.md) | 保留 `memory/` 入口 | 阶段计划与 live 状态由 `status.json`/`status/roadmap.md` 驱动 |
+| `PLAN-NPU-ABI` | 接口规范/计划 | active | [`../../memory/plans/npu-abi.md`](../memory/plans/npu-abi.md) | 保留 `memory/plans/` | 已实现初版，作为后续兼容扩展输入 |
+| `PLAN-K230` | 历史计划 | completed | [`../../memory/plans/k230-modeling-plan.md`](../memory/plans/k230-modeling-plan.md) | `memory/archive/` | K0–K4 已收口 |
+| `PLAN-SUPPORT` | 历史计划 | superseded | [`../../memory/plans/platform-support-plan.md`](../memory/plans/platform-support-plan.md) | `memory/archive/` | 由 [`../status/coverage.md`](../status/coverage.md) 取代 |
+
+### 5.2 愿景 / 战略（宏观，非执行计划）
+
+| ID | 类型 | 状态 | 文档 | 说明 |
+|---|---|---|---|---|
+| `VISION-PLATFORM` | 愿景 | active | [`../reference/vision.md`](../reference/vision.md)、[`../memory/component-platform-vision.md`](../memory/component-platform-vision.md) | 初心、原则、达成标准（项目宪法） |
+| `STRAT-BIZ` | 战略（parked） | parked | [`../../memory/plans/strategy.md`](../memory/plans/strategy.md) | 产品/商业策略备忘 |
+| `VISION-AI` | 愿景（parked） | parked | [`../../memory/plans/ai-chip-platform-vision.md`](../memory/plans/ai-chip-platform-vision.md) | AI 芯片平台愿景 |
+| `VISION-8S` | 愿景（parked） | parked | [`../../memory/plans/riscv-8s-dpu-vision.md`](../memory/plans/riscv-8s-dpu-vision.md) | GPGPU+DPU 新计算平台设想 |
+
+> **缺失待建：** `PLAN-MASTER`（顶层计划）、GPGPU / RISC-V server / RDMA 子项目
+> 计划（`PLAN-GPGPU`、`PLAN-RVSRV`、`PLAN-RDMA`）以及独立决策台账
+> （`DEC-###`）。它们从 `PLAN-REL` 和 M0 决策派生，不在本文件先行编造内容。
+
+## 6. 模板
+
+### 6.1 顶层规划（Roadmap）
+
+```markdown
+---
+name: release-roadmap
+plan_id: PLAN-REL
+description: ...
+status: proposed
+---
+# 顶层规划：...
+## 1. 定位与目标（引用愿景）
+## 2. 发布场景（编号 1–6；场景 6 含 6.1/6.2/6.3）
+## 3. 版本列车与高层里程碑（REL-M<n>、目标时间窗、入口/退出主题）
+## 4. 范围与非目标
+## 5. 成功标准与决策点（DEC-###）
+## 6. 与下层计划的关系（指向 PLAN-MASTER / 子项目计划）
+```
+
+### 6.2 顶层计划（Master Plan）
+
+```markdown
+---
+name: master-plan
+plan_id: PLAN-MASTER
+description: ...
+status: proposed
+---
+# 顶层计划：...
+## 1. 依据与范围（引用 PLAN-REL 版本）
+## 2. 工作流与里程碑 WBS（含公共底座/发布工程水平工作流）
+## 3. 依赖与关键路径
+## 4. 交付物与验收门（每项对应 evidence/测试命令）
+## 5. 资源假设与排期
+## 6. 风险与缓解
+## 7. 子项目计划映射（PLAN-DPU / PLAN-GPGPU / PLAN-ARM-M6G / ...）
+## 8. 变更控制
+```
+
+### 6.3 子项目计划（Project Plan）
+
+```markdown
+---
+name: dpu-plan
+plan_id: PLAN-DPU
+description: ...
+status: planned
+---
+# 子项目计划：...
+## 1. 目标与范围（引用 REL-M<n> 与 PLAN-MASTER）
+## 2. 技术路线与契约（接口、依赖、兼容性）
+## 3. 里程碑与工作包（<AREA>-M/S<n>）
+## 4. 验收标准与证据（demo/测试/CI/已知限制）
+## 5. 跨项目接口与依赖
+## 6. 风险与缓解
+## 7. 排期与状态引用（不抄写 live 状态）
+```
+
+### 6.4 工作包 / 批次计划（Work Package）
+
+```markdown
+# 批次计划：...
+## 1. 背景与目标
+## 2. 范围（文件/模块/契约）
+## 3. 步骤与提交拆分
+## 4. 验证命令与回归
+## 5. 退出条件与回滚/风险
+```
+
+## 7. 维护规则
+
+1. **单一归属**：每个现行计划只落在一个文档；上层引用下层时只给链接和编号，
+   不重复抄写其内容。子项目计划不得重定义顶层规划的场景/版本边界。
+2. **状态取值**：`proposed / planned / active / completed / superseded / archived / parked`
+   （与 `scripts/status.py` 的 memory 状态校验一致）；计划文档 frontmatter 必须
+   含 `name`、`description`、`status`；本目录下的计划文档必须含 `plan_id`。
+3. **状态与证据分离**：计划不维护“完成百分比”；live 状态只改
+   [`../status/status.json`](../status/status.json) 并 `./run.sh status render`；
+   验收证据写 `reviews/`、`memory/` 或运行证据包。
+4. **变更控制**：
+   - 顶层规划（范围/版本/时间窗）变更 → 需 Owner 确认并在决策台账登记；
+   - 顶层计划在规划边界内滚动调整 → 更新依赖/资源/风险与子计划映射；
+   - 子项目计划在顶层计划边界内迭代 → 不反向改上层；
+   - 工作包完成后不修改历史结论，用 closeout/证据记录结果。
+5. **编号治理**：新计划先在本文件 §5 注册 `plan_id`，再创建/移动文档；编号按
+   §4 规则分配，不复用、不混用裸 `M`；历史编号冻结清单见 §4.1。
+6. **入口同步**：新增/移动计划文档时同步更新本文件注册表、
+   [`../README.md`](../README.md)（文档地图）、[`../project-map.md`](../project-map.md)
+   与 `MEMORY.md` 索引（如涉及 memory 文档），并运行 `./run.sh status check`。
+7. **后续校验（待实现）**：在 `scripts/status.py` 中增加 `plan_id` 注册表覆盖、
+   `PLAN-*` 格式与 `DEC-###` 引用存在性检查；当前先人工维护注册表。

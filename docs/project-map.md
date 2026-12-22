@@ -84,6 +84,7 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 | 为什么做这个项目、什么算做成 | [`reference/vision.md`](reference/vision.md) |
 | 现在做什么、做到哪 | [`status.json`](status/status.json)、[`memory/current-plan.md`](memory/current-plan.md)、[`status/roadmap.md`](status/roadmap.md) |
 | 全场景发布路线与里程碑 | [`memory/release-roadmap.md`](memory/release-roadmap.md) + 子计划 [`memory/dpu-roadmap.md`](memory/dpu-roadmap.md)、[`memory/m6g-metal-arm64-ovmf-plan.md`](memory/m6g-metal-arm64-ovmf-plan.md) |
+| 计划分级、模板与编号规则 | [`plans/README.md`](plans/README.md) |
 | 场景能力覆盖/缺口 | [`status/coverage.md`](status/coverage.md) |
 | 架构契约与设计规范 | `rhetsim:docs/INDEX.md`（`architecture/`、`design/`） |
 | 组件怎么写、快速模式 | `rhetsim:docs/guides/component-dev-guide.md`、`rhetsim:docs/guides/quick-mode.md` |

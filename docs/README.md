@@ -15,6 +15,7 @@
 | 文档 | 用途 |
 |---|---|
 | [`project-map.md`](project-map.md) | 一页总图：社区/项目、发布场景、路线与状态、文档导航入口 |
+| [`plans/README.md`](plans/README.md) | 计划体系入口：层级定义、模板、编号规则与计划注册表 |
 | [`status/status.json`](status/status.json) | **唯一手写 live 状态**：release、pinned refs、phases、focus |
 | [`status/roadmap.md`](status/roadmap.md) | 统一路线图与阶段计划（顶部状态块由 `status.json` 生成） |
 | [`status/coverage.md`](status/coverage.md) | 异构 SoC 覆盖矩阵与缺口优先级（A6 coverage gate 解析此文件） |
@@ -85,5 +86,8 @@
    memory 索引覆盖/状态/标签一致性，以及（`repos/rhetsim` 存在时）
    `rhetsim:docs/...` 跨仓库引用存在性。跨仓库引用使用 `rhetsim:` /
    `rhetsim-dev-platform:` 前缀，不参与本地链接解析。
+
+现行规划/计划的层级、模板与编号规则见 [`plans/README.md`](plans/README.md)；
+`memory/` 保留历史工作包、收口记录与归档。
 
 新增非 memory 文档时，请在本页登记并运行 `./run.sh status check`。
