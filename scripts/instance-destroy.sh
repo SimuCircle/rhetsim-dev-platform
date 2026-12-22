@@ -26,6 +26,8 @@ if [ "$YES" -eq 0 ]; then
     [[ "$answer" =~ ^[Yy]$ ]] || { echo "aborted"; exit 1; }
 fi
 
+python3 "$ROOT/scripts/lib/ports.py" release --locks-dir "$LOCKS_DIR" \
+    --instance "$INSTANCE" 2>/dev/null || true
 rm -rf "$ws"
 for repo in "$REPOS_DIR/rhetsim" "$REPOS_DIR/software/linux" "$REPOS_DIR/software/opensbi" \
             "$REPOS_DIR/software/rhetsim-initramfs"; do

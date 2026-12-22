@@ -46,6 +46,20 @@ The SSH agent socket is forwarded when `SSH_AUTH_SOCK` is set. `--kvm` adds
 `--device /dev/kvm` and joins the host kvm group, which the x86 KVM instances
 and tests need.
 
+### Running instances inside the container sandbox
+
+`./run.sh start <instance> --sandbox=oci` reuses the same image and
+docker/podman runtime for an isolated simulator invocation. It mounts the
+repository at its host absolute path, uses host networking, passes `/dev/kvm`
+when present, forwards `RHETSIM_*` environment variables and applies
+`--cpus`/`--mem-limit`/`--pids` limits through container flags. Select a
+different image with `RHETSIM_SANDBOX_IMAGE` (for example
+`ghcr.io/simucircle/rhetsim-dev-platform:latest`) and expose extra read-only
+host paths with `RHETSIM_SANDBOX_MOUNTS=path1:path2`. Because the image's glibc
+is 2.35, simulator binaries built against newer host glibc libraries should be
+run with `--sandbox=bwrap` or built inside the image instead. See
+[`build.md`](build.md) for all isolation options.
+
 ## Smoke gate
 
 ```bash

@@ -35,6 +35,8 @@ if [ "$YES" -eq 0 ]; then
     [[ "$answer" =~ ^[Yy]$ ]] || { echo "aborted"; exit 1; }
 fi
 
+python3 "$ROOT/scripts/lib/ports.py" release --locks-dir "$LOCKS_DIR" \
+    --instance "$INSTANCE" 2>/dev/null || true
 if [ "$ALL" -eq 1 ]; then
     rm -rf "$ws"
     log "removed instance workspace: $ws"

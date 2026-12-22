@@ -48,7 +48,11 @@ for f in \
     scripts/package-sdk-env.sh \
     scripts/publish-release.sh \
     scripts/tests/sdk-release.sh \
-    scripts/lib/verify_release_manifest.py; do
+    scripts/lib/verify_release_manifest.py \
+    scripts/lib/ports.py \
+    scripts/lib/cgroup_exec.py \
+    scripts/sandbox-exec.sh \
+    scripts/tests/isolation.sh; do
     check_file "$f"
 done
 

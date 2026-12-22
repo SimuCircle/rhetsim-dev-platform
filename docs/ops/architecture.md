@@ -48,8 +48,9 @@ An instance is a disposable environment with:
   `src/rhetsim` for the simulator and DTB; `./run.sh test sim` runs the simulator
   workspace tests there.
 - `config/` — materialized copy of `env/instances/<name>/`.
-- `run/` — persistent disk overlays plus per-run sessions (`state`, `snapshot`,
-  `ports.json`, `pid`).
+- `run/` — persistent disk overlays plus per-run sessions (`run.json`,
+  `ports.json`, `pid`, `limits.json`, `sandbox.json`); `run/lock` serializes
+  active runs.
 
 Instance definitions are versioned; instance workspaces are not. You can delete
 `workspace/instances/<name>/` at any time and recreate it from the definition.
@@ -75,11 +76,27 @@ Instance definitions are versioned; instance workspaces are not. You can delete
   (`flock`). Different instances can run in parallel.
 - Logs and run state are always per-run (`logs/<run-id>/`, `run/sessions/<run-id>/`),
   so parallel instances never share mutable files.
+- Per-instance TCP ports are allocated under a global `flock` on
+  `workspace/locks/ports.lock` and recorded in `workspace/locks/ports.json`;
+  dead-PID leases are reclaimed automatically. Config and simulator arguments
+  may use `{port:NAME}` placeholders (expanded by `start`), and each run keeps
+  its mapping in `run/sessions/<run-id>/ports.json` plus
+  `RHETSIM_PORT_<NAME>` / `RHETSIM_PORTS_FILE` environment variables.
+- Host resource limits use cgroup v2 (`--cpus`, `--mem-limit`, `--pids`,
+  `--io-weight`, or `[limits]`): direct cgroup files when the hierarchy is
+  writable, otherwise `systemd-run --user --scope --collect`. A scope-side
+  verifier makes missing controllers fail closed instead of silently ignoring
+  limits, and per-run cgroups are removed on exit.
+- An optional sandbox backend (`--sandbox=bwrap|oci|auto`, or `[run] sandbox`)
+  wraps the simulator: `bwrap` provides a read-only root filesystem, writable
+  `workspace/` and `rhetsim-runs/`, private user/pid/ipc/uts/cgroup namespaces,
+  host networking and `/dev/kvm` pass-through; `oci` reuses the container image
+  and runtime with the repository mounted at the same absolute path, host
+  networking and `/dev/kvm` pass-through. Run metadata lives in
+  `run/sessions/<run-id>/{limits.json,sandbox.json}`.
 - `x86-kvm` instances can select a per-scenario unit manifest with
   `start --scenario <name>`; `start` opens a tmux split with the outer x86
   console and the inner RISC-V UART when an interactive terminal is available.
-- Future work: per-instance port allocation (`workspace/locks/`), cgroup
-  resource limits, and an optional `--sandbox` (bubblewrap/OCI) backend.
 
 ## Build cache
 

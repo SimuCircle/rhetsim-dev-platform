@@ -19,9 +19,18 @@ PRINT_MANIFEST_ONLY=0
 PASSTHROUGH=()
 SCENARIO=""
 BOOT_MODE="${RHETSIM_BOOT:-}"
+CPU_LIMIT="${RHETSIM_CPU_LIMIT:-}"
+MEM_LIMIT="${RHETSIM_MEM_LIMIT:-}"
+PIDS_LIMIT="${RHETSIM_PIDS_LIMIT:-}"
+IO_WEIGHT="${RHETSIM_IO_WEIGHT:-}"
+NO_LIMITS=0
+SANDBOX_MODE="${RHETSIM_SANDBOX:-}"
+CGROUP_MODE="${RHETSIM_CGROUP_MODE:-}"
 boot_mode=""
 distro_args=()
 run_args=()
+PORT_NAMES=()
+PORTS_LEASED=0
 
 usage() {
     cat <<EOF
@@ -38,6 +47,23 @@ Instance selection:
   --distro          Boot the distribution image/kernel declared in [distro]
   --dc1             Emit the v2 host/DPU domain manifest (distro + inner OS)
   --print-manifest-only  Write the run manifest and print its path, do not boot
+
+Run isolation:
+  --cpus N          Host CPU limit in cores (e.g. 0.5, 2; overrides [limits] cpus)
+  --mem-limit SIZE  Host memory limit (e.g. 512M, 2G; overrides [limits] memory)
+  --pids N          Host task limit (overrides [limits] pids)
+  --io-weight N     Host cgroup io.weight 1..10000 (overrides [limits] io_weight)
+  --no-limits       Ignore [limits] and CLI resource limits for this run
+  --cgroup-mode M   auto|direct|systemd (env RHETSIM_CGROUP_MODE)
+  --sandbox[=M]     auto|bwrap|oci|none (default: [run] sandbox or none);
+                    bare --sandbox means auto; env RHETSIM_SANDBOX
+  --no-sandbox      Disable the configured sandbox for this run
+
+Named TCP ports in simulator/config strings use the `{port:NAME}` placeholder
+(e.g. socket-listen:127.0.0.1:{port:net}); port allocation is serialized
+through workspace/locks/ports.json and recorded in run/sessions/<run-id>/ports.json.
+Run metadata (ports.json, pid, limits.json, sandbox.json) lives in the session
+directory; the active lease is released when the run exits.
 
 Everything else is passed to rhetsim, e.g. --batch, --steps N, --trace ...,
 --no-jit, --log-level debug. Test-driver flags listed in rhetsim:docs/design/cli-ux.md select
@@ -74,6 +100,28 @@ while [ $# -gt 0 ]; do
         --distro) BOOT_MODE=distro; shift ;;
         --dc1) DC1=1; shift ;;
         --print-manifest-only) PRINT_MANIFEST_ONLY=1; shift ;;
+        --cpus|--cpu-limit) CPU_LIMIT="$2"; shift 2 ;;
+        --cpus=*|--cpu-limit=*) CPU_LIMIT="${1#*=}"; shift ;;
+        --mem-limit|--memory-limit|--mem-max) MEM_LIMIT="$2"; shift 2 ;;
+        --mem-limit=*|--memory-limit=*|--mem-max=*) MEM_LIMIT="${1#*=}"; shift ;;
+        --pids|--pids-limit|--tasks-max) PIDS_LIMIT="$2"; shift 2 ;;
+        --pids=*|--pids-limit=*|--tasks-max=*) PIDS_LIMIT="${1#*=}"; shift ;;
+        --io-weight) IO_WEIGHT="$2"; shift 2 ;;
+        --io-weight=*) IO_WEIGHT="${1#*=}"; shift ;;
+        --no-limits) NO_LIMITS=1; shift ;;
+        --cgroup-mode) CGROUP_MODE="$2"; shift 2 ;;
+        --cgroup-mode=*) CGROUP_MODE="${1#*=}"; shift ;;
+        --sandbox)
+            if [ $# -ge 2 ] && [[ "${2:-}" != -* ]]; then
+                SANDBOX_MODE="$2"
+                shift 2
+            else
+                SANDBOX_MODE=auto
+                shift
+            fi
+            ;;
+        --sandbox=*) SANDBOX_MODE="${1#*=}"; shift ;;
+        --no-sandbox) SANDBOX_MODE=none; shift ;;
         --help|-h) usage; exit 0 ;;
         *) PASSTHROUGH+=("$1"); shift ;;
     esac
@@ -88,6 +136,44 @@ validate_instance_name "$INSTANCE"
 ws="$(instance_workspace "$INSTANCE")"
 [ -d "$ws" ] || die "instance '$INSTANCE' not found; run scripts/instance-create.sh $INSTANCE"
 load_instance_env "$INSTANCE"
+
+if [ "$NO_LIMITS" -eq 1 ]; then
+    CPU_LIMIT=""
+    MEM_LIMIT=""
+    PIDS_LIMIT=""
+    IO_WEIGHT=""
+else
+    [ -n "$CPU_LIMIT" ] || CPU_LIMIT="$(instance_config_get "$INSTANCE" limits cpus "")"
+    [ -n "$MEM_LIMIT" ] || MEM_LIMIT="$(instance_config_get "$INSTANCE" limits memory "")"
+    [ -n "$PIDS_LIMIT" ] || PIDS_LIMIT="$(instance_config_get "$INSTANCE" limits pids "")"
+    [ -n "$IO_WEIGHT" ] || IO_WEIGHT="$(instance_config_get "$INSTANCE" limits io_weight "")"
+fi
+
+if [ -z "$SANDBOX_MODE" ]; then
+    SANDBOX_MODE="$(instance_config_get "$INSTANCE" run sandbox "")"
+fi
+
+case "$CGROUP_MODE" in
+    ""|auto|direct|systemd) ;;
+    *) die "invalid cgroup mode '$CGROUP_MODE' (expected auto, direct or systemd)" ;;
+esac
+export RHETSIM_CGROUP_MODE="${CGROUP_MODE:-${RHETSIM_CGROUP_MODE:-auto}}"
+
+case "$SANDBOX_MODE" in
+    ""|none) SANDBOX_MODE="" ;;
+    container|docker|podman) SANDBOX_MODE=oci ;;
+    auto|bwrap|oci) ;;
+    *) die "invalid sandbox backend '$SANDBOX_MODE' (expected auto, bwrap, oci or none)" ;;
+esac
+
+if [ -n "$CPU_LIMIT$MEM_LIMIT$PIDS_LIMIT$IO_WEIGHT" ]; then
+    validate_limits=(python3 "$ROOT/scripts/lib/cgroup_exec.py" --validate)
+    [ -z "$CPU_LIMIT" ] || validate_limits+=(--cpus "$CPU_LIMIT")
+    [ -z "$MEM_LIMIT" ] || validate_limits+=(--memory "$MEM_LIMIT")
+    [ -z "$PIDS_LIMIT" ] || validate_limits+=(--pids "$PIDS_LIMIT")
+    [ -z "$IO_WEIGHT" ] || validate_limits+=(--io-weight "$IO_WEIGHT")
+    "${validate_limits[@]}" >/dev/null
+fi
 
 uses_test_driver_flag() {
     local arg name
@@ -111,6 +197,26 @@ uses_test_driver_flag() {
         esac
     done
     return 1
+}
+
+collect_port_names() {
+    local text name
+    for text in "$@"; do
+        [ -n "$text" ] || continue
+        while [[ "$text" =~ \{port:([A-Za-z0-9_.-]+)\} ]]; do
+            name="${BASH_REMATCH[1]}"
+            case " ${PORT_NAMES[*]:-} " in
+                *" $name "*) ;;
+                *) PORT_NAMES+=("$name") ;;
+            esac
+            text="${text#*"${BASH_REMATCH[0]}"}"
+        done
+    done
+}
+
+expand_port_value() {
+    python3 "$ROOT/scripts/lib/ports.py" expand --file "$session/ports.json" -- "$1" |
+        tr -d '\0'
 }
 
 default_bin="$ws/bin/rhetsim"
@@ -399,6 +505,49 @@ session="$ws/run/sessions/$RUN_ID"
 logdir="$ws/logs/$RUN_ID"
 mkdir -p "$session" "$logdir"
 ln -sfn "$RUN_ID" "$ws/logs/latest"
+
+PORT_NAMES=()
+collect_port_names "${PASSTHROUGH[@]}" "${run_args[@]}" "${distro_args[@]}" \
+    "${net_backend:-}" "${distro_net:-}" "${RHETSIM_ARGS:-}"
+alloc_cmd=(python3 "$ROOT/scripts/lib/ports.py" allocate
+    --locks-dir "$LOCKS_DIR" --instance "$INSTANCE" --run-id "$RUN_ID"
+    --pid "$$" --output "$session/ports.json" --latest-output "$ws/run/ports.json")
+for port_name in "${PORT_NAMES[@]}"; do
+    alloc_cmd+=(--name "$port_name")
+done
+"${alloc_cmd[@]}"
+PORTS_LEASED=1
+printf '%s\n' "$$" > "$session/pid"
+printf '%s\n' "$$" > "$ws/run/pid"
+
+cleanup_run() {
+    if [ "$PORTS_LEASED" -eq 1 ]; then
+        python3 "$ROOT/scripts/lib/ports.py" release --locks-dir "$LOCKS_DIR" \
+            --instance "$INSTANCE" --run-id "$RUN_ID" >/dev/null 2>&1 || true
+        PORTS_LEASED=0
+    fi
+}
+trap cleanup_run EXIT
+
+while IFS='=' read -r port_env_key port_env_value; do
+    [ -n "$port_env_key" ] && export "$port_env_key=$port_env_value"
+done < <(python3 "$ROOT/scripts/lib/ports.py" expand --file "$session/ports.json" --env)
+export RHETSIM_PORTS_FILE="$session/ports.json"
+
+if [ "${#PORT_NAMES[@]}" -gt 0 ]; then
+    mapfile -d '' PASSTHROUGH < <(python3 "$ROOT/scripts/lib/ports.py" expand \
+        --file "$session/ports.json" -- "${PASSTHROUGH[@]}")
+    mapfile -d '' run_args < <(python3 "$ROOT/scripts/lib/ports.py" expand \
+        --file "$session/ports.json" -- "${run_args[@]}")
+    mapfile -d '' distro_args < <(python3 "$ROOT/scripts/lib/ports.py" expand \
+        --file "$session/ports.json" -- "${distro_args[@]}")
+    if [ -n "${net_backend:-}" ]; then
+        net_backend="$(expand_port_value "$net_backend")"
+    fi
+    if [ -n "${distro_net:-}" ]; then
+        distro_net="$(expand_port_value "$distro_net")"
+    fi
+fi
 
 if [ "$machine_type" = "x86-kvm" ] && [ -z "$MANIFEST" ]; then
     MANIFEST="$session/manifest.toml"
@@ -696,6 +845,10 @@ fi
 
 if [ -n "${RHETSIM_ARGS:-}" ]; then
     read -r -a extra_args <<< "$RHETSIM_ARGS"
+    if [ "${#PORT_NAMES[@]}" -gt 0 ]; then
+        mapfile -d '' extra_args < <(python3 "$ROOT/scripts/lib/ports.py" expand \
+            --file "$session/ports.json" -- "${extra_args[@]}")
+    fi
     cmd+=("${extra_args[@]}")
 fi
 if [ "$machine_type" = "x86-kvm" ]; then
@@ -710,18 +863,92 @@ else
     cmd+=("${PASSTHROUGH[@]}")
 fi
 
-python3 - "$session/run.json" "$INSTANCE" "$RUN_ID" "$ROOT" "${cmd[@]}" <<'PY'
+sim_cmd=("${cmd[@]}")
+limit_flags=()
+[ -z "$CPU_LIMIT" ] || limit_flags+=(--cpus "$CPU_LIMIT")
+[ -z "$MEM_LIMIT" ] || limit_flags+=(--memory "$MEM_LIMIT")
+[ -z "$PIDS_LIMIT" ] || limit_flags+=(--pids "$PIDS_LIMIT")
+[ -z "$IO_WEIGHT" ] || limit_flags+=(--io-weight "$IO_WEIGHT")
+
+sandbox_mode="$SANDBOX_MODE"
+if [ -n "$sandbox_mode" ]; then
+    case "$sandbox_mode" in
+        auto)
+            if command -v bwrap >/dev/null 2>&1; then
+                sandbox_mode=bwrap
+            elif { [ -n "${CONTAINER_RUNTIME:-}" ] && command -v "$CONTAINER_RUNTIME" >/dev/null 2>&1; } ||
+                command -v docker >/dev/null 2>&1 || command -v podman >/dev/null 2>&1; then
+                sandbox_mode=oci
+            else
+                die "sandbox=auto requested but neither bubblewrap nor docker/podman is available"
+            fi
+            ;;
+        bwrap)
+            command -v bwrap >/dev/null 2>&1 || die "sandbox=bwrap requested but bwrap is not installed"
+            ;;
+        oci)
+            if [ -n "${CONTAINER_RUNTIME:-}" ]; then
+                command -v "$CONTAINER_RUNTIME" >/dev/null 2>&1 ||
+                    die "container runtime '$CONTAINER_RUNTIME' not found"
+            else
+                command -v docker >/dev/null 2>&1 || command -v podman >/dev/null 2>&1 ||
+                    die "sandbox=oci requested but neither docker nor podman is installed"
+            fi
+            ;;
+    esac
+fi
+
+if [ -n "$sandbox_mode" ]; then
+    sandbox_args=("$ROOT/scripts/sandbox-exec.sh" --backend "$sandbox_mode"
+        --meta "$session/sandbox.json")
+    if [ "$sandbox_mode" = "oci" ] && [ ${#limit_flags[@]} -gt 0 ]; then
+        sandbox_args+=("${limit_flags[@]}" --limits-meta "$session/limits.json")
+    fi
+    sandbox_args+=(-- "${cmd[@]}")
+    cmd=("${sandbox_args[@]}")
+fi
+if [ ${#limit_flags[@]} -gt 0 ] && [ "$sandbox_mode" != "oci" ]; then
+    cgroup_cmd=(python3 "$ROOT/scripts/lib/cgroup_exec.py"
+        --instance "$INSTANCE" --run-id "$RUN_ID" --meta "$session/limits.json")
+    [ -z "$CGROUP_MODE" ] || cgroup_cmd+=(--mode "$CGROUP_MODE")
+    cgroup_cmd+=("${limit_flags[@]}" -- "${cmd[@]}")
+    cmd=("${cgroup_cmd[@]}")
+fi
+
+python3 - "$session/run.json" "$INSTANCE" "$RUN_ID" "$ROOT" "$session/ports.json" \
+    "$$" "$sandbox_mode" "$CPU_LIMIT" "$MEM_LIMIT" "$PIDS_LIMIT" "$IO_WEIGHT" "$batch" \
+    "${sim_cmd[@]}" <<'PY'
 import datetime
 import json
+import os
 import sys
 
-path, instance, run_id, cwd, *argv = sys.argv[1:]
+(path, instance, run_id, cwd, ports_path, pid, sandbox, cpus, memory, pids,
+ io_weight, batch, *argv) = sys.argv[1:]
+ports = {}
+if os.path.exists(ports_path):
+    with open(ports_path, encoding="utf-8") as fh:
+        ports = json.load(fh).get("ports", {})
+limits = {
+    key: value
+    for key, value in (
+        ("cpus", cpus),
+        ("memory", memory),
+        ("pids", pids),
+        ("io_weight", io_weight),
+    )
+    if value
+}
 payload = {
     "instance": instance,
     "run_id": run_id,
     "cwd": cwd,
+    "pid": int(pid),
     "argv": argv,
-    "batch": "--batch" in argv,
+    "batch": bool(int(batch)),
+    "ports": ports,
+    "limits": limits,
+    "sandbox": sandbox or None,
     "started_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
 }
 with open(path, "w", encoding="utf-8") as f:
@@ -746,6 +973,15 @@ else
     if [ "$batch" -eq 1 ]; then
         log "uart log: $logdir/uart.log"
     fi
+fi
+if [ "${#PORT_NAMES[@]}" -gt 0 ]; then
+    log "ports: $session/ports.json"
+fi
+if [ -n "$sandbox_mode" ]; then
+    log "sandbox: $sandbox_mode"
+fi
+if [ ${#limit_flags[@]} -gt 0 ]; then
+    log "limits: $session/limits.json (cpus=${CPU_LIMIT:-unset} memory=${MEM_LIMIT:-unset} pids=${PIDS_LIMIT:-unset} io_weight=${IO_WEIGHT:-unset})"
 fi
 
 set +e

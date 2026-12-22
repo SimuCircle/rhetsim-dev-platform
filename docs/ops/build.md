@@ -120,6 +120,55 @@ Common instance configuration (`env/instances/<name>/instance.toml`):
 - **Quick mode**: `rhetsim -machine virt -m 64M -smp 2 -bios ... -kernel ...
   -initrd ... -nographic` builds the manifest from presets and generates the
   DTB; see `rhetsim:docs/guides/quick-mode.md`.
+
+### Run isolation, ports and limits
+
+`./run.sh start` serializes one active run per instance and records each run's
+runtime metadata in `workspace/instances/<name>/run/sessions/<run-id>/`
+(`run.json`, `ports.json`, `pid`, optional `limits.json` and `sandbox.json`).
+The active run's port leases are released when it exits; `clean`/`destroy`
+also drop any leases for the instance.
+
+- **Per-instance ports**: use `{port:NAME}` in a simulator/config string, for
+  example `[net] backend = "socket-listen:127.0.0.1:{port:net}"` or an
+  explicit flag. `start` allocates a free TCP port under a global lock in
+  `workspace/locks/ports.json`, replaces the placeholder in config and
+  simulator arguments, and exports `RHETSIM_PORT_<NAME>` and
+  `RHETSIM_PORTS_FILE=<session>/ports.json` to the simulator. The default
+  range is `40000..49999` (`RHETSIM_PORT_START` / `RHETSIM_PORT_END`).
+- **Host resource limits**: set `[limits]` in `instance.toml`
+  (`cpus`, `memory`, `pids`, `io_weight`) or override per run with
+  `--cpus N`, `--mem-limit SIZE`, `--pids N` and `--io-weight N`; pass
+  `--no-limits` to ignore `[limits]`. Limits map to cgroup v2 `cpu.max`,
+  `memory.max`, `pids.max` and `io.weight`. On an unprivileged host without a
+  writable cgroup hierarchy, `start` uses `systemd-run --user --scope` and
+  verifies the requested controllers were applied; missing controllers fail
+  closed (CPU/IO limits need the `cpu`/`io` controllers delegated to the user
+  slice, or `RHETSIM_CGROUP_BASE=<delegated cgroup dir>` for direct mode).
+  `--cgroup-mode auto|direct|systemd` selects the backend explicitly.
+- **Sandbox backend**: `--sandbox` (`auto`), `--sandbox=bwrap`,
+  `--sandbox=oci` or `[run] sandbox` wraps the simulator. `bwrap` runs with a
+  read-only root filesystem, writable `workspace/` and `rhetsim-runs/`, private
+  user/pid/ipc/uts/cgroup namespaces, host networking and `/dev/kvm` when
+  present. `oci` runs in the dev container image (`RHETSIM_SANDBOX_IMAGE`,
+  default `RHETSIM_CONTAINER_IMAGE` or `rhetsim-dev-platform:local`) with
+  `CONTAINER_RUNTIME` (docker/podman), the repository bind-mounted at the same
+  absolute path, host networking and `/dev/kvm` when present; extra host paths
+  can be exposed read-only with `RHETSIM_SANDBOX_MOUNTS=path1:path2`. With OCI,
+  resource limits are passed to the container runtime. Host binaries must be
+  compatible with the image's glibc baseline (see
+  [`container.md`](container.md)); use bwrap or build inside the image for
+  host-built artifacts. `--no-sandbox` disables a configured default for one
+  run.
+- Validate the isolation helpers without booting a simulator:
+
+```bash
+./run.sh test isolation
+```
+
+The gate exercises concurrent port allocation, placeholder expansion through
+`instance-run`, invalid-limit rejection, cgroup enforcement when available,
+and bubblewrap/fake-OCI command construction.
 - **Reuse existing tree**: during migration, skip a full rebuild by linking an
   existing `rhet/` tree:
 
