@@ -77,6 +77,11 @@ H 扩展/EL2/EL3、SMMU、server 级虚拟化、NUMA 深化、ACPI、server 挂 
 
 - `platforms/cpu/server/spinel/`（machine/board/soc 分层）+
   `env/instances/spinel/`（或 `Spinel`，按现有实例命名规则定）；
+- 平台声明 prerequisite：在
+  `simulator/rhetsim-manifest/src/data/embedded_platforms.rs` 登记
+  `spinel`（`arch = "riscv64"`，machine/board/soc/profile 分层；若需要
+  quick preset 则同时在 `EMBEDDED_QUICK_PLATFORMS` 表登记入口），
+  quick/default 解析由 manifest 表驱动，不在 control 层硬编码平台数据；
 - 多核/多域配置由 manifest/instance 参数化，沿用 `status.json`/实例模型
   与 `./run.sh` 流程。
 

@@ -46,6 +46,13 @@ metadata:
   - `platforms/cpu/server/m6g-metal/soc/graviton2.toml`
     （`name = "graviton2"`，CPU、GICv3、memory bus 等）
 - 平台 profile 名称为 `m6g-metal`。
+- 平台声明 prerequisite：在模拟器
+  `simulator/rhetsim-manifest/src/data/embedded_platforms.rs` 注册
+  `m6g-metal` / `graviton2` 分层入口（machine/board/soc/profile），
+  `arch = "aarch64"`；manifest 的 `normalize_arch` 与
+  `supported_arches` 已接受 `aarch64`（别名 `arm64`/`arm64-v8a`/
+  `armv8`），后续新增平台只需按表登记并由 `machine.toml` 声明
+  `arch = "aarch64"`，不在 control 层复制拓扑或资产。
 
 ### 2. CPU type：Neoverse N1
 
