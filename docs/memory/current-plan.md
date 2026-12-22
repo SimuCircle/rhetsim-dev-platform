@@ -2,8 +2,8 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `b42d33e8affc` · updated 2026-12-23. Current focus: Post-A7 focus:
-> platform follow-ups P3/P7 (收敛与深入优先), then platform expansion.
+> pinned `b42d33e8affc` · updated 2026-12-23. Current focus: Post-A7 focus: P7
+> follow-ups (收敛与深入优先), then platform expansion.
 >
 > Source of truth: `docs/status/status.json`; rendered by
 > `./run.sh status render` into `README.md`, `docs/status/roadmap.md` and this
@@ -24,10 +24,6 @@
 
 ## Active queue
 
-- **P3 — SDK consumer CI**：add consumer-side CI that downloads a released
-  `rhetsim-cli` / `rhetsim-sdk-env` asset from GitHub, builds the example and
-  boots it end to end; release process and assets are in
-  [`../ops/release.md`](../ops/release.md).
 - **P7 — JIT/SMP follow-ups**：page-level TB invalidation is stopped/archived
   (2026-12-23); maintain the MTTCG/JIT benchmark baselines and investigate the
   safe free-running/MTTCG performance drift on the current pin; see

@@ -26,7 +26,7 @@ metadata:
 
 | 场景 | 当前源码状态 | 主要缺口 |
 |---|---|---|
-| **1. x86-kvm** | ✅ `x86-kvm` 实例完整：OVMF+ACPI、virtio-pci、virtio-iommu、SR-IOV/vDPA、热插拔；`x86-kvm-dpu` 已有 baremetal/inner/shell/vdpa/sriov/virtio 场景 | 发布工程：OVMF/镜像目前是宿主本地资产；P3 consumer CI 未完成（P4 发布自动化/运行隔离已收口） |
+| **1. x86-kvm** | ✅ `x86-kvm` 实例完整：OVMF+ACPI、virtio-pci、virtio-iommu、SR-IOV/vDPA、热插拔；`x86-kvm-dpu` 已有 baremetal/inner/shell/vdpa/sriov/virtio 场景 | 发布工程：OVMF/镜像目前是宿主本地资产；P3 consumer CI 与 P4 发布自动化/运行隔离已收口 |
 | **2. K230 嵌入式 AI** | ✅ K1–K8 能力 + K4 门禁：C908 双核、Linux+RT-Smart、KPU/AI2D 功能/性能模型、媒体链 | 公开可复现资产：vendor K230 SDK v2.0 / 官方 SD 镜像 / kmodel 不在 `./run.sh fetch` 里，需要获取脚本+hash 或公开替代 |
 | **3. RISC-V server（Spinel）** | ✗ 只有 `riscv-virt` 2-hart；PLIC/CLINT/Sstc 有，AIA 明确未实现（CSR trap），无 H 扩展/SMMU/NUMA server 拓扑 | 需要新建 `spinel` 平台/实例、多域参考拓扑、多核 SMP 启动、server 基线定义；`riscv-virt` 的 virtio-pci 路径未接通（文档要求用 virtio-mmio） |
 | **4. ARM server** | ◐ `rhetsim-cpu-arm` 有 AArch64 执行 + cortex-a53/57/72 profile，ARM64 Linux DTB boot 测试存在 | 无 Neoverse N1、无 ARM ACPI describer、无 OVMF/fw_cfg MMIO/PSCI、无 GICv3 ITS/LPI、无 SMMU、无 M6g 平台/实例；`projects/arm-m6g.md` 的 `ARM-S0`–`ARM-S6` 已写好但未执行 |
@@ -86,8 +86,8 @@ metadata:
 
 ### REL-M0 — 收口、契约冻结与发布地基（约 3–4 周，2027-01）
 
-- 把 2026-12-22 评审已收口项固化为回归基线；处理 P3（consumer CI）、
-  P7 做决策（P4 发布自动化/运行隔离已收口）。
+- 把 2026-12-22 评审已收口项固化为回归基线；P7 做决策（P3 consumer CI 与
+  P4 发布自动化/运行隔离已收口）。
 - 冻结 6 组契约/决策（见 [`decisions.md`](decisions.md)）：DPU Gen1 布局与
   Corundum 版本/驱动（`DEC-002`）；GPGPU ISA/执行/ABI 与 LLM 目标
   （`DEC-001`）；VIRTIO-RDMA/GPUDirect（`DEC-003`）；ARM M6g 与 RISC-V
@@ -217,7 +217,7 @@ metadata:
 - 全场景 Supported/Preview/Planned 矩阵；公开资产/构建脚本（x86+ARM
   OVMF、kernel/rootfs/initramfs、K230 资产获取、LLM 模型 hash、手动驱动
   源码）；一命令容器示例；公开 CI 从干净环境跑通且无 skip-as-pass；
-  P3 consumer CI；文档/Quick Start/已知限制；合规审计
+  文档/Quick Start/已知限制；合规审计
   （QEMU TCG 洁净室口径、LICENSE/NOTICE、CLA/DCO、BlueField 仅架构参考
   声明、旧品牌映射）；证据包/digest；外部设计伙伴按文档复现；打 `v1.0`。
 

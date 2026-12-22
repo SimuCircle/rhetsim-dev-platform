@@ -2,8 +2,9 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
-> complete; post-review D4 cleanup closed; P4 release automation/runtime
-> isolation closed; open platform phases P3/P7; simulator-closeout track
+> complete; post-review D4 cleanup closed; P3 release assets/SDK consumer CI
+> closed; P4 release automation/runtime isolation closed; open platform phases
+> P7; simulator-closeout track
 > (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2
 > 与 2026-12-22 评审 5 批次 done，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
@@ -26,7 +27,7 @@
 | P0 | Done | 仓库骨架、实例模型、脚本与 reuse-existing 启动路径 |
 | P1 | Done | Fetch/版本锁与可选 toolchain/rootfs 工具 |
 | P2 | Done | 可复现模拟器/OpenSBI/Linux 构建与预构建 rootfs |
-| P3 | In progress | SDK 发布资产与 software-platform 本地闭环完成；已发布资产的 consumer CI 待补 |
+| P3 | Done | SDK 发布资产与 consumer CI：GitHub Release v0.3.3（CLI/env 双资产）、release workflow/provenance 与 software-platform consumer CI（下载→构建→hello→打包验证）完成 |
 | P4 | Done | 发布自动化与运行隔离：release workflow/publish-release.sh、validation-only dispatch、per-instance 端口分配、cgroup 限制、bwrap/OCI sandbox 与 isolation gate 完成 |
 | P5 | Done | 模拟器 CPU profiles M1–M4 与 SoC/Board/Machine 拓扑 M5 |
 | P6 | Done | QEMU 风格 quick CLI 与生成式 DTB |
@@ -95,10 +96,13 @@ Implementation evidence, digests, limitations and debugging notes are kept in
 
 ## 2. Platform phases (P0–P8)
 
-Completed phases: P0 (skeleton), P1 (lock/fetch), P2 (default build), P4
-(release automation and runtime isolation), P5 (CPU profiles and
-SoC/Board/Machine topology), P6 (quick CLI and generated DTBs), P8 (x86 KVM
-and heterogeneous PCIe SoC).
+Completed phases: P0 (skeleton), P1 (lock/fetch), P2 (default build), P3
+(release assets and SDK consumer CI), P4 (release automation and runtime
+isolation), P5 (CPU profiles and SoC/Board/Machine topology), P6 (quick CLI
+and generated DTBs), P8 (x86 KVM and heterogeneous PCIe SoC).
+
+P3 evidence and usage: [`../memory/p3-closeout.md`](../memory/p3-closeout.md)
+and [`../ops/release.md`](../ops/release.md).
 
 P4 evidence and usage: [`../memory/p4-closeout.md`](../memory/p4-closeout.md),
 [`../ops/release.md`](../ops/release.md), and
@@ -106,10 +110,6 @@ P4 evidence and usage: [`../memory/p4-closeout.md`](../memory/p4-closeout.md),
 
 Open phases:
 
-- **P3 — SDK and consumer**：release assets and the software-platform local
-  loop are done; published consumer CI that downloads a released asset,
-  builds the example and boots it is still pending. Release details:
-  [`../ops/release.md`](../ops/release.md).
 - **P7 — JIT/SMP performance**：tiering, fast TLB, WFI fast-forward, TB cache
   merge, MTTCG and 4/8-hart support are done. Page-level TB invalidation is
   stopped/archived (2026-12-23) after the remap-without-store gap and the ~17%
@@ -120,6 +120,9 @@ Open phases:
 
 Planned backlog:
 
+- **Scenario SDK publish**：在 software 平台实现场景 SDK 真实 GitHub Release
+  发布（当前 `publish-sdk.sh` 仅 dry-run），见
+  [`../memory/scenario-sdk-publish-followup.md`](../memory/scenario-sdk-publish-followup.md)。
 - **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一 `QEMU_EFI.fd` +
   OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；阶段 `ARM-S0`–`ARM-S6`，
   见 [`../plans/projects/arm-m6g.md`](../plans/projects/arm-m6g.md)。
@@ -133,9 +136,9 @@ Planned backlog:
 ## 3. Next focus
 
 `status.json` records the current focus: the completed A0–A7 / 5A/5B /
-CLI-UX / P4 tracks are closed, the remaining platform phases are P3/P7, and
-the planned backlog records ARM-M6G and DPU-SAPPHIRE. The remaining ecosystem
-work is:
+CLI-UX / P3 / P4 tracks are closed, the remaining platform phase is P7, and
+the planned backlog records Scenario SDK publish, ARM-M6G and DPU-SAPPHIRE.
+The remaining ecosystem work is:
 
 - real external simulator adapters (QEMU/SystemC/RTL process transport on top
   of the A7.3b boundary declarations);

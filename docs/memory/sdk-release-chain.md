@@ -128,8 +128,12 @@ release gate 新增 `--allow-existing-tag`（platform `7570c6b`）：当
 - P4 发布自动化与运行隔离已收口，见 [[p4-closeout]]：`.github/workflows/release.yml`
   + `scripts/publish-release.sh` 负责打包/发布与 validation-only dispatch；
   端口分配、cgroup 限制与 bwrap/OCI sandbox 已接入 `instance-run`。
-- 远端 software 仓库 consumer CI 仍待真实 GitHub Release 资产触发；后续场景
-  在 software 仓库加 scenario 源与构建，复用同一 env。
+- P3 已收口（2026-12-23，见 [[p3-closeout]]）：v0.3.3 两个发布资产（CLI
+  到 `SimuCircle/rhetsim`、env 到 `SimuCircle/rhetsim-dev-platform`）已发布，
+  software 仓 consumer CI 下载已发布资产并完成构建/`hello`/打包验证
+  （run `51156211410`，digest `fnv1a64:5f6ddd1848254428`）。
+- software 仓场景 SDK 真实 GitHub Release 发布仍待实现（当前
+  `publish-sdk.sh` 仅 dry-run），见 [[scenario-sdk-publish-followup]]。
 
 相关：[[dev-platform-architecture]]、[[dev-platform-layout]]、
 [[k230-modeling-plan]]。
