@@ -12,7 +12,7 @@
 - [Component Kit naming](component-kit-naming.md) — 正式名 RhetSim Component Kit (RCK)，不要叫 Component SDK
 - [Manifest authoring model](manifest-authoring-model.md) — 作者面 units/buses → 展开为 domains/boundaries/scopes
 - [IP protection](ip-protection.md) — IP 保护策略入口（正文在 docs/reference）
-- [Licensing and attribution](licensing.md) — Apache-2.0；OpenFunTech/HetWorld 归属与发布要求
+- [Licensing and attribution](licensing.md) — Apache-2.0；OpenFunTech/SimuCircle 归属与发布要求
 - [Dev-platform architecture](dev-platform-architecture.md) — 两仓模型：模拟器开发仓 vs SDK 场景分发仓
 - [Dev-platform layout](dev-platform-layout.md) — 仓库目录、instance 模型与 patch 层
 - [Machine profiles](machine-profile.md) — 所有 machine 差异都是声明式配置，通用 runtime 解释，无 per-machine handler
@@ -132,6 +132,7 @@
 ## 参考拓扑、边界与历史工作
 
 - [Sapphire DPU plan](sapphire-dpu-plan.md) — 先建模 Corundum NIC，再构建 Sapphire DPU（RISC-V 控制面、SR-IOV VF、ACL/流表、隧道、加解密/压缩、QoS、遥测、virtio-net/blk）[planned]
+- [DPU roadmap](dpu-roadmap.md) — Sapphire DPU 代际路线：BlueField-2 基线建模 → BlueField-3/4 演进，VIRTIO-RDMA/virtio-nvme 独立项目后集成 [active]
 - [Heterogeneous RISC-V SoC](hetero-riscv-soc.md) — PCIe 4-hart RISC-V SoC、DMA/IOMMU/vDPA 全栈
 - [Hetero SoC instance](hetero-soc-instance.md) — x86-kvm-dpu instance 与内外 Linux 场景
 - [x86 KVM](x86-kvm.md) — bzImage/ACPI/SMP、OVMF/fw_cfg、virtio-iommu/PCI、qcow2/slirp

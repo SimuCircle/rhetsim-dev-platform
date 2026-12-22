@@ -8,6 +8,8 @@ metadata:
 
 # Corundum NIC + Sapphire DPU 需求、方案与开发计划
 
+> 代际路线与 BlueField-2/3/4 对标见 [dpu-roadmap.md](dpu-roadmap.md)。
+
 ## 背景与目标
 
 分两阶段推进，且第二阶段复用第一阶段成果，不重新造一套网卡：
