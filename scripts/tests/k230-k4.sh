@@ -115,10 +115,12 @@ run_step clippy env CARGO_TARGET_DIR="$CARGO_TARGET_DIR" \
     -p rhetsim-k230-ai2d -p rhetsim-ai2d-k230-perf \
     --all-targets --no-deps -- -D warnings
 run_step unit_tests env CARGO_TARGET_DIR="$CARGO_TARGET_DIR" \
-    cargo test --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-cpu-riscv -p rhetsim-tcg -p rhetsim-misc-k230 -p rhetsim-io-mailbox \
-    -p rhetsim-io-k230-media -p rhetsim-kpu-k230 -p rhetsim-kpu-k230-perf \
-    -p rhetsim-k230-ai2d -p rhetsim-ai2d-k230-perf
+    cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-tests \
+    --test components-cpu-riscv-tcg_contract \
+    --test unit-rhetsim-tcg-engine_cache-tests \
+    --test unit-rhetsim-tcg-host_backend-tests \
+    --test unit-rhetsim-kpu-k230-perf-provider-tests \
+    --test unit-rhetsim-ai2d-k230-perf-provider-tests
 
 if [ "$BUILD" -eq 1 ]; then
     # build-simulator.sh probes pkg-config before its cache lookup, so the

@@ -150,14 +150,14 @@ run_step fixture_same_isa_profile cargo test --manifest-path "$src/Cargo.toml" \
 run_step fixture_plugin_ip_metadata cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test plugin-abi --test cli-plugin --test ip-package
 run_step host_backend_contract cargo test --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-tcg --test host_backend
+    -p rhetsim-tests --test unit-rhetsim-tcg-host_backend-tests
 run_step profile_contract cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test unit-rhetsim-cpu-riscv-profile-tests \
     --test unit-rhetsim-cpu-arm-profile-tests
 run_step riscv_tcg_contract cargo test --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-cpu-riscv --test tcg_contract
+    -p rhetsim-tests --test components-cpu-riscv-tcg_contract
 run_step arm_tcg_contract cargo test --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-cpu-arm --test tcg_contract
+    -p rhetsim-tests --test components-cpu-arm-tcg_contract
 run_step cpu_conformance cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test components-cpu-riscv-conformance \
     --test components-cpu-arm-conformance

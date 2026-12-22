@@ -57,10 +57,11 @@ run_log clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-misc-hotplug-virtio-pci -p rhetsim-manifest \
     -p rhetsim-control -p rhetsim-cli -p rhetsim-builtin -p rhetsim-tests \
     --all-targets --no-deps -- -D warnings
-run_log core_tests cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-core --lib
+run_log core_tests cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-tests --test unit-rhetsim-core-capability-tests
 run_log hotplug_tests cargo test --manifest-path "$src/Cargo.toml" \
-    -p rhetsim-hotplug -p rhetsim-bus-pci -p rhetsim-virtio \
-    -p rhetsim-virtio-blk -p rhetsim-misc-hotplug-virtio-pci
+    -p rhetsim-tests --test unit-rhetsim-hotplug-ready-tests \
+    --test unit-rhetsim-virtio-pci-tests
 run_log slot_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test manifest-slots --test cli-slots --test cli-hotplug
 run_log cli_build cargo build --manifest-path "$src/Cargo.toml" -p rhetsim-cli --bins
