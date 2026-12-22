@@ -8,6 +8,10 @@ metadata:
 
 # M6g.metal：ARM64 + OVMF + ACPI + AlmaLinux distro 需求、方案与开发计划
 
+> 发布归属：对应顶层 [`release-roadmap.md`](release-roadmap.md) 的 M6（ARM
+> server，先作模板再带 RISC-V server）；本文维护阶段 0–6 的实现与验收标准，
+> 发布时间线见该文档。
+
 ## 背景与目标
 
 在 `rhetsim-dev-platform` 创建一个名为 `M6g.metal` 的实例/工作区，并在

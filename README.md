@@ -1,9 +1,19 @@
 # RhetSim Dev Platform
 
+[English](./README.md) | [简体中文](./README.zh-CN.md)
+
 Source/build domain for [RhetSim](https://github.com/SimuCircle/rhetsim): fetch pinned
 component sources, build the cross toolchain, simulator, firmware, kernel and
 initramfs, run isolated instances, and publish the rhetsim and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
+
+New here? Start with the one-page [project map](docs/project-map.md).
+
+> **Language note:** The English README is the GitHub default entry and is kept
+> in sync with the Chinese translation; internal plans and the knowledge base
+> are authoritative in Chinese, and status is sourced from
+> [docs/status/status.json](docs/status/status.json) (the generated status block
+> lives in this file).
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status: Architecture A0–A7, migration Phases 5A/5B, CLI-UX P0–P2,

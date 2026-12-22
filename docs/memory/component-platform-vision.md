@@ -1,6 +1,7 @@
 ---
 name: component-platform-vision
 description: 项目初心入口：8 条目标（积木化/可插拔/统一接口/原生异构/功能性能切换/证据/可观测/贡献者优先）与 9 条原则（正文见 docs/reference/vision.md）
+status: active
 metadata:
   type: project
 ---

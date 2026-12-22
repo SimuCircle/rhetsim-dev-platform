@@ -26,8 +26,8 @@ metadata:
 
 用同一套 RhetSim 底座，在 **x86-kvm、RISC-V 嵌入式 AI（K230）、RISC-V
 server（Spinel）、ARM server、x86-kvm + Sapphire DPU、x86-kvm + Sagora
-GPGPU（含开源大模型）、GPGPU + DPU 多卡 RDMA** 七条场景上，把真实开源软件
-栈端到端跑通，并产出公开、可复现、可验证的证据。
+GPGPU（含开源大模型）** 六个发布场景上（场景 6 含 6.1 / 6.2 / 6.3 多卡
+RDMA 阶段），把真实开源软件栈端到端跑通，并产出公开、可复现、可验证的证据。
 
 ## 1. 现状盘点（源码事实，2026-12-22，pin `72cc7fb0`）
 
@@ -294,13 +294,16 @@ RISC-V+GPGPU 融合 CPU（HetArch 长周期项）、Windows/其他 RTOS。
 
 ## 8. 与现有计划的关系
 
-- [`dpu-roadmap.md`](dpu-roadmap.md)：本路线采用其 Gen1（BlueField-2
-  基线）定义与 exit criteria，但把 Gen2 拆为 2a/2b，并把 VIRTIO-RDMA/
-  GPUDirect 提前到发布必需路径（6.3）。
-- [`m6g-metal-arm64-ovmf-plan.md`](m6g-metal-arm64-ovmf-plan.md)：作为
-  本路线 M6 的执行计划，不另起一套。
-- [`sapphire-dpu-plan.md`](sapphire-dpu-plan.md)：Corundum NIC 的寄存器/
-  队列/驱动契约抽取素材；Gen1 范围以 BlueField-2-like 最小子集为准。
-- [`current-plan.md`](current-plan.md) 与 `docs/status/status.json`：
-  本路线确认前仍是 proposed；确认后由 status.json 驱动 active queue 与
-  生成块。
+本文是推荐的**顶层发布计划**（proposed）；子计划保留各自细节，不重复
+定义发布时间线：
+
+| 子计划 | 对应里程碑 | 分工 |
+|---|---|---|
+| [`dpu-roadmap.md`](dpu-roadmap.md) | M2–M5 | 本文定 M2 Corundum、M3 DPU Gen1、M5 2a 的发布范围与时间线；`dpu-roadmap.md` 维护 DPU Gen1/Gen2 的功能范围与 exit criteria 细节（本文引用，不另抄一套）；Gen3 仅保留为其内部长期路线 |
+| [`sapphire-dpu-plan.md`](sapphire-dpu-plan.md) | M2 背景 | Corundum NIC 寄存器/队列/驱动契约抽取与两阶段需求/方案素材；Gen1 范围以 BlueField-2-like 最小子集为准 |
+| [`m6g-metal-arm64-ovmf-plan.md`](m6g-metal-arm64-ovmf-plan.md) | M6 | ARM server（M6g.metal）阶段 0–6 实现与验收标准的执行计划，不另起一套 |
+| [`../status/roadmap.md`](../status/roadmap.md)、[`current-plan.md`](current-plan.md) | Live | 仍由 `status.json` 驱动；本路线确认前为 proposed，M0 决策确认后由 `status.json` 跟踪 M 里程碑与 active queue |
+
+DPU Gen2 在本路线中拆为 **2a**（VIRTIO-RDMA/virtio-nvme + GPUDirect +
+最小 RoCE，发布必需，对应 M5）和 **2b**（VF/多 PF、PCIe switch/热插拔、
+e-switch/representor、RShim/管理面，Preview/后续，不阻塞 v1.0）。

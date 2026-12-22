@@ -69,12 +69,21 @@
    `docs/status/roadmap.md` 与 `docs/memory/current-plan.md` 的状态块。
 2. **设计文档不维护 live 状态**：实现范围、收口 digest、限制与门禁记录在
    `docs/memory/*.md` 或归档；设计文档在模拟器仓库维护。
-3. **memory 规则**：一个文件一个主题/事实，带 frontmatter；`MEMORY.md`
-   只保留一行短 hook；过时或重复记录合并/归档到 `memory/archive/` 或
-   `memory/plans/`，不保留重复正文。
-4. **维护检查**：`./run.sh status check` 校验状态块、pin-review latch、
-   所有非 memory 文档在 `docs/README.md` 的索引覆盖，以及 `README.md` 与
-   `docs/**/*.md`（`memory/archive` 除外）的相对链接。跨仓库引用使用
-   `rhetsim:` / `rhetsim-dev-platform:` 前缀，不参与本地链接解析。
+3. **memory 规则**：一个文件一个主题/事实，带 frontmatter；计划/路线/愿景文档
+   （`docs/memory/plans/*`，以及根目录文件名含 `plan`/`roadmap`/`vision`/
+   `strategy` 且非 `review`/`current-plan` 的文档）必须有 `status`，取值
+   `proposed / planned / active / completed / superseded / archived / parked`；
+   review/closeout/调试笔记不强制。`MEMORY.md` 只保留一行短 hook，所有非
+   archive memory 文档必须被索引，末尾状态标签若存在必须与 frontmatter 一致；
+   过时或重复记录合并/归档到 `memory/archive/` 或 `memory/plans/`，不保留重复正文。
+4. **语言口径**：英文 `README.md` 是 GitHub 默认入口，与 `README.zh-CN.md`
+   同步维护；内部计划、状态与知识库以中文文档为准；运行状态以
+   `docs/status/status.json` 为准。
+5. **维护检查**：`./run.sh status check` 校验状态块、pin-review latch、
+   所有非 memory 文档在 `docs/README.md` 的索引覆盖，`README.md`、
+   `README.zh-CN.md` 与 `docs/**/*.md`（`memory/archive` 除外）的相对链接，
+   memory 索引覆盖/状态/标签一致性，以及（`repos/rhetsim` 存在时）
+   `rhetsim:docs/...` 跨仓库引用存在性。跨仓库引用使用 `rhetsim:` /
+   `rhetsim-dev-platform:` 前缀，不参与本地链接解析。
 
 新增非 memory 文档时，请在本页登记并运行 `./run.sh status check`。

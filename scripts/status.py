@@ -6,9 +6,13 @@ writes the marked blocks in README.md, docs/status/roadmap.md and
 docs/memory/current-plan.md; `check` fails when a block is stale or when
 env/versions.toml pins changed since the last status review.  It also checks
 that every non-memory docs page is linked from docs/README.md and that relative
-Markdown links resolve (archived memory snapshots are excluded).  The check
-runs in the repository smoke test and in the closeout gates, so status and
-docs cannot drift silently.
+Markdown links resolve (archived memory snapshots are excluded).  The memory
+checks require every non-archive memory document to be indexed from
+docs/memory/MEMORY.md, require plan/roadmap/vision documents to carry a known
+frontmatter `status`, and keep index status tags consistent with it.  When
+repos/rhetsim is present, `rhetsim:docs/...` references are checked to exist.
+The check runs in the repository smoke test and in the closeout gates, so
+status and docs cannot drift silently.
 """
 import argparse
 import difflib
@@ -40,6 +44,19 @@ BEGIN_PREFIX = "<!-- status:begin"
 END_PREFIX = "<!-- status:end"
 ALLOWED_PHASE_STATUS = {"Done", "In progress", "Partial", "Planned"}
 REQUIRED_KEYS = {"schema", "updated", "release", "platform", "phases", "pinned"}
+MEMORY_DIR = DOCS_DIR / "memory"
+MEMORY_INDEX = MEMORY_DIR / "MEMORY.md"
+ALLOWED_MEMORY_STATUS = {
+    "proposed",
+    "planned",
+    "active",
+    "completed",
+    "superseded",
+    "archived",
+    "parked",
+}
+MEMORY_TAG_RE = re.compile(r"\[([a-z_]+)(?:[;\s][^\]]*)?\]\s*$")
+CROSS_REPO_RE = re.compile(r"rhetsim:docs/([A-Za-z0-9_./-]+)")
 
 
 def fail(message: str) -> "None":
@@ -275,7 +292,11 @@ def check_docs() -> tuple:
                 f"docs/README.md: missing link to {doc.relative_to(ROOT)}"
             )
     archive_dir = (memory_dir / "archive").resolve()
-    doc_paths = [ROOT / "README.md"] + sorted(
+    readmes = [ROOT / "README.md"]
+    zh_readme = ROOT / "README.zh-CN.md"
+    if zh_readme.exists():
+        readmes.append(zh_readme)
+    doc_paths = readmes + sorted(
         path
         for path in DOCS_DIR.rglob("*.md")
         if not path.resolve().is_relative_to(archive_dir)
@@ -291,6 +312,154 @@ def check_docs() -> tuple:
                     f"{path.relative_to(ROOT)}: broken link {target}"
                 )
     return problems, len(doc_paths), link_count
+
+
+def read_frontmatter_status(path: Path):
+    """Return the frontmatter status; None when no frontmatter, '' when absent."""
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        return None
+    end = text.find("\n---", 4)
+    if end == -1:
+        return None
+    for line in text[4:end].splitlines():
+        if line.startswith("status:"):
+            return line.split(":", 1)[1].strip().strip("\"'")
+    return ""
+
+
+def is_plan_doc(path: Path) -> bool:
+    """Plan/roadmap/vision/strategy records must declare a lifecycle status."""
+    if path.resolve() in (MEMORY_INDEX.resolve(),
+                          (MEMORY_DIR / "current-plan.md").resolve()):
+        return False
+    try:
+        rel = path.resolve().relative_to(MEMORY_DIR.resolve())
+    except ValueError:
+        return False
+    if len(rel.parts) > 1 and rel.parts[0] == "plans":
+        return True
+    if len(rel.parts) != 1:
+        return False
+    stem = path.stem.lower()
+    if "review" in stem:
+        return False
+    return any(word in stem for word in ("plan", "roadmap", "vision", "strategy"))
+
+
+def collect_memory_entries() -> dict:
+    """Map resolved memory files to their MEMORY.md index status tags."""
+    entries = {}
+    if not MEMORY_INDEX.exists():
+        return entries
+    for line in MEMORY_INDEX.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("- "):
+            continue
+        match = LINK_RE.search(_strip_code(line))
+        if not match:
+            continue
+        target = match.group(1)
+        if target.startswith("<") and target.endswith(">"):
+            target = target[1:-1]
+        if not target.endswith(".md"):
+            continue
+        clean = unquote(target.split("#", 1)[0])
+        resolved = (MEMORY_INDEX.parent / clean).resolve()
+        tag_match = MEMORY_TAG_RE.search(line.rstrip())
+        tag = tag_match.group(1) if tag_match else None
+        entries.setdefault(resolved, tag)
+    return entries
+
+
+def check_memory() -> tuple:
+    """Check memory index coverage, plan status fields and index tags."""
+    if not MEMORY_INDEX.exists():
+        return ["docs/memory/MEMORY.md: missing memory index"], 0
+    problems = []
+    entries = collect_memory_entries()
+    archive_dir = (MEMORY_DIR / "archive").resolve()
+    memory_files = sorted(
+        path
+        for path in MEMORY_DIR.rglob("*.md")
+        if path.resolve() != MEMORY_INDEX.resolve()
+        and not path.resolve().is_relative_to(archive_dir)
+    )
+    for path in memory_files:
+        rel = path.relative_to(ROOT)
+        if path.resolve() not in entries:
+            problems.append(
+                f"docs/memory/MEMORY.md: missing link to {rel}"
+            )
+        status = read_frontmatter_status(path)
+        if is_plan_doc(path):
+            if status is None:
+                problems.append(f"{rel}: missing frontmatter")
+            elif not status:
+                problems.append(
+                    f"{rel}: plan/roadmap/vision document needs a status field"
+                )
+        if status:
+            if status not in ALLOWED_MEMORY_STATUS:
+                problems.append(
+                    f"{rel}: unknown status {status!r} (allowed: "
+                    + ", ".join(sorted(ALLOWED_MEMORY_STATUS))
+                    + ")"
+                )
+            if path.resolve() in entries:
+                tag = entries[path.resolve()]
+                if tag:
+                    if tag != status:
+                        problems.append(
+                            f"docs/memory/MEMORY.md: {rel} tag [{tag}] != "
+                            f"frontmatter status {status!r}"
+                        )
+        elif path.resolve() in entries and entries[path.resolve()]:
+            problems.append(
+                f"docs/memory/MEMORY.md: {rel} has status tag "
+                f"[{entries[path.resolve()]}] but no frontmatter status"
+            )
+    return problems, len(memory_files)
+
+
+def check_cross_repo_refs() -> tuple:
+    """Check `rhetsim:docs/...` references against the fetched simulator repo."""
+    repo_docs = ROOT / "repos" / "rhetsim" / "docs"
+    if not repo_docs.is_dir():
+        return [], 0
+    archive_dir = (MEMORY_DIR / "archive").resolve()
+    doc_paths = [ROOT / "README.md"]
+    zh_readme = ROOT / "README.zh-CN.md"
+    if zh_readme.exists():
+        doc_paths.append(zh_readme)
+    doc_paths += sorted(
+        path
+        for path in DOCS_DIR.rglob("*.md")
+        if not path.resolve().is_relative_to(archive_dir)
+    )
+    problems = []
+    count = 0
+    for path in doc_paths:
+        if not path.exists():
+            continue
+        # Cross-repo references are usually written in inline code spans, so
+        # only fenced blocks are ignored here.
+        text = re.sub(
+            r"```.*?```",
+            "",
+            path.read_text(encoding="utf-8"),
+            flags=re.S,
+        )
+        for match in CROSS_REPO_RE.finditer(text):
+            ref = match.group(1)
+            if "..." in ref or "*" in ref:
+                continue
+            count += 1
+            if not (repo_docs / ref).exists():
+                problems.append(
+                    f"{path.relative_to(ROOT)}: missing cross-repo doc "
+                    f"rhetsim:docs/{ref}"
+                )
+    return problems, count
 
 
 def cmd_check(_args) -> int:
@@ -321,15 +490,19 @@ def cmd_check(_args) -> int:
         print("run `./run.sh status render` to regenerate them", file=sys.stderr)
         return 1
     doc_problems, doc_count, link_count = check_docs()
-    if doc_problems:
+    memory_problems, memory_count = check_memory()
+    xref_problems, xref_count = check_cross_repo_refs()
+    problems = doc_problems + memory_problems + xref_problems
+    if problems:
         print("status: documentation checks failed:", file=sys.stderr)
-        for problem in doc_problems:
+        for problem in problems:
             print(f"  {problem}", file=sys.stderr)
         return 1
     print(
         f"status: ok ({len(TARGETS)} generated blocks, "
         f"{len(components)} reviewed pins, {status['release']['tag']}; "
-        f"{doc_count} docs, {link_count} links)"
+        f"{doc_count} docs, {link_count} links, {memory_count} memory docs, "
+        f"{xref_count} cross-repo refs)"
     )
     return 0
 

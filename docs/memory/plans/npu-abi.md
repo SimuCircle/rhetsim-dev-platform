@@ -1,7 +1,7 @@
 ---
 name: npu-abi
 description: NPU ABI v0.1 草案：MMIO 寄存器、命令环/描述符、IRQ、Linux firmware/KMD/UMD 接口与 DT 节点
-status: implemented
+status: active
 metadata:
   type: project
 ---

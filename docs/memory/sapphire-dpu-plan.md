@@ -8,7 +8,10 @@ metadata:
 
 # Corundum NIC + Sapphire DPU 需求、方案与开发计划
 
-> 代际路线与 BlueField-2/3/4 对标见 [dpu-roadmap.md](dpu-roadmap.md)。
+> 代际路线与 BlueField-2/3/4 对标见 [dpu-roadmap.md](dpu-roadmap.md)；发布时间线
+> 与 M2–M5 里程碑拆分见顶层 [`release-roadmap.md`](release-roadmap.md)。本文是
+> Corundum NIC 与 Sapphire DPU 的需求/方案与契约抽取背景，退出标准以
+> [dpu-roadmap.md](dpu-roadmap.md) 为准。
 
 ## 背景与目标
 

@@ -1,6 +1,7 @@
 ---
 name: architecture-work-plan
 description: 架构工作计划入口：统一阶段计划见 docs/status/roadmap.md，live 状态只由 docs/status/status.json 生成块表达
+status: active
 metadata:
   type: project
 ---

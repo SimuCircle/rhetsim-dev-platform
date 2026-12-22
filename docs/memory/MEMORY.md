@@ -3,13 +3,13 @@
 - [User language: Chinese](user-language-chinese.md) — 默认中文回复
 - [Current plan](current-plan.md) — 当前 active queue（历史流水已归档；状态见 docs/status/status.json）
 - [Release roadmap](release-roadmap.md) — 功能模拟器全场景发布路线（M0 契约冻结 → v0.1 预览 → DPU Gen1 → GPGPU LLM → GPUDirect/多卡 → ARM/RISC-V server → v1.0）；含 M0 待确认决策清单 [proposed]
-- [Architecture work plan](architecture-work-plan.md) — 统一阶段计划/归档入口；状态只读 docs/status/status.json 生成块
-- [Docs status single source](docs-status-single-source.md) — status.json 渲染 3 个状态块；status check 校验块/索引/链接
+- [Architecture work plan](architecture-work-plan.md) — 统一阶段计划/归档入口；状态只读 docs/status/status.json 生成块 [active]
+- [Docs status single source](docs-status-single-source.md) — status.json 渲染 3 个状态块；status check 校验块/索引/链接/memory 状态/跨仓引用
 - [Platform model](platform-model.md) — 平台模型入口（正文在 rhetsim docs/architecture）
 - [IP model](ip-model.md) — 组件/IP 模型入口（正文在 rhetsim docs/architecture；A1 ModelEvidence 证据义务见 ip-model §3.1）
 - [Model cross-validation](model-cross-validation.md) — A2 canonical 事件/guarantee 消费/ModelTolerance 偏差包络与 control checker
 - [Timing / QoS](timing-qos.md) — A3 QosModel/DeterministicQos 契约、ClockDomain/TimingCoordinator 关系与 FabricQosDesc 落点
-- [Component platform vision](component-platform-vision.md) — 初心/原则入口（正文在 docs/reference/vision.md）
+- [Component platform vision](component-platform-vision.md) — 初心/原则入口（正文在 docs/reference/vision.md） [active]
 - [Component Kit naming](component-kit-naming.md) — 正式名 RhetSim Component Kit (RCK)，不要叫 Component SDK
 - [Manifest authoring model](manifest-authoring-model.md) — 作者面 units/buses → 展开为 domains/boundaries/scopes
 - [IP protection](ip-protection.md) — IP 保护策略入口（正文在 docs/reference）
@@ -86,8 +86,10 @@
 - [error rename](error-rename.md) — OmniError/OmniResult → RhetError/RhetResult 独立机械重命名（保留别名，插件 ABI 不变）
 - [HOTPLUG-H2 plan](hotplug-h2-plan.md) — HOTPLUG-H2 实施方案：slot 不变式/VF 门控/真实 IRQ 接线、生产 E1、HotplugContainer、ready gate 与 H2 child-domain 热插拔 [completed]
 - [HOTPLUG-H2 closeout](hotplug-h2.md) — HOTPLUG-H2 收口（slot 不变式、生产 E1、HotplugContainer/ReadyGate、domain templates/H2 child-domain 热插拔与门禁）
-- [Review 2026-12-21 follow-up plan](review-2026-12-21-plan.md) — 2026-12-21 评审后续 6 批次计划：GUEST-HARDEN-2、CPU-COMPLIANCE-2、CONTROL-REGRESS、SKIP-AS-PASS、DEVICE/IRQ、时间/MTTCG [in_progress]
+- [Review 2026-12-21 follow-up plan](review-2026-12-21-plan.md) — 2026-12-21 评审后续 6 批次计划：GUEST-HARDEN-2、CPU-COMPLIANCE-2、CONTROL-REGRESS、SKIP-AS-PASS、DEVICE/IRQ、时间/MTTCG [completed]
 - [Review 2026-12-22 follow-up plan](review-2026-12-22-plan.md) — 2026-12-22 评审后续 5 批次计划：critical 数据竞争与 guest 崩溃/卡死、调度/预算/PMP、插件 ABI、生命周期/资源、架构 Low 收口 [completed]
+- [Review 2026-12-22 batch 4 plan](review-2026-12-22-b4-plan.md) — 批次 4 实施计划：DPU/PCI/virtio/热插拔生命周期、控制面/CPU 状态、JIT/DMA 资源上限 [completed]
+- [Review 2026-12-22 batch 5 plan](review-2026-12-22-b5-plan.md) — 批次 5 实施计划：manifest/ACPI/conformance 边界、boot 规划与 entry 收敛、Low 清理与回归补齐 [completed]
 - [Review 2026-12-22 batch 1 closeout](review-2026-12-22-b1.md) — 批次 1 紧急小修：单 hart direct-DRAM 数据竞争、DPU blk 畸形链、inner virtio 非阻塞状态机、热插拔 detach INTx
 - [Review 2026-12-22 batch 2 closeout](review-2026-12-22-b2.md) — 批次 2 调度/预算/PMP：event-driven stop 时间、混合 scope 排空、JIT exec 预算与 SliceBudget overrun、PMP 区间相交
 - [Review 2026-12-22 batch 3 closeout](review-2026-12-22-b3.md) — 批次 3 插件 ABI 边界：class 表 stride/总范围上限、ops 原始字节校验与 Option 空指针安全、C 头/Rust/宿主角色集合对齐
@@ -112,7 +114,7 @@
 
 - [K230 reference](k230-reference.md) — 双 C908、KPU/AI2D/DPU、内存映射与启动链
 - [K230 modeling plan](plans/k230-modeling-plan.md) — K0–K4 模型清单与验收 [completed; 原文归档]
-- [K230 K0 spike](k230-kpu-spike.md) — GNNE/AI2D 寄存器与 K0 可行路径
+- [K230 K0 spike](k230-kpu-spike.md) — GNNE/AI2D 寄存器与 K0 可行路径 [completed]
 - [K230 IPCM](k230-ipcm.md) — IPCM 区/descriptor、双核命名空间与 mailbox
 - [K230 official RT-Smart](k230-official-rt.md) — UART3、STIMECMP 死循环、官方镜像启动
 - [K230 media chain](k230-media.md) — I2C/CSI/ISP/DSI/VSE 与 k230-media 检查
@@ -164,8 +166,8 @@
 - [Simulator platform roadmap](plans/simulator-platform-roadmap.md) — P0/P1/P2 早期路线图 [archived]
 - [P0 development plan](plans/p0-dev-plan.md) — B1→B2→B3→GPGPU/DRAM 步骤 [completed]
 - [P1 development plan](plans/p1-dev-plan.md) — RISC-V+NPU/DPU SR-IOV/NPU 垂直切片 [completed]
-- [NPU ABI](plans/npu-abi.md) — NPU MMIO/descriptor/IRQ/驱动 ABI（v0.1 已实现初版）
-- [RVV + Xgpu ISA draft](plans/rvv-gpgpu-isa-draft.md) — VLEN=256 与私有 MMA 编码草案
+- [NPU ABI](plans/npu-abi.md) — NPU MMIO/descriptor/IRQ/驱动 ABI（v0.1 已实现初版） [active]
+- [RVV + Xgpu ISA draft](plans/rvv-gpgpu-isa-draft.md) — VLEN=256 与私有 MMA 编码草案 [proposed]
 
 
 ## 归档快照（不参与链接检查）

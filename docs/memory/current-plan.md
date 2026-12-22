@@ -15,6 +15,10 @@
 > at [`archive/current-plan-2026-12.md`](archive/current-plan-2026-12.md).
 > Detailed evidence for completed work lives in the closeout notes indexed by
 > [`MEMORY.md`](MEMORY.md).
+>
+> **Proposed release track:** [`release-roadmap.md`](release-roadmap.md)
+> (status: `proposed`, M0 decisions D1–D6 pending) describes the full-scenario
+> release plan; it does not change this active queue until M0 is accepted.
 
 ## Active queue
 

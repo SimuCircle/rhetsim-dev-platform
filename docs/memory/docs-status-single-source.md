@@ -1,6 +1,6 @@
 ---
 name: docs-status-single-source
-description: docs/status/status.json is the single source of repository status; status.py renders three blocks and checks docs index/links/pins
+description: docs/status/status.json is the single source of repository status; status.py renders three blocks and checks docs index/links/pins, memory index/status consistency and cross-repo doc refs
 metadata:
   type: project
 ---
@@ -16,8 +16,11 @@ metadata:
 
 - `./run.sh status render` — 重新生成三个块。
 - `./run.sh status check` — 校验三块是否过期、pin-review latch、`docs/README.md`
-  是否链接所有非 memory 的 `docs/**/*.md`，以及 `README.md` / `docs/**/*.md`
-  （`docs/memory/archive/` 除外）的相对链接是否可解析。
+  是否链接所有非 memory 的 `docs/**/*.md`，`README.md` / `README.zh-CN.md` /
+  `docs/**/*.md`（`docs/memory/archive/` 除外）的相对链接是否可解析；校验所有
+  非 archive memory 文档被 `MEMORY.md` 索引、计划/路线/愿景 frontmatter
+  `status` 合法且与索引标签一致；在 `repos/rhetsim` 存在时校验
+  `rhetsim:docs/...` 跨仓库引用存在。
 - `./run.sh status accept-pins` — 审阅状态后记录当前 pin 并把 `updated`
   设为当天，然后自动渲染。
 
@@ -34,6 +37,8 @@ metadata:
 `./run.sh status render`。升级任何组件 pin 后，先复核 README/roadmap 的
 状态描述，再跑 `./run.sh status accept-pins`；不要绕过 latch。新增 dev-platform
 非 memory 文档时在 `docs/README.md` 登记；实现/收口细节写 memory，不写回
-设计文档。
+设计文档。新增/移动 memory 文档时同步 `MEMORY.md`（一行 hook 与
+`[status]` 标签），计划/路线文档补 `status` frontmatter，并跑
+`./run.sh status check`。
 
 相关：[[simulator-review]]、[[current-plan]]、[[dev-platform-layout]]。

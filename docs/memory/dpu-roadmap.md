@@ -13,6 +13,10 @@ metadata:
 > 范围：功能模拟器（functional）口径；性能/时序/cycle-accurate 建模后置，不在本路线
 > 的功能阶段验收内。
 >
+> 发布归属：本文维护 DPU Gen1/Gen2 的功能范围与 exit criteria 细节；发布时间线与
+> 里程碑拆分见顶层 [`release-roadmap.md`](release-roadmap.md)（Gen1 = M2–M3，
+> Gen2 2a = M5，2b 后置 Preview，Gen3 仅本文内部长期路线）。
+>
 > 相关文档：[sapphire-dpu-plan.md](sapphire-dpu-plan.md)（现有 Corundum NIC +
 > Sapphire DPU 需求/方案）、[2026-12-21 模拟器评审](../reviews/2026-12-21-simulator-review.md)、
 > [x86-kvm.md](x86-kvm.md)、[dc-1-x86-dpu.md](dc-1-x86-dpu.md)。
@@ -235,6 +239,10 @@ Gen3 DPU（长期 roadmap）
 目标，Gen2（M3–M4）在 Gen1 稳定并完成项目接口后推进；Gen3 不设当前发布日期。
 
 ## 7. 发布与场景关系
+
+> 顶层发布时间线与里程碑编号见 [`release-roadmap.md`](release-roadmap.md)：
+> 本文 Gen1 = M2–M3，Gen2 2a（VIRTIO-RDMA/virtio-nvme/GPUDirect）= M5，
+> Gen2 2b（VF/switch/热插拔/RShim）后置 Preview，Gen3 仅本文内部长期路线。
 
 - **开源功能模拟器发布**：
   - 先发 `RISC-V virt` + `K230` 的开发者预览，尽早获得社区反馈；
