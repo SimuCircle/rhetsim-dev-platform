@@ -13,7 +13,8 @@ tree in regular CI without building a platform. It enforces:
 * backend selection goes through unit/class declarations (`ExecutionBackendCapability`)
   rather than CLI machine dispatch;
 * every component registration crate is linked into rhetsim-builtin exactly
-  once (dependency + `pub use` anchor + unique registration symbols);
+  once (dependency + `pub use` anchor + unique component/model/provider/
+  profile-composer registration symbols);
 * production Rust uses the poison-recovering lock helpers from
   `rhetsim_core::sync` instead of lock unwrap/expect/silent-skip patterns.
 """
@@ -424,6 +425,7 @@ def check_component_registrations(src: Path, checks: Checks):
             for prefix, macro in (
                 ("rhetsim_kit::", "register_component!"),
                 ("rhetsim_kit::", "register_model_provider!"),
+                ("rhetsim_kit::", "register_profile_composer!"),
                 ("rhetsim_virtio_api::", "register_virtio_net_provider!"),
                 ("rhetsim_virtio_api::", "register_virtio_transport!"),
             ):
@@ -439,7 +441,7 @@ def check_component_registrations(src: Path, checks: Checks):
             continue
         if registration_count == 0:
             checks.fail(
-                f"component crate '{name}' has no register_component!/register_model_provider! registration"
+                f"component crate '{name}' has no component/model/provider/profile-composer registration"
             )
             continue
         registration_crates += 1
