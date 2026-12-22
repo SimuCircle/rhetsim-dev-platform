@@ -88,6 +88,9 @@ metadata:
 
 ## 批次 5：架构与 Low 收口（评审 §3.7–§3.8）
 
+> 状态：已完成（2026-12-22，rhetsim `e7e29b7a` + `81fe4b75` + `be7a1e5f` +
+> `b108d16a` + `72cc7fb0`，见 [[review-2026-12-22-b5]]）。
+
 - 嵌套 composite 子域 id 与 validator 对齐并支持递归展开；`rhetsim-acpi`
   fw_cfg loader 策略迁出 foundation；`kit::conformance` 文件写入移出 kit；
   manifest boot 规划/DTB 转发与 entry 组合根收敛边界；templates merge
@@ -108,4 +111,6 @@ metadata:
 `docs/reviews/2026-12-21-simulator-review.md`、[[review-2026-12-21-plan]]、
 [[accel-timing-mttcg]]（上一轮收口）、[[review-2026-12-22-b1]]（批次 1 收口）、
 [[review-2026-12-22-b2]]（批次 2 收口）、[[review-2026-12-22-b3]]（批次 3 收口）、
-[[review-2026-12-22-b4-plan]]（批次 4 实施计划）、[[review-2026-12-22-b4]]（批次 4 收口）。
+[[review-2026-12-22-b4-plan]]（批次 4 实施计划）、[[review-2026-12-22-b4]]（批次 4 收口）、
+[[review-2026-12-22-b5-plan]]（批次 5 实施计划）、[[review-2026-12-22-b5]]
+（批次 5 收口）。
