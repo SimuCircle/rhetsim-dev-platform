@@ -1,5 +1,5 @@
 ---
-name: sapphire-dpu-plan
+name: dpu-requirements
 plan_id: PLAN-DPU-REQ
 description: 先在 RhetSim 建模 Corundum FPGA NIC，再基于该 NIC 设计 Sapphire DPU 的两阶段需求、方案与开发计划
 status: planned
@@ -9,11 +9,11 @@ metadata:
 
 # Corundum NIC + Sapphire DPU 需求、方案与开发计划
 
-> 代际路线与 BlueField-2/3/4 对标见 [dpu-roadmap.md](dpu-roadmap.md)（`PLAN-DPU`）；
-> 发布时间线与顶层里程碑见 [`roadmap.md`](../plans/roadmap.md) 与
-> [`master-plan.md`](../plans/master-plan.md)（对应 `REL-M2–REL-M5`）。本文
+> 代际路线与 BlueField-2/3/4 对标见 [dpu.md](dpu.md)（`PLAN-DPU`）；
+> 发布时间线与顶层里程碑见 [`roadmap.md`](../roadmap.md) 与
+> [`master-plan.md`](../master-plan.md)（对应 `REL-M2–REL-M5`）。本文
 > （`PLAN-DPU-REQ`）是 Corundum NIC 与 Sapphire DPU 的需求/方案与契约抽取
-> 背景，退出标准以 [dpu-roadmap.md](dpu-roadmap.md) 为准。
+> 背景，退出标准以 [dpu.md](dpu.md) 为准。
 
 ## 背景与目标
 

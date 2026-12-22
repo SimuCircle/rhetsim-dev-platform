@@ -46,11 +46,11 @@
 - **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一
   `QEMU_EFI.fd` + OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；
   `ARM-S0`（OVMF 探针与决策）→ `ARM-S6`（回归收口），见
-  [`m6g-metal-arm64-ovmf-plan.md`](m6g-metal-arm64-ovmf-plan.md)。
+  [`arm-m6g.md`](../plans/projects/arm-m6g.md)。
 - **DPU-SAPPHIRE — Corundum NIC + Sapphire DPU**：先建模 Corundum NIC，
   再构建 Sapphire DPU（RISC-V 控制面、SR-IOV/VF、ACL/流表、隧道、
   加解密/压缩、QoS、遥测、virtio-net/blk）；阶段 0–5，见
-  [`sapphire-dpu-plan.md`](sapphire-dpu-plan.md)。现有
+  [`dpu-requirements.md`](../plans/projects/dpu-requirements.md)。现有
   `rhetsim-accel-dpu` 已完成的 VF/IOMMU/virtio-net 能力及后续限制见
   [`d2-vf-iommu.md`](d2-vf-iommu.md)、[`d3-virtio-net.md`](d3-virtio-net.md)。
 

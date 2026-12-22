@@ -1,5 +1,5 @@
 ---
-name: dpu-roadmap
+name: dpu-plan
 plan_id: PLAN-DPU
 description: "Sapphire DPU 代际路线：按 BlueField-2 建模，Roadmap 按 BlueField-3/BlueField-4 演进，并集成 VIRTIO-RDMA 与 virtio-nvme"
 status: active
@@ -7,7 +7,7 @@ metadata:
   type: project
 ---
 
-# Sapphire DPU Roadmap（BlueField-2 → BlueField-3 → BlueField-4）
+# Sapphire DPU 子项目计划（BlueField-2 → BlueField-3 → BlueField-4）
 
 > 状态：活跃规划 · 2026-12-21
 >
@@ -15,13 +15,13 @@ metadata:
 > 的功能阶段验收内。
 >
 > 发布归属：本文（`PLAN-DPU`）维护 DPU Gen1/Gen2 的功能范围与 exit criteria
-> 细节；发布时间线与顶层里程碑见 [`roadmap.md`](../plans/roadmap.md) 与
-> [`master-plan.md`](../plans/master-plan.md)（Gen1 = `REL-M2–REL-M3`，
+> 细节；发布时间线与顶层里程碑见 [`roadmap.md`](../roadmap.md) 与
+> [`master-plan.md`](../master-plan.md)（Gen1 = `REL-M2–REL-M3`，
 > Gen2 2a = `REL-M5`，2b 后置 Preview，Gen3 仅本文内部长期路线）。
 >
-> 相关文档：[sapphire-dpu-plan.md](sapphire-dpu-plan.md)（现有 Corundum NIC +
-> Sapphire DPU 需求/方案）、[2026-12-21 模拟器评审](../reviews/2026-12-21-simulator-review.md)、
-> [x86-kvm.md](x86-kvm.md)、[dc-1-x86-dpu.md](dc-1-x86-dpu.md)。
+> 相关文档：[dpu-requirements.md](dpu-requirements.md)（现有 Corundum NIC +
+> Sapphire DPU 需求/方案）、[2026-12-21 模拟器评审](../../reviews/2026-12-21-simulator-review.md)、
+> [x86-kvm.md](../../memory/x86-kvm.md)、[dc-1-x86-dpu.md](../../memory/dc-1-x86-dpu.md)。
 
 ## 1. 目标与定位
 
@@ -70,7 +70,7 @@ metadata:
   （`endpoint.rs:135-215`）。
 - `x86-kvm` 宿主实例、ACPI/OVMF/PCIe root complex、IOMMU/DmaPort、内层
   RISC-V 子域 boot 与 evidence/checker 基础设施。
-- 参考现有 `sapphire-dpu-plan.md` 中已冻结的 Corundum NIC 需求、接口抽取、
+- 参考现有 `dpu-requirements.md`（`PLAN-DPU-REQ`）中已冻结的 Corundum NIC 需求、接口抽取、
   队列/DMA/MSI-X/驱动验收路径。
 
 ## 3. 架构模型
@@ -229,8 +229,8 @@ Gen3 DPU（长期 roadmap）
 ## 6. 里程碑与验收路径
 
 本计划内部里程碑编号为 `DPU-M0`–`DPU-M5`（带计划前缀；映射到顶层
-`REL-M<n>` 见 [`plans/README.md`](../plans/README.md) §4.2 与
-[`master-plan.md`](../plans/master-plan.md) §7）。
+`REL-M<n>` 见 [`plans/README.md`](../README.md) §4.2 与
+[`master-plan.md`](../master-plan.md) §7）。
 
 | 里程碑 | 内容 | 交付物/验收 |
 |---|---|---|
@@ -250,8 +250,8 @@ post-v1.0 长期路线。
 
 ## 7. 发布与场景关系
 
-> 顶层发布时间线与里程碑编号见 [`roadmap.md`](../plans/roadmap.md) 与
-> [`master-plan.md`](../plans/master-plan.md)：本文 Gen1 = `REL-M2–REL-M3`，
+> 顶层发布时间线与里程碑编号见 [`roadmap.md`](../roadmap.md) 与
+> [`master-plan.md`](../master-plan.md)：本文 Gen1 = `REL-M2–REL-M3`，
 > Gen2 2a（VIRTIO-RDMA/virtio-nvme/GPUDirect）= `REL-M5`，Gen2 2b
 > （VF/switch/热插拔/RShim）后置 Preview，Gen3 仅本文内部长期路线。
 
@@ -297,7 +297,7 @@ post-v1.0 长期路线。
 
 ## 10. 参考
 
-- [sapphire-dpu-plan.md](sapphire-dpu-plan.md) — Corundum NIC/Sapphire DPU
+- [dpu-requirements.md](dpu-requirements.md) — Corundum NIC/Sapphire DPU
   既有需求与接口方案
 - 现有代码：`components/accel/rhetsim-dpu-sapphire/`（composite endpoint /
   多 function 基础）、`foundation/rhetsim-pci/`、`components/virtio/rhetsim-virtio/`

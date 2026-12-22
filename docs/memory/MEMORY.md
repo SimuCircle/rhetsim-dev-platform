@@ -101,7 +101,7 @@
 - [SKIP-AS-PASS closeout](skip-as-pass.md) — 批次 4 skip 白名单/CI 断言、ISA/Spike 无 skip job、component/arch/layer 门禁盲区、文档漂移与 KPU/virtio/PCI/disk/PciHost+IOMMU 测试补齐
 - [DEVICE/IOMMU and IRQ/FDT/ACPI closeout](device-iommu-irq.md) — 批次 5 virtio-iommu 权限/DPU 强制翻译、INTx/COMMAND.MEMORY_ENABLE/内存 checked、generic PciHost+IOMMU stream 绑定、GICv3 group/EOI/并发/typed config、ARM active-child、DT/FDT 与 x86 ACPI 对齐
 - [Accelerator and time/MTTCG closeout](accel-timing-mttcg.md) — 批次 6 KPU PDP 通道、TimingKind、AI2D DMA 失败语义、NPU dma_port、typed config、外设小项、MTTCG fast 移除、exec/backend_name、统一 SimClock 与精确 slice 预算
-- [M6g.metal ARM64 OVMF/ACPI plan](m6g-metal-arm64-ovmf-plan.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
+- [M6g.metal ARM64 OVMF/ACPI plan](../plans/projects/arm-m6g.md) — M6g.metal 实例、Graviton2/Neoverse N1、统一 QEMU_EFI.fd、fw_cfg MMIO/ACPI、PSCI、AlmaLinux 10 aarch64 qcow2 需求/方案/开发计划 [planned]
 - [AIA false detection](aia-false-detect.md) — MTOPI/STOPI 误判导致 OpenSBI MSIP 路径坏
 - [PLIC/SSTC wiring details](plic-sstc-timer.md) — context 映射、level 语义、stimecmp
 - [JIT performance tuning](jit-perf-tuning.md) — tiering/fast TLB/负链优化/page-level 实验
@@ -134,8 +134,8 @@
 
 ## 参考拓扑、边界与历史工作
 
-- [Sapphire DPU plan](sapphire-dpu-plan.md) — 先建模 Corundum NIC，再构建 Sapphire DPU（RISC-V 控制面、SR-IOV VF、ACL/流表、隧道、加解密/压缩、QoS、遥测、virtio-net/blk）[planned]
-- [DPU roadmap](dpu-roadmap.md) — Sapphire DPU 代际路线：BlueField-2 基线建模 → BlueField-3/4 演进，VIRTIO-RDMA/virtio-nvme 独立项目后集成 [active]
+- [Sapphire DPU plan](../plans/projects/dpu-requirements.md) — 先建模 Corundum NIC，再构建 Sapphire DPU（RISC-V 控制面、SR-IOV VF、ACL/流表、隧道、加解密/压缩、QoS、遥测、virtio-net/blk）[planned]
+- [DPU roadmap](../plans/projects/dpu.md) — Sapphire DPU 代际路线：BlueField-2 基线建模 → BlueField-3/4 演进，VIRTIO-RDMA/virtio-nvme 独立项目后集成 [active]
 - [Heterogeneous RISC-V SoC](hetero-riscv-soc.md) — PCIe 4-hart RISC-V SoC、DMA/IOMMU/vDPA 全栈
 - [Hetero SoC instance](hetero-soc-instance.md) — x86-kvm-dpu instance 与内外 Linux 场景
 - [x86 KVM](x86-kvm.md) — bzImage/ACPI/SMP、OVMF/fw_cfg、virtio-iommu/PCI、qcow2/slirp

@@ -118,11 +118,11 @@ Open phases:
 Planned backlog:
 
 - **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一 `QEMU_EFI.fd` +
-  OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；阶段 0–6，
-  见 [`../memory/m6g-metal-arm64-ovmf-plan.md`](../memory/m6g-metal-arm64-ovmf-plan.md)。
+  OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；阶段 `ARM-S0`–`ARM-S6`，
+  见 [`../plans/projects/arm-m6g.md`](../plans/projects/arm-m6g.md)。
 - **DPU-SAPPHIRE — Corundum NIC + Sapphire DPU**：先建模 Corundum NIC，
   再构建 Sapphire DPU；阶段 0–5，见
-  [`../memory/sapphire-dpu-plan.md`](../memory/sapphire-dpu-plan.md)。
+  [`../plans/projects/dpu-requirements.md`](../plans/projects/dpu-requirements.md)。
   现有 `rhetsim-dpu-sapphire` 已完成的能力和后续限制见
   [`../memory/d2-vf-iommu.md`](../memory/d2-vf-iommu.md)、
   [`../memory/d3-virtio-net.md`](../memory/d3-virtio-net.md)。

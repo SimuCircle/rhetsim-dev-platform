@@ -23,9 +23,9 @@ metadata:
 > 后续阶段，不在本路线验收内。
 >
 > 相关文档：[`plans/README.md`](README.md)（层级/编号/注册表）、
-> [`dpu-roadmap.md`](../memory/dpu-roadmap.md)、
-> [`sapphire-dpu-plan.md`](../memory/sapphire-dpu-plan.md)、
-> [`m6g-metal-arm64-ovmf-plan.md`](../memory/m6g-metal-arm64-ovmf-plan.md)、
+> [`projects/dpu.md`](projects/dpu.md)、
+> [`projects/dpu-requirements.md`](projects/dpu-requirements.md)、
+> [`projects/arm-m6g.md`](projects/arm-m6g.md)、
 > [`2026-12-22 模拟器评审`](../reviews/2026-12-22-simulator-review.md)、
 > [`覆盖矩阵`](../status/coverage.md)、[`路线图`](../status/roadmap.md)、
 > [`初心与原则`](../reference/vision.md)。
@@ -108,9 +108,9 @@ fabric、DPU Gen2 的完整 VF/PCIe switch/热插拔/RShim、RISC-V+GPGPU 融合
 - **顶层计划**：[`master-plan.md`](master-plan.md)（`PLAN-MASTER`）从本规划
   派生，负责工作流拆分、里程碑执行细节、交付物/验收门、依赖/关键路径、
   资源/风险与子项目映射；本规划不重复其内容。
-- **子项目计划**：`PLAN-DPU`（[`dpu-roadmap.md`](../memory/dpu-roadmap.md)）、
-  `PLAN-DPU-REQ`（[`sapphire-dpu-plan.md`](../memory/sapphire-dpu-plan.md)）、
-  `PLAN-ARM-M6G`（[`m6g-metal-arm64-ovmf-plan.md`](../memory/m6g-metal-arm64-ovmf-plan.md)）
+- **子项目计划**：`PLAN-DPU`（[`projects/dpu.md`](projects/dpu.md)）、
+  `PLAN-DPU-REQ`（[`projects/dpu-requirements.md`](projects/dpu-requirements.md)）、
+  `PLAN-ARM-M6G`（[`projects/arm-m6g.md`](projects/arm-m6g.md)）
   以及待创建的 `PLAN-GPGPU`/`PLAN-RVSRV`/`PLAN-RDMA`；登记见
   [`plans/README.md`](README.md) §5。
 - **Live 状态与证据**：运行状态只由 [`../status/status.json`](../status/status.json)

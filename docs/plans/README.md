@@ -86,10 +86,11 @@ docs/
 ```
 
 **当前迁移状态（2026-12-22）：** 顶层规划 `roadmap.md`、顶层计划
-`master-plan.md`、决策台账 `decisions.md` 已落成；DPU/ARM/GPGPU ISA 等
-子项目文档仍在 `memory/`，按 §5 注册表逐步迁入 `projects/`；历史 completed
-计划与工作包不搬入 `plans/`，保留在 `memory/`（必要时归档到
-`memory/archive/`）。
+`master-plan.md`、决策台账 `decisions.md` 已落成；**DPU（`dpu.md` /
+`dpu-requirements.md`）与 ARM M6g（`arm-m6g.md`）子项目计划已迁入
+`projects/`**；GPGPU ISA 设计输入暂留 `memory/plans/`，GPGPU / RISC-V
+server / RDMA 子项目计划待创建；历史 completed 计划与工作包不搬入 `plans/`，
+保留在 `memory/`（必要时归档到 `memory/archive/`）。
 
 ## 4. 编号规则
 
@@ -123,7 +124,7 @@ docs/
 
 | 冲突 | 处理 |
 |---|---|
-| `dpu-roadmap.md` 的 `M0–M5` vs 顶层发布 `REL-M0–REL-M8` | 顶层用 `REL-M0`…`REL-M8`；DPU 本地里程碑改 `DPU-M0`…`DPU-M5`，并在注册表映射（`DPU-M0` 契约冻结→`REL-M0`；`DPU-M1` Gen1 bring-up→`REL-M2–REL-M3`；`DPU-M2` Gen1 验收→`REL-M3`；`DPU-M3` Gen2 基础→2b 后置；`DPU-M4` Gen2 集成→2a 部分 `REL-M5`；`DPU-M5` Gen3 探索→post-v1.0 长期路线） |
+| `dpu.md`（原 `dpu-roadmap.md`）的旧 `M0–M5` vs 顶层发布 `REL-M0–REL-M8` | 顶层用 `REL-M0`…`REL-M8`；DPU 本地里程碑 `DPU-M0`…`DPU-M5`，并在注册表映射（`DPU-M0` 契约冻结→`REL-M0`；`DPU-M1` Gen1 bring-up→`REL-M2–REL-M3`；`DPU-M2` Gen1 验收→`REL-M3`；`DPU-M3` Gen2 基础→2b 后置；`DPU-M4` Gen2 集成→2a 部分 `REL-M5`；`DPU-M5` Gen3 探索→post-v1.0 长期路线） |
 | 原 `D1–D6` 决策 vs 历史 `D1–D4` 工作包 | 原 `D1–D6` 已映射为 `DEC-001`…`DEC-006`（[`decisions.md`](decisions.md)）；历史 `D1–D4` 冻结为 legacy，不再用于新决策 |
 | `CLI-UX P0–P2` vs 平台 `P0–P8` | 两者均为 legacy；新文档写全称（`Platform P3`、`CLI-UX P1`） |
 | 评审批次 `b1–b5` | 仅限 `review-2026-12-22-*` 上下文内使用；新评审用 `REV-<YYYYMMDD>[-B<n>]` |
@@ -136,10 +137,10 @@ docs/
 |---|---|---|---|---|---|
 | `PLAN-REL` | 顶层规划 | proposed | [`roadmap.md`](roadmap.md) | `docs/plans/roadmap.md` | 已收敛为纯规划；版本列车与 `REL-M0`–`REL-M8`；`REL-M0` 决策 `DEC-001`–`DEC-006` 待确认 |
 | `PLAN-MASTER` | 顶层计划 | proposed | [`master-plan.md`](master-plan.md) | `docs/plans/master-plan.md` | 已从 `PLAN-REL` 拆出：工作流、里程碑执行细节、验收门、依赖/资源/风险与子计划映射 |
-| `PLAN-DPU` | 子项目计划 | active | [`../memory/dpu-roadmap.md`](../memory/dpu-roadmap.md) | `docs/plans/projects/dpu.md` | 维护 DPU Gen1/Gen2 范围与 exit criteria；本地里程碑 `DPU-M0`…`DPU-M5`；对应 `REL-M2–REL-M3`（Gen1）、`REL-M5`（2a），2b 后置 Preview |
-| `PLAN-DPU-REQ` | 子项目需求背景 | planned | [`../memory/sapphire-dpu-plan.md`](../memory/sapphire-dpu-plan.md) | `docs/plans/projects/dpu.md`（或需求附录） | Corundum NIC/Sapphire 需求与契约素材；不定义发布时间线，范围以 `PLAN-DPU` + `PLAN-REL` 为准 |
-| `PLAN-ARM-M6G` | 子项目计划 | planned | [`../memory/m6g-metal-arm64-ovmf-plan.md`](../memory/m6g-metal-arm64-ovmf-plan.md) | `docs/plans/projects/arm-m6g.md` | 阶段 `ARM-S0`…`ARM-S6`；对应 `REL-M6` |
-| `PLAN-GPG-ISA` | GPGPU 设计输入 | proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | `docs/plans/projects/gpgpu.md`（引用） | RVV + Xgpu 草案；与 Sagora GPGPU ISA/ABI 的关系由 `DEC-001` 决定 |
+| `PLAN-DPU` | 子项目计划 | active | [`projects/dpu.md`](projects/dpu.md) | `docs/plans/projects/dpu.md` | 已迁移（原 `dpu-roadmap.md`）；维护 DPU Gen1/Gen2 范围与 exit criteria，本地里程碑 `DPU-M0`…`DPU-M5`，对应 `REL-M2–REL-M3`（Gen1）、`REL-M5`（2a），2b 后置 Preview |
+| `PLAN-DPU-REQ` | 子项目需求背景 | planned | [`projects/dpu-requirements.md`](projects/dpu-requirements.md) | `docs/plans/projects/dpu-requirements.md` | 已迁移（原 `sapphire-dpu-plan.md`）；Corundum NIC/Sapphire 需求与契约素材，不定义发布时间线，范围以 `PLAN-DPU` + `PLAN-REL` 为准 |
+| `PLAN-ARM-M6G` | 子项目计划 | planned | [`projects/arm-m6g.md`](projects/arm-m6g.md) | `docs/plans/projects/arm-m6g.md` | 已迁移（原 `m6g-metal-arm64-ovmf-plan.md`）；阶段 `ARM-S0`…`ARM-S6`，对应 `REL-M6` |
+| `PLAN-GPG-ISA` | GPGPU 设计输入 | proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | `docs/plans/projects/gpgpu.md`（引用） | 暂留 `memory/plans/` 作为设计输入；RVV + Xgpu 草案，与 Sagora GPGPU ISA/ABI 的关系由 `DEC-001` 决定 |
 | `PLAN-ARCH` | 架构工作入口 | active | [`../memory/architecture-work-plan.md`](../memory/architecture-work-plan.md) | 保留 `memory/` 入口 | 阶段计划与 live 状态由 `status.json`/`status/roadmap.md` 驱动 |
 | `PLAN-NPU-ABI` | 接口规范/计划 | active | [`../memory/plans/npu-abi.md`](../memory/plans/npu-abi.md) | 保留 `memory/plans/` | 已实现初版，作为后续兼容扩展输入 |
 | `PLAN-K230` | 历史计划 | completed | [`../memory/plans/k230-modeling-plan.md`](../memory/plans/k230-modeling-plan.md) | `memory/archive/` | K0–K4 已收口 |
@@ -158,8 +159,7 @@ docs/
 | `VISION-8S` | 愿景（parked） | parked | [`../memory/plans/riscv-8s-dpu-vision.md`](../memory/plans/riscv-8s-dpu-vision.md) | GPGPU+DPU 新计算平台设想 |
 
 > **缺失待建：** GPGPU / RISC-V server / RDMA 子项目计划（`PLAN-GPGPU`、
-> `PLAN-RVSRV`、`PLAN-RDMA`），以及 `PLAN-DPU`/`PLAN-ARM-M6G` 向
-> `docs/plans/projects/` 的迁移。它们从 `PLAN-REL`/`PLAN-MASTER` 与
+> `PLAN-RVSRV`、`PLAN-RDMA`）。它们从 `PLAN-REL`/`PLAN-MASTER` 与
 > `DEC-001`–`DEC-006` 派生，不在本文件先行编造内容。
 
 ## 6. 模板

@@ -1,5 +1,5 @@
 ---
-name: m6g-metal-arm64-ovmf-plan
+name: arm-m6g-plan
 plan_id: PLAN-ARM-M6G
 description: M6g.metal 实例与 ARM64 Graviton2/Neoverse N1 参考平台：统一 QEMU_EFI.fd、OVMF + ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64 qcow2 启动的需求、方案与开发计划
 status: planned
@@ -9,10 +9,10 @@ metadata:
 
 # M6g.metal：ARM64 + OVMF + ACPI + AlmaLinux distro 需求、方案与开发计划
 
-> 发布归属：对应顶层 [`roadmap.md`](../plans/roadmap.md) 的 `REL-M6`（ARM
+> 发布归属：对应顶层 [`roadmap.md`](../roadmap.md) 的 `REL-M6`（ARM
 > server，先作模板再带 RISC-V server）；本文（`PLAN-ARM-M6G`）维护阶段
 > `ARM-S0`–`ARM-S6` 的实现与验收标准，发布时间线见
-> [`master-plan.md`](../plans/master-plan.md)。
+> [`master-plan.md`](../master-plan.md)。
 
 ## 背景与目标
 

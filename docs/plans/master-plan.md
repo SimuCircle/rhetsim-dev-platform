@@ -29,7 +29,7 @@ metadata:
 | **1. x86-kvm** | ✅ `x86-kvm` 实例完整：OVMF+ACPI、virtio-pci、virtio-iommu、SR-IOV/vDPA、热插拔；`x86-kvm-dpu` 已有 baremetal/inner/shell/vdpa/sriov/virtio 场景 | 发布工程：OVMF/镜像目前是宿主本地资产；P3 consumer CI、P4 发布自动化未完成 |
 | **2. K230 嵌入式 AI** | ✅ K1–K8 能力 + K4 门禁：C908 双核、Linux+RT-Smart、KPU/AI2D 功能/性能模型、媒体链 | 公开可复现资产：vendor K230 SDK v2.0 / 官方 SD 镜像 / kmodel 不在 `./run.sh fetch` 里，需要获取脚本+hash 或公开替代 |
 | **3. RISC-V server（Spinel）** | ✗ 只有 `riscv-virt` 2-hart；PLIC/CLINT/Sstc 有，AIA 明确未实现（CSR trap），无 H 扩展/SMMU/NUMA server 拓扑 | 需要新建 `spinel` 平台/实例、多域参考拓扑、多核 SMP 启动、server 基线定义；`riscv-virt` 的 virtio-pci 路径未接通（文档要求用 virtio-mmio） |
-| **4. ARM server** | ◐ `rhetsim-cpu-arm` 有 AArch64 执行 + cortex-a53/57/72 profile，ARM64 Linux DTB boot 测试存在 | 无 Neoverse N1、无 ARM ACPI describer、无 OVMF/fw_cfg MMIO/PSCI、无 GICv3 ITS/LPI、无 SMMU、无 M6g 平台/实例；`m6g-metal-arm64-ovmf-plan.md` 的 `ARM-S0`–`ARM-S6` 已写好但未执行 |
+| **4. ARM server** | ◐ `rhetsim-cpu-arm` 有 AArch64 执行 + cortex-a53/57/72 profile，ARM64 Linux DTB boot 测试存在 | 无 Neoverse N1、无 ARM ACPI describer、无 OVMF/fw_cfg MMIO/PSCI、无 GICv3 ITS/LPI、无 SMMU、无 M6g 平台/实例；`projects/arm-m6g.md` 的 `ARM-S0`–`ARM-S6` 已写好但未执行 |
 | **5. x86-kvm + Sapphire DPU** | ◐ `rhetsim-dpu-sapphire` 是 composite endpoint：func0=`RiscvSocDevice`（内部 4-hart RISC-V 控制域 + DRAM/CLINT/PLIC/UART/virtio SRAM/service/doorbell），可选 func1=`virtio-blk`（SRAM 或 inner Linux），已有 SR-IOV VF virtio-net；有自研 `hetero_pci.ko` + UAPI | **缺 Corundum NIC 组件**（无寄存器/队列/descriptor/DMA/MSI-X/包数据面）；host-visible virtio-net 只有 VF，没有 PF；Gen1 的 func0 应是 Corundum PF 而非 RiscvSocDevice；无 RDMA/RoCE、VIRTIO-RDMA、virtio-nvme、GPUDirect、e-switch |
 | **6（6.1/6.2）. x86-kvm + Sagora GPGPU** | ✗ `rhetsim-gpgpu-hetero` 约 1.4k 行：host 侧功能/解析模型，MMIO 寄存器 + VRAM，SIMT warp（4 线程，2 SM，RV64I 整数子集，无 FP/向量/共享内存/barrier/原子），上限 65536 线程/1M steps；`x86-kvm-gpgpu` 实例 README 明确“无 PCIe function、无 guest driver” | 需要：PCIe EP 化、真 SIMT/向量/矩阵 ISA 与共享内存/同步、FP16/BF16/INT8、队列/doorbell/MSI-X/DMA/FLR/IOMMU、guest 驱动、编译器/运行时/算子库、模型加载与开源小模型端到端；当前模型无法承担 LLM |
 | **6（6.3）. 多卡 GPGPU over DPU RDMA** | ✗ 仓库无任何 RDMA/RoCE/virtio-rdma/virtio-nvme 代码；仅有 virtio-net 的 null/loopback/user/tap/socket 后端、DmaPort/TranslationDomain、SR-IOV/FLR 可复用 | VIRTIO-RDMA 规范+设备+RDMA 引擎、Linux 驱动+rdma-core provider、GPGPU VRAM peer memory/GPUDirect、多卡虚拟链路 |
@@ -117,7 +117,7 @@ metadata:
   风险，REL-M0 先用最小测试模块验证，最终以真实驱动为验收；备选驱动明确
   标为手动支持）。
 - **出口**：`lspci`/probe/队列建立/收发/统计/错误路径/IOMMU 测试通过，
-  可复现脚本+evidence；对应 [`../memory/dpu-roadmap.md`](../memory/dpu-roadmap.md)
+  可复现脚本+evidence；对应 [`projects/dpu.md`](projects/dpu.md)
   的 `DPU-M0`→`DPU-M2` 独立部分。
 
 ### REL-M3 — DPU Gen1（4–6 周，依赖 REL-M2）
@@ -137,7 +137,7 @@ metadata:
 - `x86-kvm-dpu` Gen1 场景：`lspci -nn` 三 function、Corundum/virtio_net/
   virtio_blk 驱动 probe、`dmesg` 干净、Corundum 收发、virtio-net ping/TCP、
   virtio-blk `fio`/文件系统/rootfs、FLR 隔离；证据+CI。
-- **出口**：[`../memory/dpu-roadmap.md`](../memory/dpu-roadmap.md) Gen1 exit
+- **出口**：[`projects/dpu.md`](projects/dpu.md) Gen1 exit
   criteria 全过；可作 **Hero Release v0.5**。
 - 拆出并后置：DPU Gen2 拆为 **2a**（VIRTIO-RDMA/virtio-nvme + GPUDirect +
   最小 RoCE，发布必需）和 **2b**（VF/多 PF、PCIe switch/热插拔、
@@ -187,7 +187,7 @@ metadata:
 
 ### REL-M6 — ARM server（M6g.metal）（6–10 周，可与 REL-M4/REL-M5 并行）
 
-- 按 [`../memory/m6g-metal-arm64-ovmf-plan.md`](../memory/m6g-metal-arm64-ovmf-plan.md)
+- 按 [`projects/arm-m6g.md`](projects/arm-m6g.md)
   的 `ARM-S0`–`ARM-S6` 执行：ARM64 OVMF `QEMU_EFI.fd` 构建+缓存清单、
   `M6g.metal` 实例、`neoverse-n1` profile + MIDR/ID 寄存器、ARM ACPI
   describer + fw_cfg MMIO、PSCI、`m6g-metal`/`graviton2` 平台、cpus/memory
@@ -274,9 +274,9 @@ metadata:
 
 | 子计划 | 层级/状态 | 当前文档 | 对应里程碑与分工 |
 |---|---|---|---|
-| `PLAN-DPU` | 子项目计划 / active | [`../memory/dpu-roadmap.md`](../memory/dpu-roadmap.md) | 维护 DPU Gen1/Gen2 功能范围与 exit criteria（本地里程碑 `DPU-M0`–`DPU-M5`）；Gen1=`REL-M2–REL-M3`，2a=`REL-M5`，2b 后置 Preview，Gen3 仅内部长期路线 |
-| `PLAN-DPU-REQ` | 需求背景 / planned | [`../memory/sapphire-dpu-plan.md`](../memory/sapphire-dpu-plan.md) | Corundum NIC 寄存器/队列/驱动契约抽取与两阶段需求/方案素材；`REL-M2` 背景 |
-| `PLAN-ARM-M6G` | 子项目计划 / planned | [`../memory/m6g-metal-arm64-ovmf-plan.md`](../memory/m6g-metal-arm64-ovmf-plan.md) | ARM server 阶段 `ARM-S0`–`ARM-S6` 实现与验收标准；对应 `REL-M6` |
+| `PLAN-DPU` | 子项目计划 / active | [`projects/dpu.md`](projects/dpu.md) | 维护 DPU Gen1/Gen2 功能范围与 exit criteria（本地里程碑 `DPU-M0`–`DPU-M5`）；Gen1=`REL-M2–REL-M3`，2a=`REL-M5`，2b 后置 Preview，Gen3 仅内部长期路线 |
+| `PLAN-DPU-REQ` | 需求背景 / planned | [`projects/dpu-requirements.md`](projects/dpu-requirements.md) | Corundum NIC 寄存器/队列/驱动契约抽取与两阶段需求/方案素材；`REL-M2` 背景 |
+| `PLAN-ARM-M6G` | 子项目计划 / planned | [`projects/arm-m6g.md`](projects/arm-m6g.md) | ARM server 阶段 `ARM-S0`–`ARM-S6` 实现与验收标准；对应 `REL-M6` |
 | `PLAN-GPG-ISA` | 设计输入 / proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | GPGPU ISA 草案，作为 `REL-M4` 的输入；与 Sagora GPGPU ISA 的关系由 `DEC-001` 决定 |
 | `PLAN-GPGPU` / `PLAN-RVSRV` / `PLAN-RDMA` | 待创建 | — | 分别承接 `REL-M4`/`REL-M5`、`REL-M7`、`REL-M5` 的子项目计划，待从本计划派生后登记到 [`plans/README.md`](README.md) §5 |
 | `PLAN-ARCH` / live | 常设工作流 | [`../status/roadmap.md`](../status/roadmap.md)、[`../memory/current-plan.md`](../memory/current-plan.md) | 仍由 `status.json` 驱动；本计划确认前为 proposed，REL-M0 决策确认后由 `status.json` 跟踪里程碑与 active queue |
