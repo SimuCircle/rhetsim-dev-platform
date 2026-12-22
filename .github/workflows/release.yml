@@ -44,6 +44,7 @@ jobs:
         run: |
           git config --global user.name "RhetSim Release Bot"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           ./scripts/ci-git-auth.sh
           git config --global url."https://github.com/".insteadOf "git@github.com:"
 
