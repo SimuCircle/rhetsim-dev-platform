@@ -1,5 +1,6 @@
 ---
 name: k230-modeling-plan
+plan_id: PLAN-K230
 description: "K230 建模计划（已完成）：machine=board=canmv-k230、soc=k230 的分层、模型清单与 K0–K4 阶段；K5–K8 性能扩展与收口索引"
 status: completed
 metadata:

@@ -16,9 +16,11 @@
 > Detailed evidence for completed work lives in the closeout notes indexed by
 > [`MEMORY.md`](MEMORY.md).
 >
-> **Proposed release track:** [`release-roadmap.md`](release-roadmap.md)
-> (status: `proposed`, M0 decisions D1–D6 pending) describes the full-scenario
-> release plan; it does not change this active queue until M0 is accepted.
+> **Proposed release track:** [`../plans/roadmap.md`](../plans/roadmap.md)
+> (`PLAN-REL`, status: `proposed`; `REL-M0` decisions `DEC-001`–`DEC-006`
+> pending) and [`../plans/master-plan.md`](../plans/master-plan.md)
+> (`PLAN-MASTER`) describe the full-scenario release plan; they do not change
+> this active queue until REL-M0 is accepted.
 
 ## Active queue
 
@@ -43,7 +45,7 @@
 
 - **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一
   `QEMU_EFI.fd` + OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；
-  阶段 0（OVMF 探针与决策）→ 阶段 6（回归收口），见
+  `ARM-S0`（OVMF 探针与决策）→ `ARM-S6`（回归收口），见
   [`m6g-metal-arm64-ovmf-plan.md`](m6g-metal-arm64-ovmf-plan.md)。
 - **DPU-SAPPHIRE — Corundum NIC + Sapphire DPU**：先建模 Corundum NIC，
   再构建 Sapphire DPU（RISC-V 控制面、SR-IOV/VF、ACL/流表、隧道、

@@ -1,5 +1,6 @@
 ---
 name: npu-abi
+plan_id: PLAN-NPU-ABI
 description: NPU ABI v0.1 草案：MMIO 寄存器、命令环/描述符、IRQ、Linux firmware/KMD/UMD 接口与 DT 节点
 status: active
 metadata:

@@ -139,10 +139,11 @@ work is:
 - CXL / coherency data planes (HDM decode, CXL.io/mem/cache and coherency
   transactions on top of the A7.3b declarations and test doubles).
 
-> **Proposed release track:** [`../memory/release-roadmap.md`](../memory/release-roadmap.md)
-> (status: `proposed`, M0 decisions D1–D6 pending) sketches the full-scenario
-> functional release plan. It does not change `status.json` or the focus above
-> until M0 is accepted.
+> **Proposed release track:** [`../plans/roadmap.md`](../plans/roadmap.md)
+> (`PLAN-REL`, status: `proposed`, `REL-M0` decisions `DEC-001`–`DEC-006`
+> pending) and [`../plans/master-plan.md`](../plans/master-plan.md)
+> (`PLAN-MASTER`) sketch the full-scenario functional release plan. They do not
+> change `status.json` or the focus above until REL-M0 is accepted.
 
 ## 4. Historical snapshots
 

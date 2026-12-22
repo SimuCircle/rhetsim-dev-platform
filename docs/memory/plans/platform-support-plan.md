@@ -1,5 +1,6 @@
 ---
 name: platform-support-plan
+plan_id: PLAN-SUPPORT
 description: 平台支持矩阵与能力计划：业务场景、当前状态、缺口与 P0–P2 阶段
 status: superseded
 metadata:

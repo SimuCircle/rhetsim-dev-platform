@@ -1,5 +1,6 @@
 ---
 name: dpu-roadmap
+plan_id: PLAN-DPU
 description: "Sapphire DPU 代际路线：按 BlueField-2 建模，Roadmap 按 BlueField-3/BlueField-4 演进，并集成 VIRTIO-RDMA 与 virtio-nvme"
 status: active
 metadata:
@@ -13,9 +14,10 @@ metadata:
 > 范围：功能模拟器（functional）口径；性能/时序/cycle-accurate 建模后置，不在本路线
 > 的功能阶段验收内。
 >
-> 发布归属：本文维护 DPU Gen1/Gen2 的功能范围与 exit criteria 细节；发布时间线与
-> 里程碑拆分见顶层 [`release-roadmap.md`](release-roadmap.md)（Gen1 = M2–M3，
-> Gen2 2a = M5，2b 后置 Preview，Gen3 仅本文内部长期路线）。
+> 发布归属：本文（`PLAN-DPU`）维护 DPU Gen1/Gen2 的功能范围与 exit criteria
+> 细节；发布时间线与顶层里程碑见 [`roadmap.md`](../plans/roadmap.md) 与
+> [`master-plan.md`](../plans/master-plan.md)（Gen1 = `REL-M2–REL-M3`，
+> Gen2 2a = `REL-M5`，2b 后置 Preview，Gen3 仅本文内部长期路线）。
 >
 > 相关文档：[sapphire-dpu-plan.md](sapphire-dpu-plan.md)（现有 Corundum NIC +
 > Sapphire DPU 需求/方案）、[2026-12-21 模拟器评审](../reviews/2026-12-21-simulator-review.md)、
@@ -226,23 +228,32 @@ Gen3 DPU（长期 roadmap）
 
 ## 6. 里程碑与验收路径
 
+本计划内部里程碑编号为 `DPU-M0`–`DPU-M5`（带计划前缀；映射到顶层
+`REL-M<n>` 见 [`plans/README.md`](../plans/README.md) §4.2 与
+[`master-plan.md`](../plans/master-plan.md) §7）。
+
 | 里程碑 | 内容 | 交付物/验收 |
 |---|---|---|
-| **M0 契约冻结** | DPU 代际/profile schema；Gen1 function 布局；Corundum 寄存器/队列/驱动契约；内部 RISC-V 控制域与 function 注册接口；VIRTIO-RDMA、virtio-nvme 独立 spec v0.1；x86 宿主资产说明 | 文档/契约评审通过；manifest 配置项可表达 Gen1/2/3 能力开关 |
-| **M1 Gen1 功能 bring-up** | 多功能 PCIe EP（刚玉 PF + virtio-net PF + virtio-blk PF）+ 内部 RISC-V 控制域；驱动 probe 与最小数据面 | `lspci` 多 function + 驱动 bind；单功能/多功能冒烟 |
-| **M2 Gen1 验收** | Corundum 收发、virtio-net 连通、virtio-blk 读写/rootfs、FLR/隔离/IOMMU 回归 | Gen1 exit criteria 全部通过；可复现脚本 + evidence；作为 DPU hero demo 候选 |
-| **M3 Gen2 基础** | SR-IOV VF/多 PF、PCIe switch emulation/热插拔、e-switch/representor、管理面 | VF/热插拔/e-switch 回归 |
-| **M4 Gen2 集成** | VIRTIO-RDMA + virtio-nvme 作为 DPU functions；GPUDirect RDMA 与 Sagora GPGPU 单 pair/多卡路径 | Gen2 exit criteria；rdma-core/GPUDirect 测试与证据 |
-| **M5 Gen3 探索** | 多域/大内存/大存储/完整 virtual I/O/服务器级控制面 | 仅在设计/原型验证达到进入条件后立项 |
+| **DPU-M0 契约冻结** | DPU 代际/profile schema；Gen1 function 布局；Corundum 寄存器/队列/驱动契约；内部 RISC-V 控制域与 function 注册接口；VIRTIO-RDMA、virtio-nvme 独立 spec v0.1；x86 宿主资产说明 | 文档/契约评审通过；manifest 配置项可表达 Gen1/2/3 能力开关 |
+| **DPU-M1 Gen1 功能 bring-up** | 多功能 PCIe EP（刚玉 PF + virtio-net PF + virtio-blk PF）+ 内部 RISC-V 控制域；驱动 probe 与最小数据面 | `lspci` 多 function + 驱动 bind；单功能/多功能冒烟 |
+| **DPU-M2 Gen1 验收** | Corundum 收发、virtio-net 连通、virtio-blk 读写/rootfs、FLR/隔离/IOMMU 回归 | Gen1 exit criteria 全部通过；可复现脚本 + evidence；作为 DPU hero demo 候选 |
+| **DPU-M3 Gen2 基础** | SR-IOV VF/多 PF、PCIe switch emulation/热插拔、e-switch/representor、管理面 | VF/热插拔/e-switch 回归 |
+| **DPU-M4 Gen2 集成** | VIRTIO-RDMA + virtio-nvme 作为 DPU functions；GPUDirect RDMA 与 Sagora GPGPU 单 pair/多卡路径 | Gen2 exit criteria；rdma-core/GPUDirect 测试与证据 |
+| **DPU-M5 Gen3 探索** | 多域/大内存/大存储/完整 virtual I/O/服务器级控制面 | 仅在设计/原型验证达到进入条件后立项 |
 
-时间窗口（建议，随团队/资产调整）：M0 先于实现；Gen1（M1–M2）作为首个可演示
-目标，Gen2（M3–M4）在 Gen1 稳定并完成项目接口后推进；Gen3 不设当前发布日期。
+时间窗口（建议，随团队/资产调整）：`DPU-M0` 先于实现；Gen1
+（`DPU-M1`–`DPU-M2`）作为首个可演示目标，Gen2（`DPU-M3`–`DPU-M4`）在 Gen1
+稳定并完成项目接口后推进；Gen3（`DPU-M5`）不设当前发布日期。映射到顶层：
+`DPU-M0`→`REL-M0`，`DPU-M1`→`REL-M2–REL-M3`，`DPU-M2`→`REL-M3`，
+`DPU-M3`→2b 后置，`DPU-M4`→2a 部分 `REL-M5`（2b 部分后置），`DPU-M5`→
+post-v1.0 长期路线。
 
 ## 7. 发布与场景关系
 
-> 顶层发布时间线与里程碑编号见 [`release-roadmap.md`](release-roadmap.md)：
-> 本文 Gen1 = M2–M3，Gen2 2a（VIRTIO-RDMA/virtio-nvme/GPUDirect）= M5，
-> Gen2 2b（VF/switch/热插拔/RShim）后置 Preview，Gen3 仅本文内部长期路线。
+> 顶层发布时间线与里程碑编号见 [`roadmap.md`](../plans/roadmap.md) 与
+> [`master-plan.md`](../plans/master-plan.md)：本文 Gen1 = `REL-M2–REL-M3`，
+> Gen2 2a（VIRTIO-RDMA/virtio-nvme/GPUDirect）= `REL-M5`，Gen2 2b
+> （VF/switch/热插拔/RShim）后置 Preview，Gen3 仅本文内部长期路线。
 
 - **开源功能模拟器发布**：
   - 先发 `RISC-V virt` + `K230` 的开发者预览，尽早获得社区反馈；
@@ -260,7 +271,7 @@ Gen3 DPU（长期 roadmap）
 | 风险 | 影响 | 缓解 |
 |---|---|---|
 | 多 function/VF/switch/热插拔范围膨胀 | 首发延期 | Gen1 锁定三 function + 内部控制域；VF/switch/hotplug 放 Gen2；用 profile 开关隔离 |
-| Corundum 寄存器/队列/驱动契约不完整 | 驱动 probe/收发受阻 | M0 从选定 Corundum 版本 RTL/头文件/驱动抽取并冻结契约；先最小测试模块再切真实驱动 |
+| Corundum 寄存器/队列/驱动契约不完整 | 驱动 probe/收发受阻 | `DPU-M0` 从选定 Corundum 版本 RTL/头文件/驱动抽取并冻结契约；先最小测试模块再切真实驱动 |
 | VIRTIO-RDMA/virtio-nvme 标准与内核驱动成熟度 | 集成返工 | 两项目先独立 spec/组件验收；明确 virtio 1.x/PCI 现代接口；驱动归 Leo-Linux 协同 |
 | GPUDirect RDMA peer 路径/IOMMU 复杂 | 数据面错误/隔离漏洞 | 复用 DmaPort/IOMMU；先单 pair 本地闭环再跨节点；MR 权限与错误路径纳入测试 |
 | 功能模拟速度/资产不可公开 | 演示不可复现 | 明确功能第一，小模型/小规模 workload；公开资产/hash；CI 环境要求显式化 |

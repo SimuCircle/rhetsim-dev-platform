@@ -16,6 +16,9 @@
 |---|---|
 | [`project-map.md`](project-map.md) | 一页总图：社区/项目、发布场景、路线与状态、文档导航入口 |
 | [`plans/README.md`](plans/README.md) | 计划体系入口：层级定义、模板、编号规则与计划注册表 |
+| [`plans/roadmap.md`](plans/roadmap.md) | 顶层发布规划（`PLAN-REL`）：6 个场景、版本列车、`REL-M0`–`REL-M8` |
+| [`plans/master-plan.md`](plans/master-plan.md) | 顶层计划（`PLAN-MASTER`）：工作流、里程碑执行细节、验收门、依赖/风险与子计划映射 |
+| [`plans/decisions.md`](plans/decisions.md) | 决策台账（`DEC-001`–`DEC-006`，原 D1–D6） |
 | [`status/status.json`](status/status.json) | **唯一手写 live 状态**：release、pinned refs、phases、focus |
 | [`status/roadmap.md`](status/roadmap.md) | 统一路线图与阶段计划（顶部状态块由 `status.json` 生成） |
 | [`status/coverage.md`](status/coverage.md) | 异构 SoC 覆盖矩阵与缺口优先级（A6 coverage gate 解析此文件） |

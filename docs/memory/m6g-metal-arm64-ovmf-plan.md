@@ -1,5 +1,6 @@
 ---
 name: m6g-metal-arm64-ovmf-plan
+plan_id: PLAN-ARM-M6G
 description: M6g.metal 实例与 ARM64 Graviton2/Neoverse N1 参考平台：统一 QEMU_EFI.fd、OVMF + ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64 qcow2 启动的需求、方案与开发计划
 status: planned
 metadata:
@@ -8,9 +9,10 @@ metadata:
 
 # M6g.metal：ARM64 + OVMF + ACPI + AlmaLinux distro 需求、方案与开发计划
 
-> 发布归属：对应顶层 [`release-roadmap.md`](release-roadmap.md) 的 M6（ARM
-> server，先作模板再带 RISC-V server）；本文维护阶段 0–6 的实现与验收标准，
-> 发布时间线见该文档。
+> 发布归属：对应顶层 [`roadmap.md`](../plans/roadmap.md) 的 `REL-M6`（ARM
+> server，先作模板再带 RISC-V server）；本文（`PLAN-ARM-M6G`）维护阶段
+> `ARM-S0`–`ARM-S6` 的实现与验收标准，发布时间线见
+> [`master-plan.md`](../plans/master-plan.md)。
 
 ## 背景与目标
 
@@ -315,7 +317,7 @@ firmware = "workspace/shared/firmware/ovmf-arm64/<build-id>/QEMU_EFI.fd"
 
 按可独立验证、可分批提交/pin 的批次推进：
 
-### 阶段 0：前置确认与探针
+### ARM-S0：前置确认与探针（阶段 0）
 
 - 从 `repos/edk2` 试构建 `ArmVirtQemu.dsc` 的 `QEMU_EFI.fd`，确认：
   - 工具链依赖（AARCH64 GCC、iasl、Python/BaseTools）
@@ -329,7 +331,7 @@ firmware = "workspace/shared/firmware/ovmf-arm64/<build-id>/QEMU_EFI.fd"
   4. 默认 cpus/memory 配置值及 `instance.toml` 字段名
 - 产出：构建命令记录、OVMF 依赖清单、启动设备与表结构清单。
 
-### 阶段 1：OVMF 固件资产与实例骨架
+### ARM-S1：OVMF 固件资产与实例骨架（阶段 1）
 
 - 新增 `scripts/build-arm64-ovmf.sh`，构建并缓存统一 `QEMU_EFI.fd` +
   `manifest.txt`
@@ -340,7 +342,7 @@ firmware = "workspace/shared/firmware/ovmf-arm64/<build-id>/QEMU_EFI.fd"
   - `./run.sh create M6g.metal` 成功生成工作区
   - OVMF 构建/缓存可重复，`QEMU_EFI.fd` 来源与参数可追溯
 
-### 阶段 2：Neoverse N1 CPU profile 与识别寄存器
+### ARM-S2：Neoverse N1 CPU profile 与识别寄存器（阶段 2）
 
 - 增加 `neoverse-n1` profile、MIDR/REVIDR、ID_AA64* 按 profile 初始化
 - 补齐 profile/描述符/MIDR/ID 寄存器单元测试
@@ -348,7 +350,7 @@ firmware = "workspace/shared/firmware/ovmf-arm64/<build-id>/QEMU_EFI.fd"
   - 默认 profile 无回归
   - `rhetsim-cpu-arm` 相关测试与 workspace 全绿
 
-### 阶段 3：ARM ACPI describer + fw_cfg MMIO
+### ARM-S3：ARM ACPI describer + fw_cfg MMIO（阶段 3）
 
 - 实现 AArch64 ACPI 表生成（FADT/MADT/GTDT/SPCR/DSDT 等），内容随
   CPU 数/内存配置变化
@@ -361,7 +363,7 @@ firmware = "workspace/shared/firmware/ovmf-arm64/<build-id>/QEMU_EFI.fd"
   - 模拟器可生成并读出 `etc/acpi/tables`、`etc/table-loader`
   - 静态门禁（layer/component/arch contracts）通过
 
-### 阶段 4：ARM firmware boot + PSCI + 平台设备
+### ARM-S4：ARM firmware boot + PSCI + 平台设备（阶段 4）
 
 - ARM BootProtocol 支持 `QEMU_EFI.fd` flash 启动、firmware-only DT、
   ACPI 模式（无 guest DTB）
@@ -374,7 +376,7 @@ firmware = "workspace/shared/firmware/ovmf-arm64/<build-id>/QEMU_EFI.fd"
   - 平台 manifest flatten/validate 通过
   - 单元测试覆盖 PSCI、fw_cfg、ACPI 与 cpus/memory 配置展开
 
-### 阶段 5：OVMF → AlmaLinux 启动打通
+### ARM-S5：OVMF → AlmaLinux 启动打通（阶段 5）
 
 - `instance-build/run` 完整支持 `M6g.metal`：qcow2 COW overlay、
   firmware/ACPI/磁盘启动、batch 模式与日志
@@ -390,7 +392,7 @@ firmware = "workspace/shared/firmware/ovmf-arm64/<build-id>/QEMU_EFI.fd"
   - 修改 `cpus` / `memory` 后启动结果反映新配置
   - PSCI/ShutdownSink 关机正常结束
 
-### 阶段 6：回归、文档与收口
+### ARM-S6：回归、文档与收口（阶段 6）
 
 - 增加自动化测试/脚本（例如 `./run.sh test m6g-metal` 或 batch 验收），
   覆盖 OVMF 启动、ACPI、配置变化

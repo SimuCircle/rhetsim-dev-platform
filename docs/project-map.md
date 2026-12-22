@@ -39,16 +39,16 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 ## 3. 发布场景地图（功能模拟器）
 
 场景编号以此为准：**6 个发布场景（1–6），其中场景 6 含 6.1 / 6.2 / 6.3
-（6.3 不是独立场景 7）**，与 [`release-roadmap.md`](memory/release-roadmap.md) 一致。
+（6.3 不是独立场景 7）**，与 [`plans/roadmap.md`](plans/roadmap.md) 一致。
 
 | # | 场景 | 发布内容 / 验收口径 | 当前源码状态 | 目标里程碑 | 详细资料 |
 |---|---|---|---|---|---|
-| 1 | **x86-kvm** | OVMF + ACPI、virtio-pci、virtio-iommu、Linux/BusyBox 启动 | 可用（平台 `v0.4.1`） | 发布硬化 M8 | [`x86-kvm.md`](memory/x86-kvm.md)、`env/instances/x86-kvm/` |
-| 2 | **RISC-V 嵌入式 AI（K230）** | C908 双核、Linux + RT-Smart、KPU/AI2D、最小 AI/媒体负载 | 可用（K1–K8，K4 门禁） | 资产公开化 M1 / M8 | [`k230-k4-closeout.md`](memory/k230-k4-closeout.md)、`env/instances/canmv-k230/` |
-| 3 | **RISC-V server（Spinel）** | 多域/多核参考平台、Linux SMP 到 userspace、Spinel 基线 | 未开始（目前仅 `riscv-virt` 2-hart） | M7 | [`release-roadmap.md`](memory/release-roadmap.md) |
-| 4 | **ARM server（M6g.metal）** | Neoverse N1、OVMF + ACPI、PSCI、AlmaLinux 10 aarch64 | 部分（ARM64 Linux DTB boot 测试存在；无 OVMF/ACPI/N1） | M6 | [`m6g-metal-arm64-ovmf-plan.md`](memory/m6g-metal-arm64-ovmf-plan.md) |
-| 5 | **x86-kvm + Sapphire DPU** | **Gen1**：三 function（Corundum NIC PF + virtio-net PF + virtio-blk PF）+ 内部 RISC-V 控制域；**Gen2 2a**：VIRTIO-RDMA/virtio-nvme + GPUDirect；**2b**：VF/PCIe switch/热插拔/RShim（后置） | 部分（composite endpoint/内部 RISC-V 域/virtio-blk/SR-IOV VF 已有；无 Corundum NIC、无 virtio-net PF、无 RDMA） | M2–M3（Gen1）、M5（2a） | [`dpu-roadmap.md`](memory/dpu-roadmap.md)、[`sapphire-dpu-plan.md`](memory/sapphire-dpu-plan.md)、`env/instances/x86-kvm-dpu/` |
-| 6 | **x86-kvm + Sagora GPGPU** | **6.1** 单卡 PCIe EP 功能闭环（驱动/队列/DMA/MSI-X/FLR）；**6.2** 驱动/运行时/编译器 + 开源小模型端到端；**6.3** GPUDirect RDMA + 多卡（GPGPU + DPU） | 仅 host 侧功能/解析模型（无 PCIe function、无 driver、RV64I 整数 SIMT、无编译器/运行时/LLM） | M4（6.1/6.2）、M5（6.3） | [`release-roadmap.md`](memory/release-roadmap.md)、`components/accel/rhetsim-gpgpu-hetero/`、`env/instances/x86-kvm-gpgpu/` |
+| 1 | **x86-kvm** | OVMF + ACPI、virtio-pci、virtio-iommu、Linux/BusyBox 启动 | 可用（平台 `v0.4.1`） | 发布硬化 `REL-M8` | [`x86-kvm.md`](memory/x86-kvm.md)、`env/instances/x86-kvm/` |
+| 2 | **RISC-V 嵌入式 AI（K230）** | C908 双核、Linux + RT-Smart、KPU/AI2D、最小 AI/媒体负载 | 可用（K1–K8，K4 门禁） | 资产公开化 `REL-M1` / `REL-M8` | [`k230-k4-closeout.md`](memory/k230-k4-closeout.md)、`env/instances/canmv-k230/` |
+| 3 | **RISC-V server（Spinel）** | 多域/多核参考平台、Linux SMP 到 userspace、Spinel 基线 | 未开始（目前仅 `riscv-virt` 2-hart） | `REL-M7` | [`plans/roadmap.md`](plans/roadmap.md) |
+| 4 | **ARM server（M6g.metal）** | Neoverse N1、OVMF + ACPI、PSCI、AlmaLinux 10 aarch64 | 部分（ARM64 Linux DTB boot 测试存在；无 OVMF/ACPI/N1） | `REL-M6` | [`m6g-metal-arm64-ovmf-plan.md`](memory/m6g-metal-arm64-ovmf-plan.md) |
+| 5 | **x86-kvm + Sapphire DPU** | **Gen1**：三 function（Corundum NIC PF + virtio-net PF + virtio-blk PF）+ 内部 RISC-V 控制域；**Gen2 2a**：VIRTIO-RDMA/virtio-nvme + GPUDirect；**2b**：VF/PCIe switch/热插拔/RShim（后置） | 部分（composite endpoint/内部 RISC-V 域/virtio-blk/SR-IOV VF 已有；无 Corundum NIC、无 virtio-net PF、无 RDMA） | `REL-M2–REL-M3`（Gen1）、`REL-M5`（2a） | [`dpu-roadmap.md`](memory/dpu-roadmap.md)、[`sapphire-dpu-plan.md`](memory/sapphire-dpu-plan.md)、`env/instances/x86-kvm-dpu/` |
+| 6 | **x86-kvm + Sagora GPGPU** | **6.1** 单卡 PCIe EP 功能闭环（驱动/队列/DMA/MSI-X/FLR）；**6.2** 驱动/运行时/编译器 + 开源小模型端到端；**6.3** GPUDirect RDMA + 多卡（GPGPU + DPU） | 仅 host 侧功能/解析模型（无 PCIe function、无 driver、RV64I 整数 SIMT、无编译器/运行时/LLM） | `REL-M4`（6.1/6.2）、`REL-M5`（6.3） | [`plans/master-plan.md`](plans/master-plan.md)、`components/accel/rhetsim-gpgpu-hetero/`、`env/instances/x86-kvm-gpgpu/` |
 
 ## 4. 路线与状态：两个口径，不要混用
 
@@ -59,23 +59,29 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 
 ### 4.2 Release Roadmap（面向全场景发布的提案）
 
-- 文档：[`memory/release-roadmap.md`](memory/release-roadmap.md)（状态 `proposed`）。
-- M0 待确认决策 D1–D6 见其 §6；确认前不改变 `current-plan.md` 的 active queue。
+- 顶层规划：[`plans/roadmap.md`](plans/roadmap.md)（`PLAN-REL`，状态 `proposed`）；
+  顶层计划：[`plans/master-plan.md`](plans/master-plan.md)（`PLAN-MASTER`）；
+  决策台账：[`plans/decisions.md`](plans/decisions.md)（`DEC-001`–`DEC-006` pending）。
+- `REL-M0` 待确认决策 `DEC-001`–`DEC-006`；确认前不改变 `current-plan.md` 的 active queue。
 - 里程碑速览：
 
 | 里程碑 | 目标 | 发布列车（示意，1 主程+AI） |
 |---|---|---|
-| M0 | 契约冻结、发布地基、P3/P4/P7 收口 | 2027-01 |
-| M1 | 开发者预览：RISC-V virt + K230 + x86-kvm 黄金路径 | **v0.1**（2027-02） |
-| M2–M3 | Corundum NIC → DPU Gen1 三 function | **v0.5**（2027-05） |
-| M4 | Sagora GPGPU 6.1/6.2：PCIe EP + 驱动/运行时/编译器 + 开源 LLM | **v0.8**（2027-09/10） |
-| M5 | VIRTIO-RDMA + GPUDirect RDMA + 多卡（6.3） | **v0.9**（2027-12/2028-01） |
-| M6–M7 | ARM server（M6g.metal）→ RISC-V server（Spinel） | 2028-03 |
-| M8 | 发布硬化、全场景 Supported/Preview/Planned 矩阵、v1.0 | **v1.0**（2028-Q2） |
+| `REL-M0` | 契约冻结、发布地基、P3/P4/P7 收口 | 2027-01 |
+| `REL-M1` | 开发者预览：RISC-V virt + K230 + x86-kvm 黄金路径 | **v0.1**（2027-02） |
+| `REL-M2–REL-M3` | Corundum NIC → DPU Gen1 三 function | **v0.5**（2027-05） |
+| `REL-M4` | Sagora GPGPU 6.1/6.2：PCIe EP + 驱动/运行时/编译器 + 开源 LLM | **v0.8**（2027-09/10） |
+| `REL-M5` | VIRTIO-RDMA + GPUDirect RDMA + 多卡（6.3） | **v0.9**（2027-12/2028-01） |
+| `REL-M6–REL-M7` | ARM server（M6g.metal）→ RISC-V server（Spinel） | 2028-03 |
+| `REL-M8` | 发布硬化、全场景 Supported/Preview/Planned 矩阵、v1.0 | **v1.0**（2028-Q2） |
 
 ### 两个口径怎么衔接
 
-`release-roadmap.md` 经 M0 确认转为 `active` 后：`status.json` 跟踪 M 里程碑与当前 focus，`current-plan.md` 承接 active queue；`dpu-roadmap.md`、`m6g-metal-arm64-ovmf-plan.md`、`sapphire-dpu-plan.md` 等作为子计划保留细节，并链回 release-roadmap 的对应 M 编号，不各写一套退出标准。
+`plans/roadmap.md` 经 `REL-M0` 确认转为 `active` 后：`status.json` 跟踪
+`REL-M*` 里程碑与当前 focus，`current-plan.md` 承接 active queue；
+`dpu-roadmap.md`、`m6g-metal-arm64-ovmf-plan.md`、`sapphire-dpu-plan.md` 等
+作为子计划保留细节，并链回 `plans/master-plan.md` 的对应 `REL-M` 编号，不
+各写一套退出标准。
 
 ## 5. 文档导航：按问题找入口
 
@@ -83,7 +89,7 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 |---|---|
 | 为什么做这个项目、什么算做成 | [`reference/vision.md`](reference/vision.md) |
 | 现在做什么、做到哪 | [`status.json`](status/status.json)、[`memory/current-plan.md`](memory/current-plan.md)、[`status/roadmap.md`](status/roadmap.md) |
-| 全场景发布路线与里程碑 | [`memory/release-roadmap.md`](memory/release-roadmap.md) + 子计划 [`memory/dpu-roadmap.md`](memory/dpu-roadmap.md)、[`memory/m6g-metal-arm64-ovmf-plan.md`](memory/m6g-metal-arm64-ovmf-plan.md) |
+| 全场景发布路线与里程碑 | [`plans/roadmap.md`](plans/roadmap.md)（顶层规划）+ [`plans/master-plan.md`](plans/master-plan.md)（顶层计划）+ [`plans/decisions.md`](plans/decisions.md)（DEC）+ 子计划 [`memory/dpu-roadmap.md`](memory/dpu-roadmap.md)、[`memory/m6g-metal-arm64-ovmf-plan.md`](memory/m6g-metal-arm64-ovmf-plan.md) |
 | 计划分级、模板与编号规则 | [`plans/README.md`](plans/README.md) |
 | 场景能力覆盖/缺口 | [`status/coverage.md`](status/coverage.md) |
 | 架构契约与设计规范 | `rhetsim:docs/INDEX.md`（`architecture/`、`design/`） |
@@ -97,12 +103,12 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 - **新贡献者**：§1 → §3 → `reference/vision.md` → `rhetsim:docs/guides/component-dev-guide.md` → 模拟器仓 `CONTRIBUTING.md` / `docs/README.md`
 - **组件/IP 作者**：`rhetsim:docs/guides/component-dev-guide.md` + `rhetsim:docs/architecture/component-kit-abi.md` + `rhetsim:docs/architecture/ip-model.md`
 - **平台/实例用户**：§3 场景表 → `ops/build.md` → 对应 `env/instances/<name>/README.md` → `rhetsim:docs/guides/use-case-handbook.md`
-- **评审/维护者**：`status.json` → `release-roadmap.md` → `status/coverage.md` → `memory/MEMORY.md` → `reviews/`
+- **评审/维护者**：`status.json` → `plans/roadmap.md` → `plans/master-plan.md` → `plans/decisions.md` → `status/coverage.md` → `memory/MEMORY.md` → `reviews/`
 - **外部合作/社区**：§2 社区表 + 名称映射 → `oft` 仓库；商业/公司资料为仓外 simuverse 文档（旧名体系，非现行规范）
 
 ## 6. 维护规则
 
 1. 本页只做导航，不复制退出标准/状态/契约正文；信息变化时改对应事实源并更新本页链接。
-2. 事实源优先级：live 状态 → `docs/status/status.json`；发布计划 → `docs/memory/release-roadmap.md`（确认后）；能力覆盖 → `docs/status/coverage.md`；技术规范 → `rhetsim` 仓库 `docs/`。
+2. 事实源优先级：live 状态 → `docs/status/status.json`；发布规划/计划 → `docs/plans/roadmap.md`（`PLAN-REL`，确认后）/ `docs/plans/master-plan.md`（`PLAN-MASTER`）；决策 → `docs/plans/decisions.md`；能力覆盖 → `docs/status/coverage.md`；技术规范 → `rhetsim` 仓库 `docs/`。
 3. 新增社区/场景/里程碑/重要文档时同步更新本页与 [`docs/README.md`](README.md)。
 4. 修改后运行 `./run.sh status check`（链接与状态块校验）。

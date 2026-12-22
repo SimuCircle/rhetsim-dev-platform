@@ -2,7 +2,7 @@
 
 - [User language: Chinese](user-language-chinese.md) — 默认中文回复
 - [Current plan](current-plan.md) — 当前 active queue（历史流水已归档；状态见 docs/status/status.json）
-- [Release roadmap](release-roadmap.md) — 功能模拟器全场景发布路线（M0 契约冻结 → v0.1 预览 → DPU Gen1 → GPGPU LLM → GPUDirect/多卡 → ARM/RISC-V server → v1.0）；含 M0 待确认决策清单 [proposed]
+- [Release roadmap](../plans/roadmap.md) — 顶层规划 PLAN-REL（6 场景/版本列车/REL-M0–REL-M8）；顶层计划 [master-plan](../plans/master-plan.md)（PLAN-MASTER）、决策台账 [decisions](../plans/decisions.md)（DEC-001–DEC-006 pending） [proposed]
 - [Architecture work plan](architecture-work-plan.md) — 统一阶段计划/归档入口；状态只读 docs/status/status.json 生成块 [active]
 - [Docs status single source](docs-status-single-source.md) — status.json 渲染 3 个状态块；status check 校验块/索引/链接/memory 状态/跨仓引用
 - [Platform model](platform-model.md) — 平台模型入口（正文在 rhetsim docs/architecture）
