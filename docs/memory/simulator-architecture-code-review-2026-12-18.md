@@ -625,7 +625,7 @@ initiator 的 world"。
   length）可被插件改写，host `take_error`
   （`plugin-host/src/lib.rs:390-394`）按插件改写后的指针/长度
   `from_raw_parts`；`plugin-host` 无任何 `catch_unwind`，host 回调是
-  `extern "C"` 直接执行 Rust，插件 `mmio_size` 也无 SDK guard
+  `extern "C"` 直接执行 Rust，插件 `mmio_size` 也无 Plugin API guard
   （`foundation/rhetsim-plugin/src/lib.rs:105-233` 缺少 guard；模板
   `templates/plugin-timer-rs/src/lib.rs:422-427` 直调），panic 跨 FFI
   边界可能 abort/UB；`plugin-host:824,862` DMA 硬编码 initiator 0（见

@@ -205,15 +205,15 @@ metadata:
     语义。补 monitor close、FIFO/stdin 可停止与 KVM 线程清理的可行单测。
 - **插件 host ABI 边界**
   （`foundation/rhetsim-plugin-host/src/{host.rs,unit.rs,error.rs}`、
-  `foundation/rhetsim-plugin-abi/include/rhetsim_plugin.h`、SDK/测试）
+  `foundation/rhetsim-plugin-abi/include/rhetsim_plugin.h`、Plugin API/测试）
   - `userdata` 不再裸指针强转：宿主维护 live `HostEnv` 注册表（`Arc`/
     `Weak` + 地址查找），回调只解引用仍在注册表中的环境；伪造/已销毁
     userdata 返回 `RH_ERR_INVALID_ARG`（`now_ns` 返回 0、`trace_emit` 忽略），
     不产生 UB。`PluginUnit` Drop 注销环境；补伪造 `userdata`/销毁后回调测试。
   - `error` 指针不再对任意非空地址解引用/写入：host 回调以返回状态码为
     权威，仅在 `err` 指向宿主当前为该次插件调用拥有的 error buffer 时
-    写回消息（其余指针忽略；SDK/插件本地 scratch 依返回码构造错误）；
-    更新 ABI 注释、SDK `HostUnit` 错误路径与 C 插件伪造 error buffer 测试，
+    写回消息（其余指针忽略；Plugin API/插件本地 scratch 依返回码构造错误）；
+    更新 ABI 注释、Plugin API `HostUnit` 错误路径与 C 插件伪造 error buffer 测试，
     v1 结构布局不变。
   - 声明 `IRQ_SOURCE` 的插件在 realize 时若声明的 port 没有对应 IRQ line，
     返回 `IrqNotFound`/`InvalidConfig` 而不是静默 `None`；`host_irq_set`
@@ -226,7 +226,7 @@ metadata:
 - **文档与回归**
   - 更新 `docs/design/runtime-safety.md` 与
     `docs/architecture/component-kit-abi.md`：明确 host 侧 `catch_unwind`
-    只是对 Rust 插件 panic 的防御性兜底，非 SDK/`extern "C"` panic 跨 FFI
+    只是对 Rust 插件 panic 的防御性兜底，非 Plugin API/`extern "C"` panic 跨 FFI
     仍是 UB；补充 userdata/error 指针契约与 `IRQ_SOURCE` 失败策略。
   - 审计评审 §3.8“测试盲区”：批次 1–4 已补 blk 畸形 descriptor、JIT 预算/
     混合 scope/PMP/FLR 等测试；本批次补 CF8/CFC 部分宽度与上述 Low 项回归，

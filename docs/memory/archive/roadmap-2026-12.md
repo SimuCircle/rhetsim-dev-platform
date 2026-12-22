@@ -19,7 +19,7 @@
 | 5B | Done | 迁移 Phase 5B：CPU 模块化收口（完成：宿主后端接缝、profile 泛化、CPU CK 化、boot/DTB 分派与 cpu-mod-closeout） |
 | CLI-UX | Done | CLI/人机接口改进：P0/P1/P2.A/P2.B/P2.C 全部实现（audience help/version/发现/退出码；run/scenario/时间预算/rhetsim-test；测试 flag 迁移；inspect/validate/evidence show 与 --error-json；JSON monitor 事件流、bash/zsh/fish completion、本地 QMP 子集、component new/conformance；A7.2 已补齐 ip install/list/remove 与 --ip 启动加载） |
 | A6 | Done | 架构：验证/可观测/证据门禁（A6 收口：evidence schema v1 + canonical SHA-256、timeline/metrics/checker、确定性 replay 与首个分歧 diff、--list-domains --tree、PMU/RAS/错误注入接口与 test double、evidence/replay/coverage/multi-instance/conformance 独立 gate + a6-closeout） |
-| A7 | Done | 架构：动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet（A7.1：C ABI v1、dlopen loader、Rust SDK/模板、--plugin；A7.2：ip.toml/本地库/conformance 门禁/ip CLI 与 dev monitor/证据；A7.3a：hotplug slot 框架/slot manifest/命令/事件与 evidence；A7.3b：ExternalDomain/Cxl/Chiplet 声明/校验/接口/loopback test double/DC-3 与 chiplet 参考 manifest；A7.4a：slot 域资源绑定/PCIe slot 模型/virtio-pci 参考 endpoint；A7.4b：RISC-V 启动路径接线/guest pciehp 与 virtio-pci 热插拔端到端/门禁） |
+| A7 | Done | 架构：动态插件 ABI、IP 分发、外部模拟器 Domain、CXL/chiplet（A7.1：C ABI v1、dlopen loader、Rust Plugin API/模板、--plugin；A7.2：ip.toml/本地库/conformance 门禁/ip CLI 与 dev monitor/证据；A7.3a：hotplug slot 框架/slot manifest/命令/事件与 evidence；A7.3b：ExternalDomain/Cxl/Chiplet 声明/校验/接口/loopback test double/DC-3 与 chiplet 参考 manifest；A7.4a：slot 域资源绑定/PCIe slot 模型/virtio-pci 参考 endpoint；A7.4b：RISC-V 启动路径接线/guest pciehp 与 virtio-pci 热插拔端到端/门禁） |
 | P0 | Done | Repository skeleton, instance model, scripts, Claude assets, reuse-existing boot path |
 | P1 | Done | Fetch + version lock + optional toolchain/rootfs tooling |
 | P2 | Done | Reproducible simulator/OpenSBI/Linux build + prebuilt rootfs |

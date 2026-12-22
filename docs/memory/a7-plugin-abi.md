@@ -1,6 +1,6 @@
 ---
 name: a7-plugin-abi
-description: A7.1（2026-12-15）：动态插件 C ABI v1、dlopen loader/ComponentClass 桥、Rust SDK、Rust/C 模板、static/dynamic parity 与 --plugin 启动加载
+description: A7.1（2026-12-15）：动态插件 C ABI v1、dlopen loader/ComponentClass 桥、Rust Plugin API、Rust/C 模板、static/dynamic parity 与 --plugin 启动加载
 metadata:
   type: project
 ---
@@ -38,7 +38,7 @@ A7.3 动态拓扑与外部 Domain/CXL 不在本轮。实现分支 `a7-plugin-abi
   - `ComponentClass` 新增 `ConfigValidator` 别名/`config_validator` 字段与
     `validate_config_value(&Value)` 方法（existing builtin `validate_config`
     fn 字段保持兼容）；manifest validator 和 conformance harness 改用该方法。
-- **`foundation/rhetsim-plugin`（Rust SDK）**
+- **`foundation/rhetsim-plugin`（Rust Plugin API）**
   - `PluginError`/`guard_status`/`guard_create`/`guard_value`/`guard_destroy`/
     `guard_unit_status`/`guard_unit_value`：`catch_unwind` → `RH_ERR_PANIC`，
     统一写 host error buffer；`HostUnit` safe 回调封装；`plugin_entry` +

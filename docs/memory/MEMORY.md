@@ -57,7 +57,7 @@
 - [CLI-UX P2.A](cli-ux-p2a.md) — 测试 flag 迁到 rhetsim-test，CLI 拒绝测试 flag
 - [CLI-UX P2.B](cli-ux-p2b.md) — inspect/validate/evidence show、--error-json
 - [CLI-UX P2.C](cli-ux-p2c.md) — JSON monitor 事件流、completion、QMP、component 子命令
-- [A7.1 plugin ABI](a7-plugin-abi.md) — C ABI v1/dlopen loader/SDK/模板/--plugin
+- [A7.1 plugin ABI](a7-plugin-abi.md) — C ABI v1/dlopen loader/Plugin API/模板/--plugin
 - [A7.2 IP packages](a7-ip-package.md) — ip.toml/本地库/conformance 门禁/ip CLI/证据
 - [A7.3a dynamic topology](a7-dynamic-topology.md) — hotplug slot 框架、生命周期 hooks、slot 命令与 evidence
 - [A7.3b interop boundaries](a7-external-boundaries.md) — ExternalDomain/Cxl/Chiplet 声明/校验/loopback test double

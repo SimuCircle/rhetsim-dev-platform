@@ -24,8 +24,8 @@ host 回调长度/指针与错误 buffer 校验、SemVer 与 ABI 兼容策略显
   `realize`、`reset`、`mmio_read`、`mmio_write`、`mmio_size` 与 Drop
   `destroy` 全部包 `catch_unwind`；panic 转为 `RH_ERR_PANIC`/`OmniError`
   或警告日志。说明：独立 Rust cdylib 的 panic 跨 FFI 边界会触发现有
-  Rust runtime abort，不受宿主 `catch_unwind` 保护，因此插件 SDK 仍
-  必须在导出边界内自行捕获 panic。
+  Rust runtime abort，不受宿主 `catch_unwind` 保护，因此插件使用 Plugin API 时
+  仍必须在导出边界内自行捕获 panic。
 - **host 回调校验**：`log`/`trace_emit` 等文本 `RhStr` 拒绝超
   `RH_MAX_TEXT_BYTES` 或空数据指针；DMA `read`/`write` 拒绝超
   `RH_MAX_DMA_BYTES`、空指针、`ptr + len` 与 `addr + len` 溢出，并校验

@@ -255,7 +255,7 @@ slice N+1 新 epoch 使 B 永不失效该地址的旧 TB——**跨 slice 执行
 |---|---|---|
 | H1 | major | `RhErrorV1::with_buffer`+`set` 全为 safe API：裸指针不绑生命周期，安全代码可构造悬空写（UAF/UB） |
 | H2 | major | `RhStr::from_str` safe + `to_str` 返回 `&'static str`（文档只要求"调用期有效"）——契约自相矛盾，UAF 面 |
-| H3 | major | panic 跨 FFI 无隔离：host 直调插件回调无 `catch_unwind`（plugin-host 全文件 0 处），SDK 缺 `mmio_size` guard——插件 panic 直接 abort 模拟器，违反 CK-PE1 |
+| H3 | major | panic 跨 FFI 无隔离：host 直调插件回调无 `catch_unwind`（plugin-host 全文件 0 处），Plugin API 缺 `mmio_size` guard——插件 panic 直接 abort 模拟器，违反 CK-PE1 |
 | H4 | major | host 回调（trace/dma/irq）亦无 panic 隔离，host 侧 panic 在插件调用栈上 abort |
 | H5 | major | 插件 DMA host API 硬编码 initiator=0，绕过 `visible_to` 与 SecurityWorld 检查 |
 | H6 | major | loader 不校验强制函数指针非空（C 插件零初始化 `RhUnitOpsV1` → 空指针调用 UB）、`class_count` 无上界、插件可回写错误缓冲字段致 host 越界读 |

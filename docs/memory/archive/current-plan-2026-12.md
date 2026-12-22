@@ -97,7 +97,7 @@
 > **2026-12-15 A7.1：** 动态插件 ABI v1 落地：`rhetsim-plugin-abi`（C ABI
 > 1.0 + `rhetsim_plugin.h`）、`rhetsim-plugin-host`（libc `dlopen` loader +
 > `ComponentClass` 桥 + MMIO/IRQ/DMA/clock/trace 回调）、`rhetsim-plugin`
-> Rust SDK、`templates/plugin-timer-rs`/`-c`、`tests/fixtures/plugin-timer`
+> Rust Plugin API、`templates/plugin-timer-rs`/`-c`、`tests/fixtures/plugin-timer`
 > static/dynamic conformance parity、CLI `--plugin <path>` 启动加载；门禁
 > `./run.sh test a7-plugin-abi` 在 clean worktree 通过（rhetsim `6f44d21` /
 > platform `9587d53`）；CLI-UX 回归 `cli-ux-closeout` digest

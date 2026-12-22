@@ -409,7 +409,7 @@ monitor/时钟），不充当安全开关；或让 `use_direct` 以"执行是否
   IRQ_SOURCE 但线未连接时静默当 None（`plugin-host/src/unit.rs:238-242`）。
 - **ABI/文档口径**：插件 userdata/error 指针仅判空（伪造指针可致宿主
   UB/受限写，`plugin-host/src/host.rs:100-126`）；`catch_unwind` 对
-  非 SDK 插件的 `extern "C"` panic 不成立（文档 `runtime-safety.md:57-61`
+  非 Plugin API 插件的 `extern "C"` panic 不成立（文档 `runtime-safety.md:57-61`
   需明确"仅防御性兜底"）；termios/sigaction 返回值忽略
   （`boot/console.rs:435-457`、`kvm/smp.rs:26-42`）。
 - **测试盲区**：blk 畸形 descriptor、JIT 预算边界、混合 scope、
