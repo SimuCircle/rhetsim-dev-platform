@@ -136,6 +136,7 @@ jobs:
         run: ./run.sh create riscv-virt --force
 
       - name: Run SDK release gate
+        shell: bash
         env:
           VERSION: ${{ steps.meta.outputs.version }}
           PUBLISH: ${{ steps.meta.outputs.publish }}
