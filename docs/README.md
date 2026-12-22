@@ -7,11 +7,14 @@
 >
 > 模拟器文档索引：`rhetsim:docs/INDEX.md`（架构入口
 > `rhetsim:docs/architecture/overview.md`）。
+>
+> **建议从这里开始：** [`project-map.md`](project-map.md) — 一页总图（社区/项目、发布场景、路线与状态、文档导航）。
 
 ## 1. 状态与计划
 
 | 文档 | 用途 |
 |---|---|
+| [`project-map.md`](project-map.md) | 一页总图：社区/项目、发布场景、路线与状态、文档导航入口 |
 | [`status/status.json`](status/status.json) | **唯一手写 live 状态**：release、pinned refs、phases、focus |
 | [`status/roadmap.md`](status/roadmap.md) | 统一路线图与阶段计划（顶部状态块由 `status.json` 生成） |
 | [`status/coverage.md`](status/coverage.md) | 异构 SoC 覆盖矩阵与缺口优先级（A6 coverage gate 解析此文件） |
