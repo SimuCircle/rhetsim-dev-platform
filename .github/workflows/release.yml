@@ -71,11 +71,30 @@ jobs:
           if [ "${INPUT_PUBLISH:-false}" = "true" ]; then
             publish=true
           fi
+          validation_only=false
+          head_commit="$(git rev-parse HEAD)"
+          tag_ref="refs/tags/v$version"
+          if git rev-parse -q --verify "$tag_ref" >/dev/null; then
+            if [ "$(git cat-file -t "$tag_ref")" != "tag" ]; then
+              echo "::error::tag v$version exists but is not annotated"
+              exit 1
+            fi
+            tag_commit="$(git rev-parse "${tag_ref}^{}")"
+            if [ "$tag_commit" != "$head_commit" ]; then
+              if [ "$publish" = "true" ]; then
+                echo "::error::tag v$version already points at $tag_commit, not HEAD ($head_commit); bump env/sdk.toml before publishing or run the workflow from the tag"
+                exit 1
+              fi
+              validation_only=true
+              echo "validation-only: tag v$version points at $tag_commit; HEAD is $head_commit"
+            fi
+          fi
           {
             echo "version=$version"
             echo "publish=$publish"
+            echo "validation_only=$validation_only"
           } >> "$GITHUB_OUTPUT"
-          echo "release version=$version publish=$publish"
+          echo "release version=$version publish=$publish validation_only=$validation_only"
 
       - name: Check publish credentials
         if: steps.meta.outputs.publish == 'true'
@@ -119,13 +138,16 @@ jobs:
         env:
           VERSION: ${{ steps.meta.outputs.version }}
           PUBLISH: ${{ steps.meta.outputs.publish }}
+          VALIDATION_ONLY: ${{ steps.meta.outputs.validation_only }}
         run: |
-          tag_args=()
+          gate_args=()
           if [ "$PUBLISH" = "true" ]; then
-            tag_args+=(--tag)
+            gate_args+=(--tag)
+          elif [ "$VALIDATION_ONLY" = "true" ]; then
+            gate_args+=(--allow-existing-tag)
           fi
           ./run.sh test sdk-release --version "$VERSION" --instance riscv-virt \
-            "${tag_args[@]}"
+            "${gate_args[@]}"
 
       - name: Upload release artifacts and evidence
         if: always()
@@ -137,6 +159,10 @@ jobs:
             workspace/dist/releases/rhetsim-${{ steps.meta.outputs.version }}-*.tar.gz.sha256
             workspace/dist/releases/rhetsim-sdk-env-${{ steps.meta.outputs.version }}.tar.gz
             workspace/dist/releases/rhetsim-sdk-env-${{ steps.meta.outputs.version }}.tar.gz.sha256
+            workspace/dist/releases/validation-*/rhetsim-${{ steps.meta.outputs.version }}-*.tar.gz
+            workspace/dist/releases/validation-*/rhetsim-${{ steps.meta.outputs.version }}-*.tar.gz.sha256
+            workspace/dist/releases/validation-*/rhetsim-sdk-env-${{ steps.meta.outputs.version }}.tar.gz
+            workspace/dist/releases/validation-*/rhetsim-sdk-env-${{ steps.meta.outputs.version }}.tar.gz.sha256
             workspace/instances/riscv-virt/logs/sdk-release/
           if-no-files-found: warn
 

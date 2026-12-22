@@ -156,7 +156,14 @@ container (`ghcr.io/simucircle/rhetsim-dev-platform:latest`):
   dev-platform tag and publishes both GitHub Releases.
 - `workflow_dispatch`: optional `version` input must match `env/sdk.toml`
   (empty uses the file); `publish` defaults to `false` (gate + artifacts).
-  Set `publish=true` to push the tag and publish.
+  If `v<version>` already exists at a different commit than the dispatched
+  `HEAD`, a `publish=false` run automatically switches to validation-only
+  (`--allow-existing-tag`): assets are written to
+  `workspace/dist/releases/validation-<commit>/` and uploaded as workflow
+  artifacts while official release files stay untouched. `publish=true` fails
+  early in that case because a new commit cannot publish assets for an
+  existing tag; bump `env/sdk.toml` or run the workflow from the tag commit.
+  Set `publish=true` on a matching commit to push the tag and publish.
 
 Publishing requires a `RELEASE_TOKEN` repository secret (fine-grained PAT with
 `Contents: Read and write` on `SimuCircle/rhetsim` and
