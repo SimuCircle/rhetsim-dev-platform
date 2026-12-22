@@ -16,7 +16,7 @@ metadata:
 > 本文是**规划级**文档（回答“做哪些场景、发哪些版本、何时、边界”）；
 > 详细执行（工作流拆分、交付物、验收门、依赖、风险、子计划映射）见
 > [`master-plan.md`](master-plan.md)；待决事项见
-> [`decisions.md`](decisions.md)（`DEC-001`–`DEC-006`）。
+> [`decisions.md`](decisions.md)（`DEC-001`–`DEC-006` pending；`DEC-007` decided）。
 >
 > 基线：dev-platform `v0.4.1`，模拟器 pin `72cc7fb0`。范围：**功能模拟器**
 > （functional）口径；cycle-accurate/时序签核、性能建模、FPGA/RTL 协同属于
@@ -65,7 +65,7 @@ metadata:
 
 | 里程碑 | 版本/主题 | 目标时间窗（示意） | 出口主题 |
 |---|---|---|---|
-| `REL-M0` | 收口、契约冻结与发布地基 | 2027-01 | 契约/决策 `DEC-001`–`DEC-006` 落档；P3/P4/P7 收口；公开 CI/资产骨架 |
+| `REL-M0` | 收口、契约冻结与发布地基 | 2027-01 | 契约/决策 `DEC-001`–`DEC-006` 落档（`DEC-007` 已决策）；P3/P4/P7 收口；公开 CI/资产骨架 |
 | `REL-M1` | **v0.1 开发者预览** | 2027-02 | RISC-V virt + K230 + x86-kvm 黄金路径可按文档一条命令复现 |
 | `REL-M2` | Corundum NIC 独立组件 | 2027-Q1/Q2 | 独立 NIC 组件 + 真实驱动 probe/收发闭环 |
 | `REL-M3` | **v0.5 DPU Gen1 Hero** | 2027-05 | 三 function（Corundum + virtio-net + virtio-blk）标准驱动与数据面闭环 |
@@ -89,6 +89,11 @@ metadata:
   共用的非 x86 PCIe host/ITS/端点 attach 单列工作包。
 - **先独立后集成**：VIRTIO-RDMA、virtio-nvme 作为 vFabricHub 独立 spec/
   组件先行验收，再作为 DPU function 集成。
+- **外部动态 IP 边界（`DEC-007`）**：ABI v1 仅支持显式 manifest 的简单
+  设备（MMIO/IRQ/DMA/简单 memory、Functional fidelity）；完整外部 IP
+  （`ComponentBehavior`/DT/ACPI、模型证据/metrics、生命周期、PCIe
+  endpoint/composite/executable）属 ABI v2，post-v1.0 按触发条件启动，
+  不阻塞 v1.0。
 
 **当前发布 Non-goals**：cycle-accurate/性能签核、FPGA/RTL 协同、
 CXL/chiplet 数据面、CUDA 兼容/训练/完整 AI 框架、非 RDMA 的 scale-up
@@ -97,7 +102,9 @@ fabric、DPU Gen2 的完整 VF/PCIe switch/热插拔/RShim、RISC-V+GPGPU 融合
 
 ## 5. 关键决策点（M0）
 
-以下决策在 `REL-M0` 冻结前保持 `pending`，详见 [`decisions.md`](decisions.md)：
+以下 `DEC-001`–`DEC-006` 在 `REL-M0` 冻结前保持 `pending`；`DEC-007`
+（外部 IP ABI v1 边界与 ABI v2 工作流）已于 2026-12-22 决策（`decided`），
+详见 [`decisions.md`](decisions.md)：
 
 - `DEC-001`（原 D1）GPGPU ISA/执行粒度与 LLM 目标（最关键）
 - `DEC-002`（原 D2）DPU Gen1 布局与 Corundum 版本/驱动
@@ -105,6 +112,7 @@ fabric、DPU Gen2 的完整 VF/PCIe switch/热插拔/RShim、RISC-V+GPGPU 融合
 - `DEC-004`（原 D4）Server 范围：ARM M6g 与 RISC-V Spinel 基线
 - `DEC-005`（原 D5）发布节奏与 Supported/Preview/Planned 边界
 - `DEC-006`（原 D6）合规与品牌（QEMU 洁净室、LICENSE/NOTICE、旧名映射等）
+- `DEC-007`（decided，2026-12-22）外部 IP ABI v1 边界与 ABI v2 工作流
 
 ## 6. 与下层计划的关系
 

@@ -2,7 +2,7 @@
 
 - [User language: Chinese](user-language-chinese.md) — 默认中文回复
 - [Current plan](current-plan.md) — 当前 active queue（历史流水已归档；状态见 docs/status/status.json）
-- [Release roadmap](../plans/roadmap.md) — 顶层规划 PLAN-REL（6 场景/版本列车/REL-M0–REL-M8）；顶层计划 [master-plan](../plans/master-plan.md)（PLAN-MASTER）、决策台账 [decisions](../plans/decisions.md)（DEC-001–DEC-006 pending） [proposed]
+- [Release roadmap](../plans/roadmap.md) — 顶层规划 PLAN-REL（6 场景/版本列车/REL-M0–REL-M8）；顶层计划 [master-plan](../plans/master-plan.md)（PLAN-MASTER）、决策台账 [decisions](../plans/decisions.md)（DEC-001–DEC-006 pending；DEC-007 decided：外部 IP ABI v1 边界，ABI v2 post-v1.0） [proposed]
 - [Plans index](../plans/README.md) — 计划体系（层级/模板/编号规范 v1.0 frozen/计划注册表）与子项目计划（DPU/ARM/GPGPU/RISC-V/RDMA）
 - [Architecture work plan](architecture-work-plan.md) — 统一阶段计划/归档入口；状态只读 docs/status/status.json 生成块 [active]
 - [Docs status single source](docs-status-single-source.md) — status.json 渲染 3 个状态块；status check 校验块/索引/链接/memory 状态/plan_id/跨仓引用

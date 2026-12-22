@@ -18,7 +18,7 @@
 >
 > **Proposed release track:** [`../plans/roadmap.md`](../plans/roadmap.md)
 > (`PLAN-REL`, status: `proposed`; `REL-M0` decisions `DEC-001`–`DEC-006`
-> pending) and [`../plans/master-plan.md`](../plans/master-plan.md)
+> pending; `DEC-007` decided: 外部 IP ABI v1 边界，ABI v2 post-v1.0) and [`../plans/master-plan.md`](../plans/master-plan.md)
 > (`PLAN-MASTER`) describe the full-scenario release plan; they do not change
 > this active queue until REL-M0 is accepted.
 

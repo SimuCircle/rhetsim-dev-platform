@@ -1,6 +1,6 @@
 ---
 name: decisions
-description: "计划决策台账：DEC-001…DEC-006（来自顶层规划 REL-M0 决策点，原 D1–D6），记录状态、选项、建议与替代关系"
+description: "计划决策台账：DEC-001…DEC-007（DEC-001–DEC-006 来自顶层规划 REL-M0 原 D1–D6；DEC-007 为外部 IP ABI 边界决策），记录状态、选项、建议与替代关系"
 status: active
 metadata:
   type: project
@@ -34,8 +34,9 @@ metadata:
 | `DEC-004` | Server 范围：ARM M6g 与 RISC-V Spinel 基线 | pending | `PLAN-ARM-M6G` / `PLAN-RVSRV` / `REL-M6–REL-M7` | D4 |
 | `DEC-005` | 发布节奏与 Supported/Preview/Planned 边界 | pending | `PLAN-REL` / `PLAN-MASTER` | D5 |
 | `DEC-006` | 合规与品牌（QEMU 洁净室、许可、旧名映射、BlueField 声明） | pending | `REL-M0` / `REL-M8` | D6 |
+| `DEC-007` | 外部 IP ABI v1 边界与 ABI v2 工作流 | decided | `PLAN-MASTER` / `REL-M0` / `REL-M8` / `rhetsim:docs/architecture/component-kit-abi.md` | — |
 
-> 新决策从 `DEC-007` 起递增；计划文档只引用 `DEC-###`，不复制决策正文。
+> 后续新决策从 `DEC-008` 起递增；计划文档只引用 `DEC-###`，不复制决策正文。
 
 ## 记录模板
 
@@ -142,4 +143,56 @@ metadata:
   DCO；旧名（OmniSim/HetVP/HetSim/HeteroVP）→ 现行名（RhetSim/SimuCircle/
   HetArch/vFabricHub/SagoraAI/Leo-Linux）映射；DPU 仅声明 BlueField 架构
   参考，不使用 NVIDIA 商标/固件/DOCA。
+- **替代关系**：无
+
+## DEC-007：外部 IP ABI v1 边界与 ABI v2 工作流
+
+- **状态**：decided
+- **日期**：2026-12-22
+- **决策人**：Leo Hou
+- **影响**：`PLAN-MASTER`（`REL-M0` / `REL-M8` / post-v1.0）、
+  `rhetsim:docs/architecture/component-kit-abi.md`、
+  `rhetsim:docs/architecture/ip-model.md`、
+  `rhetsim:docs/architecture/platform-model.md`
+- **背景/问题**：Component Kit ABI v1 只允许外部动态 IP 提供简单设备
+  （MMIO/IRQ/DMA/简单 memory），缺少 `ComponentBehavior`/`SystemDescriber`、
+  `ModelDesc`/`ModelEvidence`/metrics、timer/async/生命周期与 PCIe
+  endpoint/composite/executable 等能力；DPU/GPGPU/Corundum/CPU 目前只能
+  作为内置 `ComponentClass`。若不明确边界，外部作者会误以为任意 IP 都能走
+  ABI v1，或把 ABI v2 塞进 v1.0 关键路径。
+- **选项**：
+  - A. 冻结 ABI v1 外部 IP 简单设备边界；DPU/GPGPU/Corundum/CPU 首版以
+    内置参考模型交付；ABI v2 作为 post-v1.0 工作流按触发条件启动。
+  - B. 立即实现 ABI v2（完整外部 IP 能力）并把外部 IP 接入 v1.0 里程碑。
+- **结论**：采用 A。
+  - **ABI v1 外部动态 IP 范围**（`rhetsim:docs/architecture/component-kit-abi.md`）：
+    - 显式 `ip.toml` manifest（ABI 1.x、class、license、平台库）；经
+      `--plugin` / `--ip` / Session `ip load|unload` 注册与管理；
+    - 能力仅 MMIO/IRQ/DMA/简单 memory（`ADDRESSABLE`/`IRQ_SOURCE`；
+      MMIO device/IRQ source/DMA initiator/memory role）；DMA 走
+      `<unit-id>.dma` boundary `DmaPort`/`TranslationDomain` 绑定，平台
+      存在边界但无匹配 port 时 fail-closed；
+    - fidelity 仅 `Functional`；动态描述符不携带 `ComponentBehavior`/
+      `SystemDescriber`/`ModelDesc`/`ModelEvidence`/metrics，也不参与
+      DT/ACPI 设备描述（realizer 跳过并告警）；非 `Functional` fidelity 在
+      load 阶段拒绝；
+    - 不做：CPU/executable、boundary/IOMMU/fabric、PCIe RC/endpoint/
+      composite、专用 timer/async 生命周期、quiesce/shutdown/power/
+      snapshot/metrics vtable 入口；
+    - v1.0 首批 DPU Gen1/Gen2a、Corundum NIC、Sagora GPGPU、ARM/RISC-V
+      CPU 等以内置 `ComponentClass`/参考模型交付；外部 IP 可用 ABI v1
+      提供简单设备。
+  - **ABI v2 工作流（post-v1.0，触发式，不阻塞 v1.0/`REL-M8`）**：补齐
+    `ComponentBehavior`/`SystemDescriber`（DT/ACPI 外部设备描述）、
+    `ModelDesc`/`ModelEvidence`/metrics/trace、显式 `DmaPort`/IOMMU 绑定
+    与翻译域交互、timer/async/tick 与 quiesce/shutdown/reset/FLR/power/
+    snapshot 生命周期、必要的 PCIe endpoint/composite/executable/CPU
+    扩展及更广 conformance；ABI 版本兼容策略在启动时单列决策。
+  - **触发条件**（任一满足即评估启动；未触发则默认 2028-Q2 之后安排）：
+    外部闭源/商业 IP 需要在发布版本以动态插件交付且需求超出 ABI v1；
+    外部设计伙伴/合同要求完整外部 IP 接口；`REL-M8` 复盘确认 v1 ABI
+    稳定、无阻塞缺陷且资源允许。
+- **影响/落档**：`master-plan.md` 基线、`REL-M0` 契约冻结与 post-v1.0
+  工作流；rhetsim ABI/IP/平台文档增补能力矩阵与 v1 边界；不改变 v1.0
+  时间线或现有内置 IP 交付路径。
 - **替代关系**：无

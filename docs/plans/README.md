@@ -49,7 +49,7 @@
 核心规则是**单向派生**：下层引用上层的编号与范围，不反向修改上层；上层范围
 变化（例如场景、版本顺序变化）必须触发下层复审。决策单独记录在
 [`decisions.md`](decisions.md)（`DEC-###`；原 `D1–D6` 已登记为
-`DEC-001`–`DEC-006`，当前 `pending`）。
+`DEC-001`–`DEC-006`，当前 `pending`；`DEC-007` 已 `decided`）。
 
 ## 2. 各层职责与边界
 
@@ -107,7 +107,7 @@ RISC-V server（`riscv-server.md`）、RDMA（`rdma.md`）子项目计划已落�
 | 子项目里程碑 | `<AREA>-M<n>` | `DPU-M0`…`DPU-M5` | 必须带计划前缀；在注册表映射到 `REL-M<n>` |
 | 子项目阶段 | `<AREA>-S<n>` | `ARM-S0`…`ARM-S6` | m6g 阶段 0–6 的稳定编号 |
 | 工作包 / 评审批次 | `REV-<YYYYMMDD>` / `-B<n>`；`WP-<YYYYMMDD>-<n>` | `REV-20261222-B1` | 一次性任务；完成即归档，不进入长期编号空间 |
-| 决策 | `DEC-<NNN>` | `DEC-001` | 全局递增、不可变；被替代写 `superseded by DEC-xxx`；原 `D1–D6` 已映射为 `DEC-001`…`DEC-006`（见 [`decisions.md`](decisions.md)） |
+| 决策 | `DEC-<NNN>` | `DEC-001` | 全局递增、不可变；被替代写 `superseded by DEC-xxx`；原 `D1–D6` 已映射为 `DEC-001`…`DEC-006`，新增决策从 `DEC-007` 起编号（见 [`decisions.md`](decisions.md)） |
 | 发布场景 | `1–6`；`6.1 / 6.2 / 6.3` | 场景 6.3 | **6 个发布场景（1–6），场景 6 含 6.1/6.2/6.3，6.3 不是独立场景 7** |
 
 #### 区域码（AREA）
@@ -158,7 +158,7 @@ RISC-V server（`riscv-server.md`）、RDMA（`rdma.md`）子项目计划已落�
 
 | Plan ID | 层级 | 状态 | 当前文档 | 规划落点 | 备注 |
 |---|---|---|---|---|---|
-| `PLAN-REL` | 顶层规划 | proposed | [`roadmap.md`](roadmap.md) | `docs/plans/roadmap.md` | 已收敛为纯规划；版本列车与 `REL-M0`–`REL-M8`；`REL-M0` 决策 `DEC-001`–`DEC-006` 待确认 |
+| `PLAN-REL` | 顶层规划 | proposed | [`roadmap.md`](roadmap.md) | `docs/plans/roadmap.md` | 已收敛为纯规划；版本列车与 `REL-M0`–`REL-M8`；`REL-M0` 决策 `DEC-001`–`DEC-006` 待确认，`DEC-007` 已决策（外部 IP ABI v1 边界/ABI v2 post-v1.0） |
 | `PLAN-MASTER` | 顶层计划 | proposed | [`master-plan.md`](master-plan.md) | `docs/plans/master-plan.md` | 已从 `PLAN-REL` 拆出：工作流、里程碑执行细节、验收门、依赖/资源/风险与子计划映射 |
 | `PLAN-DPU` | 子项目计划 | active | [`projects/dpu.md`](projects/dpu.md) | `docs/plans/projects/dpu.md` | 已迁移（原 `dpu-roadmap.md`）；维护 DPU Gen1/Gen2 范围与 exit criteria，本地里程碑 `DPU-M0`…`DPU-M5`，对应 `REL-M2–REL-M3`（Gen1）、`REL-M5`（2a），2b 后置 Preview |
 | `PLAN-DPU-REQ` | 子项目需求背景 | planned | [`projects/dpu-requirements.md`](projects/dpu-requirements.md) | `docs/plans/projects/dpu-requirements.md` | 已迁移（原 `sapphire-dpu-plan.md`）；Corundum NIC/Sapphire 需求与契约素材，不定义发布时间线，范围以 `PLAN-DPU` + `PLAN-REL` 为准 |
@@ -172,8 +172,9 @@ RISC-V server（`riscv-server.md`）、RDMA（`rdma.md`）子项目计划已落�
 | `PLAN-K230` | 历史计划 | completed | [`../memory/plans/k230-modeling-plan.md`](../memory/plans/k230-modeling-plan.md) | `memory/archive/` | K0–K4 已收口 |
 | `PLAN-SUPPORT` | 历史计划 | superseded | [`../memory/plans/platform-support-plan.md`](../memory/plans/platform-support-plan.md) | `memory/archive/` | 由 [`../status/coverage.md`](../status/coverage.md) 取代 |
 
-> 决策台账：[`decisions.md`](decisions.md)（`DEC-001`–`DEC-006`，当前均
-> `pending`，来源 `REL-M0` 决策点）。
+> 决策台账：[`decisions.md`](decisions.md)（`DEC-001`–`DEC-006` 均
+> `pending`，来源 `REL-M0` 决策点；`DEC-007` 已 `decided`：外部 IP ABI v1
+> 边界与 ABI v2 post-v1.0 工作流）。
 
 ### 5.2 愿景 / 战略（宏观，非执行计划）
 
