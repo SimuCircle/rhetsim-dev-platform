@@ -89,7 +89,8 @@
 5. **维护检查**：`./run.sh status check` 校验状态块、pin-review latch、
    所有非 memory 文档在 `docs/README.md` 的索引覆盖，`README.md`、
    `README.zh-CN.md` 与 `docs/**/*.md`（`memory/archive` 除外）的相对链接，
-   memory 索引覆盖/状态/标签一致性，以及（`repos/rhetsim` 存在时）
+   memory 索引覆盖/状态/标签一致性，计划文档 `plan_id` 格式/唯一性/
+   `docs/plans/README.md` 注册表覆盖，以及（`repos/rhetsim` 存在时）
    `rhetsim:docs/...` 跨仓库引用存在性。跨仓库引用使用 `rhetsim:` /
    `rhetsim-dev-platform:` 前缀，不参与本地链接解析。
 

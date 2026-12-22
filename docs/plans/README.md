@@ -1,6 +1,6 @@
 # 计划体系（Plans）
 
-> 状态：生效中 · 2026-12-22
+> 状态：生效中 · 2026-12-22 · **编号规范 v1.0（frozen）**
 >
 > 本目录管理 RhetSim 的**现行规划与计划**。本文件定义计划分类、各层边界、
 > 模板、编号规则和计划注册表；具体计划正文放在本目录下。
@@ -92,19 +92,42 @@ docs/
 server / RDMA 子项目计划待创建；历史 completed 计划与工作包不搬入 `plans/`，
 保留在 `memory/`（必要时归档到 `memory/archive/`）。
 
-## 4. 编号规则
+## 4. 编号规则（v1.0，已冻结）
+
+**编号规范 v1.0 自 2026-12-22 起冻结。** 既有编号的语义不再改变、不得复用；
+新增区域码、角色或编号类型必须修订本文件并提升版本（`v1.x`），不得临时
+造号。自动校验由 `scripts/status.py` 执行（见 §7）。
 
 ### 4.1 格式
 
 | 对象 | 格式 | 示例 | 说明 |
 |---|---|---|---|
-| 计划文档 ID | `PLAN-<AREA>[-<SEQ>]` | `PLAN-REL`、`PLAN-MASTER`、`PLAN-DPU`、`PLAN-ARM-M6G`、`PLAN-RVSRV`、`PLAN-RDMA` | 计划文档 frontmatter 写 `plan_id`，并在本文件注册表登记 |
+| 计划文档 ID | `PLAN-<AREA>[-<ROLE>]` | `PLAN-REL`、`PLAN-MASTER`、`PLAN-DPU`、`PLAN-DPU-REQ`、`PLAN-ARM-M6G`、`PLAN-GPGPU-ISA`、`PLAN-RVSRV`、`PLAN-RDMA` | `AREA` 取自下方区域码表；`ROLE ∈ {REQ, ISA, ABI}`（省略表示主计划）；frontmatter 写 `plan_id`，并在本文件注册表登记 |
 | 顶层规划里程碑 | `REL-M<n>` | `REL-M0`…`REL-M8` | 仅顶层规划/顶层计划使用；子计划引用时写全 `REL-M<n>` |
 | 子项目里程碑 | `<AREA>-M<n>` | `DPU-M0`…`DPU-M5` | 必须带计划前缀；在注册表映射到 `REL-M<n>` |
 | 子项目阶段 | `<AREA>-S<n>` | `ARM-S0`…`ARM-S6` | m6g 阶段 0–6 的稳定编号 |
 | 工作包 / 评审批次 | `REV-<YYYYMMDD>` / `-B<n>`；`WP-<YYYYMMDD>-<n>` | `REV-20261222-B1` | 一次性任务；完成即归档，不进入长期编号空间 |
 | 决策 | `DEC-<NNN>` | `DEC-001` | 全局递增、不可变；被替代写 `superseded by DEC-xxx`；原 `D1–D6` 已映射为 `DEC-001`…`DEC-006`（见 [`decisions.md`](decisions.md)） |
 | 发布场景 | `1–6`；`6.1 / 6.2 / 6.3` | 场景 6.3 | **6 个发布场景（1–6），场景 6 含 6.1/6.2/6.3，6.3 不是独立场景 7** |
+
+#### 区域码（AREA）
+
+| AREA | 含义 | 已用 / 预留 ID |
+|---|---|---|
+| `REL` | 顶层发布规划 | `PLAN-REL` |
+| `MASTER` | 顶层计划 | `PLAN-MASTER` |
+| `DPU` | Sapphire DPU 子项目 | `PLAN-DPU`、`PLAN-DPU-REQ`（ROLE `REQ`） |
+| `ARM-M6G` | ARM server（M6g.metal） | `PLAN-ARM-M6G` |
+| `GPGPU` | Sagora GPGPU | `PLAN-GPGPU`（待创建）、`PLAN-GPGPU-ISA`（ROLE `ISA`，设计输入） |
+| `RVSRV` | RISC-V server（Spinel） | `PLAN-RVSRV`（待创建） |
+| `RDMA` | VIRTIO-RDMA / GPUDirect / 多卡 | `PLAN-RDMA`（待创建） |
+| `ARCH` | 架构工作入口 | `PLAN-ARCH` |
+| `NPU` | NPU 接口规范 | `PLAN-NPU-ABI`（ROLE `ABI`） |
+| `K230` | K230 建模计划 | `PLAN-K230` |
+| `SUPPORT` | 平台支持历史计划 | `PLAN-SUPPORT` |
+
+**ROLE 取值：** `REQ`（需求/背景）、`ISA`（设计输入/ISA 草案）、`ABI`
+（接口规范）；新增角色须修订本节。
 
 规则：
 
@@ -140,7 +163,7 @@ server / RDMA 子项目计划待创建；历史 completed 计划与工作包不�
 | `PLAN-DPU` | 子项目计划 | active | [`projects/dpu.md`](projects/dpu.md) | `docs/plans/projects/dpu.md` | 已迁移（原 `dpu-roadmap.md`）；维护 DPU Gen1/Gen2 范围与 exit criteria，本地里程碑 `DPU-M0`…`DPU-M5`，对应 `REL-M2–REL-M3`（Gen1）、`REL-M5`（2a），2b 后置 Preview |
 | `PLAN-DPU-REQ` | 子项目需求背景 | planned | [`projects/dpu-requirements.md`](projects/dpu-requirements.md) | `docs/plans/projects/dpu-requirements.md` | 已迁移（原 `sapphire-dpu-plan.md`）；Corundum NIC/Sapphire 需求与契约素材，不定义发布时间线，范围以 `PLAN-DPU` + `PLAN-REL` 为准 |
 | `PLAN-ARM-M6G` | 子项目计划 | planned | [`projects/arm-m6g.md`](projects/arm-m6g.md) | `docs/plans/projects/arm-m6g.md` | 已迁移（原 `m6g-metal-arm64-ovmf-plan.md`）；阶段 `ARM-S0`…`ARM-S6`，对应 `REL-M6` |
-| `PLAN-GPG-ISA` | GPGPU 设计输入 | proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | `docs/plans/projects/gpgpu.md`（引用） | 暂留 `memory/plans/` 作为设计输入；RVV + Xgpu 草案，与 Sagora GPGPU ISA/ABI 的关系由 `DEC-001` 决定 |
+| `PLAN-GPGPU-ISA` | GPGPU 设计输入 | proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | `docs/plans/projects/gpgpu.md`（引用） | 暂留 `memory/plans/` 作为设计输入；RVV + Xgpu 草案，与 Sagora GPGPU ISA/ABI 的关系由 `DEC-001` 决定 |
 | `PLAN-ARCH` | 架构工作入口 | active | [`../memory/architecture-work-plan.md`](../memory/architecture-work-plan.md) | 保留 `memory/` 入口 | 阶段计划与 live 状态由 `status.json`/`status/roadmap.md` 驱动 |
 | `PLAN-NPU-ABI` | 接口规范/计划 | active | [`../memory/plans/npu-abi.md`](../memory/plans/npu-abi.md) | 保留 `memory/plans/` | 已实现初版，作为后续兼容扩展输入 |
 | `PLAN-K230` | 历史计划 | completed | [`../memory/plans/k230-modeling-plan.md`](../memory/plans/k230-modeling-plan.md) | `memory/archive/` | K0–K4 已收口 |
@@ -252,5 +275,15 @@ status: planned
 6. **入口同步**：新增/移动计划文档时同步更新本文件注册表、
    [`../README.md`](../README.md)（文档地图）、[`../project-map.md`](../project-map.md)
    与 `MEMORY.md` 索引（如涉及 memory 文档），并运行 `./run.sh status check`。
-7. **后续校验（待实现）**：在 `scripts/status.py` 中增加 `plan_id` 注册表覆盖、
-   `PLAN-*` 格式与 `DEC-###` 引用存在性检查；当前先人工维护注册表。
+7. **自动校验**：`scripts/status.py` 校验 `docs/plans/**` 计划文档（除
+   `README.md`/`decisions.md`）与带 `plan_id` 的 memory 文档：`plan_id` 符合
+   `PLAN-<AREA>[-<ROLE>]`、全局唯一、已在本文件注册表登记、`status` 合法；
+   编号规范变更（v1.x）需同时更新本规则与校验。
+8. **冻结**：v1.0 自 2026-12-22 冻结；现有编号不得改写或复用，新增编号类型
+   按 §4 修订流程执行。
+
+## 8. 修订记录
+
+- **v1.0（2026-12-22，frozen）**：确定计划层级、区域码与角色、`REL-M`/`DPU-M`/
+  `ARM-S` 里程碑、`DEC` 决策、`REV`/`WP` 工作包与场景编号；`PLAN-` 格式收紧为
+  `PLAN-<AREA>[-<ROLE>]`；GPGPU 设计输入统一为 `PLAN-GPGPU-ISA`。

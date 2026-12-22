@@ -1,6 +1,6 @@
 ---
 name: rvv-gpgpu-isa-draft
-plan_id: PLAN-GPG-ISA
+plan_id: PLAN-GPGPU-ISA
 description: 草案 v0.1：GPGPU 的定制化 RVV 子集 + 私有 Xgpu 指令扩展（已定 VLEN/低精度/执行模型/opcode 分配）
 status: proposed
 metadata:

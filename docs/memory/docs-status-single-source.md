@@ -1,6 +1,6 @@
 ---
 name: docs-status-single-source
-description: docs/status/status.json is the single source of repository status; status.py renders three blocks and checks docs index/links/pins, memory index/status consistency and cross-repo doc refs
+description: docs/status/status.json is the single source of repository status; status.py renders three blocks and checks docs index/links/pins, memory index/status consistency, plan_id registry and cross-repo doc refs
 metadata:
   type: project
 ---
@@ -19,7 +19,9 @@ metadata:
   是否链接所有非 memory 的 `docs/**/*.md`，`README.md` / `README.zh-CN.md` /
   `docs/**/*.md`（`docs/memory/archive/` 除外）的相对链接是否可解析；校验所有
   非 archive memory 文档被 `MEMORY.md` 索引、计划/路线/愿景 frontmatter
-  `status` 合法且与索引标签一致；在 `repos/rhetsim` 存在时校验
+  `status` 合法且与索引标签一致；校验 `docs/plans/**` 与带 `plan_id` 的
+  memory 文档的 `plan_id`（`PLAN-<AREA>[-<ROLE>]` 格式、唯一、已在
+  `docs/plans/README.md` 注册表登记）；在 `repos/rhetsim` 存在时校验
   `rhetsim:docs/...` 跨仓库引用存在。
 - `./run.sh status accept-pins` — 审阅状态后记录当前 pin 并把 `updated`
   设为当天，然后自动渲染。

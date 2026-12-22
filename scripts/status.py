@@ -9,7 +9,9 @@ that every non-memory docs page is linked from docs/README.md and that relative
 Markdown links resolve (archived memory snapshots are excluded).  The memory
 checks require every non-archive memory document to be indexed from
 docs/memory/MEMORY.md, require plan/roadmap/vision documents to carry a known
-frontmatter `status`, and keep index status tags consistent with it.  When
+frontmatter `status`, and keep index status tags consistent with it.  Plan
+documents (`docs/plans/**` and memory docs carrying `plan_id`) must have a
+valid, unique, registered `PLAN-<AREA>[-<ROLE>]` id in their frontmatter.  When
 repos/rhetsim is present, `rhetsim:docs/...` references are checked to exist.
 The check runs in the repository smoke test and in the closeout gates, so
 status and docs cannot drift silently.
@@ -57,6 +59,10 @@ ALLOWED_MEMORY_STATUS = {
 }
 MEMORY_TAG_RE = re.compile(r"\[([a-z_]+)(?:[;\s][^\]]*)?\]\s*$")
 CROSS_REPO_RE = re.compile(r"rhetsim:docs/([A-Za-z0-9_./-]+)")
+PLAN_DIR = DOCS_DIR / "plans"
+PLAN_INDEX = PLAN_DIR / "README.md"
+PLAN_ID_RE = re.compile(r"^PLAN-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
+PLAN_FRONTMATTER_EXEMPT = {"README.md", "decisions.md"}
 
 
 def fail(message: str) -> "None":
@@ -314,18 +320,23 @@ def check_docs() -> tuple:
     return problems, len(doc_paths), link_count
 
 
-def read_frontmatter_status(path: Path):
-    """Return the frontmatter status; None when no frontmatter, '' when absent."""
+def read_frontmatter_field(path: Path, key: str):
+    """Return a frontmatter field; None when no frontmatter, '' when absent."""
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
         return None
     end = text.find("\n---", 4)
     if end == -1:
         return None
+    prefix = key + ":"
     for line in text[4:end].splitlines():
-        if line.startswith("status:"):
+        if line.startswith(prefix):
             return line.split(":", 1)[1].strip().strip("\"'")
     return ""
+
+
+def read_frontmatter_status(path: Path):
+    return read_frontmatter_field(path, "status")
 
 
 def is_plan_doc(path: Path) -> bool:
@@ -421,6 +432,70 @@ def check_memory() -> tuple:
     return problems, len(memory_files)
 
 
+def check_plans() -> tuple:
+    """Check plan_id format/uniqueness/registry and plan frontmatter status."""
+    if not PLAN_INDEX.exists():
+        return ["docs/plans/README.md: missing plans index"], 0
+    registry = PLAN_INDEX.read_text(encoding="utf-8")
+    problems = []
+    required = []
+    if PLAN_DIR.is_dir():
+        for path in sorted(PLAN_DIR.rglob("*.md")):
+            rel_plan = path.relative_to(PLAN_DIR).as_posix()
+            if rel_plan in PLAN_FRONTMATTER_EXEMPT:
+                continue
+            required.append(path)
+    archive_dir = (MEMORY_DIR / "archive").resolve()
+    for path in sorted(MEMORY_DIR.rglob("*.md")):
+        if path.name == "MEMORY.md":
+            continue
+        if path.resolve().is_relative_to(archive_dir):
+            continue
+        if read_frontmatter_field(path, "plan_id"):
+            required.append(path)
+    seen = {}
+    for path in required:
+        rel = path.relative_to(ROOT)
+        plan_id = read_frontmatter_field(path, "plan_id")
+        status = read_frontmatter_status(path)
+        if plan_id is None:
+            problems.append(f"{rel}: missing frontmatter")
+            continue
+        if not plan_id:
+            problems.append(f"{rel}: missing plan_id in frontmatter")
+        else:
+            if not PLAN_ID_RE.match(plan_id):
+                problems.append(
+                    f"{rel}: invalid plan_id {plan_id!r} "
+                    "(expected PLAN-<AREA>[-<ROLE>])"
+                )
+            if plan_id in seen:
+                problems.append(
+                    f"{rel}: duplicate plan_id {plan_id} "
+                    f"(also {seen[plan_id]})"
+                )
+            else:
+                seen[plan_id] = rel
+            registered = re.search(
+                r"(?<![A-Za-z0-9-])" + re.escape(plan_id) + r"(?![A-Za-z0-9-])",
+                registry,
+            )
+            if not registered:
+                problems.append(
+                    f"{rel}: plan_id {plan_id} not registered in "
+                    "docs/plans/README.md"
+                )
+        if not status:
+            problems.append(f"{rel}: plan document needs a status field")
+        elif status not in ALLOWED_MEMORY_STATUS:
+            problems.append(
+                f"{rel}: unknown status {status!r} (allowed: "
+                + ", ".join(sorted(ALLOWED_MEMORY_STATUS))
+                + ")"
+            )
+    return problems, len(required)
+
+
 def check_cross_repo_refs() -> tuple:
     """Check `rhetsim:docs/...` references against the fetched simulator repo."""
     repo_docs = ROOT / "repos" / "rhetsim" / "docs"
@@ -491,8 +566,9 @@ def cmd_check(_args) -> int:
         return 1
     doc_problems, doc_count, link_count = check_docs()
     memory_problems, memory_count = check_memory()
+    plan_problems, plan_count = check_plans()
     xref_problems, xref_count = check_cross_repo_refs()
-    problems = doc_problems + memory_problems + xref_problems
+    problems = doc_problems + memory_problems + plan_problems + xref_problems
     if problems:
         print("status: documentation checks failed:", file=sys.stderr)
         for problem in problems:
@@ -502,7 +578,7 @@ def cmd_check(_args) -> int:
         f"status: ok ({len(TARGETS)} generated blocks, "
         f"{len(components)} reviewed pins, {status['release']['tag']}; "
         f"{doc_count} docs, {link_count} links, {memory_count} memory docs, "
-        f"{xref_count} cross-repo refs)"
+        f"{plan_count} plan docs, {xref_count} cross-repo refs)"
     )
     return 0
 

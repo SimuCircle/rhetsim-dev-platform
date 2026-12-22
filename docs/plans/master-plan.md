@@ -277,7 +277,7 @@ metadata:
 | `PLAN-DPU` | 子项目计划 / active | [`projects/dpu.md`](projects/dpu.md) | 维护 DPU Gen1/Gen2 功能范围与 exit criteria（本地里程碑 `DPU-M0`–`DPU-M5`）；Gen1=`REL-M2–REL-M3`，2a=`REL-M5`，2b 后置 Preview，Gen3 仅内部长期路线 |
 | `PLAN-DPU-REQ` | 需求背景 / planned | [`projects/dpu-requirements.md`](projects/dpu-requirements.md) | Corundum NIC 寄存器/队列/驱动契约抽取与两阶段需求/方案素材；`REL-M2` 背景 |
 | `PLAN-ARM-M6G` | 子项目计划 / planned | [`projects/arm-m6g.md`](projects/arm-m6g.md) | ARM server 阶段 `ARM-S0`–`ARM-S6` 实现与验收标准；对应 `REL-M6` |
-| `PLAN-GPG-ISA` | 设计输入 / proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | GPGPU ISA 草案，作为 `REL-M4` 的输入；与 Sagora GPGPU ISA 的关系由 `DEC-001` 决定 |
+| `PLAN-GPGPU-ISA` | 设计输入 / proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | GPGPU ISA 草案，作为 `REL-M4` 的输入；与 Sagora GPGPU ISA 的关系由 `DEC-001` 决定 |
 | `PLAN-GPGPU` / `PLAN-RVSRV` / `PLAN-RDMA` | 待创建 | — | 分别承接 `REL-M4`/`REL-M5`、`REL-M7`、`REL-M5` 的子项目计划，待从本计划派生后登记到 [`plans/README.md`](README.md) §5 |
 | `PLAN-ARCH` / live | 常设工作流 | [`../status/roadmap.md`](../status/roadmap.md)、[`../memory/current-plan.md`](../memory/current-plan.md) | 仍由 `status.json` 驱动；本计划确认前为 proposed，REL-M0 决策确认后由 `status.json` 跟踪里程碑与 active queue |
 
