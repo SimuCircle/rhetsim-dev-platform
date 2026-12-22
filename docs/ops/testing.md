@@ -20,6 +20,7 @@ are in [`build.md`](build.md); design details and measured results live in
 Common suites:
 
 ```bash
+./run.sh test isolation                        # port allocation, cgroup limits and sandbox gate
 ./run.sh test sim                              # rhetsim-test test in src/rhetsim
 ./run.sh test boot riscv-virt -- --no-jit     # boot test with simulator flags
 ./run.sh test boot-matrix riscv-virt          # custom, U74, C908

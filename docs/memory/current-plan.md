@@ -3,7 +3,7 @@
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
 > pinned `b42d33e8affc` · updated 2026-12-23. Current focus: Post-A7 focus:
-> platform follow-ups P3/P4/P7 (收敛与深入优先), then platform expansion.
+> platform follow-ups P3/P7 (收敛与深入优先), then platform expansion.
 >
 > Source of truth: `docs/status/status.json`; rendered by
 > `./run.sh status render` into `README.md`, `docs/status/roadmap.md` and this
@@ -28,10 +28,6 @@
   `rhetsim-cli` / `rhetsim-sdk-env` asset from GitHub, builds the example and
   boots it end to end; release process and assets are in
   [`../ops/release.md`](../ops/release.md).
-- **P4 — release automation and isolation**：automate release
-  packaging/publishing; add per-instance port allocation, cgroup limits and
-  an optional sandbox backend (OCI/devcontainer image and smoke gate already
-  exist).
 - **P7 — JIT/SMP follow-ups**：decide whether to continue page-level TB
   invalidation (attempted, not merged) and maintain the MTTCG/JIT benchmark
   baselines; see [`jit-perf-tuning.md`](jit-perf-tuning.md) and

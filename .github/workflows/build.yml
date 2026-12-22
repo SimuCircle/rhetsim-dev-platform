@@ -13,10 +13,13 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install shell tooling
-        run: sudo apt-get update && sudo apt-get install -y shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck bubblewrap
 
       - name: Repository smoke test
         run: scripts/tests/smoke.sh
+
+      - name: Runtime isolation gate
+        run: ./run.sh test isolation
 
       - name: ShellCheck
         run: shellcheck $(find scripts sdk/scripts -name '*.sh' -type f) run.sh || true

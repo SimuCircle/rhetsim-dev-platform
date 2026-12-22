@@ -123,11 +123,13 @@ release gate 新增 `--allow-existing-tag`（platform `7570c6b`）：当
 
 ## 非目标/后续
 
-- 未 push 两个仓库，未执行 `gh release create`；发布需要用户 `gh auth login`。
-- P4：CI 自动打包、远端 software 仓库的 consumer CI；OCI/devcontainer 镜像
-  已加入（`docs/ops/container.md`，本机无 docker/podman，由 `container.yml`
-  首次构建验证）。
-- 后续场景：在 software 仓库加 scenario 源与构建，复用同一 env。
+- 未执行 `gh release create`；发布仍需用户 `gh auth login` 或在 GitHub 配置
+  `RELEASE_TOKEN`。
+- P4 发布自动化与运行隔离已收口，见 [[p4-closeout]]：`.github/workflows/release.yml`
+  + `scripts/publish-release.sh` 负责打包/发布与 validation-only dispatch；
+  端口分配、cgroup 限制与 bwrap/OCI sandbox 已接入 `instance-run`。
+- 远端 software 仓库 consumer CI 仍待真实 GitHub Release 资产触发；后续场景
+  在 software 仓库加 scenario 源与构建，复用同一 env。
 
 相关：[[dev-platform-architecture]]、[[dev-platform-layout]]、
 [[k230-modeling-plan]]。

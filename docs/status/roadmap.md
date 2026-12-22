@@ -2,8 +2,8 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
-> complete; post-review D4 cleanup closed; open platform phases P3/P4/P7;
-> simulator-closeout track
+> complete; post-review D4 cleanup closed; P4 release automation/runtime
+> isolation closed; open platform phases P3/P7; simulator-closeout track
 > (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2
 > 与 2026-12-22 评审 5 批次 done，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
@@ -27,7 +27,7 @@
 | P1 | Done | Fetch/版本锁与可选 toolchain/rootfs 工具 |
 | P2 | Done | 可复现模拟器/OpenSBI/Linux 构建与预构建 rootfs |
 | P3 | In progress | SDK 发布资产与 software-platform 本地闭环完成；已发布资产的 consumer CI 待补 |
-| P4 | In progress | OCI/devcontainer 镜像与 smoke gate 完成；发布自动化与隔离/资源限制待补 |
+| P4 | Done | 发布自动化与运行隔离：release workflow/publish-release.sh、validation-only dispatch、per-instance 端口分配、cgroup 限制、bwrap/OCI sandbox 与 isolation gate 完成 |
 | P5 | Done | 模拟器 CPU profiles M1–M4 与 SoC/Board/Machine 拓扑 M5 |
 | P6 | Done | QEMU 风格 quick CLI 与生成式 DTB |
 | P7 | In progress | JIT/SMP 性能：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 未合并 |
@@ -95,9 +95,14 @@ Implementation evidence, digests, limitations and debugging notes are kept in
 
 ## 2. Platform phases (P0–P8)
 
-Completed phases: P0 (skeleton), P1 (lock/fetch), P2 (default build), P5 (CPU
-profiles and SoC/Board/Machine topology), P6 (quick CLI and generated DTBs),
-P8 (x86 KVM and heterogeneous PCIe SoC).
+Completed phases: P0 (skeleton), P1 (lock/fetch), P2 (default build), P4
+(release automation and runtime isolation), P5 (CPU profiles and
+SoC/Board/Machine topology), P6 (quick CLI and generated DTBs), P8 (x86 KVM
+and heterogeneous PCIe SoC).
+
+P4 evidence and usage: [`../memory/p4-closeout.md`](../memory/p4-closeout.md),
+[`../ops/release.md`](../ops/release.md), and
+[`../ops/build.md`](../ops/build.md).
 
 Open phases:
 
@@ -105,9 +110,6 @@ Open phases:
   loop are done; published consumer CI that downloads a released asset,
   builds the example and boots it is still pending. Release details:
   [`../ops/release.md`](../ops/release.md).
-- **P4 — release automation and isolation**：OCI/devcontainer image and its
-  smoke gate are done; release packaging/publishing automation, per-instance
-  port allocation, cgroup limits and optional sandbox backend remain.
 - **P7 — JIT/SMP performance**：tiering, fast TLB, WFI fast-forward, TB cache
   merge, MTTCG and 4/8-hart support are done. Page-level TB invalidation was
   attempted but not merged (remap-without-store coverage and correctness
@@ -130,7 +132,7 @@ Planned backlog:
 ## 3. Next focus
 
 `status.json` records the current focus: the completed A0–A7 / 5A/5B /
-CLI-UX tracks are closed, the remaining platform phases are P3/P4/P7, and
+CLI-UX / P4 tracks are closed, the remaining platform phases are P3/P7, and
 the planned backlog records ARM-M6G and DPU-SAPPHIRE. The remaining ecosystem
 work is:
 
