@@ -1,6 +1,6 @@
 # RhetSim Dev Platform
 
-Source/build domain for [RhetSim](https://github.com/hetworld/rhetsim): fetch pinned
+Source/build domain for [RhetSim](https://github.com/SimuCircle/rhetsim): fetch pinned
 component sources, build the cross toolchain, simulator, firmware, kernel and
 initramfs, run isolated instances, and publish the rhetsim and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
@@ -171,7 +171,7 @@ Details: [docs/ops/build.md](docs/ops/build.md), [docs/ops/testing.md](docs/ops/
 The release chain publishes two assets:
 
 - `rhetsim-<version>-<arch>.tar.gz` (simulator binary + manifest) to the
-  `hetworld/rhetsim` GitHub Release;
+  `SimuCircle/rhetsim` GitHub Release;
 - `rhetsim-sdk-env-<version>.tar.gz` (env definitions, build recipes and
   per-instance resource references) to the `rhetsim-dev-platform` release.
 
@@ -200,4 +200,4 @@ updates are versioned with the repository.
 ## License
 
 Apache-2.0. Copyright 2026 OpenFunTech. RhetSim is developed in the
-[HetWorld Community](https://github.com/hetworld); see [NOTICE](./NOTICE).
+[SimuCircle Community](https://github.com/SimuCircle); see [NOTICE](./NOTICE).

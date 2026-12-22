@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Package the rhetsim release asset (binary + manifest + checksums).
 #
-# The asset is published to github.com/hetworld/rhetsim; --dry-run-publish
+# The asset is published to github.com/SimuCircle/rhetsim; --dry-run-publish
 # only prints the gh command. Deterministic packaging uses SOURCE_DATE_EPOCH
 # (default: the rhetsim-dev-platform HEAD commit timestamp).
 set -euo pipefail
@@ -81,7 +81,7 @@ RhetSim platform simulator binary.
 - source commit: \`$commit\`
 - build id: \`$build_id\`
 - host: $arch (glibc; see manifest.json for runtime dependencies)
-- license: Apache-2.0 (Copyright 2026 OpenFunTech; HetWorld Community)
+- license: Apache-2.0 (Copyright 2026 OpenFunTech; SimuCircle Community)
 - attribution: see NOTICE
 
 Run a scenario or manifest with the matching firmware, kernel, initrd and DTB:
@@ -111,7 +111,7 @@ log "rhetsim release ready: $archive"
 
 if [ "$DRY_RUN" -eq 1 ]; then
     cmd=(gh release create "v$VERSION" "$archive" "$archive.sha256"
-         --repo hetworld/rhetsim
+         --repo SimuCircle/rhetsim
          --target "$commit"
          --title "RhetSim CLI $VERSION"
          --notes "RhetSim CLI $VERSION from commit $commit. See manifest.json for checksums and host requirements.")

@@ -12,7 +12,7 @@ metadata:
 
 `rhetsim-dev-platform` 不再发布完整 SDK，只发布两个资产并打源码 tag：
 
-- `rhetsim-cli-0.3.0-x86_64.tar.gz` → `hetworld/rhetsim` Release
+- `rhetsim-cli-0.3.0-x86_64.tar.gz` → `SimuCircle/rhetsim` Release
   `v0.3.0`（sha256 `098fa71a…d04aced`，rhetsim `34ed7ad`，
   build id `f38f2b344978ab4b`）；
 - `rhetsim-sdk-env-0.3.0.tar.gz` → rhet-sim-dev-platform Release

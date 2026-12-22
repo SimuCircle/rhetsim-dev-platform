@@ -12,21 +12,21 @@ path = "rhetsim"
 
 [components.opensbi]
 type = "git"
-url = "https://github.com/hetworld/opensbi.git"
+url = "https://github.com/Leo-Linux/opensbi.git"
 ref = "d0139edf3168bb63df9b2a499e9031a1a8edd65e"
 branch = "main"
 path = "software/opensbi"
 
 [components.linux]
 type = "git"
-url = "git@github.com:hetworld/linux.git"
+url = "git@github.com:Leo-Linux/linux.git"
 ref = "c79441cdbdb3df1e3c7ea86ed58da15178d0e2b0"
 branch = "main"
 path = "software/linux"
 
 [components.rhetsim-initramfs]
 type = "git"
-url = "git@github.com:hetworld/rhetsim-initramfs.git"
+url = "git@github.com:Leo-Linux/rhetsim-initramfs.git"
 ref = "46a4e95637b4c40121228dd16006ce4e5a06631e"
 branch = "main"
 path = "software/rhetsim-initramfs"

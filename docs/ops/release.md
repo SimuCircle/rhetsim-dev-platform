@@ -4,9 +4,9 @@ The release chain is split across two repositories:
 
 - **rhetsim-dev-platform** (this repository) publishes two assets:
   - `rhetsim-<version>-<arch>.tar.gz` → GitHub Release in
-    `hetworld/rhetsim`;
+    `SimuCircle/rhetsim`;
   - `rhetsim-sdk-env-<version>.tar.gz` → GitHub Release in
-    `hetworld/rhetsim-dev-platform`.
+    `SimuCircle/rhetsim-dev-platform`.
 - **rhetsim-software-dev-platform** consumes both assets, builds the SDK
   development environment, develops scenarios and publishes
   `rhetsim-<instance>-env<env-version>-sdk-<scenario>-v<sdk-version>.tar.gz`.
@@ -16,11 +16,11 @@ The dev-platform no longer assembles a complete SDK bundle.
 ## Release assets
 
 1. `rhetsim-<version>-<arch>.tar.gz` (GitHub Release in
-   `hetworld/rhetsim`): the simulator binary, README and `manifest.json`
+   `SimuCircle/rhetsim`): the simulator binary, README and `manifest.json`
    with source commit, build id, host architecture/glibc, runtime
    dependencies, artifact checksums, license and source reference.
 2. `rhetsim-sdk-env-<version>.tar.gz` (GitHub Release in
-   `hetworld/rhetsim-dev-platform`): the environment contract:
+   `SimuCircle/rhetsim-dev-platform`): the environment contract:
    - `env/`: `versions.toml`, `sdk.toml` (with `[sdk] version`), `configs/`,
      `patches/` and every `env/instances/<name>/` definition
      (`instance.toml`, `env.sh`, `kernel.fragment`, `patches/`,

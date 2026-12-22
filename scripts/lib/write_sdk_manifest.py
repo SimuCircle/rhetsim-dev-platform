@@ -84,7 +84,7 @@ def main() -> int:
             "musl": "MIT",
         },
         "copyright": "Copyright 2026 OpenFunTech",
-        "community": "HetWorld (https://github.com/hetworld)",
+        "community": "SimuCircle (https://github.com/SimuCircle)",
         "source_availability": "Component source URLs and exact refs are in the components section. "
                                "GPL/LGPL binaries are distributed with corresponding source access "
                                "through the rhetsim-dev-platform repository.",

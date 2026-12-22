@@ -42,9 +42,9 @@ and publishes SDKs from them.
    `env/sdk.toml`):
    ```bash
    gh release create v<version> <archive> <archive.sha256> \
-       --repo hetworld/rhetsim --target <rhetsim commit>
+       --repo SimuCircle/rhetsim --target <rhetsim commit>
    gh release create v<version> <archive> <archive.sha256> \
-       --repo hetworld/rhetsim-dev-platform --target <dev-platform commit>
+       --repo SimuCircle/rhetsim-dev-platform --target <dev-platform commit>
    ```
    Never run `--execute` or publish without an explicit user request.
 

@@ -40,7 +40,7 @@ jobs:
           test -n "$ref"
           mkdir -p repos/rhetsim
           git -C repos/rhetsim init -q
-          git -C repos/rhetsim fetch --depth 1 https://github.com/hetworld/rhetsim.git "$ref"
+          git -C repos/rhetsim fetch --depth 1 https://github.com/SimuCircle/rhetsim.git "$ref"
           git -C repos/rhetsim checkout -q FETCH_HEAD
 
       - name: Control-flow, component registration and lock invariants
@@ -84,7 +84,7 @@ jobs:
           test -n "$ref"
           mkdir -p repos/rhetsim
           git -C repos/rhetsim init -q
-          git -C repos/rhetsim fetch --depth 1 https://github.com/hetworld/rhetsim.git "$ref"
+          git -C repos/rhetsim fetch --depth 1 https://github.com/SimuCircle/rhetsim.git "$ref"
           git -C repos/rhetsim checkout -q FETCH_HEAD
 
       - name: Install build prerequisites
@@ -117,7 +117,7 @@ jobs:
           test -n "$ref"
           mkdir -p repos/rhetsim
           git -C repos/rhetsim init -q
-          git -C repos/rhetsim fetch --depth 1 https://github.com/hetworld/rhetsim.git "$ref"
+          git -C repos/rhetsim fetch --depth 1 https://github.com/SimuCircle/rhetsim.git "$ref"
           git -C repos/rhetsim checkout -q FETCH_HEAD
 
       - name: Install build prerequisites

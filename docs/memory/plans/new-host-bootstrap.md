@@ -14,7 +14,7 @@ metadata:
 ## 1. Clone and host check
 
 ```bash
-git clone git@github.com:hetworld/rhetsim-dev-platform.git
+git clone git@github.com:SimuCircle/rhetsim-dev-platform.git
 cd rhetsim-dev-platform
 ./run.sh check-host
 ```

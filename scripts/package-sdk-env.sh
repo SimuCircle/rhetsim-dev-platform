@@ -81,7 +81,7 @@ Environment contract and build recipes for the RhetSim SDK software platform.
 
 - source commit: \`$commit\`
 - env version: \`$VERSION\`
-- license: Apache-2.0 (Copyright 2026 OpenFunTech; HetWorld Community)
+- license: Apache-2.0 (Copyright 2026 OpenFunTech; SimuCircle Community)
 - attribution: see NOTICE
 - instances: $(find "$pkg/env/instances" -mindepth 2 -maxdepth 2 -name instance.toml -printf '%h\n' | xargs -r -n1 basename | sort | tr '\n' ' ' | sed 's/ $//')
 
@@ -123,7 +123,7 @@ log "SDK env release ready: $archive"
 
 if [ "$DRY_RUN" -eq 1 ]; then
     cmd=(gh release create "v$VERSION" "$archive" "$archive.sha256"
-         --repo hetworld/rhetsim-dev-platform
+         --repo SimuCircle/rhetsim-dev-platform
          --target "$commit"
          --title "RhetSim SDK env $VERSION"
          --notes "SDK env $VERSION from rhet-sim-dev-platform commit $commit. Instances, build recipes and external resource references are in manifest.json.")

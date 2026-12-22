@@ -160,7 +160,7 @@ def build_cli(args, root: Path, manifest_path: Path) -> dict:
         "artifacts": artifacts(root, manifest_path),
         "license": args.license,
         "copyright": "Copyright 2026 OpenFunTech",
-        "community": "HetWorld (https://github.com/hetworld)",
+        "community": "SimuCircle (https://github.com/SimuCircle)",
         "source": {"url": args.source_url, "ref": args.commit},
     }
 
@@ -190,7 +190,7 @@ def build_env(args, root: Path, manifest_path: Path) -> dict:
             "musl": "MIT",
         },
         "copyright": "Copyright 2026 OpenFunTech",
-        "community": "HetWorld (https://github.com/hetworld)",
+        "community": "SimuCircle (https://github.com/SimuCircle)",
         "source_availability": (
             "Component sources and exact refs are listed in components. "
             "Each instance records the external resources it needs by "
@@ -211,7 +211,7 @@ def main() -> int:
     parser.add_argument("--commit", required=True)
     parser.add_argument("--build-id", default="")
     parser.add_argument("--license", default="Apache-2.0")
-    parser.add_argument("--source-url", default="https://github.com/hetworld/rhetsim")
+    parser.add_argument("--source-url", default="https://github.com/SimuCircle/rhetsim")
     parser.add_argument("--instances-root", default="")
     parser.add_argument("--versions", default="")
     args = parser.parse_args()

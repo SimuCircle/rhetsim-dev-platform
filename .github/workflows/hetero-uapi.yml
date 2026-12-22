@@ -31,7 +31,7 @@ jobs:
           test -n "$ref"
           git init -q "$RUNNER_TEMP/rhetsim"
           git -C "$RUNNER_TEMP/rhetsim" fetch --depth 1 \
-            https://github.com/hetworld/rhetsim.git "$ref"
+            https://github.com/SimuCircle/rhetsim.git "$ref"
           git -C "$RUNNER_TEMP/rhetsim" checkout -q FETCH_HEAD
 
       - name: Build example and UAPI assertions

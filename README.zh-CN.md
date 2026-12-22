@@ -1,6 +1,6 @@
 # RhetSim 开发平台
 
-[RhetSim](https://github.com/hetworld/rhetsim) 的源码/构建域：拉取固定版本的组件源码，
+[RhetSim](https://github.com/SimuCircle/rhetsim) 的源码/构建域：拉取固定版本的组件源码，
 构建交叉工具链、模拟器、固件、内核和 initramfs，运行相互隔离的实例，并发布
 rhetsim 与 SDK env 发布资产，供 `rhetsim-software-dev-platform` 消费。
 
@@ -109,7 +109,7 @@ workspace/instances/<name>/
 发布链产出两个资产：
 
 - `rhetsim-<version>-<arch>.tar.gz`（模拟器二进制 + manifest），发布到
-  `hetworld/rhetsim` 的 GitHub Release；
+  `SimuCircle/rhetsim` 的 GitHub Release；
 - `rhetsim-sdk-env-<version>.tar.gz`（env 定义、构建脚本、每实例配置摘要与
   外部资源引用），发布到 rhet-sim-dev-platform 的 Release。
 
@@ -135,4 +135,4 @@ workspace/instances/<name>/
 ## 许可证
 
 Apache-2.0。Copyright 2026 OpenFunTech。RhetSim 在
-[HetWorld 社区](https://github.com/hetworld) 中开发；见 [NOTICE](NOTICE)。
+[SimuCircle 社区](https://github.com/SimuCircle) 中开发；见 [NOTICE](NOTICE)。
