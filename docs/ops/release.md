@@ -108,7 +108,12 @@ and resource checksums.
 
 `rhetsim-software-dev-platform` downloads both assets, builds the development
 environment with the same recipes (`RHETSIM_CLI` supplies the downloaded
-simulator), develops scenarios and publishes scenario SDKs.
+simulator), develops scenarios and publishes scenario SDKs. Its consumer CI
+(`.github/workflows/consumer.yml`, `./scripts/tests/consumer-ci.sh`) downloads
+the `v<version>` assets from `SimuCircle/rhetsim` and
+`SimuCircle/rhetsim-dev-platform`, verifies checksums/manifests, builds the
+`riscv-virt` env, compiles and boots the `hello` scenario, packages the SDK and
+verifies the resulting bundle end to end.
 
 The scenario SDK contains the simulator binary, the cross toolchain/sysroot,
 the env and build scripts, the scenario sources/examples and a manifest. It
@@ -148,7 +153,8 @@ tag in the software platform is separate release metadata.
   the release notes.
 - Include GPL source availability information with every release.
 - Keep checksums and download scripts with the release.
-- The software platform's consumer gate must download a released asset,
-  build the example and boot/run it before announcing a release.
+- The software platform's consumer gate downloads a released asset, builds
+  the example and boots/runs it before announcing a release; the GitHub
+  workflow is `.github/workflows/consumer.yml` in that repository.
 - CI automation for packaging/publishing (P4) is not implemented; package on a
   build host.

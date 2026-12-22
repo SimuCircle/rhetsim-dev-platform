@@ -90,8 +90,8 @@ Run a scenario or manifest with the matching firmware, kernel, initrd and DTB:
     ./rhetsim <platform.toml> --firmware fw_jump.bin --kernel Image \\
         --initrd initramfs.cpio --dtb platform.dtb --batch
 
-The package ships the unified `rhetsim` binary; the historical
-`rhetsim-cli` binary name is not included.
+The package ships the unified \`rhetsim\` binary; the historical
+\`rhetsim-cli\` binary name is not included.
 EOF
 
 python3 "$ROOT/scripts/lib/write_release_manifest.py" \
