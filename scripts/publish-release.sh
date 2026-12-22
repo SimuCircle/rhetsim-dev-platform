@@ -44,8 +44,48 @@ for file in \
 done
 
 require_cmd git
-platform_commit="$(git -C "$ROOT" rev-parse HEAD)"
+require_cmd python3
+tag_ref="refs/tags/v$VERSION"
+if git -C "$ROOT" rev-parse -q --verify "$tag_ref" >/dev/null; then
+    [ "$(git -C "$ROOT" cat-file -t "v$VERSION")" = "tag" ] ||
+        die "tag v$VERSION is not annotated"
+    platform_commit="$(git -C "$ROOT" rev-parse "v$VERSION^{}")"
+    log "publishing assets for annotated tag v$VERSION at $platform_commit"
+else
+    platform_commit="$(git -C "$ROOT" rev-parse HEAD)"
+fi
 rhetsim_commit="$(git -C "$REPOS_DIR/rhetsim" rev-parse HEAD)"
+
+archive_manifest_value() {
+    local archive="$1" field="$2"
+    python3 - "$archive" "$field" <<'PY'
+import json
+import sys
+import tarfile
+
+archive, field = sys.argv[1:]
+with tarfile.open(archive, "r:gz") as handle:
+    member = next(
+        (item for item in handle.getmembers()
+         if item.isfile() and item.name.endswith("/manifest.json")),
+        None,
+    )
+    if member is None:
+        raise SystemExit(f"{archive}: manifest.json not found")
+    extracted = handle.extractfile(member)
+    if extracted is None:
+        raise SystemExit(f"{archive}: manifest.json is not readable")
+    value = json.load(extracted).get(field, "")
+    print(value)
+PY
+}
+
+cli_manifest_commit="$(archive_manifest_value "$cli_archive" commit)"
+env_manifest_commit="$(archive_manifest_value "$env_archive" dev_platform_commit)"
+[ "$cli_manifest_commit" = "$rhetsim_commit" ] ||
+    die "CLI asset commit $cli_manifest_commit does not match repos/rhetsim $rhetsim_commit"
+[ "$env_manifest_commit" = "$platform_commit" ] ||
+    die "env asset commit $env_manifest_commit does not match release target $platform_commit"
 
 publish_repo() {
     local repo="$1" title="$2" notes="$3" target="$4"

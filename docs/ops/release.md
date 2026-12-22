@@ -142,8 +142,12 @@ Dry run (default, no `gh` required):
 GitHub Releases, creating them or uploading the assets to an existing
 `v<version>` release with `--clobber`; it expects `GH_TOKEN` with
 `Contents: write` on `SimuCircle/rhetsim` and `SimuCircle/rhetsim-dev-platform`.
-The dev-platform tag `v<version>` identifies the producing source commit; the
-GitHub release tag in the software platform is separate release metadata.
+Before calling `gh` it resolves the dev-platform target from the annotated
+`v<version>` tag (or `HEAD` for a new version) and checks archive provenance:
+the CLI manifest `commit` must match `repos/rhetsim`, and the env manifest
+`dev_platform_commit` must match the release target. The dev-platform tag
+`v<version>` identifies the producing source commit; the GitHub release tag in
+the software platform is separate release metadata.
 
 ### Automated release workflow
 
