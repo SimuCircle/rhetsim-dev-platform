@@ -70,6 +70,7 @@
 | [`reviews/2026-12-20-simulator-review.md`](reviews/2026-12-20-simulator-review.md) | 2026-12-20 模拟器源码评审报告（7 子系统 Critical/Major 清单） |
 | [`reviews/2026-12-21-simulator-review.md`](reviews/2026-12-21-simulator-review.md) | 2026-12-21 模拟器源码评审报告（`a9536b15` 收口复核与遗留问题清单） |
 | [`reviews/2026-12-22-simulator-review.md`](reviews/2026-12-22-simulator-review.md) | 2026-12-22 模拟器源码评审报告（`3c6c96fa` 复核与新一轮 Critical/High 清单） |
+| [`reviews/2026-12-22-pluggability-architecture-review.md`](reviews/2026-12-22-pluggability-architecture-review.md) | 2026-12-22 积木架构与组件可插拔评审报告（`72cc7fb0`：Session IP 注册、插件 DMA/ABI、平台扩展与计划对齐） |
 | [`memory/plans/`](memory/plans/) | 早期计划与草案（非规范性）；含 GPGPU ISA 设计输入（`PLAN-GPGPU-ISA`） |
 | [`memory/archive/`](memory/archive/) | 归档流水、旧 roadmap/work-plan、被取代笔记；不参与链接检查 |
 
