@@ -63,7 +63,10 @@ The gate:
 2. rebuilds and boots the instance (the simulator must match the pin);
 3. packages both assets twice and requires byte-identical archives;
 4. extracts the archives and verifies manifests, artifact hashes, instance
-   config digests, external-resource checksums, ownership and modes;
+   config digests, ownership and modes; external resources recorded as
+   present are re-hashed, while host-local resources absent on the building
+   host stay `exists: false` with null size and checksum (images and firmware
+   are never bundled);
 5. checks the publication dry runs (skipped in validation reruns);
 6. with `--tag`, creates the annotated `v<version>` tag on the producing
    commit and writes `logs/sdk-release/sdk-release.{json,md}`.
