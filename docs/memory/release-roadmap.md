@@ -24,6 +24,9 @@ metadata:
 
 ## 0. 目标（一句话）
 
+**场景编号以此为准：6 个发布场景（1–6）；场景 6 含 6.1 / 6.2 / 6.3 三个阶段，
+6.3 不是独立场景 7。**
+
 用同一套 RhetSim 底座，在 **x86-kvm、RISC-V 嵌入式 AI（K230）、RISC-V
 server（Spinel）、ARM server、x86-kvm + Sapphire DPU、x86-kvm + Sagora
 GPGPU（含开源大模型）** 六个发布场景上（场景 6 含 6.1 / 6.2 / 6.3 多卡
@@ -38,8 +41,8 @@ RDMA 阶段），把真实开源软件栈端到端跑通，并产出公开、可
 | **3. RISC-V server（Spinel）** | ✗ 只有 `riscv-virt` 2-hart；PLIC/CLINT/Sstc 有，AIA 明确未实现（CSR trap），无 H 扩展/SMMU/NUMA server 拓扑 | 需要新建 `spinel` 平台/实例、多域参考拓扑、多核 SMP 启动、server 基线定义；`riscv-virt` 的 virtio-pci 路径未接通（文档要求用 virtio-mmio） |
 | **4. ARM server** | ◐ `rhetsim-cpu-arm` 有 AArch64 执行 + cortex-a53/57/72 profile，ARM64 Linux DTB boot 测试存在 | 无 Neoverse N1、无 ARM ACPI describer、无 OVMF/fw_cfg MMIO/PSCI、无 GICv3 ITS/LPI、无 SMMU、无 M6g 平台/实例；`m6g-metal-arm64-ovmf-plan.md` 阶段 0–6 已写好但未执行 |
 | **5. x86-kvm + Sapphire DPU** | ◐ `rhetsim-dpu-sapphire` 是 composite endpoint：func0=`RiscvSocDevice`（内部 4-hart RISC-V 控制域 + DRAM/CLINT/PLIC/UART/virtio SRAM/service/doorbell），可选 func1=`virtio-blk`（SRAM 或 inner Linux），已有 SR-IOV VF virtio-net；有自研 `hetero_pci.ko` + UAPI | **缺 Corundum NIC 组件**（无寄存器/队列/descriptor/DMA/MSI-X/包数据面）；host-visible virtio-net 只有 VF，没有 PF；Gen1 的 func0 应是 Corundum PF 而非 RiscvSocDevice；无 RDMA/RoCE、VIRTIO-RDMA、virtio-nvme、GPUDirect、e-switch |
-| **6a/6b. x86-kvm + Sagora GPGPU** | ✗ `rhetsim-gpgpu-hetero` 约 1.4k 行：host 侧功能/解析模型，MMIO 寄存器 + VRAM，SIMT warp（4 线程，2 SM，RV64I 整数子集，无 FP/向量/共享内存/barrier/原子），上限 65536 线程/1M steps；`x86-kvm-gpgpu` 实例 README 明确“无 PCIe function、无 guest driver” | 需要：PCIe EP 化、真 SIMT/向量/矩阵 ISA 与共享内存/同步、FP16/BF16/INT8、队列/doorbell/MSI-X/DMA/FLR/IOMMU、guest 驱动、编译器/运行时/算子库、模型加载与开源小模型端到端；当前模型无法承担 LLM |
-| **6.3 多卡 GPGPU over DPU RDMA** | ✗ 仓库无任何 RDMA/RoCE/virtio-rdma/virtio-nvme 代码；仅有 virtio-net 的 null/loopback/user/tap/socket 后端、DmaPort/TranslationDomain、SR-IOV/FLR 可复用 | VIRTIO-RDMA 规范+设备+RDMA 引擎、Linux 驱动+rdma-core provider、GPGPU VRAM peer memory/GPUDirect、多卡虚拟链路 |
+| **6（6.1/6.2）. x86-kvm + Sagora GPGPU** | ✗ `rhetsim-gpgpu-hetero` 约 1.4k 行：host 侧功能/解析模型，MMIO 寄存器 + VRAM，SIMT warp（4 线程，2 SM，RV64I 整数子集，无 FP/向量/共享内存/barrier/原子），上限 65536 线程/1M steps；`x86-kvm-gpgpu` 实例 README 明确“无 PCIe function、无 guest driver” | 需要：PCIe EP 化、真 SIMT/向量/矩阵 ISA 与共享内存/同步、FP16/BF16/INT8、队列/doorbell/MSI-X/DMA/FLR/IOMMU、guest 驱动、编译器/运行时/算子库、模型加载与开源小模型端到端；当前模型无法承担 LLM |
+| **6（6.3）. 多卡 GPGPU over DPU RDMA** | ✗ 仓库无任何 RDMA/RoCE/virtio-rdma/virtio-nvme 代码；仅有 virtio-net 的 null/loopback/user/tap/socket 后端、DmaPort/TranslationDomain、SR-IOV/FLR 可复用 | VIRTIO-RDMA 规范+设备+RDMA 引擎、Linux 驱动+rdma-core provider、GPGPU VRAM peer memory/GPUDirect、多卡虚拟链路 |
 | **共性底座** | ✅ Component Kit/插件/IP、Domain/ExecutionScope/Boundary、`PciHost`/`PciFunction`/multifunction/SR-IOV/FLR、virtio 现代 PCI+virtqueue、ACPI/FDT、DMA/IOMMU、evidence/replay/checker、CLI/QMP；2026-12-22 评审 5 批次已收口 | 非 x86 PCIe：`rhetsim-bus-pci` 通用 ECAM/MMIO/DT 和 generic virtio-pci attach 有，但 `VirtioPciHost::attach_pcie_endpoint` 只有 x86 KVM 实现，ARM/RISC-V 挂 DPU/GPGPU 需要补 |
 
 源码落点（便于开工时直接定位）：
@@ -62,7 +65,7 @@ RDMA 阶段），把真实开源软件栈端到端跑通，并产出公开、可
 
 最低发布口径（功能模拟器，不含时序签核）：
 
-- 场景 1–6 + 6.3 全部**端到端功能闭环**，并明确分级
+- 场景 1–6（场景 6 含 6.1 / 6.2 / 6.3）全部**端到端功能闭环**，并明确分级
   `Supported / Preview / Planned`；
 - 主流开源软件栈直接跑：OpenSBI/U-Boot/OVMF/ACPI/DT、Linux 发行版、
   `virtio-net`/`virtio-blk`、`rdma-core`/`perftest`、开源小模型推理；个别
@@ -245,8 +248,9 @@ RISC-V+GPGPU 融合 CPU（HetArch 长周期项）、Windows/其他 RTOS。
 - **DPU Gen2 拆分**：2a（发布必需）= VIRTIO-RDMA/virtio-nvme + GPUDirect
   + 最小 RoCE 数据面；2b（Preview/后续）= VF/多 PF、PCIe switch/热插拔、
   e-switch/representor、RShim/管理面。2b 不阻塞 v1.0。
-- **GPGPU 分阶段**：6.1 单卡 EP 功能闭环（PCIe/驱动/队列/DMA/MSI-X/FLR/
-  最小 kernel）；6.2 完整软件栈 + LLM + GPUDirect 显存导出。
+- **GPGPU 分阶段（都属于场景 6）**：6.1 单卡 EP 功能闭环（PCIe/驱动/队列/
+  DMA/MSI-X/FLR/最小 kernel）；6.2 完整软件栈 + LLM + GPUDirect 显存导出；
+  6.3 GPUDirect RDMA + 多卡（GPGPU + DPU）；6.3 不另立为场景 7。
 - **Server 顺序**：ARM（M6g）先做模板，再带 RISC-V server（Spinel）；
   两者共用的非 x86 PCIe host/ITS/端点 attach 单列工作包。
 - **先独立后集成**：VIRTIO-RDMA、virtio-nvme 作为 vFabricHub 独立
