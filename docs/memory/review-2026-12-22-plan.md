@@ -1,7 +1,7 @@
 ---
 name: review-2026-12-22-plan
 description: 2026-12-22 模拟器源码评审后续计划（5 批次）：critical 数据竞争与 guest 可达崩溃/卡死、调度/预算/PMP、插件 ABI、生命周期与资源上限、架构与 Low 收口
-status: in_progress
+status: completed
 metadata:
   type: project
 ---

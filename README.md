@@ -6,28 +6,31 @@ initramfs, run isolated instances, and publish the rhetsim and SDK env
 release assets consumed by `rhetsim-software-dev-platform`.
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
-> **Status: Architecture A0–A7, migration Phases 5A/5B, CLI-UX P0–P2 and
-> post-review D4 cleanup complete.** Closeout evidence, digests and
-> implementation history live in `docs/memory/` (including the CPU-as-unit D3
-> gate/fixture/regression closeout and post-review D4 cleanup closeout); open
-> platform phases are P3 (SDK consumer CI), P4 (release automation/isolation)
-> and P7 (JIT/SMP follow-ups); simulator-closeout track
+> **Status: Architecture A0–A7, migration Phases 5A/5B, CLI-UX P0–P2,
+> post-review D4 cleanup and 2026-12-22 simulator review closeouts complete.**
+> Closeout evidence, digests and implementation history live in `docs/memory/`
+> (including the CPU-as-unit D3 gate/fixture/regression closeout and
+> post-review D4 cleanup closeout); open platform phases are P3 (SDK consumer
+> CI), P4 (release automation/isolation) and P7 (JIT/SMP follow-ups);
+> simulator-closeout track
 > (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC、CPU-COMPLIANCE、DIFFTEST-SPEC、PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE、FAIL-CLOSED、ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2
 > 已收口，见
 > `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`、`docs/memory/spike-difftest.md`、`docs/memory/plic-spec.md`、`docs/memory/gic-close.md`、`docs/memory/msi-route.md`、`docs/memory/virtio-robust.md`、`docs/memory/control-close.md`、`docs/memory/fail-closed.md`、`docs/memory/acpi-dt-fix.md`、`docs/memory/kpu-oracle.md`、`docs/memory/unit-cap.md`、`docs/memory/hotplug-h2.md`；2026-12-20
-> 模拟器评审的模拟器收口项全部完成) 排在最前，铺面 ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。
+> 模拟器评审与 2026-12-22 评审 5 批次均已全部收口，见 `docs/memory/review-2026-12-22-plan.md` 与
+> `review-2026-12-22-b1.md`–`review-2026-12-22-b5.md`) 已完成，铺面
+> ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。
 >
-> **Current focus: Post-A7 focus: simulator closeout track (收敛与深入优先), then
+> **Current focus: Post-A7 focus: platform follow-ups P3/P4/P7 (收敛与深入优先), then
 > platform expansion.** Complete P3 (published SDK consumer CI) and P4
 > (release automation and isolation), decide the P7 page-level TB invalidation
-> follow-ups, then continue the simulator-closeout backlog from the 2026-12-20
-> review (GUEST-HARDEN, PLUGIN-HARDEN, MEMBUS-SPEC, CPU-COMPLIANCE,
-> DIFFTEST-SPEC, PLIC-SPEC, GIC-CLOSE, MSI-ROUTE, VIRTIO-ROBUST,
-> CONTROL-CLOSE, FAIL-CLOSED, ACPI-DT-FIX, KPU-ORACLE, UNIT-CAP and HOTPLUG-H2
-> done) before platform expansion ARM-M6G/DPU-SAPPHIRE and real external
-> simulator adapters / CXL-coherency data planes. Details:
-> `docs/status/roadmap.md`, `docs/status/coverage.md`,
-> `docs/reviews/2026-12-20-simulator-review.md` and `docs/memory/`.
+> follow-ups, then platform expansion ARM-M6G/DPU-SAPPHIRE and real external
+> simulator adapters / CXL-coherency data planes. The 2026-12-20 and
+> 2026-12-22 simulator-closeout tracks are complete (see
+> `docs/memory/guest-harden.md`, `docs/memory/hotplug-h2.md`,
+> `docs/memory/review-2026-12-22-plan.md` and
+> `review-2026-12-22-b1.md`–`b5.md`). Details: `docs/status/roadmap.md`,
+> `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and
+> `docs/memory/`.
 >
 > Platform release `v0.4.1`; pinned simulator `72cc7fb067eb`; status updated
 > 2026-12-22.

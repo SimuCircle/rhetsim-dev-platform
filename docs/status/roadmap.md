@@ -5,7 +5,7 @@
 > complete; post-review D4 cleanup closed; open platform phases P3/P4/P7;
 > simulator-closeout track
 > (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2
-> done，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
+> 与 2026-12-22 评审 5 批次 done，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
 >
 > Platform release `v0.4.1`; pinned simulator `72cc7fb067eb`; status updated
 > 2026-12-22.
