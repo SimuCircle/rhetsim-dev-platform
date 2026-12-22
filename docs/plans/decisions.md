@@ -66,6 +66,9 @@ metadata:
   的 RVV + Xgpu 草案；C. 其他自定义 ISA。
 - **建议**：A（保留现有 RV64I 路径做 conformance；明确旧草案与 Sagora
   GPGPU 的关系）。
+- **命名/兼容性输入**：`rhetsim-gpgpu-hetero` → `rhetsim-gpgpu-sagora`
+  的影响清单见 [`projects/gpgpu.md`](projects/gpgpu.md) §9（含 crate、
+  kind、platform project、实例、测试、门禁与兼容别名选项）。
 - **LLM 目标建议**：固定 0.5B–1.5B 开源小模型（如 Qwen2.5-0.5B /
   TinyLlama-1.1B）、int8/int4、短上下文/短输出（16–64 token）、推理模式、
   输出与 CPU 参考对齐、无 host fallback。

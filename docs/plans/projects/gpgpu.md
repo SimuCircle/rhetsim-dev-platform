@@ -130,3 +130,96 @@ cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、多卡集�
 - 估算与关键路径见 [`../master-plan.md`](../master-plan.md) §4；本计划不
   重复 live 状态，执行状态只由
   [`../../status/status.json`](../../status/status.json) 表达。
+
+## 9. 附录：`rhetsim-gpgpu-hetero` → `rhetsim-gpgpu-sagora` 命名与兼容性影响清单（DEC-001 输入）
+
+> 状态：决策输入 · 2026-12-23 · **未实施重命名**。本清单供 `DEC-001`
+> 一并决定组件身份与命名；决策确认后再按选定方案实施。
+
+### 9.1 结论摘要
+
+- **方向合理**：`rhetsim-gpgpu-sagora` 与 `PLAN-GPGPU` 的 Sagora GPGPU
+  产品名称一致；`hetero` 在 DPU/异构 SoC 命名中已大量复用，容易混淆。
+- **不能只改目录名**：`rhetsim-gpgpu-hetero` 同时是 Rust crate 名、
+  manifest 公开 **component kind**、平台 device project/SoC 名和实例
+  `devices = ["hetero"]` 引用；必须成套决定。
+- **建议在 `DEC-001` 中二选一**：
+  - **方案 A（现有模型即 Sagora 参考模型）**：完整重命名 crate、kind、
+    platform device project、实例/测试/文档；旧 kind/旧 device 名是否保留
+    迁移期别名单独决定（见 §9.3）。
+  - **方案 B（旧模型保留为 legacy/conformance 组件）**：保留
+    `rhetsim-gpgpu-hetero`；另建 `rhetsim-gpgpu-sagora` 作为正式 Sagora
+    模型（共享/新增 model API 由 `DEC-001` 定）。
+- **不建议**：只把目录/包名改成 `rhetsim-gpgpu-sagora` 而保留 kind
+  `rhetsim-gpgpu-hetero` 或 platform project `hetero`，收益有限且代码名与
+  公开契约不一致。
+
+### 9.2 影响面清单
+
+当前模拟器仓中共有 **26 个文件、41 处** `rhetsim-gpgpu-hetero` /
+`rhetsim_gpgpu_hetero` 引用（不含 `target/`），分布如下：
+
+| 范围 | 现状落点 | 重命名时动作 | 兼容/验证注意 |
+|---|---|---|---|
+| Rust crate/package | `Cargo.toml`（member/workspace dep）、`Cargo.lock`、`components/accel/rhetsim-gpgpu-hetero/`（`Cargo.toml`、`src/{lib,class,cmd_proc,sm,vram_ctrl}.rs`） | 目录/包改为 `components/accel/rhetsim-gpgpu-sagora`；import `rhetsim_gpgpu_hetero` → `rhetsim_gpgpu_sagora` | 需同步 `cargo metadata`、workspace 依赖、lock 与所有 `use` |
+| 聚合/link anchor | `entry/rhetsim-builtin/Cargo.toml`、`entry/rhetsim-builtin/src/lib.rs` | 依赖路径与 `pub use rhetsim_gpgpu_sagora;` | 保留 link anchor，否则 `register_component!` 丢失 |
+| Component kind/元数据 | `components/.../src/class.rs` 的 `KIND = "rhetsim-gpgpu-hetero"` 与 model evidence 路径字符串 `components/.../cmd_proc.rs`；`platforms/device/gpgpu/hetero/soc/hetero.toml` 的 `kind` | `KIND` 改 `rhetsim-gpgpu-sagora`（若选方案 A）；同步 evidence 路径 | kind 是 manifest/evidence 公开标识；旧 manifest 会因未知 kind 失败，需明确 breaking 或兼容别名 |
+| Platform device project | `platforms/device/gpgpu/hetero/{board.toml,soc/hetero.toml}`（`name = "hetero"/"hetero-board"`）；`simulator/rhetsim-manifest/src/data/embedded_platforms.rs` 的 `EMBEDDED_DEVICES` 条目（name/aliases/board_name/soc_name/include_str 路径） | 若统一改名：`platforms/device/gpgpu/sagora/`、layer 名 `sagora`/`sagora-board`/`sagora-soc`，embedded table 与 `include_str!` 路径同步 | 若不想破坏既有 `devices = ["hetero"]`，可在 `EMBEDDED_DEVICES` 保留 `hetero` 为过渡 alias；需新增旧/新 manifest 加载测试 |
+| 实例定义 | `env/instances/x86-kvm-gpgpu/machine.toml`（`devices = ["hetero"]` 及注释）、`instance.toml`（描述/注释）、`README.md`（示例与 `rhetsim-gpgpu-hetero`） | 按平台命名决定改 `devices`/文字；实例名 `x86-kvm-gpgpu` 建议保持不变 | 实例名、scenario 名不改；`machine.toml` 是用户可见组合契约 |
+| 模拟器测试 | `tests/Cargo.toml`（依赖 + `unit-rhetsim-gpgpu-hetero-tests`/`-sm-tests` 目标/路径）；`tests/unit/rhetsim-gpgpu-hetero/`；`tests/components/accel-gpgpu/conformance.rs`；`tests/components/guest-harden.rs`；`tests/runtime/{composition,gpgpu_kernel_dispatch,hetero_arm_rv_gpgpu,hetero_cpu_gpgpu,transaction_completion,vertical_slice}.rs`；`tests/unit/rhetsim-builtin/tests.rs`；`tests/unit/rhetsim-manifest/pipeline/validator/tests.rs` | 更新 import、kind 字面量、model-family 断言与 fixture；测试目录/target 可一致改名（`unit-rhetsim-gpgpu-sagora-*`） | `tests/runtime/hetero_arm_*`/`hetero_cpu_gpgpu.rs` 的 `hetero` 文件名指异构平台，不一定改文件名，只改 GPGPU import/kind |
+| Conformance inventory | `tests/conformance_coverage.toml`（`kind = "rhetsim-gpgpu-hetero"`，suite `components/accel-gpgpu/conformance.rs`） | kind 与 catalog 一致更新；suite 是否重命名按测试命名决定 | `conformance-inventory` 门禁会把 catalog 与清单逐项比对，漏改即失败 |
+| 架构/依赖门禁 | `scripts/check-component-deps.sh`（`ARCH_DEP_ALLOWLIST` 的 `rhetsim-gpgpu-hetero -> rhetsim-riscv-isa`）；`scripts/check-arch-contracts.py` self-test fixture 中 kind 字符串；`scripts/lib/check_cpu_mod_invariants.py` fixture 路径；dev-platform `scripts/tests/a4-closeout.sh`（`-p rhetsim-gpgpu-hetero` 与 descriptor grep） | 包名/路径/kind 同步更新；fixture 期望串更新 | 自测（`--self-test`）与 closeout 脚本都要跑；`rhetsim-riscv-isa` 的架构耦合 allowlist 不能漏 |
+| 模拟器 live 文档 | `README.md`、`README.zh-CN.md`、`platforms/README.md`、`docs/architecture/layering.md`、`docs/guides/use-case-handbook.md`、`docs/guides/use-case-handbook.zh-CN.md` | 更新 crate/kind/project 名与路径 | 保持中英文对照一致；`check-doc-crates.py` 校验 workspace crate 列表 |
+| dev-platform live 文档 | `docs/plans/projects/gpgpu.md`、`docs/plans/master-plan.md`（§1 场景 6、源码落点、`REL-M4`）、`docs/plans/decisions.md`（DEC-001 背景）、`docs/project-map.md` | 更新名称、源码落点与里程碑描述 | 本附录在决策后保留为历史输入；不要重写其他无关计划 |
+| 历史/收口资料 | `docs/reviews/2026-12-21-simulator-review.md`、`docs/reviews/2026-12-22-pluggability-architecture-review.md`、`docs/memory/archive/sim-legacy/cli-ux-plan-2026-12.md`、`docs/memory/membus-spec.md` 等 | 建议保留原记录作为时间快照；如需检索，可在发布/迁移说明中注明旧名映射 | 不要批量改写历史证据中的旧名称 |
+
+### 9.3 兼容性决策点（需 `DEC-001` 明确）
+
+1. **组件身份**：现有 RV64I host 侧模型是直接升级为 Sagora 参考模型，还是
+   保留为独立的 legacy/conformance 组件？若是后者，不重命名现有 crate，
+   新增 `rhetsim-gpgpu-sagora`。
+2. **公开 kind**：是否将 `rhetsim-gpgpu-hetero` 正式改为
+   `rhetsim-gpgpu-sagora`？若改，是否提供过渡期兼容（例如 manifest/
+   catalog alias `rhetsim-gpgpu-hetero -> rhetsim-gpgpu-sagora` + deprecation
+   诊断），还是按 pre-1.0 breaking change 一次性迁移。
+3. **平台 project 名**：`platforms/device/gpgpu/hetero`、SoC 名 `hetero`、
+   `devices = ["hetero"]` 是否同步改为 `sagora`；若改，是否保留
+   `hetero` 为 `EMBEDDED_DEVICES` 别名。
+4. **实例名**：`x86-kvm-gpgpu` 保持不变（仅改其中的 device 引用/文字）；
+   不建议顺带改实例名，避免扩大迁移面。
+5. **外部仓影响**：发布前需 grep `rhetsim-software-dev-platform`、场景
+   模板和外部 manifest 是否直接写死 `rhetsim-gpgpu-hetero` 或
+   `devices = ["hetero"]`，并纳入迁移说明。
+
+### 9.4 明确不随本次改名变更的 `hetero` 命名
+
+以下 `hetero` 属于 **DPU Sapphire / RISC-V 异构 SoC / 测试平台**语义，
+不是 GPGPU 组件名，不应随本重命名修改：
+
+- `software/hetero/{guest/hetero_pci.c,firmware/hetero.bin}`、
+  `hetero_uapi.h`、DPU endpoint 文档与测试；
+- `tests/runtime/hetero_arm_riscv.rs`、`hetero_arm_rv_gpgpu.rs`、
+  `hetero_cpu_gpgpu.rs` 等异构平台测试的 `hetero` 文件名/语义（其中只有
+  对 GPGPU crate 的 import 需随 crate 改名）；
+- `hetero-riscv-soc`、`x86-kvm-dpu`、dev-platform `test hetero-soc` 等
+  DPU/异构 SoC 名称。
+
+### 9.5 若 `DEC-001` 选择方案 A（完整重命名）的实施顺序与验收
+
+1. 先落档 `DEC-001`：明确 kind 是否改名、兼容别名策略、platform project
+   是否同步改名。
+2. 单批次提交（或拆为 crate/kind 与 platform/docs 两个 commit）：
+   - 重命名 crate/package/import、workspace/builtin/lock、kind、evidence
+     路径、platform device project/embedded table、instance machine、
+     tests/conformance inventory、gates/closeout 脚本；
+   - 更新 live docs 与 `DEC-001`/计划引用；历史文档保留。
+3. 验证：
+   - `cargo fmt --check`、受影响 crate clippy `-D warnings`、全 workspace
+     `cargo test --workspace --no-fail-fast`；
+   - `check-arch-contracts.py`（含 `--self-test`）、`check-component-deps.sh`、
+     `check-layer-deps.sh`、`check-doc-crates.py`、conformance inventory；
+   - dev-platform `./run.sh test` 相关 GPGPU/`x86-kvm-gpgpu` 回归及
+     `scripts/tests/a4-closeout.sh` 相关断言；
+   - 若提供兼容别名：增加旧 kind/旧 `devices = ["hetero"]` 的正向加载
+     测试与冲突/错误诊断测试；
+   - 全仓 grep 旧 token，除历史文档、显式 alias 与迁移说明外应为零。
