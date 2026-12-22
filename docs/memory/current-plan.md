@@ -40,6 +40,9 @@
 
 ## Planned backlog
 
+- **Scenario SDK publish**：在 software 平台实现场景 SDK 的真实 GitHub Release
+  发布（当前 `publish-sdk.sh` 仅 dry-run），并收尾 v0.3.3 发布流程遗留项，见
+  [`scenario-sdk-publish-followup.md`](scenario-sdk-publish-followup.md)。
 - **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一
   `QEMU_EFI.fd` + OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；
   `ARM-S0`（OVMF 探针与决策）→ `ARM-S6`（回归收口），见
