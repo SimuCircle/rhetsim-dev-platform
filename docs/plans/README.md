@@ -87,10 +87,10 @@ docs/
 
 **当前迁移状态（2026-12-22）：** 顶层规划 `roadmap.md`、顶层计划
 `master-plan.md`、决策台账 `decisions.md` 已落成；**DPU（`dpu.md` /
-`dpu-requirements.md`）与 ARM M6g（`arm-m6g.md`）子项目计划已迁入
-`projects/`**；GPGPU ISA 设计输入暂留 `memory/plans/`，GPGPU / RISC-V
-server / RDMA 子项目计划待创建；历史 completed 计划与工作包不搬入 `plans/`，
-保留在 `memory/`（必要时归档到 `memory/archive/`）。
+`dpu-requirements.md`）、ARM M6g（`arm-m6g.md`）、GPGPU（`gpgpu.md`）、
+RISC-V server（`riscv-server.md`）、RDMA（`rdma.md`）子项目计划已落成并位于
+`projects/`**；GPGPU ISA 设计输入暂留 `memory/plans/`；历史 completed 计划与
+工作包不搬入 `plans/`，保留在 `memory/`（必要时归档到 `memory/archive/`）。
 
 ## 4. 编号规则（v1.0，已冻结）
 
@@ -118,9 +118,9 @@ server / RDMA 子项目计划待创建；历史 completed 计划与工作包不�
 | `MASTER` | 顶层计划 | `PLAN-MASTER` |
 | `DPU` | Sapphire DPU 子项目 | `PLAN-DPU`、`PLAN-DPU-REQ`（ROLE `REQ`） |
 | `ARM-M6G` | ARM server（M6g.metal） | `PLAN-ARM-M6G` |
-| `GPGPU` | Sagora GPGPU | `PLAN-GPGPU`（待创建）、`PLAN-GPGPU-ISA`（ROLE `ISA`，设计输入） |
-| `RVSRV` | RISC-V server（Spinel） | `PLAN-RVSRV`（待创建） |
-| `RDMA` | VIRTIO-RDMA / GPUDirect / 多卡 | `PLAN-RDMA`（待创建） |
+| `GPGPU` | Sagora GPGPU | `PLAN-GPGPU`、`PLAN-GPGPU-ISA`（ROLE `ISA`，设计输入） |
+| `RVSRV` | RISC-V server（Spinel） | `PLAN-RVSRV` |
+| `RDMA` | VIRTIO-RDMA / GPUDirect / 多卡 | `PLAN-RDMA` |
 | `ARCH` | 架构工作入口 | `PLAN-ARCH` |
 | `NPU` | NPU 接口规范 | `PLAN-NPU-ABI`（ROLE `ABI`） |
 | `K230` | K230 建模计划 | `PLAN-K230` |
@@ -163,6 +163,9 @@ server / RDMA 子项目计划待创建；历史 completed 计划与工作包不�
 | `PLAN-DPU` | 子项目计划 | active | [`projects/dpu.md`](projects/dpu.md) | `docs/plans/projects/dpu.md` | 已迁移（原 `dpu-roadmap.md`）；维护 DPU Gen1/Gen2 范围与 exit criteria，本地里程碑 `DPU-M0`…`DPU-M5`，对应 `REL-M2–REL-M3`（Gen1）、`REL-M5`（2a），2b 后置 Preview |
 | `PLAN-DPU-REQ` | 子项目需求背景 | planned | [`projects/dpu-requirements.md`](projects/dpu-requirements.md) | `docs/plans/projects/dpu-requirements.md` | 已迁移（原 `sapphire-dpu-plan.md`）；Corundum NIC/Sapphire 需求与契约素材，不定义发布时间线，范围以 `PLAN-DPU` + `PLAN-REL` 为准 |
 | `PLAN-ARM-M6G` | 子项目计划 | planned | [`projects/arm-m6g.md`](projects/arm-m6g.md) | `docs/plans/projects/arm-m6g.md` | 已迁移（原 `m6g-metal-arm64-ovmf-plan.md`）；阶段 `ARM-S0`…`ARM-S6`，对应 `REL-M6` |
+| `PLAN-GPGPU` | 子项目计划 | planned | [`projects/gpgpu.md`](projects/gpgpu.md) | `docs/plans/projects/gpgpu.md` | Sagora GPGPU 6.1/6.2/6.3；对应 `REL-M4`/`REL-M5`；本地里程碑 `GPGPU-M0`…`GPGPU-M4`；依赖 `DEC-001` |
+| `PLAN-RVSRV` | 子项目计划 | planned | [`projects/riscv-server.md`](projects/riscv-server.md) | `docs/plans/projects/riscv-server.md` | RISC-V server（Spinel）最小多域基线；对应 `REL-M7`；本地阶段 `RVSRV-S0`…`RVSRV-S5`；依赖 `DEC-004` |
+| `PLAN-RDMA` | 子项目计划 | planned | [`projects/rdma.md`](projects/rdma.md) | `docs/plans/projects/rdma.md` | VIRTIO-RDMA / GPUDirect / 多卡；对应 `REL-M5`；本地里程碑 `RDMA-M0`…`RDMA-M5`；依赖 `DEC-003` |
 | `PLAN-GPGPU-ISA` | GPGPU 设计输入 | proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | `docs/plans/projects/gpgpu.md`（引用） | 暂留 `memory/plans/` 作为设计输入；RVV + Xgpu 草案，与 Sagora GPGPU ISA/ABI 的关系由 `DEC-001` 决定 |
 | `PLAN-ARCH` | 架构工作入口 | active | [`../memory/architecture-work-plan.md`](../memory/architecture-work-plan.md) | 保留 `memory/` 入口 | 阶段计划与 live 状态由 `status.json`/`status/roadmap.md` 驱动 |
 | `PLAN-NPU-ABI` | 接口规范/计划 | active | [`../memory/plans/npu-abi.md`](../memory/plans/npu-abi.md) | 保留 `memory/plans/` | 已实现初版，作为后续兼容扩展输入 |
@@ -181,9 +184,9 @@ server / RDMA 子项目计划待创建；历史 completed 计划与工作包不�
 | `VISION-AI` | 愿景（parked） | parked | [`../memory/plans/ai-chip-platform-vision.md`](../memory/plans/ai-chip-platform-vision.md) | AI 芯片平台愿景 |
 | `VISION-8S` | 愿景（parked） | parked | [`../memory/plans/riscv-8s-dpu-vision.md`](../memory/plans/riscv-8s-dpu-vision.md) | GPGPU+DPU 新计算平台设想 |
 
-> **缺失待建：** GPGPU / RISC-V server / RDMA 子项目计划（`PLAN-GPGPU`、
-> `PLAN-RVSRV`、`PLAN-RDMA`）。它们从 `PLAN-REL`/`PLAN-MASTER` 与
-> `DEC-001`–`DEC-006` 派生，不在本文件先行编造内容。
+> 所有现行/规划中子项目计划均已登记；`PLAN-GPGPU` / `PLAN-RVSRV` /
+> `PLAN-RDMA` 待 `DEC-001` / `DEC-004` / `DEC-003` 确认后细化并转 active。
+> 新增计划须先在 §5 注册。
 
 ## 6. 模板
 

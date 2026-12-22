@@ -26,6 +26,9 @@ metadata:
 > [`projects/dpu.md`](projects/dpu.md)、
 > [`projects/dpu-requirements.md`](projects/dpu-requirements.md)、
 > [`projects/arm-m6g.md`](projects/arm-m6g.md)、
+> [`projects/gpgpu.md`](projects/gpgpu.md)、
+> [`projects/riscv-server.md`](projects/riscv-server.md)、
+> [`projects/rdma.md`](projects/rdma.md)、
 > [`2026-12-22 模拟器评审`](../reviews/2026-12-22-simulator-review.md)、
 > [`覆盖矩阵`](../status/coverage.md)、[`路线图`](../status/roadmap.md)、
 > [`初心与原则`](../reference/vision.md)。
@@ -53,10 +56,10 @@ metadata:
 |---|---|---|---|---|
 | 1 | **x86-kvm** | x86 KVM 宿主、OVMF/ACPI、virtio-pci/virtio-iommu、Linux/BusyBox | 公共底座 + 发布工程 | 发布硬化 `REL-M8` |
 | 2 | **RISC-V 嵌入式 AI（K230）** | C908 双核、Linux + RT-Smart、KPU/AI2D、最小 AI/媒体负载 | 公共底座 + 发布工程 | 资产公开化 `REL-M1` / `REL-M8` |
-| 3 | **RISC-V server（Spinel）** | 多域/多核参考平台、Linux SMP 到 userspace | `PLAN-RVSRV`（待创建） | `REL-M7` |
-| 4 | **ARM server（M6g.metal）** | Neoverse N1、OVMF + ACPI、PSCI、AlmaLinux 10 aarch64 | `PLAN-ARM-M6G` | `REL-M6` |
-| 5 | **x86-kvm + Sapphire DPU** | **Gen1**：Corundum NIC PF + virtio-net PF + virtio-blk PF + 内部 RISC-V 控制域；**Gen2 2a**：VIRTIO-RDMA/virtio-nvme + GPUDirect；**2b**：VF/PCIe switch/热插拔/RShim（后置 Preview） | `PLAN-DPU` + `PLAN-DPU-REQ` | Gen1 `REL-M2–REL-M3`；2a `REL-M5` |
-| 6 | **x86-kvm + Sagora GPGPU** | **6.1** 单卡 PCIe EP 功能闭环；**6.2** 驱动/运行时/编译器 + 开源小模型端到端；**6.3** GPUDirect RDMA + 多卡（GPGPU + DPU） | `PLAN-GPGPU`（待创建）+ `PLAN-RDMA`（待创建） | 6.1/6.2 `REL-M4`；6.3 `REL-M5` |
+| 3 | **RISC-V server（Spinel）** | 多域/多核参考平台、Linux SMP 到 userspace | [`PLAN-RVSRV`](projects/riscv-server.md) | `REL-M7` |
+| 4 | **ARM server（M6g.metal）** | Neoverse N1、OVMF + ACPI、PSCI、AlmaLinux 10 aarch64 | [`PLAN-ARM-M6G`](projects/arm-m6g.md) | `REL-M6` |
+| 5 | **x86-kvm + Sapphire DPU** | **Gen1**：Corundum NIC PF + virtio-net PF + virtio-blk PF + 内部 RISC-V 控制域；**Gen2 2a**：VIRTIO-RDMA/virtio-nvme + GPUDirect；**2b**：VF/PCIe switch/热插拔/RShim（后置 Preview） | [`PLAN-DPU`](projects/dpu.md) + [`PLAN-DPU-REQ`](projects/dpu-requirements.md) | Gen1 `REL-M2–REL-M3`；2a `REL-M5` |
+| 6 | **x86-kvm + Sagora GPGPU** | **6.1** 单卡 PCIe EP 功能闭环；**6.2** 驱动/运行时/编译器 + 开源小模型端到端；**6.3** GPUDirect RDMA + 多卡（GPGPU + DPU） | [`PLAN-GPGPU`](projects/gpgpu.md) + [`PLAN-RDMA`](projects/rdma.md) | 6.1/6.2 `REL-M4`；6.3 `REL-M5` |
 
 ## 3. 版本列车与高层里程碑
 
@@ -110,9 +113,12 @@ fabric、DPU Gen2 的完整 VF/PCIe switch/热插拔/RShim、RISC-V+GPGPU 融合
   资源/风险与子项目映射；本规划不重复其内容。
 - **子项目计划**：`PLAN-DPU`（[`projects/dpu.md`](projects/dpu.md)）、
   `PLAN-DPU-REQ`（[`projects/dpu-requirements.md`](projects/dpu-requirements.md)）、
-  `PLAN-ARM-M6G`（[`projects/arm-m6g.md`](projects/arm-m6g.md)）
-  以及待创建的 `PLAN-GPGPU`/`PLAN-RVSRV`/`PLAN-RDMA`；登记见
-  [`plans/README.md`](README.md) §5。
+  `PLAN-ARM-M6G`（[`projects/arm-m6g.md`](projects/arm-m6g.md)）、
+  `PLAN-GPGPU`（[`projects/gpgpu.md`](projects/gpgpu.md)）、
+  `PLAN-RVSRV`（[`projects/riscv-server.md`](projects/riscv-server.md)）、
+  `PLAN-RDMA`（[`projects/rdma.md`](projects/rdma.md)）、
+  `PLAN-GPGPU-ISA`（[`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md)）；
+  登记见 [`plans/README.md`](README.md) §5。
 - **Live 状态与证据**：运行状态只由 [`../status/status.json`](../status/status.json)
   表达；评审/收口证据在 [`../reviews/`](../reviews/) 与
   [`../memory/MEMORY.md`](../memory/MEMORY.md)。

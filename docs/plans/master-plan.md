@@ -278,7 +278,9 @@ metadata:
 | `PLAN-DPU-REQ` | 需求背景 / planned | [`projects/dpu-requirements.md`](projects/dpu-requirements.md) | Corundum NIC 寄存器/队列/驱动契约抽取与两阶段需求/方案素材；`REL-M2` 背景 |
 | `PLAN-ARM-M6G` | 子项目计划 / planned | [`projects/arm-m6g.md`](projects/arm-m6g.md) | ARM server 阶段 `ARM-S0`–`ARM-S6` 实现与验收标准；对应 `REL-M6` |
 | `PLAN-GPGPU-ISA` | 设计输入 / proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | GPGPU ISA 草案，作为 `REL-M4` 的输入；与 Sagora GPGPU ISA 的关系由 `DEC-001` 决定 |
-| `PLAN-GPGPU` / `PLAN-RVSRV` / `PLAN-RDMA` | 待创建 | — | 分别承接 `REL-M4`/`REL-M5`、`REL-M7`、`REL-M5` 的子项目计划，待从本计划派生后登记到 [`plans/README.md`](README.md) §5 |
+| `PLAN-GPGPU` | 子项目计划 / planned | [`projects/gpgpu.md`](projects/gpgpu.md) | Sagora GPGPU 6.1/6.2/6.3（本地里程碑 `GPGPU-M0`–`GPGPU-M4`）；`REL-M4`（6.1/6.2）、`REL-M5`（6.3 VRAM 导出）；依赖 `DEC-001` |
+| `PLAN-RVSRV` | 子项目计划 / planned | [`projects/riscv-server.md`](projects/riscv-server.md) | RISC-V server（Spinel）最小多域基线（本地阶段 `RVSRV-S0`–`RVSRV-S5`）；对应 `REL-M7`；依赖 `DEC-004` |
+| `PLAN-RDMA` | 子项目计划 / planned | [`projects/rdma.md`](projects/rdma.md) | VIRTIO-RDMA / GPUDirect / 多卡（本地里程碑 `RDMA-M0`–`RDMA-M5`）；对应 `REL-M5`；依赖 `DEC-003` |
 | `PLAN-ARCH` / live | 常设工作流 | [`../status/roadmap.md`](../status/roadmap.md)、[`../memory/current-plan.md`](../memory/current-plan.md) | 仍由 `status.json` 驱动；本计划确认前为 proposed，REL-M0 决策确认后由 `status.json` 跟踪里程碑与 active queue |
 
 ## 8. 变更控制

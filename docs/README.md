@@ -22,6 +22,9 @@
 | [`plans/projects/dpu.md`](plans/projects/dpu.md) | DPU 子项目计划（`PLAN-DPU`）：Sapphire 代际路线与退出标准 |
 | [`plans/projects/dpu-requirements.md`](plans/projects/dpu-requirements.md) | DPU 需求/方案背景（`PLAN-DPU-REQ`）：Corundum NIC + Sapphire DPU 需求 |
 | [`plans/projects/arm-m6g.md`](plans/projects/arm-m6g.md) | ARM server 子项目计划（`PLAN-ARM-M6G`）：M6g.metal / OVMF / ACPI |
+| [`plans/projects/gpgpu.md`](plans/projects/gpgpu.md) | Sagora GPGPU 子项目计划（`PLAN-GPGPU`）：PCIe EP / 软件栈 / LLM / VRAM 导出 |
+| [`plans/projects/riscv-server.md`](plans/projects/riscv-server.md) | RISC-V server 子项目计划（`PLAN-RVSRV`）：Spinel 多域基线 |
+| [`plans/projects/rdma.md`](plans/projects/rdma.md) | RDMA 子项目计划（`PLAN-RDMA`）：VIRTIO-RDMA / GPUDirect / 多卡 |
 | [`status/status.json`](status/status.json) | **唯一手写 live 状态**：release、pinned refs、phases、focus |
 | [`status/roadmap.md`](status/roadmap.md) | 统一路线图与阶段计划（顶部状态块由 `status.json` 生成） |
 | [`status/coverage.md`](status/coverage.md) | 异构 SoC 覆盖矩阵与缺口优先级（A6 coverage gate 解析此文件） |

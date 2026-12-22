@@ -45,10 +45,10 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 |---|---|---|---|---|---|
 | 1 | **x86-kvm** | OVMF + ACPI、virtio-pci、virtio-iommu、Linux/BusyBox 启动 | 可用（平台 `v0.4.1`） | 发布硬化 `REL-M8` | [`x86-kvm.md`](memory/x86-kvm.md)、`env/instances/x86-kvm/` |
 | 2 | **RISC-V 嵌入式 AI（K230）** | C908 双核、Linux + RT-Smart、KPU/AI2D、最小 AI/媒体负载 | 可用（K1–K8，K4 门禁） | 资产公开化 `REL-M1` / `REL-M8` | [`k230-k4-closeout.md`](memory/k230-k4-closeout.md)、`env/instances/canmv-k230/` |
-| 3 | **RISC-V server（Spinel）** | 多域/多核参考平台、Linux SMP 到 userspace、Spinel 基线 | 未开始（目前仅 `riscv-virt` 2-hart） | `REL-M7` | [`plans/roadmap.md`](plans/roadmap.md) |
+| 3 | **RISC-V server（Spinel）** | 多域/多核参考平台、Linux SMP 到 userspace、Spinel 基线 | 未开始（目前仅 `riscv-virt` 2-hart） | `REL-M7` | [`riscv-server.md`](plans/projects/riscv-server.md) |
 | 4 | **ARM server（M6g.metal）** | Neoverse N1、OVMF + ACPI、PSCI、AlmaLinux 10 aarch64 | 部分（ARM64 Linux DTB boot 测试存在；无 OVMF/ACPI/N1） | `REL-M6` | [`arm-m6g.md`](plans/projects/arm-m6g.md) |
 | 5 | **x86-kvm + Sapphire DPU** | **Gen1**：三 function（Corundum NIC PF + virtio-net PF + virtio-blk PF）+ 内部 RISC-V 控制域；**Gen2 2a**：VIRTIO-RDMA/virtio-nvme + GPUDirect；**2b**：VF/PCIe switch/热插拔/RShim（后置） | 部分（composite endpoint/内部 RISC-V 域/virtio-blk/SR-IOV VF 已有；无 Corundum NIC、无 virtio-net PF、无 RDMA） | `REL-M2–REL-M3`（Gen1）、`REL-M5`（2a） | [`dpu.md`](plans/projects/dpu.md)、[`dpu-requirements.md`](plans/projects/dpu-requirements.md)、`env/instances/x86-kvm-dpu/` |
-| 6 | **x86-kvm + Sagora GPGPU** | **6.1** 单卡 PCIe EP 功能闭环（驱动/队列/DMA/MSI-X/FLR）；**6.2** 驱动/运行时/编译器 + 开源小模型端到端；**6.3** GPUDirect RDMA + 多卡（GPGPU + DPU） | 仅 host 侧功能/解析模型（无 PCIe function、无 driver、RV64I 整数 SIMT、无编译器/运行时/LLM） | `REL-M4`（6.1/6.2）、`REL-M5`（6.3） | [`plans/master-plan.md`](plans/master-plan.md)、`components/accel/rhetsim-gpgpu-hetero/`、`env/instances/x86-kvm-gpgpu/` |
+| 6 | **x86-kvm + Sagora GPGPU** | **6.1** 单卡 PCIe EP 功能闭环（驱动/队列/DMA/MSI-X/FLR）；**6.2** 驱动/运行时/编译器 + 开源小模型端到端；**6.3** GPUDirect RDMA + 多卡（GPGPU + DPU） | 仅 host 侧功能/解析模型（无 PCIe function、无 driver、RV64I 整数 SIMT、无编译器/运行时/LLM） | `REL-M4`（6.1/6.2）、`REL-M5`（6.3） | [`gpgpu.md`](plans/projects/gpgpu.md)、[`rdma.md`](plans/projects/rdma.md)、`components/accel/rhetsim-gpgpu-hetero/`、`env/instances/x86-kvm-gpgpu/` |
 
 ## 4. 路线与状态：两个口径，不要混用
 
@@ -79,9 +79,9 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 
 `plans/roadmap.md` 经 `REL-M0` 确认转为 `active` 后：`status.json` 跟踪
 `REL-M*` 里程碑与当前 focus，`current-plan.md` 承接 active queue；
-`plans/projects/dpu.md`、`arm-m6g.md`、`dpu-requirements.md` 等
-作为子计划保留细节，并链回 `plans/master-plan.md` 的对应 `REL-M` 编号，不
-各写一套退出标准。
+`plans/projects/{dpu,dpu-requirements,arm-m6g,gpgpu,riscv-server,rdma}.md`
+等作为子计划保留细节，并链回 `plans/master-plan.md` 的对应 `REL-M` 编号，
+不各写一套退出标准。
 
 ## 5. 文档导航：按问题找入口
 
@@ -89,7 +89,8 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 |---|---|
 | 为什么做这个项目、什么算做成 | [`reference/vision.md`](reference/vision.md) |
 | 现在做什么、做到哪 | [`status.json`](status/status.json)、[`memory/current-plan.md`](memory/current-plan.md)、[`status/roadmap.md`](status/roadmap.md) |
-| 全场景发布路线与里程碑 | [`plans/roadmap.md`](plans/roadmap.md)（顶层规划）+ [`plans/master-plan.md`](plans/master-plan.md)（顶层计划）+ [`plans/decisions.md`](plans/decisions.md)（DEC）+ 子计划 [`plans/projects/dpu.md`](plans/projects/dpu.md)、[`plans/projects/arm-m6g.md`](plans/projects/arm-m6g.md) |
+| 全场景发布路线与里程碑 | [`plans/roadmap.md`](plans/roadmap.md)（顶层规划）+ [`plans/master-plan.md`](plans/master-plan.md)（顶层计划）+ [`plans/decisions.md`](plans/decisions.md)（DEC） |
+| 子项目计划 | [`plans/README.md`](plans/README.md) 注册表：DPU [`dpu.md`](plans/projects/dpu.md)、ARM [`arm-m6g.md`](plans/projects/arm-m6g.md)、GPGPU [`gpgpu.md`](plans/projects/gpgpu.md)、RISC-V [`riscv-server.md`](plans/projects/riscv-server.md)、RDMA [`rdma.md`](plans/projects/rdma.md) |
 | 计划分级、模板与编号规则 | [`plans/README.md`](plans/README.md) |
 | 场景能力覆盖/缺口 | [`status/coverage.md`](status/coverage.md) |
 | 架构契约与设计规范 | `rhetsim:docs/INDEX.md`（`architecture/`、`design/`） |
