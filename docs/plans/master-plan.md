@@ -166,7 +166,7 @@ metadata:
     TinyLlama-1.1B，int8/int4，短上下文+16–64 token 生成），在建模 GPGPU
     上端到端推理，输出与 CPU 参考对齐，声明仿真耗时预算，证明无 host
     fallback；VRAM 导出/peer memory 接口为 6.3 准备；
-  - **出口**：**Hero Release v0.8**，GPGPU LLM 端到端证据+CI。
+  - **出口**：**v0.8 GPGPU Sagora Release**，GPGPU LLM 端到端证据+CI。
 
 ### REL-M5 — RDMA / VIRTIO-RDMA + GPUDirect + 多卡（10–16 周，依赖 REL-M3 + REL-M4；REL-M1 起可先并行做 spec）
 
@@ -245,7 +245,7 @@ metadata:
 | 2027-02 | **v0.1 开发者预览**（`REL-M1`：RISC-V virt + K230 + x86-kvm 基线） |
 | 2027-Q1/Q2 | `REL-M2` Corundum NIC 独立组件 |
 | 2027-05 | **v0.5 DPU Gen1 Hero**（`REL-M3`：Corundum + virtio-net + virtio-blk 三 function） |
-| 2027-09/10 | **v0.8 GPGPU Hero**（`REL-M4`：PCIe EP + 驱动/运行时/编译器 + 开源小模型） |
+| 2027-09/10 | **v0.8 GPGPU Sagora**（`REL-M4`：PCIe EP + 驱动/运行时/编译器 + 开源小模型） |
 | 2027-12/2028-01 | v0.9 GPUDirect RDMA + 多卡（`REL-M5`，场景 6.3） |
 | 2028-03 | `REL-M6` ARM server（M6g.metal）+ `REL-M7` RISC-V server（Spinel） |
 | 2028-Q2 | **v1.0 全场景发布**（`REL-M8`） |

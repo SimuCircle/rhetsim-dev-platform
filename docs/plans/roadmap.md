@@ -69,7 +69,7 @@ metadata:
 | `REL-M1` | **v0.1 开发者预览** | 2027-02 | RISC-V virt + K230 + x86-kvm 黄金路径可按文档一条命令复现 |
 | `REL-M2` | Corundum NIC 独立组件 | 2027-Q1/Q2 | 独立 NIC 组件 + 真实驱动 probe/收发闭环 |
 | `REL-M3` | **v0.5 DPU Gen1 Hero** | 2027-05 | 三 function（Corundum + virtio-net + virtio-blk）标准驱动与数据面闭环 |
-| `REL-M4` | **v0.8 GPGPU Hero** | 2027-09/10 | Sagora GPGPU 6.1/6.2：PCIe EP + 驱动/运行时/编译器 + 开源小模型端到端 |
+| `REL-M4` | **v0.8 GPGPU Sagora** | 2027-09/10 | Sagora GPGPU 6.1/6.2：PCIe EP + 驱动/运行时/编译器 + 开源小模型端到端 |
 | `REL-M5` | **v0.9 RDMA + 多卡** | 2027-12/2028-01 | VIRTIO-RDMA + GPUDirect RDMA + 多卡（场景 6.3；DPU Gen2 2a） |
 | `REL-M6` | ARM server（M6g.metal） | 2028-03 | OVMF+ACPI+Neoverse N1+AlmaLinux 10 aarch64 到 userspace |
 | `REL-M7` | RISC-V server（Spinel） | 2028-03 | 最小多域基线 + Linux SMP 到 userspace |
