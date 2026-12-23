@@ -105,7 +105,7 @@
     {
       "id": "P7",
       "status": "Done",
-      "goal": "JIT/SMP 性能与基准：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 已停止并归档实验分支；吞吐恢复三提交（TB cache 冷条目驱逐、MemBus 单次解析、解释器单字取指）与 stdin raw-read 修复 landed on dev，pin dd48bc83；最终 build d193c78945e967da 通过 test sim 2112/2112 与基准复测"
+      "goal": "JIT/SMP 性能与基准：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 已停止并归档实验分支；吞吐恢复三提交（TB cache 冷条目驱逐、MemBus 单次解析、解释器单字取指）、stdin raw-read 修复与 clippy 参数修复 landed on dev，pin 08d907bd；build d193c78945e967da（dd48bc83）通过 test sim 2112/2112 与基准复测"
     },
     {
       "id": "P8",
@@ -201,7 +201,7 @@
   "pinned": {
     "linux": "c79441cdbdb3df1e3c7ea86ed58da15178d0e2b0",
     "opensbi": "d0139edf3168bb63df9b2a499e9031a1a8edd65e",
-    "rhetsim": "dd48bc83b43f649db28ec070dbb7be0967853ac5",
+    "rhetsim": "08d907bd6919e8047fafa7f1dc145d4586825866",
     "rhetsim-initramfs": "46a4e95637b4c40121228dd16006ce4e5a06631e"
   }
 }

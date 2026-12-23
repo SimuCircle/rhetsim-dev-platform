@@ -10,7 +10,7 @@
 > 与 2026-12-22 评审 5 批次 done，收敛与深入优先), planned backlog Scenario SDK publish /
 > ARM-M6G / DPU-SAPPHIRE 后置.
 >
-> Platform release `v0.4.1`; pinned simulator `dd48bc83b43f`; status updated
+> Platform release `v0.4.1`; pinned simulator `08d907bd6919`; status updated
 > 2026-12-23.
 
 | Phase | Status | Goal |
@@ -33,7 +33,7 @@
 | P4 | Done | 发布自动化与运行隔离：release workflow/publish-release.sh、validation-only dispatch、per-instance 端口分配、cgroup 限制、bwrap/OCI sandbox 与 isolation gate 完成 |
 | P5 | Done | 模拟器 CPU profiles M1–M4 与 SoC/Board/Machine 拓扑 M5 |
 | P6 | Done | QEMU 风格 quick CLI 与生成式 DTB |
-| P7 | Done | JIT/SMP 性能与基准：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 已停止并归档实验分支；吞吐恢复三提交（TB cache 冷条目驱逐、MemBus 单次解析、解释器单字取指）与 stdin raw-read 修复 landed on dev，pin dd48bc83；最终 build d193c78945e967da 通过 test sim 2112/2112 与基准复测 |
+| P7 | Done | JIT/SMP 性能与基准：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 已停止并归档实验分支；吞吐恢复三提交（TB cache 冷条目驱逐、MemBus 单次解析、解释器单字取指）、stdin raw-read 修复与 clippy 参数修复 landed on dev，pin 08d907bd；build d193c78945e967da（dd48bc83）通过 test sim 2112/2112 与基准复测 |
 | P8 | Done | x86 KVM 后端与异构 RISC-V PCIe SoC（M5-A–E2）；x86-kvm-dpu 全系统实例 |
 | GUEST-HARDEN | Done | guest 可控算术与分配硬化：NPU 输出分配上限、GPGPU VRAM 溢出、KPU 卷积溢出索引、io-dma 裸加、virtqueue 地址 checked 算术与维度上限，配对抗性 fuzz（依据 2026-12-20 模拟器评审） |
 | PLUGIN-HARDEN | Done | 插件边界硬化：宿主侧 entry/vtable 调用 catch_unwind、host 回调长度/指针与错误 buffer 校验、严格 SemVer 2.0.0 与 ABI 兼容策略（依据 2026-12-20 模拟器评审） |

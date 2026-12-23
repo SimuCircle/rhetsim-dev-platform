@@ -47,7 +47,7 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and
 > `docs/memory/`.
 >
-> Platform release `v0.4.1`; pinned simulator `dd48bc83b43f`; status updated
+> Platform release `v0.4.1`; pinned simulator `08d907bd6919`; status updated
 > 2026-12-23.
 <!-- status:end -->
 
