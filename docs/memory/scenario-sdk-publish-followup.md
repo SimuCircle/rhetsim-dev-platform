@@ -28,10 +28,31 @@ metadata:
 
 ## 待实现（后续）
 
-1. **场景 SDK 真实发布**：在 software 仓增加显式 opt-in 的发布流程（例如
-   `consumer.yml` / 单独 workflow 的 `publish=true` input，或发布脚本 `--execute`），
-   要求显式用户确认；发布到 `SimuCircle/rhetsim-software-dev-platform` 的
-   `<instance>-sdk-<scenario>-v<sdk-version>` Release，默认仍保持 dry-run。
+1. **场景 SDK 真实发布**（2026-12-23 已设计，尚未开始实现）：
+   - 目标：让 `rhetsim-software-dev-platform` 能把打包好的场景 SDK 发布到
+     `SimuCircle/rhetsim-software-dev-platform` 的
+     `<instance>-sdk-<scenario>-v<sdk-version>` Release；默认仍为 dry-run，
+     实际发布必须显式 opt-in/确认。
+   - `scripts/publish-sdk.sh`：默认 dry-run；新增 `--execute`（和显式
+     `--dry-run`）；默认 `REPO` 改为 canonical
+     `SimuCircle/rhetsim-software-dev-platform`；`--execute` 前校验
+     archive/`.sha256` 存在且校验和一致、manifest 的
+     `instance`/`scenario`/`sdk_version`/`env_version` 与参数一致、
+     `provenance.software_platform_commit == git HEAD` 且工作区干净；需要
+     `gh` + `GH_TOKEN`；无 release 时 `gh release create`，已存在时
+     `gh release upload --clobber`；notes 包含组件 provenance 与 manifest
+     说明。
+   - `scripts/tests/local-loop.sh`：增加 `--publish`（默认关闭），开启后把
+     `publish_dry_run` 步骤替换为真实 `publish_sdk`；`consumer-ci.sh` 透传。
+   - `.github/workflows/consumer.yml`：`workflow_dispatch` 增加 `publish`
+     boolean input（默认 false）；`permissions` 增加 `contents: write`
+     （同仓发布用内置 `GITHUB_TOKEN` 即可）；publish=true 时增加
+     `Install GitHub CLI` 步骤（dev 容器镜像不含 `gh`）并传 `--publish` +
+     `GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`；支持 `repository_dispatch`
+     payload 的 `publish`。
+   - 文档/测试：更新 software 仓 README 的发布用法/默认 dry-run/显式 opt-in；
+     `bash -n`/shellcheck、已有产物 dry-run、fake `gh` shim 验证 `--execute`
+     参数与失败分支；真正发布 `hello/0.0.1` 需用户再次明确确认。
 2. **v0.3.3 发布流程遗留**：
    - Actions run `51151445997` 在 `Publish GitHub Releases` 因容器缺 `gh` 失败，
      之后用本地 `publish-release.sh --execute` 补发；`b676b55` 已加 `gh` 安装步骤，
