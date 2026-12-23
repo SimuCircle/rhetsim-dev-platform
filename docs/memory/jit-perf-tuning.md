@@ -304,10 +304,10 @@ chain>=64 hang and had only ~4% upside at chain=16. MTTCG slice tuning is done
 
 ### 2026-12-23 P7 throughput recovery
 
-Implemented on `rhetsim` `dev` as three commits on top of stdin fix
-`483c1ccf` (originally validated as temporary component patches in
-`env/patches/rhetsim/`, which were removed after landing; no direct-memory raw
-path, no page-level invalidation):
+Implemented on `rhetsim` `dev` as three performance commits on top of stdin
+fix `483c1ccf` (plus clippy follow-up `08d907bd`; originally validated as
+temporary component patches in `env/patches/rhetsim/`, which were removed
+after landing; no direct-memory raw path, no page-level invalidation):
 
 1. `851c07fa` `perf(tcg): evict cold TB entries before rebuilding cache` — the
    bounded TB cache added by `66b57853` (`MAX_TB_ENTRIES=8192`,
@@ -326,6 +326,9 @@ path, no page-level invalidation):
    interpreter fetch reads an aligned 32-bit instruction in one bus access when
    it stays within a page, falling back to the original two-halfword path on
    any failure.
+4. `08d907bd` `fix(core): avoid too-many-arguments in MemBus validation` —
+   removes the unused `&self` from `MemBus::validate_mapping` so workspace
+   clippy with `-D warnings` passes; behavior unchanged.
 
 Measurements on the same idle 8-vCPU host (Intel Ultra 9 275HX, VMware guest,
 `riscv-virt` 2 harts):
@@ -345,12 +348,15 @@ Measurements on the same idle 8-vCPU host (Intel Ultra 9 275HX, VMware guest,
   equally (boot ~21.8 s, compute ~14.1 s); relative to the unpatched baseline
   on that host the patched build keeps the large gain.
 
-Validation on the final source commits (pin-aligned build `d193c78945e967da`,
-`commit=dd48bc83`, `simulator_pin=dd48bc83`, `patches=none`):
+Validation on the final source commits (build `d193c78945e967da` was built at
+`dd48bc83`; current pin is `08d907bd`, a clippy-only follow-up with no behavior
+change):
 - `./run.sh test sim --instance riscv-virt`: 365 targets, **2112 passed,
   0 failed**, including architecture static gates and `engine_cache` tests (the
   raw stdin helper lives in `rhetsim-control` to keep the CLI line budget
   intact).
+- `cargo clippy --workspace --all-targets -- -D warnings` passed on
+  `08d907bd`.
 - `./run.sh bench --intbench --harts 2 --runs 2 --iterations 100000` (pinned,
   no input pacing): boot 23985 ms, wall median 3116 ms, loop median 2013 ms;
   both checksums `7f1e6016b3e9c0d9`.

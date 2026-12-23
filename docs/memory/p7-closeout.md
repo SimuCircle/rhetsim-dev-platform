@@ -14,7 +14,7 @@ fast-forward、TB cache merge、MTTCG 与 4/8-hart 工作已完成；本轮收�
 page-level invalidation 决策归档和 safe free-running/MTTCG 路径的吞吐恢复，
 并修复基准过程中暴露的 stdin 读取 bug。
 
-## 落地提交（`rhetsim` `dev`，pin `dd48bc83`）
+## 落地提交（`rhetsim` `dev`，当前 pin `08d907bd`）
 
 - `851c07fa` `perf(tcg): evict cold TB entries before rebuilding cache`
   — 提高 bounded TB cache 上限到 32768/32768，满表时先驱逐 Cold 条目，
@@ -31,23 +31,31 @@ page-level invalidation 决策归档和 safe free-running/MTTCG 路径的吞吐�
   — 修复 `poll(2)` 与缓冲 `stdin().lock()` 混用导致的 >64B/128B 突发输入
   截断；raw fd helper 放在 `rhetsim-control::stdin_raw`，CLI 只保留调用点，
   以通过 `entry/rhetsim-cli` 的生产行数门禁。
+- `08d907bd` `fix(core): avoid too-many-arguments in MemBus validation`
+  — 去掉 `MemBus::validate_mapping` 未使用的 `&self`，两处调用改为关联函数，
+  保持行为不变；修复 `ad84e572` 在 workspace `clippy -D warnings` 下的
+  `too_many_arguments` 回归。
 - Page-level TB invalidation 按 2026-12-23 决策停止并归档实验引用；不重新
   引入 direct-memory raw path（`7a2c0180` 保持禁用，MTTCG 始终走 locked
   MemBus safe 路径）。
 
-平台侧提交：`78ab4ca` 记录 P7 性能恢复，`d5b0240` 更新 pin 并刷新 status
-生成块；模拟器 `dev` 已 push 到 `origin/dev`，平台 `main` 已 push 到
-`origin/main`。
+平台侧提交：`78ab4ca` 记录 P7 性能恢复，`d5b0240` 更新 pin 到
+`dd48bc83` 并刷新 status 生成块；随后 `08d907bd` 修复 clippy 后 pin 更新到
+`08d907bd` 并再次刷新状态文档。模拟器 `dev` 与平台 `main` 均已 push 到
+origin。
 
 ## 验证与证据
 
-- 最终 pin 对齐构建：
-  - `env/versions.toml` pin = `dd48bc83b43f649db28ec070dbb7be0967853ac5`
+- 验证构建（构建时 pin = `dd48bc83b43f649db28ec070dbb7be0967853ac5`；
+  当前 pin = `08d907bd6919e8047fafa7f1dc145d4586825866`，`08d907bd`
+  仅移除 `validate_mapping` 未使用的 `&self`，无行为变化）：
   - build `d193c78945e967da`：`commit=dd48bc83`、`simulator_pin=dd48bc83`、
     `patches=none`
 - 完整测试：`./run.sh test sim --instance riscv-virt`（private
   `CARGO_TARGET_DIR`）通过，365 targets，**2112 passed，0 failed**；包括
   架构静态门禁（CLI 行数 ratchet）和 `engine_cache` 测试。
+- `cargo clippy --workspace --all-targets -- -D warnings` 在 `08d907bd`
+  上通过。
 - 基准复测（最终 pin 对齐 build）：
   - 无间隔 2-hart pinned intbench（`--iterations 100000 --runs 2`）：
     boot `23985 ms`，wall `3047/3186 ms`（median `3116 ms`），loop
