@@ -1,3 +1,8 @@
+> 本文件是历史知识库索引（收口、证据、调试经验），不是文档/计划/状态入口。
+> 文档入口见 [`docs/README.md`](../README.md)，现行计划索引见
+> [`docs/plans/README.md`](../plans/README.md)，live 状态见
+> [`docs/status/status.json`](../status/status.json)。
+
 ## 项目、流程与总览
 
 - [User language: Chinese](user-language-chinese.md) — 默认中文回复

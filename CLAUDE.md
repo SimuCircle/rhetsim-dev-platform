@@ -37,7 +37,12 @@
   then wait for explicit approval. Design questions are not instructions.
 - Prefer the project skills in `.claude/skills/` for build, run/debug, release and
   memory workflows. They are thin playbooks; the real logic is in `scripts/`.
-- When historical context matters, read `docs/memory/MEMORY.md` first.
+- Documentation entry points: start from `docs/README.md` (one-page map:
+  `docs/project-map.md`). Current plans: `docs/plans/README.md`; live status
+  (single source): `docs/status/status.json`; simulator architecture/design:
+  `rhetsim:docs/INDEX.md`. `docs/memory/MEMORY.md` is the knowledge-base index
+  for historical closeouts, evidence and debugging lessons — read it first only
+  when historical context matters, not as the plan/status entry.
 - rhetsim branch workflow: `dev` is the development base; large tasks use
   task-scoped branches from latest `dev` and PR back to `dev`. See
   `.claude/skills/git-workflow/SKILL.md`.
