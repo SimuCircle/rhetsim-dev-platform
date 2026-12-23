@@ -1,10 +1,10 @@
 # x86 KVM host machine layer for the GPGPU project. The CPU platform
-# (`x86-kvm`) and device project (`hetero`) are embedded instances in the
+# (`x86-kvm`) and device project (`sagora`) are embedded instances in the
 # simulator project; this file is only the composition and boot glue.
 name = "x86-kvm-gpgpu"
 arch = "x86_64"
 board = "x86-kvm"
-devices = ["hetero"]
+devices = ["sagora"]
 
 [boot]
 route = "platform"

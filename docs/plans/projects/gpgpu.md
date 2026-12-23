@@ -22,7 +22,7 @@ metadata:
 
 ## 1. 目标与范围
 
-把 `rhetsim-gpgpu-hetero` 从 host 侧功能/解析模型升级为可跑真实软件栈的
+把 `rhetsim-gpgpu-sagora` 从 host 侧功能/解析模型升级为可跑真实软件栈的
 **Sagora GPGPU PCIe 设备模型**，对应场景 6 的三个阶段：
 
 - **6.1（`REL-M4`）**：单卡 PCIe EP 功能闭环——PCIe function、BAR/寄存器、
@@ -38,7 +38,7 @@ cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、多卡集�
 
 ## 2. 现状与源码落点
 
-- `repos/rhetsim/components/accel/rhetsim-gpgpu-hetero/`：约 1.4k 行，host 侧
+- `repos/rhetsim/components/accel/rhetsim-gpgpu-sagora/`：约 1.4k 行，host 侧
   功能/解析模型；MMIO 控制寄存器（doorbell/status/op/len/src/dst/kern_addr/
   grid/block）；`GpgpuVram` 为 `MemTarget`；SIMT warp（4 线程、2 SM、RV64I
   整数子集，无 FP/向量/共享内存/barrier/原子）；上限 65536 线程、
@@ -133,8 +133,9 @@ cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、多卡集�
 
 ## 9. 附录：`rhetsim-gpgpu-hetero` → `rhetsim-gpgpu-sagora` 命名与兼容性影响清单（DEC-001 输入）
 
-> 状态：决策输入 · 2026-12-23 · **未实施重命名**。本清单供 `DEC-001`
-> 一并决定组件身份与命名；决策确认后再按选定方案实施。
+> 状态：**已实施** · 2026-12-23 · 方案 A（全量重命名，不保留兼容别名）。
+> 本清单记录重命名前的现状与决策输入；`DEC-001` 的 ISA/执行粒度/LLM
+> 目标部分仍待确认。
 
 ### 9.1 结论摘要
 

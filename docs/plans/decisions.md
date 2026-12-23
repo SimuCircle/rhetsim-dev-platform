@@ -59,16 +59,18 @@ metadata:
 - **日期**：待填
 - **决策人**：待填
 - **影响**：`PLAN-GPGPU`、`REL-M4`（场景 6.1/6.2）
-- **背景/问题**：现有 `rhetsim-gpgpu-hetero` 是 host 侧功能/解析模型（RV64I
+- **背景/问题**：现有 `rhetsim-gpgpu-sagora`（2026-12-23 由 `rhetsim-gpgpu-hetero`
+  重命名）是 host 侧功能/解析模型（RV64I
   整数 SIMT，无 PCIe/驱动/FP/运行时），标量执行无法承担开源 LLM。
 - **选项**：A. 冻结“SIMT + 向量/矩阵原语”的功能 ISA/ABI，功能执行器在
   GPGPU 组件内用 Rust 粗粒度实现；B. 直接沿用/扩展 `rvv-gpgpu-isa-draft`
   的 RVV + Xgpu 草案；C. 其他自定义 ISA。
 - **建议**：A（保留现有 RV64I 路径做 conformance；明确旧草案与 Sagora
   GPGPU 的关系）。
-- **命名/兼容性输入**：`rhetsim-gpgpu-hetero` → `rhetsim-gpgpu-sagora`
-  的影响清单见 [`projects/gpgpu.md`](projects/gpgpu.md) §9（含 crate、
-  kind、platform project、实例、测试、门禁与兼容别名选项）。
+- **命名/兼容性决定（2026-12-23）**：已实施方案 A 全量重命名
+  `rhetsim-gpgpu-hetero` → `rhetsim-gpgpu-sagora`（crate、component kind、
+  platform project `sagora`、实例、测试、门禁与文档），不保留兼容别名；
+  影响清单见 [`projects/gpgpu.md`](projects/gpgpu.md) §9。
 - **LLM 目标建议**：固定 0.5B–1.5B 开源小模型（如 Qwen2.5-0.5B /
   TinyLlama-1.1B）、int8/int4、短上下文/短输出（16–64 token）、推理模式、
   输出与 CPU 参考对齐、无 host fallback。

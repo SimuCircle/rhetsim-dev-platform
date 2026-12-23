@@ -48,7 +48,7 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 | 3 | **RISC-V server（Spinel）** | 多域/多核参考平台、Linux SMP 到 userspace、Spinel 基线 | 未开始（目前仅 `riscv-virt` 2-hart） | `REL-M7` | [`riscv-server.md`](plans/projects/riscv-server.md) |
 | 4 | **ARM server（M6g.metal）** | Neoverse N1、OVMF + ACPI、PSCI、AlmaLinux 10 aarch64 | 部分（ARM64 Linux DTB boot 测试存在；无 OVMF/ACPI/N1） | `REL-M6` | [`arm-m6g.md`](plans/projects/arm-m6g.md) |
 | 5 | **x86-kvm + Sapphire DPU** | **Gen1**：三 function（Corundum NIC PF + virtio-net PF + virtio-blk PF）+ 内部 RISC-V 控制域；**Gen2 2a**：VIRTIO-RDMA/virtio-nvme + GPUDirect；**2b**：VF/PCIe switch/热插拔/RShim（后置） | 部分（composite endpoint/内部 RISC-V 域/virtio-blk/SR-IOV VF 已有；无 Corundum NIC、无 virtio-net PF、无 RDMA） | `REL-M2–REL-M3`（Gen1）、`REL-M5`（2a） | [`dpu.md`](plans/projects/dpu.md)、[`dpu-requirements.md`](plans/projects/dpu-requirements.md)、`env/instances/x86-kvm-dpu/` |
-| 6 | **x86-kvm + Sagora GPGPU** | **6.1** 单卡 PCIe EP 功能闭环（驱动/队列/DMA/MSI-X/FLR）；**6.2** 驱动/运行时/编译器 + 开源小模型端到端；**6.3** GPUDirect RDMA + 多卡（GPGPU + DPU） | 仅 host 侧功能/解析模型（无 PCIe function、无 driver、RV64I 整数 SIMT、无编译器/运行时/LLM） | `REL-M4`（6.1/6.2）、`REL-M5`（6.3） | [`gpgpu.md`](plans/projects/gpgpu.md)、[`rdma.md`](plans/projects/rdma.md)、`components/accel/rhetsim-gpgpu-hetero/`、`env/instances/x86-kvm-gpgpu/` |
+| 6 | **x86-kvm + Sagora GPGPU** | **6.1** 单卡 PCIe EP 功能闭环（驱动/队列/DMA/MSI-X/FLR）；**6.2** 驱动/运行时/编译器 + 开源小模型端到端；**6.3** GPUDirect RDMA + 多卡（GPGPU + DPU） | 仅 host 侧功能/解析模型（无 PCIe function、无 driver、RV64I 整数 SIMT、无编译器/运行时/LLM） | `REL-M4`（6.1/6.2）、`REL-M5`（6.3） | [`gpgpu.md`](plans/projects/gpgpu.md)、[`rdma.md`](plans/projects/rdma.md)、`components/accel/rhetsim-gpgpu-sagora/`、`env/instances/x86-kvm-gpgpu/` |
 
 ## 4. 路线与状态：两个口径，不要混用
 

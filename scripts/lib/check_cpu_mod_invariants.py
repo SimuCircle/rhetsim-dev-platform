@@ -428,7 +428,7 @@ def self_test() -> int:
             "components/cpu/rhetsim-cpu-x86/src/devices.rs": (
                 "fn roles() { let _ = (ComponentRole::Console, ComponentRole::ShutdownSink); }\n"
             ),
-            "components/accel/rhetsim-gpgpu-hetero/src/lib.rs": "pub fn gpgpu() {}\n",
+            "components/accel/rhetsim-gpgpu-sagora/src/lib.rs": "pub fn gpgpu() {}\n",
             "components/misc/rhetsim-misc-sifive-test/src/lib.rs": (
                 "pub struct SiFiveTest;\n"
                 "impl ShutdownSink for SiFiveTest {}\n"

@@ -1,8 +1,8 @@
 name = "x86-kvm-gpgpu"
-description = "x86 KVM host with the heterogeneous GPGPU device"
+description = "x86 KVM host with the Sagora GPGPU device"
 
 # The layered host machine is defined in machine.toml (x86-kvm CPU platform +
-# embedded hetero GPGPU device project). Build stages machine.toml into
+# embedded sagora GPGPU device project). Build stages machine.toml into
 # bin/machine.toml and scenario manifests extend it.
 [machine]
 type = "x86-kvm"

@@ -31,7 +31,7 @@ metadata:
 | **3. RISC-V server（Spinel）** | ✗ 只有 `riscv-virt` 2-hart；PLIC/CLINT/Sstc 有，AIA 明确未实现（CSR trap），无 H 扩展/SMMU/NUMA server 拓扑 | 需要新建 `spinel` 平台/实例、多域参考拓扑、多核 SMP 启动、server 基线定义；`riscv-virt` 的 virtio-pci 路径未接通（文档要求用 virtio-mmio） |
 | **4. ARM server** | ◐ `rhetsim-cpu-arm` 有 AArch64 执行 + cortex-a53/57/72 profile，ARM64 Linux DTB boot 测试存在 | 无 Neoverse N1、无 ARM ACPI describer、无 OVMF/fw_cfg MMIO/PSCI、无 GICv3 ITS/LPI、无 SMMU、无 M6g 平台/实例；`projects/arm-m6g.md` 的 `ARM-S0`–`ARM-S6` 已写好但未执行 |
 | **5. x86-kvm + Sapphire DPU** | ◐ `rhetsim-dpu-sapphire` 是 composite endpoint：func0=`RiscvSocDevice`（内部 4-hart RISC-V 控制域 + DRAM/CLINT/PLIC/UART/virtio SRAM/service/doorbell），可选 func1=`virtio-blk`（SRAM 或 inner Linux），已有 SR-IOV VF virtio-net；有自研 `hetero_pci.ko` + UAPI | **缺 Corundum NIC 组件**（无寄存器/队列/descriptor/DMA/MSI-X/包数据面）；host-visible virtio-net 只有 VF，没有 PF；Gen1 的 func0 应是 Corundum PF 而非 RiscvSocDevice；无 RDMA/RoCE、VIRTIO-RDMA、virtio-nvme、GPUDirect、e-switch |
-| **6（6.1/6.2）. x86-kvm + Sagora GPGPU** | ✗ `rhetsim-gpgpu-hetero` 约 1.4k 行：host 侧功能/解析模型，MMIO 寄存器 + VRAM，SIMT warp（4 线程，2 SM，RV64I 整数子集，无 FP/向量/共享内存/barrier/原子），上限 65536 线程/1M steps；`x86-kvm-gpgpu` 实例 README 明确“无 PCIe function、无 guest driver” | 需要：PCIe EP 化、真 SIMT/向量/矩阵 ISA 与共享内存/同步、FP16/BF16/INT8、队列/doorbell/MSI-X/DMA/FLR/IOMMU、guest 驱动、编译器/运行时/算子库、模型加载与开源小模型端到端；当前模型无法承担 LLM |
+| **6（6.1/6.2）. x86-kvm + Sagora GPGPU** | ✗ `rhetsim-gpgpu-sagora` 约 1.4k 行：host 侧功能/解析模型，MMIO 寄存器 + VRAM，SIMT warp（4 线程，2 SM，RV64I 整数子集，无 FP/向量/共享内存/barrier/原子），上限 65536 线程/1M steps；`x86-kvm-gpgpu` 实例 README 明确“无 PCIe function、无 guest driver” | 需要：PCIe EP 化、真 SIMT/向量/矩阵 ISA 与共享内存/同步、FP16/BF16/INT8、队列/doorbell/MSI-X/DMA/FLR/IOMMU、guest 驱动、编译器/运行时/算子库、模型加载与开源小模型端到端；当前模型无法承担 LLM |
 | **6（6.3）. 多卡 GPGPU over DPU RDMA** | ✗ 仓库无任何 RDMA/RoCE/virtio-rdma/virtio-nvme 代码；仅有 virtio-net 的 null/loopback/user/tap/socket 后端、DmaPort/TranslationDomain、SR-IOV/FLR 可复用 | VIRTIO-RDMA 规范+设备+RDMA 引擎、Linux 驱动+rdma-core provider、GPGPU VRAM peer memory/GPUDirect、多卡虚拟链路 |
 | **共性底座（内置组件与机制）** | ✅ Component Kit（内置 `ComponentClass` 全能力）、启动期动态插件 ABI v1 简单设备、Domain/ExecutionScope/Boundary、`PciHost`/`PciFunction`/multifunction/SR-IOV/FLR、virtio 现代 PCI+virtqueue、ACPI/FDT、DMA/IOMMU、evidence/replay/checker、CLI/QMP；Session IP 注册/live 计数与 `<unit-id>.dma` `DmaPort`/`TranslationDomain` 绑定已闭合；2026-12-22 评审 5 批次已收口 | 非 x86 PCIe：`rhetsim-bus-pci` 通用 ECAM/MMIO/DT 和 generic virtio-pci attach 有，但 `VirtioPciHost::attach_pcie_endpoint` 只有 x86 KVM 实现，ARM/RISC-V 挂 DPU/GPGPU 需要补；外部 IP 的 DT/ACPI、ModelDesc/evidence、复合/PCIe/CPU ABI 属 ABI v2（`DEC-007`，不阻塞 v1.0） |
 | **外部 IP（ABI v1，DEC-007）** | ✅ 外部动态 IP 简单设备：显式 `ip.toml`、MMIO/IRQ/DMA/简单 memory、Functional fidelity、Session `ip load/unload` 与 live instance 计数、`<unit-id>.dma` `DmaPort`/`TranslationDomain` 绑定（平台有边界无匹配时 fail-closed）；DPU/GPGPU/Corundum/CPU 首版按内置参考模型交付 | ✗ `ComponentBehavior`/`SystemDescriber`（DT/ACPI）、`ModelDesc`/evidence/metrics、timer/async/生命周期与 PCIe endpoint/composite/executable、CPU/exec ABI 属 ABI v2（post-v1.0，`DEC-007` 触发）；非 Functional fidelity 在 v1 load 阶段拒绝 |
@@ -42,9 +42,9 @@ metadata:
   `class.rs`、`device.rs`、`blk.rs`）、`foundation/rhetsim-pci/`、
   `components/virtio/rhetsim-virtio/`、`software/hetero/guest/hetero_pci.c` +
   `software/hetero/firmware/`、`env/instances/x86-kvm-dpu/`。
-- GPGPU：`repos/rhetsim/components/accel/rhetsim-gpgpu-hetero/`（`lib.rs`、
+- GPGPU：`repos/rhetsim/components/accel/rhetsim-gpgpu-sagora/`（`lib.rs`、
   `cmd_proc.rs`、`sm.rs`、`vram_ctrl.rs`、`class.rs`）、
-  `env/instances/x86-kvm-gpgpu/`、`platforms/device/gpgpu/hetero/`。
+  `env/instances/x86-kvm-gpgpu/`、`platforms/device/gpgpu/sagora/`。
 - Servers：`components/cpu/rhetsim-cpu-arm/`（`isa/profile.rs`）、
   `components/cpu/rhetsim-cpu-riscv/`、`components/intc/rhetsim-intc-gicv3/`、
   `foundation/rhetsim-acpi/`、`platforms/cpu/server/`、
@@ -148,7 +148,7 @@ metadata:
 ### REL-M4 — Sagora GPGPU 6.1/6.2（16–24 周，最长路径；REL-M0 先做 ISA/驱动 spike）
 
 - **6.1（约 8–12 周）**：
-  - 冻结 GPGPU ISA/执行模型/kernel ABI；升级 `rhetsim-gpgpu-hetero`：
+  - 冻结 GPGPU ISA/执行模型/kernel ABI；升级 `rhetsim-gpgpu-sagora`：
     多 SM、SIMT + 向量/矩阵原语（FP16/BF16/INT8 及 FP32）、共享内存/
     barrier/原子、异步命令队列/doorbell/completion/MSI-X、确定性执行；
     功能执行器用 Rust 在设备模型内实现（不能是 host 旁路）。

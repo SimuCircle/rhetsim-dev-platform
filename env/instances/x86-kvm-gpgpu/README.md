@@ -1,6 +1,6 @@
 # x86-kvm-gpgpu
 
-Full-system x86 KVM host with the heterogeneous GPGPU device. The definition
+Full-system x86 KVM host with the Sagora GPGPU device. The definition
 lives here; `./run.sh create x86-kvm-gpgpu` materializes the instance under
 `workspace/instances/x86-kvm-gpgpu/`, where all build artifacts, run logs and
 session state live.
@@ -11,11 +11,11 @@ a composition-only glue layer over embedded simulator instances:
 ```toml
 arch = "x86_64"
 board = "x86-kvm"      # embedded CPU platform host board (platforms/cpu/server/x86-kvm)
-devices = ["hetero"]   # embedded GPGPU device project (platforms/device/gpgpu/hetero)
+devices = ["sagora"]   # embedded GPGPU device project (platforms/device/gpgpu/sagora)
 ```
 
 `x86-kvm` provides the host units (`cpu0`, `kvm-service0`, `pci0`, `com1`,
-etc.); `hetero` provides the `rhetsim-gpgpu-hetero` device. Build stages
+etc.); `sagora` provides the `rhetsim-gpgpu-sagora` device. Build stages
 `machine.toml` as `bin/machine.toml`; scenario manifests and the generated
 distro run manifest are layered overlays that extend it and add only
 scenario-specific virtio devices and boot fields.

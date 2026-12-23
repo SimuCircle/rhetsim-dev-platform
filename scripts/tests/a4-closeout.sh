@@ -139,7 +139,7 @@ run_step fmt cargo fmt --manifest-path "$src/Cargo.toml" --all -- --check
 run_step clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-core -p rhetsim-kit -p rhetsim-component-conformance \
     -p rhetsim-kpu-k230 -p rhetsim-k230-ai2d -p rhetsim-kpu-k230-perf -p rhetsim-ai2d-k230-perf \
-    -p rhetsim-npu-selfdef -p rhetsim-gpgpu-hetero -p rhetsim-mem-dram \
+    -p rhetsim-npu-selfdef -p rhetsim-gpgpu-sagora -p rhetsim-mem-dram \
     -p rhetsim-manifest -p rhetsim-cli -p rhetsim-kits \
     --all-targets --no-deps -- -D warnings
 run_step workspace_tests "$ROOT/run.sh" test sim --instance "$INSTANCE"
@@ -162,7 +162,7 @@ run_step list_units_check bash -c '
     log="$1/list_units.log"
     grep -q "\"kind\": \"rhetsim-kpu-k230\"" "$log" || { echo "KPU descriptor missing"; exit 1; }
     grep -q "\"kind\": \"rhetsim-k230-ai2d\"" "$log" || { echo "AI2D descriptor missing"; exit 1; }
-    grep -q "\"kind\": \"rhetsim-gpgpu-hetero\"" "$log" || { echo "GPGPU descriptor missing"; exit 1; }
+    grep -q "\"kind\": \"rhetsim-gpgpu-sagora\"" "$log" || { echo "GPGPU descriptor missing"; exit 1; }
     grep -q "performance-analytical" "$log" || { echo "KPU model names missing"; exit 1; }
     grep -q "\"guarantees\"" "$log" || { echo "model guarantees missing"; exit 1; }
     grep -q "\"deferred_completion\"" "$log" || { echo "deferred completion flag missing"; exit 1; }
