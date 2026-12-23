@@ -302,5 +302,64 @@ chain>=64 hang and had only ~4% upside at chain=16. MTTCG slice tuning is done
   and host details here after any change. Do not use page-level invalidation
   as the vehicle.
 
-**Why:** the performance state and the negative result are not in git history yet, and the numbers/variables are easy to lose.
+### 2026-12-23 P7 throughput recovery
+
+Implemented on `rhetsim` `dev` as three commits on top of stdin fix
+`483c1ccf` (originally validated as temporary component patches in
+`env/patches/rhetsim/`, which were removed after landing; no direct-memory raw
+path, no page-level invalidation):
+
+1. `851c07fa` `perf(tcg): evict cold TB entries before rebuilding cache` — the
+   bounded TB cache added by `66b57853` (`MAX_TB_ENTRIES=8192`,
+   `MAX_JIT_FUNCTIONS=2048`) dropped all blocks and rebuilt the JIT module
+   whenever cold tiering entries filled the table, causing heavy boot thrash
+   (compiles ~50k, tier_skips 34M). Raise the bounded limits to 32768/32768
+   and evict cold entries first; only rebuild the module when compiled
+   entries/functions truly reach the cap. Updates `engine_cache` tests and
+   `docs/design/cpu.md`.
+2. `ad84e572` `perf(core): resolve MemBus mapping once per access` —
+   `MemBus::read/write/atomic_*` now resolve the mapping and run
+   access/security checks in a single lookup instead of 3 `find` calls +
+   repeated checker/Arc work; skips the dynamic mapping lock when no dynamic
+   mappings exist.
+3. `dd48bc83` `perf(riscv): fetch aligned 32-bit instruction in one bus read` —
+   interpreter fetch reads an aligned 32-bit instruction in one bus access when
+   it stays within a page, falling back to the original two-halfword path on
+   any failure.
+
+Measurements on the same idle 8-vCPU host (Intel Ultra 9 275HX, VMware guest,
+`riscv-virt` 2 harts):
+- Boot `./run.sh bench --runs 3 --steps 200000000`: baseline median
+  **45.45 s** (46255/45090/45454 ms, ~1.78M steps/s) → patched median
+  **12.83 s** (12585/13775/12834 ms, ~6.1M steps/s, **3.5x**); patched
+  hart0 compiles ~11–14k, tier_skips ~5.4M (baseline tier_skips 16–24M).
+- Compute `./run.sh bench --compute --runs 3 --iterations 10000`: baseline
+  median **13.47 s** (11344/13593/13471 ms, noisy) → patched `--runs 5`
+  median **5.84 s** (5951/5839/5746/5958/5583 ms, **2.3x**).
+- During patch-stage validation the three changes were temporary patches and
+  built as `92d3735b2d030d1e` (old pin) and `4af9a1fe9051ebf8` /
+  `f78b1ed0c61290f1` (pin `2466db0c`). After landing on `dev`, rebuilding with
+  `./run.sh build riscv-virt` produces build `662380918cf46f07` with
+  `patches=none`.
+- Later same-window host drift slowed both old- and new-pin patched binaries
+  equally (boot ~21.8 s, compute ~14.1 s); relative to the unpatched baseline
+  on that host the patched build keeps the large gain.
+
+Validation on the final source commits (build `662380918cf46f07`,
+`patches=none`):
+- `./run.sh test sim --instance riscv-virt`: 365 targets, **2112 passed,
+  0 failed**, including architecture static gates and `engine_cache` tests (the
+  raw stdin helper lives in `rhetsim-control` to keep the CLI line budget
+  intact).
+- `./run.sh bench --intbench --harts 2 --runs 2 --iterations 100000` (pinned,
+  no input pacing): boot 24331 ms, wall median 3096 ms, loop median 2158 ms;
+  both checksums `7f1e6016b3e9c0d9`.
+- `./run.sh bench --compute --runs 2`: 13309/14266 ms, median 13787 ms,
+  `AWKDONE 29994`.
+- Earlier patch-stage validation on pin `2466db0c` also passed: boot JIT and
+  `--no-jit`, boot-matrix (custom/u74/c908), MTTCG boot matrices, 4-hart MTTCG
+  SMP, ISA 171/171, difftest 168/171 (same 3 profile exclusions, 61,842
+  retired instructions, JIT parity checked), targeted engine_cache 5/5.
+
+**Why:** the measurements, host-drift caveats and rejected experiments are easy to lose; keep them recorded with the corresponding commits.
 **How to apply:** re-measure with the same benchmark after any JIT change; keep `RHETSIM_JIT_STATS` instrumentation for A/B runs. See [[dev-platform-architecture]] for how these builds feed the planned SDK.

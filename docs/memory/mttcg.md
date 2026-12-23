@@ -37,7 +37,7 @@ Boot documents (including active children and scripted inputs) now always run
 through the Scheduler free-running scopes with `PlatformHooks`; there is no
 separate sequential boot loop. Default boot uses safe mode (bus memory, 1024
 instruction engine slices, `div` clock) and `--mttcg` exercises the same
-clock/slice knobs. In current pin `b42d33e8`, `root.rs` sets
+clock/slice knobs. In the 2026-12-23 baseline pin `b42d33e8`, `root.rs` sets
 `MttcgConfig.enabled = prep.mttcg_active || root_multi`, so a multi-hart root
 (the 2-hart `riscv-virt` instance) runs the threaded MTTCG safe path by
 default. The former direct-DRAM fast mode was removed on 2026-12-21 (rhetsim
@@ -47,12 +47,16 @@ allowed. Non-boot platform documents keep the deterministic quantum loop.
 
 **2026-12-23 baseline note:** `7a2c0180` disables the direct-memory fast TLB
 for all threaded free-running boot harts (regardless of `MttcgConfig.enabled`),
-so current default 2-hart boot/measurements are much slower than the
+so current default 2-hart boot/measurements were much slower than the
 2026-11-30 historical results below: boot 58.8 s / 80.7M steps and compute
-17.3 s on the current host/pin (`b42d33e8`). See [[jit-perf-tuning]] for the
-current baseline, same-host cached-binary comparison and the P7 follow-up to
-recover safe throughput. Treat the tables in this file as historical data from
-the earlier host/commit.
+17.3 s on the initial current-host/pin (`b42d33e8`) run. The P7 recovery
+commits on `rhetsim` `dev` (`851c07fa` JIT cold-entry eviction + larger
+bounded cache, `ad84e572` MemBus single resolve, `dd48bc83` interpreter
+single-word fetch) recover the safe path to median **12.83 s** boot /
+**5.84 s** compute on the same host (3.5x / 2.3x), with direct-memory access
+still disabled. See [[jit-perf-tuning]] for the detailed measurements and
+validation. Treat the tables in this file as historical data from the earlier
+host/commit.
 
 ## Runtime architecture
 
