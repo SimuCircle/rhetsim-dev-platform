@@ -345,16 +345,16 @@ Measurements on the same idle 8-vCPU host (Intel Ultra 9 275HX, VMware guest,
   equally (boot ~21.8 s, compute ~14.1 s); relative to the unpatched baseline
   on that host the patched build keeps the large gain.
 
-Validation on the final source commits (build `662380918cf46f07`,
-`patches=none`):
+Validation on the final source commits (pin-aligned build `d193c78945e967da`,
+`commit=dd48bc83`, `simulator_pin=dd48bc83`, `patches=none`):
 - `./run.sh test sim --instance riscv-virt`: 365 targets, **2112 passed,
   0 failed**, including architecture static gates and `engine_cache` tests (the
   raw stdin helper lives in `rhetsim-control` to keep the CLI line budget
   intact).
 - `./run.sh bench --intbench --harts 2 --runs 2 --iterations 100000` (pinned,
-  no input pacing): boot 24331 ms, wall median 3096 ms, loop median 2158 ms;
+  no input pacing): boot 23985 ms, wall median 3116 ms, loop median 2013 ms;
   both checksums `7f1e6016b3e9c0d9`.
-- `./run.sh bench --compute --runs 2`: 13309/14266 ms, median 13787 ms,
+- `./run.sh bench --compute --runs 2`: 14091/14104 ms, median 14097 ms,
   `AWKDONE 29994`.
 - Earlier patch-stage validation on pin `2466db0c` also passed: boot JIT and
   `--no-jit`, boot-matrix (custom/u74/c908), MTTCG boot matrices, 4-hart MTTCG
@@ -363,3 +363,5 @@ Validation on the final source commits (build `662380918cf46f07`,
 
 **Why:** the measurements, host-drift caveats and rejected experiments are easy to lose; keep them recorded with the corresponding commits.
 **How to apply:** re-measure with the same benchmark after any JIT change; keep `RHETSIM_JIT_STATS` instrumentation for A/B runs. See [[dev-platform-architecture]] for how these builds feed the planned SDK.
+
+P7 closeout summary: [[p7-closeout]].

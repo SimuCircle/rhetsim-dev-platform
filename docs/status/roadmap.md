@@ -3,10 +3,12 @@
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > Current focus: A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2
 > complete; post-review D4 cleanup closed; P3 release assets/SDK consumer CI
-> closed; P4 release automation/runtime isolation closed; open platform phases
-> P7; simulator-closeout track
+> closed; P4 release automation/runtime isolation closed; P7 JIT/SMP
+> performance closed; all platform phases P0–P8 closed; simulator-closeout
+> track
 > (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2
-> 与 2026-12-22 评审 5 批次 done，收敛与深入优先), ARM-M6G/DPU-SAPPHIRE 铺面后置.
+> 与 2026-12-22 评审 5 批次 done，收敛与深入优先), planned backlog Scenario SDK publish /
+> ARM-M6G / DPU-SAPPHIRE 后置.
 >
 > Platform release `v0.4.1`; pinned simulator `dd48bc83b43f`; status updated
 > 2026-12-23.
@@ -31,7 +33,7 @@
 | P4 | Done | 发布自动化与运行隔离：release workflow/publish-release.sh、validation-only dispatch、per-instance 端口分配、cgroup 限制、bwrap/OCI sandbox 与 isolation gate 完成 |
 | P5 | Done | 模拟器 CPU profiles M1–M4 与 SoC/Board/Machine 拓扑 M5 |
 | P6 | Done | QEMU 风格 quick CLI 与生成式 DTB |
-| P7 | In progress | JIT/SMP 性能与基准：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 已决定停止并归档实验分支；当前 pin 已刷新基线并跟进 safe free-running/MTTCG 路径性能 drift |
+| P7 | Done | JIT/SMP 性能与基准：tiering、fast TLB、WFI、TB cache merge、MTTCG、4/8-hart 完成；page-level invalidation 已停止并归档实验分支；吞吐恢复三提交（TB cache 冷条目驱逐、MemBus 单次解析、解释器单字取指）与 stdin raw-read 修复 landed on dev，pin dd48bc83；最终 build d193c78945e967da 通过 test sim 2112/2112 与基准复测 |
 | P8 | Done | x86 KVM 后端与异构 RISC-V PCIe SoC（M5-A–E2）；x86-kvm-dpu 全系统实例 |
 | GUEST-HARDEN | Done | guest 可控算术与分配硬化：NPU 输出分配上限、GPGPU VRAM 溢出、KPU 卷积溢出索引、io-dma 裸加、virtqueue 地址 checked 算术与维度上限，配对抗性 fuzz（依据 2026-12-20 模拟器评审） |
 | PLUGIN-HARDEN | Done | 插件边界硬化：宿主侧 entry/vtable 调用 catch_unwind、host 回调长度/指针与错误 buffer 校验、严格 SemVer 2.0.0 与 ABI 兼容策略（依据 2026-12-20 模拟器评审） |
@@ -99,7 +101,8 @@ Implementation evidence, digests, limitations and debugging notes are kept in
 Completed phases: P0 (skeleton), P1 (lock/fetch), P2 (default build), P3
 (release assets and SDK consumer CI), P4 (release automation and runtime
 isolation), P5 (CPU profiles and SoC/Board/Machine topology), P6 (quick CLI
-and generated DTBs), P8 (x86 KVM and heterogeneous PCIe SoC).
+and generated DTBs), P7 (JIT/SMP performance and benchmark), P8 (x86 KVM and
+heterogeneous PCIe SoC).
 
 P3 evidence and usage: [`../memory/p3-closeout.md`](../memory/p3-closeout.md)
 and [`../ops/release.md`](../ops/release.md).
@@ -108,15 +111,11 @@ P4 evidence and usage: [`../memory/p4-closeout.md`](../memory/p4-closeout.md),
 [`../ops/release.md`](../ops/release.md), and
 [`../ops/build.md`](../ops/build.md).
 
-Open phases:
+P7 evidence and usage: [`../memory/p7-closeout.md`](../memory/p7-closeout.md),
+[`../memory/jit-perf-tuning.md`](../memory/jit-perf-tuning.md) and
+[`../memory/jit-branches.md`](../memory/jit-branches.md).
 
-- **P7 — JIT/SMP performance**：tiering, fast TLB, WFI fast-forward, TB cache
-  merge, MTTCG and 4/8-hart support are done. Page-level TB invalidation is
-  stopped/archived (2026-12-23) after the remap-without-store gap and the ~17%
-  guard cost; the current-pin baseline was refreshed and a safe
-  free-running/MTTCG performance-drift follow-up is open. See
-  [`../memory/jit-perf-tuning.md`](../memory/jit-perf-tuning.md) and
-  [`../memory/jit-branches.md`](../memory/jit-branches.md).
+All platform phases P0–P8 are closed.
 
 Planned backlog:
 
@@ -136,7 +135,7 @@ Planned backlog:
 ## 3. Next focus
 
 `status.json` records the current focus: the completed A0–A7 / 5A/5B /
-CLI-UX / P3 / P4 tracks are closed, the remaining platform phase is P7, and
+CLI-UX / P0–P8 tracks are closed (including P7 JIT/SMP performance), and
 the planned backlog records Scenario SDK publish, ARM-M6G and DPU-SAPPHIRE.
 The remaining ecosystem work is:
 

@@ -17,13 +17,14 @@ New here? Start with the one-page [project map](docs/project-map.md).
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status: Architecture A0–A7, migration Phases 5A/5B, CLI-UX P0–P2, P3
-> release assets/SDK consumer CI, P4 release automation/runtime isolation,
-> post-review D4 cleanup and 2026-12-22 simulator review closeouts complete.**
-> Closeout evidence, digests and implementation history live in `docs/memory/`
-> (including the CPU-as-unit D3 gate/fixture/regression closeout, post-review
-> D4 cleanup closeout, P3 release assets/SDK consumer CI closeout and P4
-> release automation/runtime isolation closeout); open platform phases are P7
-> (JIT/SMP follow-ups); simulator-closeout track
+> release assets/SDK consumer CI, P4 release automation/runtime isolation, P7
+> JIT/SMP performance, post-review D4 cleanup and 2026-12-22 simulator review
+> closeouts complete.** Closeout evidence, digests and implementation history
+> live in `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression
+> closeout, post-review D4 cleanup closeout, P3 release assets/SDK consumer CI
+> closeout and P4 release automation/runtime isolation closeout and P7 JIT/SMP
+> performance closeout (`docs/memory/p7-closeout.md`)); all platform phases
+> P0–P8 are closed; simulator-closeout track
 > (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC、CPU-COMPLIANCE、DIFFTEST-SPEC、PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE、FAIL-CLOSED、ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2
 > 已收口，见
 > `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`、`docs/memory/spike-difftest.md`、`docs/memory/plic-spec.md`、`docs/memory/gic-close.md`、`docs/memory/msi-route.md`、`docs/memory/virtio-robust.md`、`docs/memory/control-close.md`、`docs/memory/fail-closed.md`、`docs/memory/acpi-dt-fix.md`、`docs/memory/kpu-oracle.md`、`docs/memory/unit-cap.md`、`docs/memory/hotplug-h2.md`；2026-12-20
@@ -31,16 +32,17 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `review-2026-12-22-b1.md`–`review-2026-12-22-b5.md`) 已完成，铺面
 > ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。
 >
-> **Current focus: Post-A7 focus: P7 follow-ups (收敛与深入优先), then platform
-> expansion.** Close the P7 baseline/performance follow-ups (page-level
-> invalidation stopped/archived; safe free-running/MTTCG performance drift on
-> the current pin), then platform expansion ARM-M6G/DPU-SAPPHIRE and real
-> external simulator adapters / CXL-coherency data planes. P3 release assets
-> and published SDK consumer CI are complete (see
-> `docs/memory/p3-closeout.md`); scenario SDK publication in the software
-> platform remains a tracked follow-up. The 2026-12-20 and 2026-12-22
-> simulator-closeout tracks are complete (see `docs/memory/guest-harden.md`,
-> `docs/memory/hotplug-h2.md`, `docs/memory/review-2026-12-22-plan.md` and
+> **Current focus: Post-P7 focus: ecosystem follow-ups and planned backlog
+> (收敛与深入优先).** P7 JIT/SMP performance closeout is complete (see
+> `docs/memory/p7-closeout.md`), and all platform phases P0–P8 are closed.
+> Current focus is convergence and depth: real external simulator adapters and
+> CXL/coherency data planes, with Scenario SDK publish and the
+> ARM-M6G/DPU-SAPPHIRE planned backlog remaining behind. P3 release assets and
+> published SDK consumer CI are complete (see `docs/memory/p3-closeout.md`);
+> scenario SDK publication in the software platform remains a tracked
+> follow-up. The 2026-12-20 and 2026-12-22 simulator-closeout tracks are
+> complete (see `docs/memory/guest-harden.md`, `docs/memory/hotplug-h2.md`,
+> `docs/memory/review-2026-12-22-plan.md` and
 > `review-2026-12-22-b1.md`–`b5.md`). Details: `docs/status/roadmap.md`,
 > `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and
 > `docs/memory/`.

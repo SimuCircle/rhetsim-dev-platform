@@ -163,6 +163,7 @@
 - [Dev container image](dev-container-image.md) — P4 OCI/devcontainer 镜像与 smoke
 - [SDK release chain](sdk-release-chain.md) — 两仓 SDK 0.3.0 发布链与 tag 校验
 - [Scenario SDK publish follow-up](scenario-sdk-publish-followup.md) — 待实现：software 仓场景 SDK 真实发布与 v0.3.3 发布流程遗留
+- [P7 closeout](p7-closeout.md) — P7 JIT/SMP 性能与基准收口（TB cache/MemBus/解释器取指恢复、stdin 修复、验证与 pin）
 - [P4 closeout](p4-closeout.md) — P4 发布自动化与运行隔离收口（release workflow/validation-only、端口分配、cgroup 限制、bwrap/OCI sandbox）
 - [P3 closeout](p3-closeout.md) — P3 发布资产与 consumer CI 收口（v0.3.3 CLI/env Release、validation/consumer CI 证据）
 - [M5-E plan archive](plans/m5e-vdpa-iommu.md) — IOMMU/vDPA 原计划与修正 [archived]

@@ -2,8 +2,8 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `dd48bc83b43f` · updated 2026-12-23. Current focus: Post-A7 focus: P7
-> follow-ups (收敛与深入优先), then platform expansion.
+> pinned `dd48bc83b43f` · updated 2026-12-23. Current focus: Post-P7 focus:
+> ecosystem follow-ups and planned backlog (收敛与深入优先).
 >
 > Source of truth: `docs/status/status.json`; rendered by
 > `./run.sh status render` into `README.md`, `docs/status/roadmap.md` and this
@@ -24,15 +24,12 @@
 
 ## Active queue
 
-- **P7 — JIT/SMP follow-ups**：page-level TB invalidation is stopped/archived
-  (2026-12-23); maintain the MTTCG/JIT benchmark baselines and investigate the
-  safe free-running/MTTCG performance drift on the current pin; see
-  [`jit-perf-tuning.md`](jit-perf-tuning.md) and
-  [`jit-branches.md`](jit-branches.md).
 - **Ecosystem follow-ups**：real external simulator adapters and
   CXL/coherency data planes; architecture/spec work belongs in the simulator
   repository (`rhetsim:docs/INDEX.md`), delivery evidence belongs in
   `docs/memory/`.
+
+P7 JIT/SMP performance is closed; see [`p7-closeout.md`](p7-closeout.md).
 
 ## Planned backlog
 

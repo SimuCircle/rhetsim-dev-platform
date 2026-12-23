@@ -55,7 +55,7 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 ### 4.1 Live 状态（现在实际在做什么）
 
 - 事实源：[`status.json`](status/status.json)（`./run.sh status render` 生成 [`status/roadmap.md`](status/roadmap.md)、[`memory/current-plan.md`](memory/current-plan.md) 与 README 状态块）。
-- 当前快照：平台 `v0.4.1`，模拟器 pin `b42d33e8affc`，focus = **P7（收敛与深入优先）**（P3/P4 已收口）；`ARM-M6G` 与 `DPU-SAPPHIRE` 当前列为 planned backlog。
+- 当前快照：平台 `v0.4.1`，模拟器 pin `dd48bc83b43f`，focus = **Post-P7 收敛与深入（ecosystem follow-ups）**（A0–A7、5A/5B、CLI-UX、P0–P8 已收口）；`ARM-M6G` 与 `DPU-SAPPHIRE` 当前列为 planned backlog。
 
 ### 4.2 Release Roadmap（面向全场景发布的提案）
 
@@ -67,7 +67,7 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 
 | 里程碑 | 目标 | 发布列车（示意，1 主程+AI） |
 |---|---|---|
-| `REL-M0` | 契约冻结、发布地基、P7 收口（P3/P4 已收口） | 2027-01 |
+| `REL-M0` | 契约冻结、发布地基（P3/P4/P7 已收口） | 2027-01 |
 | `REL-M1` | 开发者预览：RISC-V virt + K230 + x86-kvm 黄金路径 | **v0.1**（2027-02） |
 | `REL-M2–REL-M3` | Corundum NIC → DPU Gen1 三 function | **v0.5**（2027-05） |
 | `REL-M4` | Sagora GPGPU 6.1/6.2：PCIe EP + 驱动/运行时/编译器 + 开源 LLM | **v0.8**（2027-09/10） |
