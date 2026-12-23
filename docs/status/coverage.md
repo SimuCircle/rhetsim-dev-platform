@@ -1,6 +1,6 @@
 # 异构 SoC 建模覆盖矩阵
 
-> 状态：live 覆盖矩阵 · 2026-12-19（由 `./run.sh test a6-coverage` 校验）
+> 状态：live 覆盖矩阵 · 2026-12-24（由 `./run.sh test a6-coverage` 校验）
 >
 > 把 RhetSim 作为异构 SoC 建模平台的能力拆成可验证矩阵：每个参考拓扑一列，
 > 每个能力一行。`✗` 表示抽象缺口，`◐` 表示实现/扩展缺口，`✅` 表示当前抽象
@@ -50,7 +50,9 @@ Host、CXL memory/device 与 ExternalDomain 的结构声明见
 
 - 限制：CXL.io/mem/cache 数据面、HDM 实际 decode、CoherencyDomain/CXL.cache
   一致性协议、IDE/TSP、真实 QEMU/SystemC/RTL 进程与 die-to-die 协议均未实现；
-  对应 capability 为声明/接口/test double，数据面计划为 P2 后续工作。
+  对应 capability 为声明/接口/test double。设计规格已落模拟器仓
+  `docs/design/cxl-coherency.md`（2026-12-24，仅规格，实现不做）与
+  `docs/design/external-adapters.md`（2026-12-24，仅规格，实现待启动）。
 
 ### EM-1：K230（Linux 小核 + RT-Smart 大核 + KPU/AI2D）
 
@@ -109,7 +111,9 @@ FabricPort 与 `mpu0` TranslationDomain 见
   窗口/路由，QoS/NoC 执行与 CXL 数据面仍为计划项）。
 - DC-3 的 CXL/chiplet 专项为 `◐`：声明/接口/loopback test double 已完成，
   真实 CXL.io/mem/cache 数据面、HDM decode、一致性协议、IDE/TSP 与外部进程
-  适配仍未实现（P2 后续）。
+  适配仍未实现；CXL/coherency 与外部适配器数据面规格已落模拟器仓
+  `docs/design/cxl-coherency.md`、`docs/design/external-adapters.md`
+  （CXL 仅规格不实现，外部适配器实现待启动）。
 - PMU/RAS/error injection 仅提供接口、声明和确定性 test double（`◐`），
   不是完整硬件模型；接口见 core `observability`，CLI 可用
   `--list-observability` 查看声明。
@@ -216,7 +220,8 @@ FabricPort 与 `mpu0` TranslationDomain 见
 | P1 | SecurityDomain | DC-2/3、EM-1/2 | 结构性完成 world/attribute 检查 test double；TrustZone/secure boot/firewall 仍缺 |
 | P2 | CoherencyDomain | DC-2/3、EM-1/2 | ACE/CHI/CXL.cache 一致性协议 |
 | P2 | QoS / 时序 Boundary | 全部 | 带宽/延迟/队列/仲裁 |
-| P2 | CxlBoundary / Chiplet | DC-3 | 声明/接口/test double 完成；真实 CXL.io/mem/cache 数据面、HDM/一致性/IDE/TSP 与 die-to-die 协议后续 |
+| P2 | CxlBoundary / Chiplet | DC-3 | 声明/接口/test double 完成；CXL/coherency 数据面规格已完成（仅规格，不实现）；IDE/TSP 与 die-to-die 协议后续 |
+| P2 | ExternalDomain 进程适配器 | DC-3 | 声明/接口/loopback test double 完成；进程传输规格已完成（docs/design/external-adapters.md），实现待启动（EXT-1–EXT-3） |
 | P2 | Always-on / retention / wake 细化 | DC-2、EM-1/2 | PowerDomain 层次 |
 | P3 | Automotive（lockstep、safety island、deadline） | 未来 | SafetyDomain + 实时 ExecutionScope |
 

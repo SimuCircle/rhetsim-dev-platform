@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "release": {
     "tag": "v0.4.1"
   },
   "platform": {
     "headline": "Architecture A0–A7, migration Phases 5A/5B, CLI-UX P0–P2, P3 release assets/SDK consumer CI, P4 release automation/runtime isolation, P7 JIT/SMP performance, post-review D4 cleanup and 2026-12-22 simulator review closeouts complete",
     "summary": "Closeout evidence, digests and implementation history live in `docs/memory/` (including the CPU-as-unit D3 gate/fixture/regression closeout, post-review D4 cleanup closeout, P3 release assets/SDK consumer CI closeout and P4 release automation/runtime isolation closeout and P7 JIT/SMP performance closeout (`docs/memory/p7-closeout.md`)); all platform phases P0–P8 are closed; simulator-closeout track (GUEST-HARDEN、PLUGIN-HARDEN、MEMBUS-SPEC、CPU-COMPLIANCE、DIFFTEST-SPEC、PLIC-SPEC、GIC-CLOSE、MSI-ROUTE、VIRTIO-ROBUST、CONTROL-CLOSE、FAIL-CLOSED、ACPI-DT-FIX、KPU-ORACLE、UNIT-CAP、HOTPLUG-H2 已收口，见 `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`、`docs/memory/spike-difftest.md`、`docs/memory/plic-spec.md`、`docs/memory/gic-close.md`、`docs/memory/msi-route.md`、`docs/memory/virtio-robust.md`、`docs/memory/control-close.md`、`docs/memory/fail-closed.md`、`docs/memory/acpi-dt-fix.md`、`docs/memory/kpu-oracle.md`、`docs/memory/unit-cap.md`、`docs/memory/hotplug-h2.md`；2026-12-20 模拟器评审与 2026-12-22 评审 5 批次均已全部收口，见 `docs/memory/review-2026-12-22-plan.md` 与 `review-2026-12-22-b1.md`–`review-2026-12-22-b5.md`) 已完成，铺面 ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。",
-    "focus_title": "Post-P7 focus: ecosystem follow-ups and planned backlog (收敛与深入优先)",
-    "focus": "P7 JIT/SMP performance closeout is complete (see `docs/memory/p7-closeout.md`), and all platform phases P0–P8 are closed. Current focus is convergence and depth: real external simulator adapters and CXL/coherency data planes, with Scenario SDK publish and the ARM-M6G/DPU-SAPPHIRE planned backlog remaining behind. P3 release assets and published SDK consumer CI are complete (see `docs/memory/p3-closeout.md`); scenario SDK publication in the software platform remains a tracked follow-up. The 2026-12-20 and 2026-12-22 simulator-closeout tracks are complete (see `docs/memory/guest-harden.md`, `docs/memory/hotplug-h2.md`, `docs/memory/review-2026-12-22-plan.md` and `review-2026-12-22-b1.md`–`b5.md`). Details: `docs/status/roadmap.md`, `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and `docs/memory/`.",
-    "roadmap_focus": "A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2 complete; post-review D4 cleanup closed; P3 release assets/SDK consumer CI closed; P4 release automation/runtime isolation closed; P7 JIT/SMP performance closed; all platform phases P0–P8 closed; simulator-closeout track (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2 与 2026-12-22 评审 5 批次 done，收敛与深入优先), planned backlog Scenario SDK publish / ARM-M6G / DPU-SAPPHIRE 后置."
+    "focus_title": "Post-P7 focus: ecosystem specs complete; external adapters pending (收敛与深入优先)",
+    "focus": "P7 JIT/SMP performance closeout is complete (see `docs/memory/p7-closeout.md`), and all platform phases P0–P8 are closed. Current focus is convergence and depth: two ecosystem specifications landed on the simulator repository `dev` — the CXL/coherency data plane specification (`docs/design/cxl-coherency.md`, commit `bc0b1b2c`; specification only, implementation is not planned) and the external simulator adapter process-transport specification (`docs/design/external-adapters.md`, commit `192fc3b1`; implementation pending review of its open decisions). Scenario SDK publish, v0.3.3 release follow-ups, and the ARM-M6G/DPU-SAPPHIRE planned backlog remain behind. P3 release assets and published SDK consumer CI are complete (see `docs/memory/p3-closeout.md`); scenario SDK publication in the software platform remains a tracked follow-up. The 2026-12-20 and 2026-12-22 simulator-closeout tracks are complete (see `docs/memory/guest-harden.md`, `docs/memory/hotplug-h2.md`, `docs/memory/review-2026-12-22-plan.md` and `review-2026-12-22-b1.md`–`b5.md`). Details: `docs/status/roadmap.md`, `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and `docs/memory/`.",
+    "roadmap_focus": "A0–A7, 5A/5B (CPU-as-unit D3 closed) and CLI-UX P0–P2 complete; post-review D4 cleanup closed; P3 release assets/SDK consumer CI closed; P4 release automation/runtime isolation closed; P7 JIT/SMP performance closed; all platform phases P0–P8 closed; simulator-closeout track (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2 与 2026-12-22 评审 5 批次 done，收敛与深入优先); ecosystem specs landed — CXL/coherency data plane spec complete (spec-only, implementation not planned) and external simulator adapter spec complete (implementation pending); planned backlog Scenario SDK publish / v0.3.3 release follow-ups / ARM-M6G / DPU-SAPPHIRE 后置."
   },
   "phases": [
     {
@@ -186,6 +186,16 @@
       "id": "HOTPLUG-H2",
       "status": "Done",
       "goal": "H2 热插拔与 slot 不变式：H2+ready gate、生产 E1 路径、VF 受 presence/power 门控、root-port secondary bus 权威化、热插拔子设备接入真实 IrqRouter（依据 2026-12-20 模拟器评审）"
+    },
+    {
+      "id": "CXL-SPEC",
+      "status": "Done",
+      "goal": "CXL/coherency 数据面设计规格（只出规格，不实现）：CXL.io/mem/cache、HDM decode、CoherencyDomain 契约、Manifest/校验、分层与验收（模拟器仓 docs/design/cxl-coherency.md，rhetsim dev bc0b1b2c）"
+    },
+    {
+      "id": "EXT-SPEC",
+      "status": "Done",
+      "goal": "外部模拟器适配器设计规格：ExternalDomain 进程传输、RHEX 帧协议、握手、窗口/IRQ/时间同步、生命周期与验收（模拟器仓 docs/design/external-adapters.md，rhetsim dev 192fc3b1）；实现待启动"
     },
     {
       "id": "ARM-M6G",

@@ -32,23 +32,28 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `review-2026-12-22-b1.md`–`review-2026-12-22-b5.md`) 已完成，铺面
 > ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。
 >
-> **Current focus: Post-P7 focus: ecosystem follow-ups and planned backlog
-> (收敛与深入优先).** P7 JIT/SMP performance closeout is complete (see
+> **Current focus: Post-P7 focus: ecosystem specs complete; external adapters
+> pending (收敛与深入优先).** P7 JIT/SMP performance closeout is complete (see
 > `docs/memory/p7-closeout.md`), and all platform phases P0–P8 are closed.
-> Current focus is convergence and depth: real external simulator adapters and
-> CXL/coherency data planes, with Scenario SDK publish and the
-> ARM-M6G/DPU-SAPPHIRE planned backlog remaining behind. P3 release assets and
-> published SDK consumer CI are complete (see `docs/memory/p3-closeout.md`);
-> scenario SDK publication in the software platform remains a tracked
-> follow-up. The 2026-12-20 and 2026-12-22 simulator-closeout tracks are
-> complete (see `docs/memory/guest-harden.md`, `docs/memory/hotplug-h2.md`,
-> `docs/memory/review-2026-12-22-plan.md` and
+> Current focus is convergence and depth: two ecosystem specifications landed
+> on the simulator repository `dev` — the CXL/coherency data plane
+> specification (`docs/design/cxl-coherency.md`, commit `bc0b1b2c`;
+> specification only, implementation is not planned) and the external
+> simulator adapter process-transport specification
+> (`docs/design/external-adapters.md`, commit `192fc3b1`; implementation
+> pending review of its open decisions). Scenario SDK publish, v0.3.3 release
+> follow-ups, and the ARM-M6G/DPU-SAPPHIRE planned backlog remain behind. P3
+> release assets and published SDK consumer CI are complete (see
+> `docs/memory/p3-closeout.md`); scenario SDK publication in the software
+> platform remains a tracked follow-up. The 2026-12-20 and 2026-12-22
+> simulator-closeout tracks are complete (see `docs/memory/guest-harden.md`,
+> `docs/memory/hotplug-h2.md`, `docs/memory/review-2026-12-22-plan.md` and
 > `review-2026-12-22-b1.md`–`b5.md`). Details: `docs/status/roadmap.md`,
 > `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and
 > `docs/memory/`.
 >
 > Platform release `v0.4.1`; pinned simulator `08d907bd6919`; status updated
-> 2026-12-23.
+> 2026-12-24.
 <!-- status:end -->
 
 ## Layout

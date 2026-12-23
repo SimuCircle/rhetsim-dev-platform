@@ -7,11 +7,14 @@
 > performance closed; all platform phases P0–P8 closed; simulator-closeout
 > track
 > (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2
-> 与 2026-12-22 评审 5 批次 done，收敛与深入优先), planned backlog Scenario SDK publish /
-> ARM-M6G / DPU-SAPPHIRE 后置.
+> 与 2026-12-22 评审 5 批次 done，收敛与深入优先); ecosystem specs landed — CXL/coherency
+> data plane spec complete (spec-only, implementation not planned) and
+> external simulator adapter spec complete (implementation pending); planned
+> backlog Scenario SDK publish / v0.3.3 release follow-ups / ARM-M6G /
+> DPU-SAPPHIRE 后置.
 >
 > Platform release `v0.4.1`; pinned simulator `08d907bd6919`; status updated
-> 2026-12-23.
+> 2026-12-24.
 
 | Phase | Status | Goal |
 |---|---|---|
@@ -50,6 +53,8 @@
 | KPU-ORACLE | Done | KPU 功能/perf 单一语义 oracle：job trace 生产接入、end<start 与 failed_jobs 对齐、AI2D intr_mask 对齐、报告措辞与证据元数据一致（依据 2026-12-20 模拟器评审） |
 | UNIT-CAP | Done | Unit 能力注册表收口：Unit trait 收窄为生命周期+身份，横切能力改经 capability<T> 注册表查询，UnitCaps 从已注册视图派生，吸收 into_any/shared_handle/into_mttcg_hart 逃生口；新增能力不再改 Unit 本体，配“Unit 方法数不增长”棘轮门禁；迁移 62 个 impl 与 31 个调用点，插件 ABI 不受影响；随路清理死代码（SimClock/vm_exit/unit_thread/bus-pci 旧模型/MemSpace）（依据 2026-12-20 模拟器评审） |
 | HOTPLUG-H2 | Done | H2 热插拔与 slot 不变式：H2+ready gate、生产 E1 路径、VF 受 presence/power 门控、root-port secondary bus 权威化、热插拔子设备接入真实 IrqRouter（依据 2026-12-20 模拟器评审） |
+| CXL-SPEC | Done | CXL/coherency 数据面设计规格（只出规格，不实现）：CXL.io/mem/cache、HDM decode、CoherencyDomain 契约、Manifest/校验、分层与验收（模拟器仓 docs/design/cxl-coherency.md，rhetsim dev bc0b1b2c） |
+| EXT-SPEC | Done | 外部模拟器适配器设计规格：ExternalDomain 进程传输、RHEX 帧协议、握手、窗口/IRQ/时间同步、生命周期与验收（模拟器仓 docs/design/external-adapters.md，rhetsim dev 192fc3b1）；实现待启动 |
 | ARM-M6G | Planned | M6g.metal ARM64 参考平台：Neoverse N1、OVMF + ACPI、fw_cfg MMIO/PSCI 与 AlmaLinux 10 aarch64（阶段 0–6）；收敛与深入优先，铺面后置 |
 | DPU-SAPPHIRE | Planned | Corundum NIC 建模与 Sapphire DPU 两阶段计划（阶段 0–5；现有 rhetsim-dpu-sapphire 能力已完成）；收敛与深入优先，铺面后置 |
 <!-- status:end -->
@@ -136,13 +141,16 @@ Planned backlog:
 
 `status.json` records the current focus: the completed A0–A7 / 5A/5B /
 CLI-UX / P0–P8 tracks are closed (including P7 JIT/SMP performance), and
-the planned backlog records Scenario SDK publish, ARM-M6G and DPU-SAPPHIRE.
-The remaining ecosystem work is:
+the planned backlog records Scenario SDK publish, v0.3.3 release follow-ups,
+ARM-M6G and DPU-SAPPHIRE. The ecosystem specifications are complete:
 
-- real external simulator adapters (QEMU/SystemC/RTL process transport on top
-  of the A7.3b boundary declarations);
-- CXL / coherency data planes (HDM decode, CXL.io/mem/cache and coherency
-  transactions on top of the A7.3b declarations and test doubles).
+- CXL / coherency data plane specification (simulator repository
+  `docs/design/cxl-coherency.md`, commit `bc0b1b2c`): specification only —
+  implementation is not planned;
+- external simulator adapters (simulator repository
+  `docs/design/external-adapters.md`, commit `192fc3b1`): specification
+  complete — implementation (EXT-1–EXT-3) awaits review of its open
+  decisions.
 
 > **Proposed release track:** [`../plans/roadmap.md`](../plans/roadmap.md)
 > (`PLAN-REL`, status: `proposed`, `REL-M0` decisions `DEC-001`–`DEC-006`
