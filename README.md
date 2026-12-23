@@ -37,14 +37,14 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `docs/memory/p7-closeout.md`), and all platform phases P0–P8 are closed.
 > Current focus is convergence and depth: two ecosystem specifications landed
 > on the simulator repository `dev` — the CXL/coherency data plane
-> specification (`docs/design/cxl-coherency.md`, commit `bc0b1b2c`;
+> specification (`rhetsim:docs/design/cxl-coherency.md`, commit `bc0b1b2c`;
 > specification only, implementation is not planned) and the external
 > simulator adapter process-transport specification
-> (`docs/design/external-adapters.md`, commit `192fc3b1`; implementation
-> pending review of its open decisions). Scenario SDK publish, v0.3.3 release
-> follow-ups, and the ARM-M6G/DPU-SAPPHIRE planned backlog remain behind. P3
-> release assets and published SDK consumer CI are complete (see
-> `docs/memory/p3-closeout.md`); scenario SDK publication in the software
+> (`rhetsim:docs/design/external-adapters.md`, commit `192fc3b1`;
+> implementation pending review of its open decisions). Scenario SDK publish,
+> v0.3.3 release follow-ups, and the ARM-M6G/DPU-SAPPHIRE planned backlog
+> remain behind. P3 release assets and published SDK consumer CI are complete
+> (see `docs/memory/p3-closeout.md`); scenario SDK publication in the software
 > platform remains a tracked follow-up. The 2026-12-20 and 2026-12-22
 > simulator-closeout tracks are complete (see `docs/memory/guest-harden.md`,
 > `docs/memory/hotplug-h2.md`, `docs/memory/review-2026-12-22-plan.md` and
@@ -52,7 +52,7 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and
 > `docs/memory/`.
 >
-> Platform release `v0.4.1`; pinned simulator `08d907bd6919`; status updated
+> Platform release `v0.4.1`; pinned simulator `192fc3b12921`; status updated
 > 2026-12-24.
 <!-- status:end -->
 

@@ -2,7 +2,7 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `08d907bd6919` · updated 2026-12-24. Current focus: Post-P7 focus:
+> pinned `192fc3b12921` · updated 2026-12-24. Current focus: Post-P7 focus:
 > ecosystem specs complete; external adapters pending (收敛与深入优先).
 >
 > Source of truth: `docs/status/status.json`; rendered by
@@ -24,13 +24,13 @@
 
 ## Active queue
 
-- **External simulator adapters**：设计规格已完成（模拟器仓
-  `docs/design/external-adapters.md`，`rhetsim` `dev` `192fc3b1`）；待确认
+- **External simulator adapters**：设计规格已完成
+  （`rhetsim:docs/design/external-adapters.md`，`rhetsim` `dev` `192fc3b1`）；待确认
   规格 §16 决策点后按 EXT-1–EXT-3 实现，是当前 active queue 的实现候选。
   architecture/spec work belongs in the simulator repository
   (`rhetsim:docs/INDEX.md`), delivery evidence belongs in `docs/memory/`.
-- **CXL / coherency data plane（spec only）**：设计规格已完成（模拟器仓
-  `docs/design/cxl-coherency.md`，`rhetsim` `dev` `bc0b1b2c`）；按 2026-12-24
+- **CXL / coherency data plane（spec only）**：设计规格已完成
+  （`rhetsim:docs/design/cxl-coherency.md`，`rhetsim` `dev` `bc0b1b2c`）；按 2026-12-24
   决定只出规格，**不实现**。
 
 P7 JIT/SMP performance is closed; see [`p7-closeout.md`](p7-closeout.md).
