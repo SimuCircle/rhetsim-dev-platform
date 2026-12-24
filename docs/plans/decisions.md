@@ -41,7 +41,7 @@ metadata:
 | `DEC-008` | RISC-V Spinel 自定义 Server 范围 | decided | `PLAN-RVSRV` / `REL-M16`（v1.3.0） | 旧 `DEC-010` / D4（二次拆分） |
 | `DEC-009` | VFIO 与 vfio-user 范围 | decided | `PLAN-REL`（x86-kvm / `REL-M13`/`REL-M14`）/ `PLAN-MASTER` / `PLAN-GPGPU` | 新增 |
 | `DEC-010` | 发布节奏与 Supported/Preview/Planned 边界 | decided | `PLAN-REL` / `PLAN-MASTER` / `REL-M*` / `v1.0.0` / `v2.0.0` | 旧 `DEC-005`（原 D5） |
-| `DEC-011` | 合规与品牌（QEMU 洁净室、许可、旧名映射、BlueField 声明） | pending | `REL-M0` / `REL-M12` | 旧 `DEC-006`（原 D6） |
+| `DEC-011` | 合规与品牌（LICENSE/NOTICE、Apache-style CLA、旧名映射、BlueField 声明） | decided | `REL-M0` / `REL-M12` / `REL-M23` / 发布资产与对外文档 | 旧 `DEC-006`（原 D6） |
 
 **旧 → 新编号映射（2026-12-25 重排）：**
 
@@ -578,14 +578,30 @@ metadata:
 
 ## DEC-011：合规与品牌
 
-- **状态**：pending
-- **日期**：待填
-- **决策人**：待填
-- **影响**：`REL-M0` / `REL-M8`、发布资产与对外文档
-- **背景/问题**：QEMU TCG 来源与 GPL-2.0 洁净室口径需统一；LICENSE/NOTICE、
-  CLA/DCO、旧品牌名映射、BlueField 对标的商标/兼容边界待确认。
-- **建议**：先做 QEMU TCG 洁净室/来源审计并统一口径；LICENSE/NOTICE/CLA 或
-  DCO；旧名（OmniSim/HetVP/HetSim/HeteroVP）→ 现行名（RhetSim/SimuCircle/
-  HetArch/vFabricHub/SagoraAI/Leo-Linux）映射；DPU 仅声明 BlueField 架构
-  参考，不使用 NVIDIA 商标/固件/DOCA。
+- **状态**：decided
+- **日期**：2026-12-25
+- **决策人**：Leo Hou
+- **影响**：`REL-M0`、`REL-M12`、`REL-M23`、发布资产与对外文档
+- **背景/问题**：LICENSE/NOTICE、贡献协议、旧品牌名映射、BlueField 对标的
+  商标/兼容边界待确认。
+- **结论**：
+  - **LICENSE / NOTICE**：项目采用 Apache-2.0；维护 `NOTICE`、第三方依赖
+    许可清单/SBOM、资产来源与 hash（OVMF、AlmaLinux、K230 SDK、模型权重
+    等）；发布包随附 `LICENSE`/`NOTICE`。
+  - **贡献协议**：采用 **Apache-style CLA**（个人/公司）；外部贡献需签署
+    CLA；保留 `Signed-off-by` 作为提交溯源。
+  - **旧品牌映射**：`OmniSim` → `RhetSim`；`OmniSOC` / `HetWorld` /
+    `SimWorld` → `SimuCircle`；`HetSoc` → `HetArch`；`LinkBay` →
+    `vFabricHub`；`SageroAI` → `SagoraAI`；`HetVP` / `HetSim` /
+    `HeteroVP` 为早期商业/产品文档名，不作为现行仓库/产品名；
+    `OmniRTL` / `LeoLinuxOS` / `LeoVirt` / `SageroCA` 为 simuverse 早期
+    规划名，尚未按现行名落地。新公开文档与发布物统一使用现行名，历史文档
+    保留映射。
+  - **BlueField 边界**：BlueField-2/3/4 仅作架构参考与能力对标；对外产品名
+    使用 **Sapphire DPU Gen1/Gen2/Gen3**；不使用 NVIDIA 商标/Logo/固件；
+    不复制 DOCA/SNAP/mlx5/RShim 实现，不宣称兼容；公开文档声明非 NVIDIA
+    官方产品/不兼容。
+  - **NOTICE-AI-DRAFT**：临时纳入 `DEC-011` 范围，作为法律审阅草案随合规
+    模板维护；在法务定稿前不生效、不替代 `LICENSE`；后续调整由法务/新决策
+    处理。
 - **替代关系**：无

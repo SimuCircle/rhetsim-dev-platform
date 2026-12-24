@@ -16,7 +16,7 @@ metadata:
 > 本文是**规划级**文档（回答“做哪些场景、发哪些版本、何时、边界”）；
 > 详细执行（工作流拆分、交付物、验收门、依赖、风险、子计划映射）见
 > [`master-plan.md`](master-plan.md)；待决事项见
-> [`decisions.md`](decisions.md)（`DEC-001`–`DEC-010` decided；`DEC-011` pending）。
+> [`decisions.md`](decisions.md)（`DEC-001`–`DEC-011` decided）。
 >
 > 基线：dev-platform `v0.4.1`，模拟器 pin `72cc7fb0`。范围：**功能模拟器**
 > （functional）口径；cycle-accurate/时序签核、性能建模、FPGA/RTL 协同属于
@@ -138,7 +138,7 @@ Windows/其他 RTOS。
 ## 5. 关键决策点（M0）
 
 `DEC-001`–`DEC-010` 已决策（`decided`；其中 `DEC-001` 于 2026-12-22，
-其余于 2026-12-25）；`DEC-011` 仍待决策，详见
+其余于 2026-12-25）；`DEC-001`–`DEC-011` 均已决策，详见
 [`decisions.md`](decisions.md)：
 
 - `DEC-001`（decided，2026-12-22）外部 IP ABI v1 边界与 ABI v2 工作流
@@ -163,8 +163,9 @@ Windows/其他 RTOS。
   均为 `Supported`）
 - `DEC-010`（decided，2026-12-25）发布节奏与 Supported/Preview/Planned 边界
   （严格 v1.0；`v1.0.0` 全场景发布；`v2.0.0` 为 v2.0 规划收口）
-- `DEC-011`（原 D6）合规与品牌（QEMU 洁净室、LICENSE/NOTICE、旧名映射等，
-  pending）
+- `DEC-011`（decided，2026-12-25）合规与品牌（Apache-2.0 + Apache-style CLA；
+  LICENSE/NOTICE/SBOM/资产 hash；`NOTICE-AI-DRAFT` 临时纳入；旧品牌映射；
+  BlueField 仅架构参考）
 
 ## 6. 与下层计划的关系
 

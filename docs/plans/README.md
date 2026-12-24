@@ -49,7 +49,7 @@
 核心规则是**单向派生**：下层引用上层的编号与范围，不反向修改上层；上层范围
 变化（例如场景、版本顺序变化）必须触发下层复审。决策单独记录在
 [`decisions.md`](decisions.md)（`DEC-###`；`DEC-001`–`DEC-009` 已
-`decided`，`DEC-011` 待决策；原 `D1–D6` 已登记，2026-12-25 一次性
+`decided`（`DEC-001`–`DEC-011`）；原 `D1–D6` 已登记，2026-12-25 一次性
 重排的旧→新映射见台账）。
 
 ## 2. 各层职责与边界
@@ -166,7 +166,7 @@ completed 计划与工作包不搬入 `plans/`，保留在 `memory/`（必要时
 
 | Plan ID | 层级 | 状态 | 当前文档 | 规划落点 | 备注 |
 |---|---|---|---|---|---|
-| `PLAN-REL` | 顶层规划 | proposed | [`roadmap.md`](roadmap.md) | `docs/plans/roadmap.md` | 已收敛为纯规划；版本列车 `REL-M0`–`REL-M23`（`v0.1.0`→`v1.0.0`→`v2.0.0`）；`DEC-001`–`DEC-010` 已决策，`DEC-011` 待确认 |
+| `PLAN-REL` | 顶层规划 | proposed | [`roadmap.md`](roadmap.md) | `docs/plans/roadmap.md` | 已收敛为纯规划；版本列车 `REL-M0`–`REL-M23`（`v0.1.0`→`v1.0.0`→`v2.0.0`）；`DEC-001`–`DEC-011` 已决策 |
 | `PLAN-MASTER` | 顶层计划 | proposed | [`master-plan.md`](master-plan.md) | `docs/plans/master-plan.md` | 已从 `PLAN-REL` 拆出：工作流、里程碑执行细节、验收门、依赖/资源/风险与子计划映射 |
 | `PLAN-DPU` | 子项目计划 | active | [`projects/dpu.md`](projects/dpu.md) | `docs/plans/projects/dpu.md` | 已迁移（原 `dpu-roadmap.md`）；DPU Gen1（`REL-M3`）/Gen2（`REL-M5`）/Gen3（`REL-M19`）范围与 exit criteria，本地里程碑 `DPU-M0`…`DPU-M5`；multi-host 放 Gen3 |
 | `PLAN-DPU-REQ` | 子项目需求背景 | planned | [`projects/dpu-requirements.md`](projects/dpu-requirements.md) | `docs/plans/projects/dpu-requirements.md` | 已迁移（原 `sapphire-dpu-plan.md`）；Corundum NIC/Sapphire 需求与契约素材，不定义发布时间线，范围以 `PLAN-DPU` + `PLAN-REL` 为准 |
@@ -183,12 +183,12 @@ completed 计划与工作包不搬入 `plans/`，保留在 `memory/`（必要时
 | `PLAN-SUPPORT` | 历史计划 | superseded | [`../memory/plans/platform-support-plan.md`](../memory/plans/platform-support-plan.md) | `memory/archive/` | 由 [`../status/coverage.md`](../status/coverage.md) 取代 |
 
 > 决策台账：[`decisions.md`](decisions.md)（`DEC-001`–`DEC-010` 已
-> `decided`；`DEC-011` 仍 `pending`，来源 `REL-M0`；`DEC-001`
+> `decided`（`DEC-001`–`DEC-011`）；`DEC-001`
 > 为外部 IP ABI v1 边界与 ABI v2 触发式工作流；
 > `DEC-002` 为 DPU 代际；`DEC-003` 为 GPGPU；`DEC-004` 为 RDMA；
 > `DEC-005` 为 ARM virt；`DEC-006` 为 ARM M6g；`DEC-007` 为 RISC-V virt；
 > `DEC-008` 为 RISC-V Spinel；`DEC-009` 为 VFIO/vfio-user 范围；
-> `DEC-010` 为发布节奏与支持等级边界）。
+> `DEC-010` 为发布节奏与支持等级边界；`DEC-011` 为合规与品牌）。
 
 ### 5.2 愿景 / 战略（宏观，非执行计划）
 

@@ -143,7 +143,7 @@ CXL/DIMM + 512 CPU/highmem + PL011/PL031/GPIO/virtio-mmio + AlmaLinux）之上�
 ### ARM-S6：文档、合规与收口
 
 - 更新平台/实例 README、`docs/ops/testing.md`、`docs/memory/` 收口记录；
-- 复核命名/品牌/洁净室与资产来源（`DEC-011`）；
+- 复核命名/品牌与资产来源（`DEC-011`）；
 - 分批提交/pin，运行 fmt/clippy/workspace tests/架构门禁。
 
 ## 4. 验收标准汇总

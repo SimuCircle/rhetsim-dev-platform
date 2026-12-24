@@ -61,8 +61,8 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 
 - 顶层规划：[`plans/roadmap.md`](plans/roadmap.md)（`PLAN-REL`，状态 `proposed`）；
   顶层计划：[`plans/master-plan.md`](plans/master-plan.md)（`PLAN-MASTER`）；
-  决策台账：[`plans/decisions.md`](plans/decisions.md)（`DEC-001`–`DEC-010` 已 decided；`DEC-011` pending）。
-- `REL-M0` 待确认决策 `DEC-011`；其余已决策；确认前不改变 `current-plan.md` 的 active queue。
+  决策台账：[`plans/decisions.md`](plans/decisions.md)（`DEC-001`–`DEC-011` 已 decided）。
+- `REL-M0` 决策 `DEC-001`–`DEC-011` 已全部 decided；规划生效后由 `current-plan.md` 承接 active queue。
 - 里程碑速览：
 
 完整版本列车见 [`plans/roadmap.md`](plans/roadmap.md) §3（`REL-M0`–`REL-M23`）：

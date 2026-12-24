@@ -11,7 +11,7 @@ metadata:
 
 > 状态：**提案（proposed）· 2026-12-22**。依据 [`roadmap.md`](roadmap.md)
 > （`PLAN-REL`）派生，回答“如何达成”；规划级范围/版本/时间窗以 roadmap 为准。
-> 决策见 [`decisions.md`](decisions.md)（`DEC-001`–`DEC-010` 已 decided；`DEC-011` 待冻结）。
+> 决策见 [`decisions.md`](decisions.md)（`DEC-001`–`DEC-011` 已 decided）。
 >
 > 基线：dev-platform `v0.4.1`，模拟器 pin `72cc7fb0`。范围：**功能模拟器**
 > （functional）口径；估算基准：**1 名主程 + AI 协作**，复用现有底座，每阶段
@@ -105,12 +105,11 @@ metadata:
   已 decided）；RISC-V Spinel（`DEC-008`，已 decided）；VFIO/vfio-user
   （`DEC-009`，已 decided）；发布节奏与支持等级（`DEC-010`，已 decided）；
   外部 IP ABI v1 边界与 ABI v2 工作流（`DEC-001`，已 decided）；合规与品牌
-  （`DEC-011`，待定）。
+  （`DEC-011`，已 decided）。
 - 发布资产可重复化：x86 OVMF 构建脚本（目前是缓存文件）、AlmaLinux/
   kernel/rootfs 获取脚本+hash、K230 vendor 资产方案、容器/Quick Start
   骨架、公开 CI。
-- **出口**：契约文档评审通过；`DEC-001`–`DEC-011` 落档（`DEC-001`–`DEC-010`
-  已 decided；`DEC-011` 待定）；干净环境 CI 基线绿。
+- **出口**：契约文档评审通过；`DEC-001`–`DEC-011` 均已 decided；干净环境 CI 基线绿。
 
 ### REL-M1 — 开发者预览 v0.1.0（2–3 周，与 REL-M0 尾部并行）
 
@@ -248,8 +247,8 @@ metadata:
 - 全场景 Supported/Preview/Planned 矩阵；公开资产/构建脚本（x86+ARM
   OVMF、kernel/rootfs/initramfs、K230 资产获取、LLM 模型 hash、手动驱动
   源码）；一命令容器示例；公开 CI 从干净环境跑通且无 skip-as-pass；
-  文档/Quick Start/已知限制；合规审计（QEMU TCG 洁净室口径、
-  LICENSE/NOTICE、CLA/DCO、BlueField 仅架构参考声明、旧品牌映射）；
+  文档/Quick Start/已知限制；合规审计（LICENSE/NOTICE、CLA/DCO、BlueField 仅
+  架构参考声明、旧品牌映射）；
   证据包/digest；外部设计伙伴按文档复现；
 - 前置：REL-M10/REL-M11 外部组件接入案例已完成；
 - **出口**：发布 **v1.0.0**。

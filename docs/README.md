@@ -23,7 +23,7 @@
 | [`plans/README.md`](plans/README.md) | 计划体系入口：层级定义、模板、编号规范 v1.2（frozen）与计划注册表 |
 | [`plans/roadmap.md`](plans/roadmap.md) | 顶层发布规划（`PLAN-REL`，proposed）：6 个场景、版本列车 `v0.1.0`→`v1.0.0`→`v2.0.0`、`REL-M0`–`REL-M23` |
 | [`plans/master-plan.md`](plans/master-plan.md) | 顶层计划（`PLAN-MASTER`，proposed）：工作流、里程碑执行细节、验收门、依赖/风险与子计划映射 |
-| [`plans/decisions.md`](plans/decisions.md) | 决策台账（`DEC-001`–`DEC-011`；`DEC-001`–`DEC-010` 已 decided，`DEC-011` pending；含旧→新编号映射） |
+| [`plans/decisions.md`](plans/decisions.md) | 决策台账（`DEC-001`–`DEC-011`；全部已 decided；含旧→新编号映射） |
 | [`plans/projects/dpu.md`](plans/projects/dpu.md) | DPU 子项目计划（`PLAN-DPU`）：Sapphire 代际路线与退出标准 |
 | [`plans/projects/dpu-requirements.md`](plans/projects/dpu-requirements.md) | DPU 需求/方案背景（`PLAN-DPU-REQ`）：Corundum NIC + Sapphire DPU 需求 |
 | [`plans/projects/arm-virt.md`](plans/projects/arm-virt.md) | ARM `aarch64-virt` 完整 QEMU ARM virt 功能平台计划（`PLAN-ARM-VIRT`，Step 1）：CPU `cortex-a72`/`neoverse-n1`/`neoverse-n2`/`max`、GICv2/v3/v4+ITS/LPI、PCIe/ECAM/highmem、SMMUv3、CXL/DIMM、512 CPU/highmem、OVMF/ACPI/AlmaLinux |
