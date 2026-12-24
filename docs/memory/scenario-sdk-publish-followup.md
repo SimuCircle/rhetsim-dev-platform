@@ -107,8 +107,9 @@ metadata:
 - **GitHub 凭据**：将 `RELEASE_TOKEN`/`GHCR_TOKEN` 从个人 OAuth token 换成
   fine-grained PAT 或 GitHub App；更新 repo secrets；处理 GHCR 私有包授权/
   visibility（组织策略不允许 public 时在 package settings 授予消费仓库读权限）。
-- **软件仓 `consumer.yml`**：仍硬编码 `username: Leo-Hou`；确定凭据方案后改为
-  服务账号或 `${{ github.actor }}`。
+- **软件仓 `consumer.yml`**：已将硬编码用户名改为
+  `username: ${{ github.actor }}`（software `26748db`，2026-12-25 推送）；
+  待凭据方案确定后复验 consumer workflow。
 - 后续场景 SDK 重发沿用同一显式 opt-in（`publish=true` / `--execute`，已存在
   release 时 `upload --clobber`）；新场景 SDK 应 bump SDK 版本，避免覆盖已有
   `riscv-virt-sdk-hello-v0.0.1`/`v0.0.2` 资产。

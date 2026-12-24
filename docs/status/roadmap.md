@@ -17,8 +17,8 @@
 > 0.3.4, software c036b9f + a1b4c6c) and v0.3.3 release follow-ups implemented
 > (platform 6c5f127); dev-platform v0.3.4 released via publish=true workflow
 > (78bcc31, run 51476961806, tag v0.3.4) and software defaults synced to 0.3.4
-> — credentials and consumer username pending user action; ARM-M6G /
-> DPU-SAPPHIRE 后置.
+> — consumer workflow uses `${{ github.actor }}` (software 26748db),
+> credentials pending user action; ARM-M6G / DPU-SAPPHIRE 后置.
 >
 > Platform release `v0.4.1`; pinned simulator `1b8b7c534b86`; status updated
 > 2026-12-25.
@@ -139,8 +139,9 @@ Planned backlog:
   `51605192149`；含默认 SDK 版本 `0.0.2`、source cache 修复与测试参数化）；
   本仓 v0.3.3 发布遗留项已实现（`6c5f127`），并已发布 `v0.3.4`
   （`78bcc31`，`release.yml` `publish=true` run `51476961806` 复验成功，
-  CLI/env Release `v0.3.4`），software 默认 env 版本同步 `0.3.4`；待用户
-  操作 token/GHCR 凭据与软件仓 consumer 账号名，见
+  CLI/env Release `v0.3.4`），software 默认 env 版本同步 `0.3.4`；
+  software consumer workflow 改用 `username: ${{ github.actor }}`（software
+  `26748db`）；待用户操作 token/GHCR 凭据，见
   [`../memory/scenario-sdk-publish-followup.md`](../memory/scenario-sdk-publish-followup.md)。
 - **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一 `QEMU_EFI.fd` +
   OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；阶段 `ARM-S0`–`ARM-S6`，
@@ -162,9 +163,10 @@ Scenario SDK releases are published: `riscv-virt-sdk-hello-v0.0.1`
 follow-ups are implemented (this repo `6c5f127`); v0.3.4 was released
 through the real `release.yml` `publish=true` workflow (`78bcc31`, run
 `51476961806`, annotated tag `v0.3.4`, CLI/env releases at
-`192fc3b1`/`78bcc31`) and the software defaults are synced to `0.3.4`.
-Token/GHCR credentials and the software consumer username remain pending
-user action. ARM-M6G and DPU-SAPPHIRE remain the planned backlog. The
+`192fc3b1`/`78bcc31`) and the software defaults are synced to `0.3.4`. The
+software consumer workflow now derives the GHCR username from
+`${{ github.actor }}` (software `26748db`); token/GHCR credentials remain
+pending user action. ARM-M6G and DPU-SAPPHIRE remain the planned backlog. The
 ecosystem specifications are complete:
 
 - CXL / coherency data plane specification

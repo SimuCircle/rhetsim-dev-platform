@@ -61,7 +61,8 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `release.yml` `publish=true` workflow (this repo `78bcc31`, run
 > `51476961806`, annotated tag `v0.3.4`; CLI/env releases at targets
 > `192fc3b1`/`78bcc31`, v0.3.3 untouched) and software defaults are synced to
-> `0.3.4`; token/GHCR credentials and the software consumer username remain
+> `0.3.4`; the software consumer workflow uses `${{ github.actor }}` for GHCR
+> credentials (software `26748db`), with token/GHCR credentials remaining
 > pending user action, and the ARM-M6G/DPU-SAPPHIRE planned backlog remains
 > behind. P3 release assets and published SDK consumer CI are complete (see
 > `docs/memory/p3-closeout.md`); see
