@@ -76,7 +76,7 @@ run_log list_dc3 "$cli_bin" inspect "$dc3" --list-boundaries
 grep -q 'kind=cxl' "$report_dir/list_dc3.log"
 grep -q 'kind=external_domain' "$report_dir/list_dc3.log"
 grep -q 'coherency' "$report_dir/list_dc3.log"
-grep -q 'external(adapter=qemu,windows=1)' "$report_dir/list_dc3.log"
+grep -q 'external(adapter=qemu,endpoint=unix,command_args=0,protocol=1,windows=1,irqs=0)' "$report_dir/list_dc3.log"
 
 run_log validate_chiplet "$cli_bin" validate "$chiplet"
 grep -q 'valid: chiplet-d2d' "$report_dir/validate_chiplet.log"
