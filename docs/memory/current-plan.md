@@ -2,9 +2,8 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `030e795ecb1e` · updated 2026-12-24. Current focus: Post-P7 focus:
-> convergence and depth — EXT-2 external adapter data plane/IRQ/time sync
-> landed; EXT-3 pending.
+> pinned `1b8b7c534b86` · updated 2026-12-25. Current focus: Post-P7 focus:
+> convergence and depth — external adapter EXT-1/2/3 complete.
 >
 > Source of truth: `docs/status/status.json`; rendered by
 > `./run.sh status render` into `README.md`, `docs/status/roadmap.md` and this
@@ -25,11 +24,11 @@
 
 ## Active queue
 
-- **External simulator adapters**：设计规格与 EXT-1/EXT-2 已落地
-  （`rhetsim:docs/design/external-adapters.md`，`rhetsim` `dev` `030e795e`）：
-  EXT-1 协议/传输/握手 + EXT-2 窗口数据面/IRQ/时间同步/evidence 已完成；
-  EXT-3（adapter profile 一致性套件、test_double 完善与收口）为当前 active
-  queue 剩余项。
+- **External simulator adapters**：设计规格与 EXT-1–EXT-3 已全部落地
+  （`rhetsim:docs/design/external-adapters.md`，`rhetsim` `dev` `1b8b7c53`）：
+  EXT-1 协议/传输/握手、EXT-2 窗口数据面/IRQ/时间同步/evidence、EXT-3
+  `run_conformance` 套件/CLI boot 同步钩子/门禁收口均完成；真实
+  QEMU/SystemC/RTL bridge 实现按规格留在外部仓/后续。
   architecture/spec work belongs in the simulator repository
   (`rhetsim:docs/INDEX.md`), delivery evidence belongs in `docs/memory/`.
 - **CXL / coherency data plane（spec only）**：设计规格已完成
