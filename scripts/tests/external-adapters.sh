@@ -133,4 +133,12 @@ assert external["windows"][0]["side"] == "a", external
 assert external["windows"][0]["base"] == 0x100000000, external
 PY
 
+fixture="$src/tests/fixtures/manifests/external-domain/manifest.toml"
+require_file "$fixture"
+run_log validate_fixture "$cli_bin" validate "$fixture"
+grep -q 'valid: external-domain' "$report_dir/validate_fixture.log"
+run_log list_fixture "$cli_bin" inspect "$fixture" --list-boundaries
+grep -q 'details=external(adapter=test_double,endpoint=inproc,command_args=0,protocol=1,windows=2,irqs=1)' \
+    "$report_dir/list_fixture.log"
+
 log "external-adapters gate passed (logs: $report_dir)"
