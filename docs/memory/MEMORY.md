@@ -66,6 +66,7 @@
 - [A7.2 IP packages](a7-ip-package.md) — ip.toml/本地库/conformance 门禁/ip CLI/证据
 - [A7.3a dynamic topology](a7-dynamic-topology.md) — hotplug slot 框架、生命周期 hooks、slot 命令与 evidence
 - [A7.3b interop boundaries](a7-external-boundaries.md) — ExternalDomain/Cxl/Chiplet 声明/校验/loopback test double
+- [External adapters closeout](external-adapters.md) — EXT-1–EXT-3：rhetsim-external RHEX 协议/传输/握手、窗口/IRQ 数据面、时间同步/evidence、conformance 套件、CLI boot 同步钩子与 external-adapters 门禁
 - [A7.4a slot resources](a7-slot-resources.md) — slot 域绑定、PciHost slot 模型、hotplug virtio-pci endpoint
 - [A7.4b guest hotplug](a7-guest-hotplug.md) — RISC-V 启动路径接线与 guest pciehp/virtio-pci 端到端
 
