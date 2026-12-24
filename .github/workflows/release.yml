@@ -50,52 +50,7 @@ jobs:
 
       - name: Resolve release version and publish flag
         id: meta
-        run: |
-          version="$(python3 scripts/lib/instance.py --file env/sdk.toml --default "" sdk version)"
-          test -n "$version" || { echo "::error::env/sdk.toml has no [sdk] version"; exit 1; }
-          requested="${INPUT_VERSION:-}"
-          if [ -n "$requested" ] && [ "$requested" != "$version" ]; then
-            echo "::error::release version '$requested' does not match env/sdk.toml ('$version')"
-            exit 1
-          fi
-          publish=false
-          case "$GITHUB_REF" in
-            refs/tags/v*)
-              tag_version="${GITHUB_REF#refs/tags/v}"
-              if [ "$tag_version" != "$version" ]; then
-                echo "::error::tag v$tag_version does not match env/sdk.toml ('$version')"
-                exit 1
-              fi
-              publish=true
-              ;;
-          esac
-          if [ "${INPUT_PUBLISH:-false}" = "true" ]; then
-            publish=true
-          fi
-          validation_only=false
-          head_commit="$(git rev-parse HEAD)"
-          tag_ref="refs/tags/v$version"
-          if git rev-parse -q --verify "$tag_ref" >/dev/null; then
-            if [ "$(git cat-file -t "$tag_ref")" != "tag" ]; then
-              echo "::error::tag v$version exists but is not annotated"
-              exit 1
-            fi
-            tag_commit="$(git rev-parse "${tag_ref}^{}")"
-            if [ "$tag_commit" != "$head_commit" ]; then
-              if [ "$publish" = "true" ]; then
-                echo "::error::tag v$version already points at $tag_commit, not HEAD ($head_commit); bump env/sdk.toml before publishing or run the workflow from the tag"
-                exit 1
-              fi
-              validation_only=true
-              echo "validation-only: tag v$version points at $tag_commit; HEAD is $head_commit"
-            fi
-          fi
-          {
-            echo "version=$version"
-            echo "publish=$publish"
-            echo "validation_only=$validation_only"
-          } >> "$GITHUB_OUTPUT"
-          echo "release version=$version publish=$publish validation_only=$validation_only"
+        run: ./scripts/release-meta.sh >> "$GITHUB_OUTPUT"
 
       - name: Check publish credentials
         if: steps.meta.outputs.publish == 'true'
@@ -106,6 +61,15 @@ jobs:
             echo "::error::RELEASE_TOKEN secret is required to publish GitHub Releases"
             exit 1
           fi
+
+      - name: Check out existing release tag commit
+        if: steps.meta.outputs.checkout_ref != ''
+        env:
+          CHECKOUT_REF: ${{ steps.meta.outputs.checkout_ref }}
+        run: |
+          git checkout --detach "$CHECKOUT_REF"
+          test "$(git rev-parse HEAD)" = "$CHECKOUT_REF"
+          echo "checked out existing release tag commit $CHECKOUT_REF"
 
       - name: Restore component and build cache
         uses: actions/cache@v4
@@ -168,12 +132,6 @@ jobs:
             workspace/instances/riscv-virt/logs/sdk-release/
           if-no-files-found: warn
 
-      - name: Push release tag
-        if: steps.meta.outputs.publish == 'true'
-        env:
-          VERSION: ${{ steps.meta.outputs.version }}
-        run: git push origin "refs/tags/v$VERSION"
-
       - name: Install GitHub CLI
         if: steps.meta.outputs.publish == 'true'
         run: |
@@ -188,6 +146,12 @@ jobs:
             apt-get install -y --no-install-recommends gh
           fi
           gh --version
+
+      - name: Push release tag
+        if: steps.meta.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: git push origin "refs/tags/v$VERSION"
 
       - name: Publish GitHub Releases
         if: steps.meta.outputs.publish == 'true'

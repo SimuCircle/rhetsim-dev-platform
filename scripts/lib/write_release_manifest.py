@@ -7,7 +7,9 @@ Kinds:
        config digests and external-resource references/checksums.
 
 The manifest lists every regular file in the package except itself. Instance
-resources are published as references plus SHA-256/size, never embedded.
+resources are published as references, never embedded: size and sha256 are
+recorded when the host-local resource exists on the building host, and are
+null when it is absent (exists=false).
 """
 import argparse
 import configparser

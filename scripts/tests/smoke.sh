@@ -47,7 +47,9 @@ for f in \
     scripts/package-rhetsim-release.sh \
     scripts/package-sdk-env.sh \
     scripts/publish-release.sh \
+    scripts/release-meta.sh \
     scripts/tests/sdk-release.sh \
+    scripts/tests/release-publish.sh \
     scripts/lib/verify_release_manifest.py \
     scripts/lib/ports.py \
     scripts/lib/cgroup_exec.py \
@@ -80,6 +82,11 @@ fi
 
 if ! (cd "$ROOT" && ./run.sh status check); then
     echo "status check failed"
+    fail=1
+fi
+
+if ! "$ROOT/scripts/tests/release-publish.sh"; then
+    echo "release publish tooling tests failed"
     fail=1
 fi
 

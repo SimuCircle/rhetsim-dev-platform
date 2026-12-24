@@ -3,9 +3,11 @@
 #
 # The asset carries every instance definition (env/instances), the build
 # recipes (scripts/ minus tests, tools/, run.sh) and a manifest with per-
-# instance config digests plus external-resource references/checksums. It is
-# published to the rhet-sim-dev-platform release; --dry-run-publish only
-# prints the gh command.
+# instance config digests plus external-resource entries. Resource size and
+# sha256 are recorded only when the host-local resource is present on the
+# building host; absent resources keep exists=false with null size/sha256 (the
+# release manifest contract). It is published to the rhet-sim-dev-platform
+# release; --dry-run-publish only prints the gh command.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -101,8 +103,10 @@ Usage:
     ./run.sh create <instance>     # materialize env/instances/<name>
     RHETSIM_SRC=$PWD RHETSIM_CLI=<rhetsim> ./run.sh build <instance>
 
-External resources (distribution images, firmware) are referenced with
-SHA-256 in manifest.json; they are not bundled.
+External resources (distribution images, firmware) are referenced in
+manifest.json with size/sha256 recorded when present on the building host;
+absent host-local resources keep exists=false with null size/sha256. They are
+never bundled.
 EOF
 
 python3 "$ROOT/scripts/lib/write_release_manifest.py" \

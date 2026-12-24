@@ -97,9 +97,14 @@ lowercased `GITHUB_REPOSITORY` path) using the run's `GITHUB_TOKEN`
 
 Make the GHCR package public (GitHub → package settings → visibility) if
 consumers should pull it without credentials; same-repository workflows can
-authenticate with `GITHUB_TOKEN` for private packages. CI jobs that need the
-full build stack can use the image as their job container; add
-`options: --user root` if the job must write the mounted checkout.
+authenticate with `GITHUB_TOKEN` for private packages. If organization policy
+prevents public visibility, grant the consuming repository read access in the
+package settings (or authenticate with a fine-grained PAT that has
+`read:packages`), and use a service/bot account or
+`${{ github.actor }}` rather than a hardcoded personal username in workflow
+credentials. CI jobs that need the full build stack can use the image as their
+job container; add `options: --user root` if the job must write the mounted
+checkout.
 
 `boot-matrix` and `mttcg` now run in this image (root user, `GITHUB_TOKEN`
 credentials) and no longer install apt packages or rustup per run. The image
