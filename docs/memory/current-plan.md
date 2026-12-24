@@ -39,10 +39,10 @@ P7 JIT/SMP performance is closed; see [`p7-closeout.md`](p7-closeout.md).
 
 - **Scenario SDK publish**：software 仓场景 SDK 真实发布已完成
   （`riscv-virt-sdk-hello-v0.0.1`，software `d3bb527` + `c036b9f`，run
-  `51475954789`），本仓发布遗留项已实现（tag/publish 恢复顺序、可空外部资源
-  manifest 契约、token/GHCR 文档，`6c5f127`）；待用户确认/操作：dev-platform
-  release workflow 真实 `publish=true` 复验、token/GHCR 凭据与软件仓
-  `consumer.yml` 账号名收尾，见
+  `51475954789`）；本仓发布遗留项已实现（`6c5f127`），并已发布 `v0.3.4`
+  （`78bcc31`，`release.yml` `publish=true` run `51476961806` 复验成功，
+  CLI/env Release `v0.3.4`），software 默认 env 版本同步 `0.3.4`；待用户
+  操作：token/GHCR 凭据与软件仓 `consumer.yml` 账号名收尾，见
   [`scenario-sdk-publish-followup.md`](scenario-sdk-publish-followup.md)。
 - **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一
   `QEMU_EFI.fd` + OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；

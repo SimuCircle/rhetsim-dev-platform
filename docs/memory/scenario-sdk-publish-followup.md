@@ -1,11 +1,11 @@
 ---
 name: scenario-sdk-publish-followup
-description: "发布后续状态：场景 SDK 真实发布已完成（riscv-virt-sdk-hello-v0.0.1，run 51475954789）且 dev-platform 发布遗留项已实现（6c5f127）；待 dev-platform Actions publish=true 复验与凭据收尾"
+description: "发布后续状态：场景 SDK 真实发布已完成（riscv-virt-sdk-hello-v0.0.1）、v0.3.4 发布与 release.yml publish=true 复验完成（run 51476961806），software 默认已同步 0.3.4；待凭据收尾"
 metadata:
   type: project
 ---
 
-# Scenario SDK 发布后续（2026-12-23 记录，2026-12-24 更新：真实发布完成）
+# Scenario SDK 发布后续（2026-12-23 记录，2026-12-24 更新：真实发布与 v0.3.4 复验完成）
 
 ## 确认的发布归属
 
@@ -33,6 +33,24 @@ metadata:
     `rhetsim-riscv-virt-env0.3.3-sdk-hello-v0.0.1.tar.gz`（8,235,073 bytes）
     与 `.sha256`，notes 记录 provenance（software `c036b9f`、dev-platform
     `b56ace0`、rhetsim `b42d33e`，build `bebfcbcf…`）。
+- **v0.3.4 发布与 `release.yml` `publish=true` 复验完成（2026-12-24）**：
+  - `env/sdk.toml` 升到 `0.3.4`（`78bcc31`，已 push）；dispatch
+    `release.yml`（ref `main`，`version=0.3.4`，`publish=true`）run
+    `51476961806` 成功（2026-12-24T00:51:47Z–01:05:40Z，约 13m53s）：
+    Release gate、容器内 `Install GitHub CLI`、`Push release tag`
+    （annotated `v0.3.4` → `78bcc31`）、`Publish GitHub Releases` 全部通过；
+    v0.3.3 资产未改动；
+  - 发布 `SimuCircle/rhetsim` Release `v0.3.4`：CLI
+    `rhetsim-0.3.4-x86_64.tar.gz`（6,921,010 bytes）+ `.sha256`，target
+    `192fc3b1`（rhetsim pin），tag message sha256 `36df5cb67f4d…`；
+  - 发布 `SimuCircle/rhetsim-dev-platform` Release `v0.3.4`：env
+    `rhetsim-sdk-env-0.3.4.tar.gz`（204,669 bytes）+ `.sha256`，target
+    `78bcc31`，tag message sha256 `3284815ef252…`；
+  - run artifact `rhetsim-release-v0.3.4`（29,003,248 bytes）；
+  - software 仓默认 env 版本同步 `0.3.4`：`scripts/fetch-release.sh`、
+    `.github/workflows/consumer.yml`（默认 `version` 与示例）、`README.md`、
+    `run.sh` 示例；首个已发布 SDK 仍为 env `0.3.3` / SDK `0.0.1`
+    （`riscv-virt-sdk-hello-v0.0.1`）。
 - **场景 SDK 真实发布实现**（software 仓 `d3bb527` + `c036b9f` 修复）：
   - `scripts/publish-sdk.sh` 默认 dry-run，新增 `--execute`（和显式
     `--dry-run`）；默认 `REPO` 改为 canonical
@@ -68,17 +86,13 @@ metadata:
 
 ## 剩余待办（需用户确认/操作）
 
-- **dev-platform `release.yml` 真实 `publish=true` 复验**：`6c5f127` 后尚未在
-  dev-platform release workflow 跑过 `publish=true`（software consumer workflow
-  的真实 `publish=true` 已验证通过）；可选下一版本（如 v0.3.4）走全新
-  tag/Release，或经授权在现有 `v0.3.3` tag 上做恢复式重跑（会重新构建并
-  `--clobber` v0.3.3 资产，需确认）。
 - **GitHub 凭据**：将 `RELEASE_TOKEN`/`GHCR_TOKEN` 从个人 OAuth token 换成
   fine-grained PAT 或 GitHub App；更新 repo secrets；处理 GHCR 私有包授权/
   visibility（组织策略不允许 public 时在 package settings 授予消费仓库读权限）。
 - **软件仓 `consumer.yml`**：仍硬编码 `username: Leo-Hou`；确定凭据方案后改为
   服务账号或 `${{ github.actor }}`。
 - 后续场景 SDK 重发沿用同一显式 opt-in（`publish=true` / `--execute`，已存在
-  release 时 `upload --clobber`）。
+  release 时 `upload --clobber`）；若基于 env `0.3.4` 发布新场景 SDK，建议同时
+  bump SDK 版本（如 `0.0.2`），避免覆盖现有 `riscv-virt-sdk-hello-v0.0.1` 的资产。
 
 相关：[[sdk-release-chain]]、[[p4-closeout]]、[[dev-platform-architecture]]。

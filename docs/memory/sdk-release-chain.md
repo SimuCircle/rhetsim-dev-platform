@@ -134,7 +134,9 @@ release gate 新增 `--allow-existing-tag`（platform `7570c6b`）：当
   （run `51156211410`，digest `fnv1a64:5f6ddd1848254428`）。
 - software 仓场景 SDK 真实 GitHub Release 发布已实现并发布
   `riscv-virt-sdk-hello-v0.0.1`（2026-12-24，software `c036b9f`，run
-  51475954789），见 [[scenario-sdk-publish-followup]]。
+  51475954789）；dev-platform `v0.3.4` 已通过 `release.yml` `publish=true`
+  发布并复验（`78bcc31`，run 51476961806），software 默认版本同步 0.3.4；
+  见 [[scenario-sdk-publish-followup]]。
 
 相关：[[dev-platform-architecture]]、[[dev-platform-layout]]、
 [[k230-modeling-plan]]。
