@@ -10,9 +10,10 @@
 > 与 2026-12-22 评审 5 批次 done，收敛与深入优先); ecosystem specs landed — CXL/coherency
 > data plane spec complete (spec-only, implementation not planned) and
 > external simulator adapter spec complete (implementation pending); Scenario
-> SDK publish + v0.3.3 release follow-ups implemented (software d3bb527 /
-> platform 6c5f127) — real publish/Actions verification and credentials
-> pending user action; ARM-M6G / DPU-SAPPHIRE 后置.
+> SDK real publish complete (`riscv-virt-sdk-hello-v0.0.1`, software d3bb527 +
+> c036b9f, run 51475954789) and v0.3.3 release follow-ups implemented
+> (platform 6c5f127) — dev-platform Actions publish=true verification and
+> credentials pending user action; ARM-M6G / DPU-SAPPHIRE 后置.
 >
 > Platform release `v0.4.1`; pinned simulator `192fc3b12921`; status updated
 > 2026-12-24.
@@ -125,9 +126,11 @@ All platform phases P0–P8 are closed.
 
 Planned backlog:
 
-- **Scenario SDK publish**：software 仓场景 SDK 真实发布（`d3bb527`）与本仓
-  v0.3.3 发布遗留项（`6c5f127`）已实现；待用户确认/操作真实发布、Actions
-  `publish=true` 复验、token/GHCR 凭据与软件仓 consumer 账号名，见
+- **Scenario SDK publish**：software 仓场景 SDK 真实发布已完成
+  （`riscv-virt-sdk-hello-v0.0.1`，software `d3bb527` + `c036b9f`，run
+  `51475954789`），本仓 v0.3.3 发布遗留项已实现（`6c5f127`）；待用户确认/
+  操作 dev-platform release workflow 真实 `publish=true` 复验、token/GHCR
+  凭据与软件仓 consumer 账号名，见
   [`../memory/scenario-sdk-publish-followup.md`](../memory/scenario-sdk-publish-followup.md)。
 - **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一 `QEMU_EFI.fd` +
   OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；阶段 `ARM-S0`–`ARM-S6`，
@@ -143,8 +146,9 @@ Planned backlog:
 
 `status.json` records the current focus: the completed A0–A7 / 5A/5B /
 CLI-UX / P0–P8 tracks are closed (including P7 JIT/SMP performance).
-Scenario SDK publish and the v0.3.3 release follow-ups are implemented
-(software repo `d3bb527`, this repo `6c5f127`); real publish/Actions
+Scenario SDK real publish is complete (`riscv-virt-sdk-hello-v0.0.1`,
+software `c036b9f`, run `51475954789`) and the v0.3.3 release follow-ups are
+implemented (this repo `6c5f127`); dev-platform release workflow
 `publish=true` verification, token/GHCR credentials and the software
 consumer username remain pending user action. ARM-M6G and DPU-SAPPHIRE
 remain the planned backlog. The ecosystem specifications are complete:

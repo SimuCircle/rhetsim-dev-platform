@@ -132,8 +132,9 @@ release gate 新增 `--allow-existing-tag`（platform `7570c6b`）：当
   到 `SimuCircle/rhetsim`、env 到 `SimuCircle/rhetsim-dev-platform`）已发布，
   software 仓 consumer CI 下载已发布资产并完成构建/`hello`/打包验证
   （run `51156211410`，digest `fnv1a64:5f6ddd1848254428`）。
-- software 仓场景 SDK 真实 GitHub Release 发布仍待实现（当前
-  `publish-sdk.sh` 仅 dry-run），见 [[scenario-sdk-publish-followup]]。
+- software 仓场景 SDK 真实 GitHub Release 发布已实现并发布
+  `riscv-virt-sdk-hello-v0.0.1`（2026-12-24，software `c036b9f`，run
+  51475954789），见 [[scenario-sdk-publish-followup]]。
 
 相关：[[dev-platform-architecture]]、[[dev-platform-layout]]、
 [[k230-modeling-plan]]。

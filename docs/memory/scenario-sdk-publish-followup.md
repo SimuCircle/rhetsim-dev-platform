@@ -1,11 +1,11 @@
 ---
 name: scenario-sdk-publish-followup
-description: "发布后续状态：software 仓场景 SDK 真实发布（d3bb527）与 v0.3.3 发布流程遗留项（6c5f127）已实现；待真实发布/Actions 复验与凭据收尾"
+description: "发布后续状态：场景 SDK 真实发布已完成（riscv-virt-sdk-hello-v0.0.1，run 51475954789）且 dev-platform 发布遗留项已实现（6c5f127）；待 dev-platform Actions publish=true 复验与凭据收尾"
 metadata:
   type: project
 ---
 
-# Scenario SDK 发布后续（2026-12-23 记录，2026-12-24 更新）
+# Scenario SDK 发布后续（2026-12-23 记录，2026-12-24 更新：真实发布完成）
 
 ## 确认的发布归属
 
@@ -22,8 +22,18 @@ metadata:
 - dev-platform v0.3.3 两个 Release 已发布（CLI 在 `SimuCircle/rhetsim`，env 在
   `SimuCircle/rhetsim-dev-platform`），consumer CI run `51156211410` 通过
   （`local-loop.json` result=passed，digest `fnv1a64:5f6ddd1848254428`）。
-  `SimuCircle/rhetsim-software-dev-platform` 目前仍没有 GitHub Release。
-- **场景 SDK 真实发布已实现**（software 仓 `d3bb527`）：
+- **场景 SDK 真实发布已完成（2026-12-24）**：
+  - software 仓 consumer workflow dispatch `version=0.3.3`、`publish=true`；
+    首次 run `51475588697` 因容器默认 shell 为 `sh`、不支持发布步骤中的 bash
+    数组而失败；修复 `c036b9f`（该 step 增加 `shell: bash`）后 run
+    `51475954789` 成功（4m1s，`publish_sdk` passed，local-loop digest
+    `fnv1a64:da19bba5eacc8644`），容器内 `Install GitHub CLI` 步骤通过；
+  - 已创建 Release：`SimuCircle/rhetsim-software-dev-platform`
+    tag `riscv-virt-sdk-hello-v0.0.1`（target `c036b9f`），资产
+    `rhetsim-riscv-virt-env0.3.3-sdk-hello-v0.0.1.tar.gz`（8,235,073 bytes）
+    与 `.sha256`，notes 记录 provenance（software `c036b9f`、dev-platform
+    `b56ace0`、rhetsim `b42d33e`，build `bebfcbcf…`）。
+- **场景 SDK 真实发布实现**（software 仓 `d3bb527` + `c036b9f` 修复）：
   - `scripts/publish-sdk.sh` 默认 dry-run，新增 `--execute`（和显式
     `--dry-run`）；默认 `REPO` 改为 canonical
     `SimuCircle/rhetsim-software-dev-platform`；dry-run 与 `--execute` 都校验
@@ -58,16 +68,17 @@ metadata:
 
 ## 剩余待办（需用户确认/操作）
 
-- **真实发布 `hello/0.0.1`**：执行 `./run.sh publish --execute` 或 consumer
-  workflow `publish=true`；需 `GH_TOKEN`，且按要求需用户再次明确确认。
-- **真实 `publish=true` Actions 复验**：`6c5f127` 后尚未在真实 GitHub Actions
-  跑过 `publish=true`；建议在下一版本（如 v0.3.4）验证，或经授权对既有 tag
-  做恢复式重跑复验。
+- **dev-platform `release.yml` 真实 `publish=true` 复验**：`6c5f127` 后尚未在
+  dev-platform release workflow 跑过 `publish=true`（software consumer workflow
+  的真实 `publish=true` 已验证通过）；可选下一版本（如 v0.3.4）走全新
+  tag/Release，或经授权在现有 `v0.3.3` tag 上做恢复式重跑（会重新构建并
+  `--clobber` v0.3.3 资产，需确认）。
 - **GitHub 凭据**：将 `RELEASE_TOKEN`/`GHCR_TOKEN` 从个人 OAuth token 换成
   fine-grained PAT 或 GitHub App；更新 repo secrets；处理 GHCR 私有包授权/
   visibility（组织策略不允许 public 时在 package settings 授予消费仓库读权限）。
 - **软件仓 `consumer.yml`**：仍硬编码 `username: Leo-Hou`；确定凭据方案后改为
   服务账号或 `${{ github.actor }}`。
-- 真实发布/复验完成后更新 `MEMORY.md`/status 并关闭本项。
+- 后续场景 SDK 重发沿用同一显式 opt-in（`publish=true` / `--execute`，已存在
+  release 时 `upload --clobber`）。
 
 相关：[[sdk-release-chain]]、[[p4-closeout]]、[[dev-platform-architecture]]。
