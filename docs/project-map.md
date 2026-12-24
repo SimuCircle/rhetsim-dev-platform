@@ -55,7 +55,7 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 ### 4.1 Live 状态（现在实际在做什么）
 
 - 事实源：[`status.json`](status/status.json)（`./run.sh status render` 生成 [`status/roadmap.md`](status/roadmap.md)、[`memory/current-plan.md`](memory/current-plan.md) 与 README 状态块）。
-- 当前快照：平台 `v0.4.1`，模拟器 pin `192fc3b12921`，focus = **Post-P7 收敛与深入（ecosystem specs complete；external adapters implementation pending）**（A0–A7、5A/5B、CLI-UX、P0–P8 已收口；CXL/coherency 与外部适配器数据面规格已完成，CXL 仅规格不实现；Scenario SDK 真实发布已完成（`riscv-virt-sdk-hello-v0.0.1`），v0.3.3 发布遗留项已实现，v0.3.4 已通过真实 `release.yml` `publish=true` 发布/复验（run 51476961806），software 默认同步 0.3.4，待凭据与 consumer 用户名收尾）；`ARM-M6G` 与 `DPU-SAPPHIRE` 当前列为 planned backlog。
+- 当前快照：平台 `v0.4.1`，模拟器 pin `192fc3b12921`，focus = **Post-P7 收敛与深入（ecosystem specs complete；external adapters implementation pending）**（A0–A7、5A/5B、CLI-UX、P0–P8 已收口；CXL/coherency 与外部适配器数据面规格已完成，CXL 仅规格不实现；Scenario SDK `v0.0.1`（env 0.3.3）与 `v0.0.2`（env 0.3.4）已发布，v0.3.3 发布遗留项已实现，v0.3.4 已通过真实 `release.yml` `publish=true` 发布/复验（run 51476961806），software 默认同步 0.3.4，待凭据与 consumer 用户名收尾）；`ARM-M6G` 与 `DPU-SAPPHIRE` 当前列为 planned backlog。
 
 ### 4.2 Release Roadmap（面向全场景发布的提案）
 

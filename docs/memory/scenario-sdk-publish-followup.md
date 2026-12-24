@@ -1,11 +1,11 @@
 ---
 name: scenario-sdk-publish-followup
-description: "发布后续状态：场景 SDK 真实发布已完成（riscv-virt-sdk-hello-v0.0.1）、v0.3.4 发布与 release.yml publish=true 复验完成（run 51476961806），software 默认已同步 0.3.4；待凭据收尾"
+description: "发布后续状态：场景 SDK v0.0.1（env 0.3.3）与 v0.0.2（env 0.3.4）均已发布，v0.3.4 与 release.yml publish=true 复验完成；待凭据收尾"
 metadata:
   type: project
 ---
 
-# Scenario SDK 发布后续（2026-12-23 记录，2026-12-24 更新：真实发布与 v0.3.4 复验完成）
+# Scenario SDK 发布后续（2026-12-23 记录，2026-12-24 更新：v0.0.1/v0.0.2 与 v0.3.4 发布完成）
 
 ## 确认的发布归属
 
@@ -51,6 +51,24 @@ metadata:
     `.github/workflows/consumer.yml`（默认 `version` 与示例）、`README.md`、
     `run.sh` 示例；首个已发布 SDK 仍为 env `0.3.3` / SDK `0.0.1`
     （`riscv-virt-sdk-hello-v0.0.1`）。
+- **场景 SDK v0.0.2（env 0.3.4）发布完成（2026-12-24）**：
+  - software 仓默认 SDK 版本升至 `0.0.2`（`aebe10e`，local-loop 包名按
+    `RHETSIM_SDK_PACKAGE_VERSION` 推导）；`scripts/tests/publish-sdk.sh`
+    参数化（`902fafd`，fixture 参数集中定义并派生包名/tag 断言）；
+  - 首次 dispatch run `51604673647`（`version=0.3.4`, `publish=true`）在
+    `build_env` 失败：CI 恢复了 0.3.3 的 `work/sources` 缓存，其中
+    `rhetsim` 缺少新 pin `192fc3b1`，`git worktree add` 报
+    `invalid reference`；修复 `a1b4c6c`：consumer workflow 移除跨版本
+    `restore-keys`（只按精确 key 复用），`build-env.sh` 对隐式 source cache
+    校验 lock 不匹配时自动 fetch 补齐 pinned refs；
+  - 重新 dispatch run `51605192149`（`version=0.3.4`, `publish=true`）成功
+    （5m10s，`publish_sdk` passed，local-loop digest
+    `fnv1a64:2ed12a5611655062`）；容器内 `Install GitHub CLI` 通过；
+  - 已创建 Release：`SimuCircle/rhetsim-software-dev-platform`
+    tag `riscv-virt-sdk-hello-v0.0.2`（target `a1b4c6c`），资产
+    `rhetsim-riscv-virt-env0.3.4-sdk-hello-v0.0.2.tar.gz`（8,238,040 bytes）
+    与 `.sha256`，provenance：software `a1b4c6c`、dev-platform `78bcc31`、
+    rhetsim `192fc3b1`（build `d72e1f39…`）；`v0.0.1` 资产保持不变。
 - **场景 SDK 真实发布实现**（software 仓 `d3bb527` + `c036b9f` 修复）：
   - `scripts/publish-sdk.sh` 默认 dry-run，新增 `--execute`（和显式
     `--dry-run`）；默认 `REPO` 改为 canonical
@@ -92,7 +110,7 @@ metadata:
 - **软件仓 `consumer.yml`**：仍硬编码 `username: Leo-Hou`；确定凭据方案后改为
   服务账号或 `${{ github.actor }}`。
 - 后续场景 SDK 重发沿用同一显式 opt-in（`publish=true` / `--execute`，已存在
-  release 时 `upload --clobber`）；若基于 env `0.3.4` 发布新场景 SDK，建议同时
-  bump SDK 版本（如 `0.0.2`），避免覆盖现有 `riscv-virt-sdk-hello-v0.0.1` 的资产。
+  release 时 `upload --clobber`）；新场景 SDK 应 bump SDK 版本，避免覆盖已有
+  `riscv-virt-sdk-hello-v0.0.1`/`v0.0.2` 资产。
 
 相关：[[sdk-release-chain]]、[[p4-closeout]]、[[dev-platform-architecture]]。
