@@ -17,8 +17,8 @@
 > [`MEMORY.md`](MEMORY.md).
 >
 > **Proposed release track:** [`../plans/roadmap.md`](../plans/roadmap.md)
-> (`PLAN-REL`, status: `proposed`; `REL-M0` decisions `DEC-009`、`DEC-010`
-> pending; `DEC-001`–`DEC-008` decided) and [`../plans/master-plan.md`](../plans/master-plan.md)
+> (`PLAN-REL`, status: `proposed`; `REL-M0` decisions `DEC-011`
+> pending; `DEC-001`–`DEC-010` decided) and [`../plans/master-plan.md`](../plans/master-plan.md)
 > (`PLAN-MASTER`) describe the full-scenario release plan; they do not change
 > this active queue until REL-M0 is accepted.
 

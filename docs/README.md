@@ -21,16 +21,16 @@
 |---|---|
 | [`project-map.md`](project-map.md) | 一页总图：社区/项目、发布场景、路线与状态、文档导航入口 |
 | [`plans/README.md`](plans/README.md) | 计划体系入口：层级定义、模板、编号规范 v1.2（frozen）与计划注册表 |
-| [`plans/roadmap.md`](plans/roadmap.md) | 顶层发布规划（`PLAN-REL`，proposed）：6 个场景、版本列车、`REL-M0`–`REL-M8` |
+| [`plans/roadmap.md`](plans/roadmap.md) | 顶层发布规划（`PLAN-REL`，proposed）：6 个场景、版本列车 `v0.1.0`→`v1.0.0`→`v2.0.0`、`REL-M0`–`REL-M23` |
 | [`plans/master-plan.md`](plans/master-plan.md) | 顶层计划（`PLAN-MASTER`，proposed）：工作流、里程碑执行细节、验收门、依赖/风险与子计划映射 |
-| [`plans/decisions.md`](plans/decisions.md) | 决策台账（`DEC-001`–`DEC-010`；`DEC-001`–`DEC-008` 已 decided，`DEC-009`/`DEC-010` pending；含旧→新编号映射） |
+| [`plans/decisions.md`](plans/decisions.md) | 决策台账（`DEC-001`–`DEC-011`；`DEC-001`–`DEC-010` 已 decided，`DEC-011` pending；含旧→新编号映射） |
 | [`plans/projects/dpu.md`](plans/projects/dpu.md) | DPU 子项目计划（`PLAN-DPU`）：Sapphire 代际路线与退出标准 |
 | [`plans/projects/dpu-requirements.md`](plans/projects/dpu-requirements.md) | DPU 需求/方案背景（`PLAN-DPU-REQ`）：Corundum NIC + Sapphire DPU 需求 |
 | [`plans/projects/arm-virt.md`](plans/projects/arm-virt.md) | ARM `aarch64-virt` 完整 QEMU ARM virt 功能平台计划（`PLAN-ARM-VIRT`，Step 1）：CPU `cortex-a72`/`neoverse-n1`/`neoverse-n2`/`max`、GICv2/v3/v4+ITS/LPI、PCIe/ECAM/highmem、SMMUv3、CXL/DIMM、512 CPU/highmem、OVMF/ACPI/AlmaLinux |
-| [`plans/projects/arm-m6g.md`](plans/projects/arm-m6g.md) | ARM M6g.metal 完整对标计划（`PLAN-ARM-M6G`，Step 2 / post-v1.0）：Neoverse N1/Graviton2、64 核/256 GiB、NVMe/EBS、ENA（复用 Step 1 PCIe/ITS/LPI） |
+| [`plans/projects/arm-m6g.md`](plans/projects/arm-m6g.md) | ARM M6g.metal 完整对标计划（`PLAN-ARM-M6G`，Step 2 / v1.2.0）：Neoverse N1/Graviton2、64 核/256 GiB、NVMe/EBS、ENA（复用 Step 1 PCIe/ITS/LPI） |
 | [`plans/projects/gpgpu.md`](plans/projects/gpgpu.md) | Sagora GPGPU 子项目计划（`PLAN-GPGPU`）：PCIe EP / 软件栈 / 70B 级多卡推理 / VRAM 导出 |
 | [`plans/projects/riscv-virt.md`](plans/projects/riscv-virt.md) | RISC-V `riscv-virt` 完整 QEMU RISC-V virt 功能平台计划（`PLAN-RV-VIRT`，Step 1）：CPU `rv64`/`rv32`/`max`、AIA/APLIC/IMSIC、8 virtio-mmio、PCIe/ECAM/MMIO、fw_cfg/flash/UART/RTC、ACPI/DT、OpenSBI/Linux SMP |
-| [`plans/projects/riscv-server.md`](plans/projects/riscv-server.md) | RISC-V Spinel 自定义 Server 计划（`PLAN-RVSRV`，Step 2 / post-v1.0）：多域/多 socket 拓扑、域间互联/内存窗口、专属设备（复用 Step 1） |
+| [`plans/projects/riscv-server.md`](plans/projects/riscv-server.md) | RISC-V Spinel 自定义 Server 计划（`PLAN-RVSRV`，Step 2 / v1.3.0）：多域/多 socket 拓扑、域间互联/内存窗口、专属设备（复用 Step 1） |
 | [`plans/projects/rdma.md`](plans/projects/rdma.md) | RDMA 子项目计划（`PLAN-RDMA`）：原生 PCIe RDMA 网络 PF / GPUDirect / 多卡 |
 | [`status/status.json`](status/status.json) | **唯一手写 live 状态**：release、pinned refs、phases、focus |
 | [`status/roadmap.md`](status/roadmap.md) | 统一路线图与阶段计划（顶部状态块由 `status.json` 生成） |
