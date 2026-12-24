@@ -181,8 +181,8 @@ ecosystem specifications are complete:
   remain outside this repository per the specification scope.
 
 > **Proposed release track:** [`../plans/roadmap.md`](../plans/roadmap.md)
-> (`PLAN-REL`, status: `proposed`, `REL-M0` decisions `DEC-001`–`DEC-006`
-> pending; `DEC-007` decided: 外部 IP ABI v1 边界，ABI v2 post-v1.0) and [`../plans/master-plan.md`](../plans/master-plan.md)
+> (`PLAN-REL`, status: `proposed`, `REL-M0` decisions `DEC-009`、`DEC-010`
+> pending; `DEC-001`–`DEC-008` decided) and [`../plans/master-plan.md`](../plans/master-plan.md)
 > (`PLAN-MASTER`) sketch the full-scenario functional release plan. They do not
 > change `status.json` or the focus above until REL-M0 is accepted.
 

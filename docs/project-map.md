@@ -17,7 +17,7 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 |---|---|---|
 | **SimuCircle** | 仿真平台、虚拟原型与验证证据 | RhetSim（`rhetsim`、`rhetsim-dev-platform`、`rhetsim-software-dev-platform`、`cpu-model`） |
 | **HetArch** | 异构 SoC 与 CPU 架构 | Spinel（RISC-V server CPU）；RISC-V + GPGPU 深度融合 CPU |
-| **vFabricHub** | 互联与 I/O 虚拟化 | Sapphire DPU、Corundum NIC、VIRTIO-RDMA、virtio-nvme |
+| **vFabricHub** | 互联与 I/O 虚拟化 | Sapphire DPU、Corundum NIC、原生 PCIe RDMA 网络 PF、NVMe/virtio emulation |
 | **SagoraAI** | AI 芯片项目、工具与 SDK | Sagora GPGPU、AI 工具链 |
 | **Leo-Linux** | Linux 内核、虚拟化与驱动 | `opensbi`、`linux`、`rhetsim-initramfs` 等组件仓库 |
 
@@ -45,41 +45,42 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 |---|---|---|---|---|---|
 | 1 | **x86-kvm** | OVMF + ACPI、virtio-pci、virtio-iommu、Linux/BusyBox 启动 | 可用（平台 `v0.4.1`） | 发布硬化 `REL-M8` | [`x86-kvm.md`](memory/x86-kvm.md)、`env/instances/x86-kvm/` |
 | 2 | **RISC-V 嵌入式 AI（K230）** | C908 双核、Linux + RT-Smart、KPU/AI2D、最小 AI/媒体负载 | 可用（K1–K8，K4 门禁） | 资产公开化 `REL-M1` / `REL-M8` | [`k230-k4-closeout.md`](memory/k230-k4-closeout.md)、`env/instances/canmv-k230/` |
-| 3 | **RISC-V server（Spinel）** | 多域/多核参考平台、Linux SMP 到 userspace、Spinel 基线 | 未开始（目前仅 `riscv-virt` 2-hart） | `REL-M7` | [`riscv-server.md`](plans/projects/riscv-server.md) |
-| 4 | **ARM server（M6g.metal）** | Neoverse N1、OVMF + ACPI、PSCI、AlmaLinux 10 aarch64 | 部分（ARM64 Linux DTB boot 测试存在；无 OVMF/ACPI/N1） | `REL-M6` | [`arm-m6g.md`](plans/projects/arm-m6g.md) |
-| 5 | **x86-kvm + Sapphire DPU** | **Gen1**：三 function（Corundum NIC PF + virtio-net PF + virtio-blk PF）+ 内部 RISC-V 控制域；**Gen2 2a**：VIRTIO-RDMA/virtio-nvme + GPUDirect；**2b**：VF/PCIe switch/热插拔/RShim（后置） | 部分（composite endpoint/内部 RISC-V 域/virtio-blk/SR-IOV VF 已有；无 Corundum NIC、无 virtio-net PF、无 RDMA） | `REL-M2–REL-M3`（Gen1）、`REL-M5`（2a） | [`dpu.md`](plans/projects/dpu.md)、[`dpu-requirements.md`](plans/projects/dpu-requirements.md)、`env/instances/x86-kvm-dpu/` |
-| 6 | **x86-kvm + Sagora GPGPU** | **6.1** 单卡 PCIe EP 功能闭环（驱动/队列/DMA/MSI-X/FLR）；**6.2** 驱动/运行时/编译器 + 开源小模型端到端；**6.3** GPUDirect RDMA + 多卡（GPGPU + DPU） | 仅 host 侧功能/解析模型（无 PCIe function、无 driver、RV64I 整数 SIMT、无编译器/运行时/LLM） | `REL-M4`（6.1/6.2）、`REL-M5`（6.3） | [`gpgpu.md`](plans/projects/gpgpu.md)、[`rdma.md`](plans/projects/rdma.md)、`components/accel/rhetsim-gpgpu-sagora/`、`env/instances/x86-kvm-gpgpu/` |
+| 3 | **RISC-V server（riscv-virt → Spinel）** | **Step 1**：完整 QEMU RISC-V `virt` 功能规格（CPU `rv64`/`rv32`/`max`、最多 512 CPU/4 sockets、CLINT/ACLINT、PLIC/AIA APLIC/IMSIC、8 virtio-mmio、PCIe/ECAM/MMIO、fw_cfg/flash/UART/RTC、ACPI/DT、OpenSBI/Linux SMP）；**Step 2（post-v1.0）**：自定义 Spinel server（多域/多 socket 拓扑、域间互联/内存窗口、专属设备；复用 Step 1 AIA/PCIe/ACPI） | 未开始（目前仅 `riscv-virt` 2-hart；无完整 QEMU RISC-V virt/AIA/PCIe/ACPI；无 Spinel 平台） | Step 1 `REL-M7`；Step 2 post-v1.0 | [`riscv-virt.md`](plans/projects/riscv-virt.md)、[`riscv-server.md`](plans/projects/riscv-server.md) |
+| 4 | **ARM server（aarch64-virt → M6g.metal）** | **Step 1**：完整 QEMU ARM `virt` 功能规格（地址布局/machine options、GICv2/v3/v4+ITS/LPI、32 virtio-mmio、PCIe/ECAM/MMIO/highmem、SMMUv3、CXL/DIMM、512 CPU/highmem、ACPI/DT、ArmVirtQemu OVMF+ACPI；CPU `cortex-a72`/`neoverse-n1`/`neoverse-n2`/`max`）；**Step 2（post-v1.0）**：M6g.metal 完整对标（复用 Step 1 `neoverse-n1`/PCIe/ITS/LPI，增加 Graviton2/M6g 平台、64 核/256 GiB、NVMe/EBS、ENA） | 部分（ARM64 Linux DTB boot 测试存在；无完整 QEMU ARM virt 平台；无 Graviton2/M6g 平台/NVMe/ENA） | Step 1 `REL-M6`；Step 2 post-v1.0 | [`arm-virt.md`](plans/projects/arm-virt.md)、[`arm-m6g.md`](plans/projects/arm-m6g.md) |
+| 5 | **x86-kvm + Sapphire DPU** | **Gen1**：初始最小基线（Corundum NIC PF + virtio-net PF + virtio-blk PF + 内部 RISC-V 控制域，static PF）；**Gen2**：BlueField-2 严格 host-visible baseline（PCIe switch、RShim-like 管理 function、virtio-net/blk/NVMe emulation PF/VF、原生 PCIe RDMA 网络 PF + GPUDirect RDMA）；**Gen3**：BlueField-3 严格 host-visible baseline（post-v1.0：multi-host、virtio-fs、规模/e-switch/representor） | 部分（composite endpoint/内部 RISC-V 域/virtio-blk/SR-IOV VF 已有；无 Corundum NIC、无 virtio-net PF、无 Gen2 RDMA/GPUDirect/switch/管理） | `REL-M2–REL-M3`（Gen1）、`REL-M5`（Gen2）、post-v1.0（Gen3） | [`dpu.md`](plans/projects/dpu.md)、[`dpu-requirements.md`](plans/projects/dpu-requirements.md)、`env/instances/x86-kvm-dpu/` |
+| 6 | **x86-kvm + Sagora GPGPU** | **6.1** 单卡 PCIe EP 功能闭环（驱动/队列/DMA/MSI-X/FLR）；**6.2** 驱动/运行时/编译器 + 70B 级开源大模型推理（多卡、短上下文短输出、仅推理）；**6.3** GPUDirect RDMA + 多卡（GPGPU + DPU） | 仅 host 侧功能/解析模型（无 PCIe function、无 driver、RV64I 整数 SIMT、无编译器/运行时/LLM） | `REL-M4`（6.1/6.2）、`REL-M5`（6.3） | [`gpgpu.md`](plans/projects/gpgpu.md)、[`rdma.md`](plans/projects/rdma.md)、`components/accel/rhetsim-gpgpu-sagora/`、`env/instances/x86-kvm-gpgpu/` |
 
 ## 4. 路线与状态：两个口径，不要混用
 
 ### 4.1 Live 状态（现在实际在做什么）
 
 - 事实源：[`status.json`](status/status.json)（`./run.sh status render` 生成 [`status/roadmap.md`](status/roadmap.md)、[`memory/current-plan.md`](memory/current-plan.md) 与 README 状态块）。
-- 当前快照：平台 `v0.4.1`，模拟器 pin `1b8b7c534b86`，focus = **Post-P7 收敛与深入（外部适配器 EXT-1/2/3 全部完成）**（A0–A7、5A/5B、CLI-UX、P0–P8 已收口；CXL/coherency 与外部适配器规格已完成，CXL 仅规格不实现；外部适配器 EXT-1–EXT-3 已全部实现（`rhetsim` `dev` `1b8b7c53`），含协议/传输/握手、窗口/IRQ 数据面、时间同步、evidence、`run_conformance` 套件与 CLI boot 同步钩子，真实 QEMU/SystemC/RTL bridge 实现按规格留在外部仓/后续；Scenario SDK `v0.0.1`（env 0.3.3）与 `v0.0.2`（env 0.3.4）已发布，v0.3.3 发布遗留项已实现，v0.3.4 已通过真实 `release.yml` `publish=true` 发布/复验（run 51476961806），software 默认同步 0.3.4，待凭据与 consumer 用户名收尾）；`ARM-M6G` 与 `DPU-SAPPHIRE` 当前列为 planned backlog。
+- 当前快照：平台 `v0.4.1`，模拟器 pin `1b8b7c534b86`，focus = **Post-P7 收敛与深入（外部适配器 EXT-1/2/3 全部完成）**（A0–A7、5A/5B、CLI-UX、P0–P8 已收口；CXL/coherency 与外部适配器规格已完成，CXL 仅规格不实现；外部适配器 EXT-1–EXT-3 已全部实现（`rhetsim` `dev` `1b8b7c53`），含协议/传输/握手、窗口/IRQ 数据面、时间同步、evidence、`run_conformance` 套件与 CLI boot 同步钩子，真实 QEMU/SystemC/RTL bridge 实现按规格留在外部仓/后续；Scenario SDK `v0.0.1`（env 0.3.3）与 `v0.0.2`（env 0.3.4）已发布，v0.3.3 发布遗留项已实现，v0.3.4 已通过真实 `release.yml` `publish=true` 发布/复验（run 51476961806），software 默认同步 0.3.4，consumer workflow 已改用 `${{ github.actor }}`（software `26748db`），待凭据收尾）；`ARM-M6G` 与 `DPU-SAPPHIRE` 当前列为 planned backlog。
 
 ### 4.2 Release Roadmap（面向全场景发布的提案）
 
 - 顶层规划：[`plans/roadmap.md`](plans/roadmap.md)（`PLAN-REL`，状态 `proposed`）；
   顶层计划：[`plans/master-plan.md`](plans/master-plan.md)（`PLAN-MASTER`）；
-  决策台账：[`plans/decisions.md`](plans/decisions.md)（`DEC-001`–`DEC-006` pending；`DEC-007` 已 decided：外部 IP ABI v1 边界，ABI v2 post-v1.0）。
-- `REL-M0` 待确认决策 `DEC-001`–`DEC-006`；`DEC-007` 已于 2026-12-22 决策；确认前不改变 `current-plan.md` 的 active queue。
+  决策台账：[`plans/decisions.md`](plans/decisions.md)（`DEC-001`–`DEC-008` 已 decided；`DEC-009`、`DEC-010` pending）。
+- `REL-M0` 待确认决策 `DEC-009`、`DEC-010`；其余已决策；确认前不改变 `current-plan.md` 的 active queue。
 - 里程碑速览：
 
 | 里程碑 | 目标 | 发布列车（示意，1 主程+AI） |
 |---|---|---|
 | `REL-M0` | 契约冻结、发布地基（P3/P4/P7 已收口） | 2027-01 |
 | `REL-M1` | 开发者预览：RISC-V virt + K230 + x86-kvm 黄金路径 | **v0.1**（2027-02） |
-| `REL-M2–REL-M3` | Corundum NIC → DPU Gen1 三 function | **v0.5**（2027-05） |
-| `REL-M4` | Sagora GPGPU 6.1/6.2：PCIe EP + 驱动/运行时/编译器 + 开源 LLM | **v0.8**（2027-09/10） |
-| `REL-M5` | VIRTIO-RDMA + GPUDirect RDMA + 多卡（6.3） | **v0.9**（2027-12/2028-01） |
-| `REL-M6–REL-M7` | ARM server（M6g.metal）→ RISC-V server（Spinel） | 2028-03 |
+| `REL-M2–REL-M3` | Corundum NIC → DPU Gen1 最小基线（三 function + 内部 RISC-V 控制） | **v0.5**（2027-05） |
+| `REL-M4` | Sagora GPGPU 6.1/6.2：PCIe EP + 驱动/运行时/编译器 + 70B 级开源大模型推理 | **v0.8**（2027-09/10） |
+| `REL-M5` | DPU Gen2 BlueField-2 strict + 原生 PCIe RDMA 网络 PF / GPUDirect RDMA + 多卡（6.3） | **v0.9**（2027-12/2028-01） |
+| `REL-M6–REL-M7` | ARM server Step 1 `aarch64-virt` + RISC-V server Step 1 `riscv-virt` | 2028-03 |
 | `REL-M8` | 发布硬化、全场景 Supported/Preview/Planned 矩阵、v1.0 | **v1.0**（2028-Q2） |
+| post-v1.0 | ARM M6g.metal 完整对标（Step 2，`PLAN-ARM-M6G` / `DEC-006`）+ RISC-V Spinel 自定义 Server（Step 2，`PLAN-RVSRV` / `DEC-008`），不阻塞 v1.0 | post-v1.0 |
 
 ### 两个口径怎么衔接
 
 `plans/roadmap.md` 经 `REL-M0` 确认转为 `active` 后：`status.json` 跟踪
 `REL-M*` 里程碑与当前 focus，`current-plan.md` 承接 active queue；
-`plans/projects/{dpu,dpu-requirements,arm-m6g,gpgpu,riscv-server,rdma}.md`
+`plans/projects/{dpu,dpu-requirements,arm-virt,arm-m6g,gpgpu,riscv-virt,riscv-server,rdma}.md`
 等作为子计划保留细节，并链回 `plans/master-plan.md` 的对应 `REL-M` 编号，
 不各写一套退出标准。
 
@@ -90,7 +91,7 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 | 为什么做这个项目、什么算做成 | [`reference/vision.md`](reference/vision.md) |
 | 现在做什么、做到哪 | [`status.json`](status/status.json)、[`memory/current-plan.md`](memory/current-plan.md)、[`status/roadmap.md`](status/roadmap.md) |
 | 全场景发布路线与里程碑 | [`plans/roadmap.md`](plans/roadmap.md)（顶层规划）+ [`plans/master-plan.md`](plans/master-plan.md)（顶层计划）+ [`plans/decisions.md`](plans/decisions.md)（DEC） |
-| 子项目计划 | [`plans/README.md`](plans/README.md) 注册表：DPU [`dpu.md`](plans/projects/dpu.md)、ARM [`arm-m6g.md`](plans/projects/arm-m6g.md)、GPGPU [`gpgpu.md`](plans/projects/gpgpu.md)、RISC-V [`riscv-server.md`](plans/projects/riscv-server.md)、RDMA [`rdma.md`](plans/projects/rdma.md) |
+| 子项目计划 | [`plans/README.md`](plans/README.md) 注册表：DPU [`dpu.md`](plans/projects/dpu.md)、ARM [`arm-virt.md`](plans/projects/arm-virt.md)/[`arm-m6g.md`](plans/projects/arm-m6g.md)、GPGPU [`gpgpu.md`](plans/projects/gpgpu.md)、RISC-V [`riscv-virt.md`](plans/projects/riscv-virt.md)/[`riscv-server.md`](plans/projects/riscv-server.md)、RDMA [`rdma.md`](plans/projects/rdma.md) |
 | 计划分级、模板与编号规则 | [`plans/README.md`](plans/README.md) |
 | 场景能力覆盖/缺口 | [`status/coverage.md`](status/coverage.md) |
 | 架构契约与设计规范 | `rhetsim:docs/INDEX.md`（`architecture/`、`design/`） |

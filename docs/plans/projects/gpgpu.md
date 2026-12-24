@@ -1,7 +1,7 @@
 ---
 name: gpgpu-plan
 plan_id: PLAN-GPGPU
-description: "Sagora GPGPU 子项目计划：PCIe EP 化、驱动/运行时/编译器、开源小模型与 GPUDirect VRAM 导出（对应 REL-M4/REL-M5）"
+description: "Sagora GPGPU 子项目计划：PCIe EP 化、驱动/运行时/编译器、70B 级开源大模型多卡推理与 GPUDirect VRAM 导出（对应 REL-M4/REL-M5）"
 status: planned
 metadata:
   type: project
@@ -9,12 +9,17 @@ metadata:
 
 # Sagora GPGPU 子项目计划（PLAN-GPGPU）
 
-> 状态：**planned（草案）· 2026-12-22**。依据 [`../roadmap.md`](../roadmap.md)
-> （`PLAN-REL`）与 [`../master-plan.md`](../master-plan.md)（`PLAN-MASTER`）
-> 派生；对应 `REL-M4`（场景 6.1/6.2）与 `REL-M5`（场景 6.3 的 VRAM 导出）。
+> 状态：**planned（草案）· 2026-12-25（按 `DEC-003` 更新）**。依据
+> [`../roadmap.md`](../roadmap.md)（`PLAN-REL`）与
+> [`../master-plan.md`](../master-plan.md)（`PLAN-MASTER`）派生；对应
+> `REL-M4`（场景 6.1/6.2）与 `REL-M5`（场景 6.3 的 VRAM 导出/多卡）。
 >
-> **前置决策：** [`DEC-001`](../decisions.md)（GPGPU ISA/执行粒度与 LLM 目标）
-> 待确认；未确认前的 ISA/LLM 细节均为建议，不视为冻结契约。
+> **前置决策：** [`DEC-003`](../decisions.md) 已 `decided`（2026-12-25）：
+> 采用方案 B，Sagora v1 基于 RVV + 自定义扩展指令（RISC-V hart 阵列 +
+> 自定义指令阵列），Sagora v2 为自有 Sagora PTX-like + Sagora SASS-like
+> 的完整 GPGPU 架构；CUDA 兼容为 API/运行时语义 + 源码重新编译，不做
+> NVIDIA PTX/SASS 二进制兼容；LLM 目标为 **70B 级开源大模型推理**（多卡、
+> 短上下文短输出、仅推理）。具体 ISA/ABI/LLM 细节在 `GPGPU-M0` 冻结。
 >
 > 相关：`PLAN-GPGPU-ISA`（[`../../memory/plans/rvv-gpgpu-isa-draft.md`](../../memory/plans/rvv-gpgpu-isa-draft.md)）、
 > `PLAN-RDMA`（[`rdma.md`](rdma.md)）、`PLAN-DPU`（[`dpu.md`](dpu.md)）、
@@ -27,14 +32,17 @@ metadata:
 
 - **6.1（`REL-M4`）**：单卡 PCIe EP 功能闭环——PCIe function、BAR/寄存器、
   队列/命令、DMA、MSI-X、FLR、IOMMU，guest 驱动 probe + 最小 kernel 结果校验。
-- **6.2（`REL-M4`）**：完整软硬件栈——编译器/运行时/算子/模型加载，固定开源
-  小模型端到端推理（结果与 CPU 参考对齐，非 host fallback）。
+- **6.2（`REL-M4`）**：完整软硬件栈——编译器/运行时/算子/模型加载，
+  **70B 级开源大模型推理**（多卡、短上下文短输出、仅推理；结果与 CPU/参考
+  实现对齐、无 host fallback）。
 - **6.3（`REL-M5`）**：VRAM peer memory / GPUDirect 导出——经
-  `TranslationDomain`/`DmaPort` 暴露给 `PLAN-RDMA` 的 RDMA 引擎，支持 1:1
-  与多卡场景验收。
+  `TranslationDomain`/`DmaPort` 暴露给 `PLAN-RDMA` 的原生 PCIe RDMA 网络 PF
+  引擎，支持 1:1 与多卡场景验收（先 2 对：2 GPGPU + 2 DPU）。
 
-**当前不做（non-goals）**：CUDA 兼容、训练、完整 PyTorch/框架兼容、
-cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、多卡集合通信库。
+**当前不做（non-goals）**：NVIDIA PTX/SASS 二进制兼容、训练、完整
+PyTorch/框架兼容、cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、
+多卡集合通信库。CUDA 兼容目标为 API/运行时语义 + 源码重新编译（名称独立/
+兼容 shim），不是 NVIDIA 二进制兼容。
 
 ## 2. 现状与源码落点
 
@@ -49,20 +57,30 @@ cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、多卡集�
   `foundation/rhetsim-virtio-api`（PCIe endpoint attach、DmaPort/IOMMU）、
   `DmaPortGuestMem`、`rhetsim-riscv-isa`（指令解码）、evidence/checker、
   `x86-kvm` 宿主实例与 OVMF/ACPI/PCIe root complex。
-- 设计输入：`PLAN-GPGPU-ISA`（RVV + Xgpu 草案）—— 与 Sagora GPGPU ISA/ABI
-  的关系由 `DEC-001` 决定。
+- 设计输入：`PLAN-GPGPU-ISA`（RVV + Xgpu 草案）—— `DEC-003` 已决定作为
+  Sagora v1 ISA 起点，在 `GPGPU-M0` 冻结最小 ISA/ABI/编码子集。
 
 ## 3. 技术路线与契约
 
-**待 `DEC-001` 冻结（GPGPU-M0）：**
+**按 `DEC-003` 冻结（`GPGPU-M0`）：**
 
-- **ISA/执行粒度**：建议冻结“SIMT + 向量/矩阵原语”的功能 ISA/ABI（FP16/
-  BF16/INT8 及 FP32、共享内存/barrier/原子）；功能执行器在 GPGPU 组件内用
-  Rust 实现，保留现有 RV64I 路径做 conformance；或采用/扩展
-  `PLAN-GPGPU-ISA` 草案（二选一，记录为 `DEC-001`）。
-- **LLM 目标建议**：0.5B–1.5B 开源小模型（如 Qwen2.5-0.5B-Instruct /
-  TinyLlama-1.1B）、int8/int4、短上下文/输出 16–64 token、推理模式、
-  输出与 CPU 参考对齐、无 host fallback、记录仿真耗时预算。
+- **ISA/执行模型**：Sagora v1 基于 **RVV + 自定义扩展指令**，采用
+  RISC-V hart 阵列 + 自定义指令阵列实现 GPGPU 抽象；`PLAN-GPGPU-ISA`
+  （RVV + Xgpu 草案）作为起点，在 `GPGPU-M0` 冻结最小 ISA/ABI/编码子集；
+  功能执行器在 GPGPU 组件内实现（不得 host fallback），保留现有 RV64I
+  路径做 conformance；自定义指令/执行器需提供面向大模型的粗粒度矩阵/张量
+  原语。长期 Sagora v2 为自有 Sagora PTX-like + Sagora SASS-like 的双层 ISA
+  完整 GPGPU 架构（架构/语义对标 NVIDIA，名称/编码/实现独立；post-v1.0，
+  不阻塞当前交付）。
+- **CUDA 兼容边界**：API/运行时语义 1:1 对标（名称独立，必要时兼容头文件/
+  shim 支持源码迁移）；支持 CUDA 源码重新编译到 Sagora v1/v2 后端；不做
+  NVIDIA PTX/SASS 二进制兼容或指令编码逐条复刻；合规按 `DEC-010`。
+- **LLM 目标**：**70B 级开源大模型推理**；**多卡**（先单实例 2 对：
+  2 GPGPU + 2 DPU）；**短上下文、短输出**用于功能对齐与可复现（不限制真实
+  上下文能力）；**只做推理，不做训练**；输出与 CPU/参考实现对齐、无 host
+  fallback、记录仿真耗时。小模型仅作 bring-up/smoke/CI，不作为能力上限；
+  具体模型族、量化方式、精确上下文/输出 token 数、卡数/仿真耗时预算在
+  `GPGPU-M0` 冻结。
 - **Kernel/驱动 ABI**：kernel 入口/参数/内存空间（global VRAM/shared）、
   命令队列/doorbell/completion/MSI-X 布局、UAPI 版本；guest 驱动与用户态
   运行时边界。
@@ -84,18 +102,19 @@ cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、多卡集�
 
 | 里程碑 | 对应 REL | 主要工作包 | 出口 |
 |---|---|---|---|
-| `GPGPU-M0` 契约冻结 | `REL-M0` | `DEC-001` 落档；ISA/ABI、寄存器/队列/UAPI、内存空间、LLM 验收矩阵、驱动/运行时切分 | 契约评审通过；测试向量/参考输入就绪 |
+| `GPGPU-M0` 契约冻结 | `REL-M0` | `DEC-003` 落档；ISA/ABI、寄存器/队列/UAPI、内存空间、LLM 验收矩阵、驱动/运行时切分 | 契约评审通过；测试向量/参考输入就绪 |
 | `GPGPU-M1` 6.1 单卡 EP 闭环 | `REL-M4` | 执行引擎升级（多 SM/SIMT/向量原语/共享内存/原子/异步队列）；PCIe function；guest 驱动 + 最小运行时 | `lspci`/驱动 probe、`dmesg` 干净；最小 kernel 结果与参考一致；evidence+CI |
-| `GPGPU-M2` 6.2 软件栈 + LLM | `REL-M4` | 编译器/运行时/算子/模型加载；固定 LLM 端到端；对齐与耗时记录 | 一条命令可复现；输出与 CPU 参考对齐；证明无 host fallback；模型/配置 hash+evidence |
-| `GPGPU-M3` 6.3 VRAM peer/GPUDirect | `REL-M5` | VRAM 导出/peer memory 契约；`TranslationDomain`/`DmaPort` 绑定；与 `PLAN-RDMA` 1:1 联调 | 与 DPU RDMA 的 1:1 读写测试通过；证据归档 |
+| `GPGPU-M2` 6.2 软件栈 + LLM | `REL-M4` | 编译器/运行时/算子/模型加载；70B 级开源大模型（多卡、短上下文短输出、仅推理）端到端；对齐与耗时记录 | 一条命令可复现；输出与 CPU/参考实现对 align；证明无 host fallback；模型/配置 hash+evidence |
+| `GPGPU-M3` 6.3 VRAM peer/GPUDirect | `REL-M5` | VRAM 导出/peer memory 契约；`TranslationDomain`/`DmaPort` 绑定；与 `PLAN-RDMA` 原生 PCIe RDMA 网络 PF 1:1/多卡联调（先 2 对） | 与 DPU RDMA 的 1:1/多卡读写测试通过；证据归档 |
 | `GPGPU-M4` 发布硬化 | `REL-M8` | 公开资产/模型获取方式、CI、支持矩阵、已知限制 | 场景 6 标为 Supported/Preview 的验收包 |
 
 ## 5. 验收标准与证据
 
 - **6.1**：`lspci -nn` 枚举 GPGPU function；驱动 probe 成功、`dmesg` 无错误；
   队列/DMA/MSI-X/FLR/IOMMU 基础回归通过；最小 kernel 输出与参考一致。
-- **6.2**：固定模型/量化/提示与生成 token 数可复现；输出与 CPU 参考在容差
-  内；日志证明计算在建模 GPGPU 上执行（无 host fallback）；记录仿真耗时。
+- **6.2**：固定 70B 级模型/量化/提示与短输出可复现；多卡路径功能正确；
+  输出与 CPU/参考实现在容差内；日志证明计算在建模 GPGPU 上执行（无 host
+  fallback）；记录仿真耗时。
 - **6.3**：与 `PLAN-RDMA` 联调时 VRAM MR 可注册，RDMA READ/WRITE 直读/写
   VRAM 数据一致，越界/权限错误按契约拒绝。
 - **证据**：命令输出、驱动/固件日志、模型/配置 hash、对齐报告、CI 记录、
@@ -105,22 +124,23 @@ cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、多卡集�
 
 - `PLAN-RDMA`（[`rdma.md`](rdma.md)）：GPUDirect VRAM peer memory、MR/
   IOMMU/`DmaPort` 契约；6.3 验收需 `REL-M5` 与 RDMA 侧同步。
-- `PLAN-DPU`（[`dpu.md`](dpu.md)）：DPU Gen2 2a 的 RDMA function 作为配对
-  设备；1:1 / 多卡拓扑。
+- `PLAN-DPU`（[`dpu.md`](dpu.md)）：DPU **Gen2**（BlueField-2 strict）的
+  原生 PCIe RDMA 网络 PF + GPUDirect RDMA 作为配对设备；先 1:1，再多卡
+  （先 2 对：2 GPGPU + 2 DPU）。
 - Leo-Linux：guest 内核驱动、发行版/initramfs、工具链适配。
 - 模拟器公共底座：`rhetsim-pci`、`rhetsim-virtio-api`、DMA/IOMMU、
   evidence/checker；`x86-kvm-gpgpu` 实例。
-- `PLAN-GPGPU-ISA`：ISA 设计输入，结论并入 `DEC-001`。
+- `PLAN-GPGPU-ISA`：ISA 设计输入，结论并入 `DEC-003`。
 
 ## 7. 风险与缓解
 
 | 风险 | 缓解 |
 |---|---|
-| ISA/编译器/算子/模型适配范围膨胀 | `GPGPU-M0` 先冻结最小 ISA/ABI 与 LLM 口径（`DEC-001`）；优先复用开源推理栈；固定模型/量化/token 数 |
-| 功能模拟器跑 LLM 过慢 | 向量/矩阵原语粗粒度执行；固定小模型/短输出；记录并公开耗时预算，不做性能签核 |
+| ISA/编译器/算子/模型适配范围膨胀 | `GPGPU-M0` 先冻结最小 ISA/ABI 与 LLM 口径（`DEC-003`）；优先复用开源推理栈；固定 70B 级模型/量化/短 token 数；Sagora v2 规划后置 |
+| 功能模拟器跑 70B 大模型过慢 | 向量/矩阵原语粗粒度执行；短上下文/短输出功能验收；多卡分片与 2 对先行；记录并公开耗时预算，不做性能签核 |
 | PCIe/DMA/IOMMU/FLR 与驱动契约不一致 | 复用 `rhetsim-pci`/`DmaPortGuestMem`；先最小 kernel 再全栈；把 FLR/DMA/IOMMU 纳入回归 |
 | 与 RDMA 侧 peer memory 语义分歧 | `GPGPU-M0`/`RDMA-M0` 共同冻结 MR/IOMMU/`DmaPort` 契约，1:1 先行 |
-| 公开资产/模型许可证或获取问题 | 固定可公开获取的模型/量化与 hash；脚本化下载/校验；标注手动支持驱动 |
+| 公开资产/模型许可证或获取问题 | 固定可公开获取的 70B 级模型/量化与 hash；脚本化下载/校验；标注手动支持驱动 |
 
 ## 8. 排期与状态引用
 
@@ -131,11 +151,12 @@ cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、多卡集�
   重复 live 状态，执行状态只由
   [`../../status/status.json`](../../status/status.json) 表达。
 
-## 9. 附录：`rhetsim-gpgpu-hetero` → `rhetsim-gpgpu-sagora` 命名与兼容性影响清单（DEC-001 输入）
+## 9. 附录：`rhetsim-gpgpu-hetero` → `rhetsim-gpgpu-sagora` 命名与兼容性影响清单（DEC-003 输入）
 
 > 状态：**已实施** · 2026-12-23 · 方案 A（全量重命名，不保留兼容别名）。
-> 本清单记录重命名前的现状与决策输入；`DEC-001` 的 ISA/执行粒度/LLM
-> 目标部分仍待确认。
+> 本清单记录重命名前的现状与决策输入；`DEC-003` 的 ISA/执行粒度/LLM
+> 目标部分已于 2026-12-25 决策（方案 B / Sagora v1 RVV+Xgpu、v2 自有双层
+> ISA、70B 级多卡推理）。
 
 ### 9.1 结论摘要
 
@@ -144,13 +165,13 @@ cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、多卡集�
 - **不能只改目录名**：`rhetsim-gpgpu-hetero` 同时是 Rust crate 名、
   manifest 公开 **component kind**、平台 device project/SoC 名和实例
   `devices = ["hetero"]` 引用；必须成套决定。
-- **建议在 `DEC-001` 中二选一**：
+- **建议在 `DEC-003` 中二选一**：
   - **方案 A（现有模型即 Sagora 参考模型）**：完整重命名 crate、kind、
     platform device project、实例/测试/文档；旧 kind/旧 device 名是否保留
     迁移期别名单独决定（见 §9.3）。
   - **方案 B（旧模型保留为 legacy/conformance 组件）**：保留
     `rhetsim-gpgpu-hetero`；另建 `rhetsim-gpgpu-sagora` 作为正式 Sagora
-    模型（共享/新增 model API 由 `DEC-001` 定）。
+    模型（共享/新增 model API 由 `DEC-003` 定）。
 - **不建议**：只把目录/包名改成 `rhetsim-gpgpu-sagora` 而保留 kind
   `rhetsim-gpgpu-hetero` 或 platform project `hetero`，收益有限且代码名与
   公开契约不一致。
@@ -171,10 +192,10 @@ cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、多卡集�
 | Conformance inventory | `tests/conformance_coverage.toml`（`kind = "rhetsim-gpgpu-hetero"`，suite `components/accel-gpgpu/conformance.rs`） | kind 与 catalog 一致更新；suite 是否重命名按测试命名决定 | `conformance-inventory` 门禁会把 catalog 与清单逐项比对，漏改即失败 |
 | 架构/依赖门禁 | `scripts/check-component-deps.sh`（`ARCH_DEP_ALLOWLIST` 的 `rhetsim-gpgpu-hetero -> rhetsim-riscv-isa`）；`scripts/check-arch-contracts.py` self-test fixture 中 kind 字符串；`scripts/lib/check_cpu_mod_invariants.py` fixture 路径；dev-platform `scripts/tests/a4-closeout.sh`（`-p rhetsim-gpgpu-hetero` 与 descriptor grep） | 包名/路径/kind 同步更新；fixture 期望串更新 | 自测（`--self-test`）与 closeout 脚本都要跑；`rhetsim-riscv-isa` 的架构耦合 allowlist 不能漏 |
 | 模拟器 live 文档 | `README.md`、`README.zh-CN.md`、`platforms/README.md`、`docs/architecture/layering.md`、`docs/guides/use-case-handbook.md`、`docs/guides/use-case-handbook.zh-CN.md` | 更新 crate/kind/project 名与路径 | 保持中英文对照一致；`check-doc-crates.py` 校验 workspace crate 列表 |
-| dev-platform live 文档 | `docs/plans/projects/gpgpu.md`、`docs/plans/master-plan.md`（§1 场景 6、源码落点、`REL-M4`）、`docs/plans/decisions.md`（DEC-001 背景）、`docs/project-map.md` | 更新名称、源码落点与里程碑描述 | 本附录在决策后保留为历史输入；不要重写其他无关计划 |
+| dev-platform live 文档 | `docs/plans/projects/gpgpu.md`、`docs/plans/master-plan.md`（§1 场景 6、源码落点、`REL-M4`）、`docs/plans/decisions.md`（DEC-003 背景）、`docs/project-map.md` | 更新名称、源码落点与里程碑描述 | 本附录在决策后保留为历史输入；不要重写其他无关计划 |
 | 历史/收口资料 | `docs/reviews/2026-12-21-simulator-review.md`、`docs/reviews/2026-12-22-pluggability-architecture-review.md`、`docs/memory/archive/sim-legacy/cli-ux-plan-2026-12.md`、`docs/memory/membus-spec.md` 等 | 建议保留原记录作为时间快照；如需检索，可在发布/迁移说明中注明旧名映射 | 不要批量改写历史证据中的旧名称 |
 
-### 9.3 兼容性决策点（需 `DEC-001` 明确）
+### 9.3 兼容性决策点（需 `DEC-003` 明确）
 
 1. **组件身份**：现有 RV64I host 侧模型是直接升级为 Sagora 参考模型，还是
    保留为独立的 legacy/conformance 组件？若是后者，不重命名现有 crate，
@@ -205,15 +226,15 @@ cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、多卡集�
 - `hetero-riscv-soc`、`x86-kvm-dpu`、dev-platform `test hetero-soc` 等
   DPU/异构 SoC 名称。
 
-### 9.5 若 `DEC-001` 选择方案 A（完整重命名）的实施顺序与验收
+### 9.5 若 `DEC-003` 选择方案 A（完整重命名）的实施顺序与验收
 
-1. 先落档 `DEC-001`：明确 kind 是否改名、兼容别名策略、platform project
+1. 先落档 `DEC-003`：明确 kind 是否改名、兼容别名策略、platform project
    是否同步改名。
 2. 单批次提交（或拆为 crate/kind 与 platform/docs 两个 commit）：
    - 重命名 crate/package/import、workspace/builtin/lock、kind、evidence
      路径、platform device project/embedded table、instance machine、
      tests/conformance inventory、gates/closeout 脚本；
-   - 更新 live docs 与 `DEC-001`/计划引用；历史文档保留。
+   - 更新 live docs 与 `DEC-003`/计划引用；历史文档保留。
 3. 验证：
    - `cargo fmt --check`、受影响 crate clippy `-D warnings`、全 workspace
      `cargo test --workspace --no-fail-fast`；

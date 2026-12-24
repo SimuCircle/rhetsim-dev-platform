@@ -11,7 +11,7 @@ metadata:
 
 > 状态：**提案（proposed）· 2026-12-22**。依据 [`roadmap.md`](roadmap.md)
 > （`PLAN-REL`）派生，回答“如何达成”；规划级范围/版本/时间窗以 roadmap 为准。
-> 决策见 [`decisions.md`](decisions.md)（`DEC-001`–`DEC-006` 待冻结；`DEC-007` 已决策）。
+> 决策见 [`decisions.md`](decisions.md)（`DEC-001`–`DEC-008` 已 decided；`DEC-009`、`DEC-010` 待冻结）。
 >
 > 基线：dev-platform `v0.4.1`，模拟器 pin `72cc7fb0`。范围：**功能模拟器**
 > （functional）口径；估算基准：**1 名主程 + AI 协作**，复用现有底座，每阶段
@@ -28,13 +28,13 @@ metadata:
 |---|---|---|
 | **1. x86-kvm** | ✅ `x86-kvm` 实例完整：OVMF+ACPI、virtio-pci、virtio-iommu、SR-IOV/vDPA、热插拔；`x86-kvm-dpu` 已有 baremetal/inner/shell/vdpa/sriov/virtio 场景 | 发布工程：OVMF/镜像目前是宿主本地资产；P3 consumer CI 与 P4 发布自动化/运行隔离已收口 |
 | **2. K230 嵌入式 AI** | ✅ K1–K8 能力 + K4 门禁：C908 双核、Linux+RT-Smart、KPU/AI2D 功能/性能模型、媒体链 | 公开可复现资产：vendor K230 SDK v2.0 / 官方 SD 镜像 / kmodel 不在 `./run.sh fetch` 里，需要获取脚本+hash 或公开替代 |
-| **3. RISC-V server（Spinel）** | ✗ 只有 `riscv-virt` 2-hart；PLIC/CLINT/Sstc 有，AIA 明确未实现（CSR trap），无 H 扩展/SMMU/NUMA server 拓扑 | 需要新建 `spinel` 平台/实例、多域参考拓扑、多核 SMP 启动、server 基线定义；`riscv-virt` 的 virtio-pci 路径未接通（文档要求用 virtio-mmio） |
-| **4. ARM server** | ◐ `rhetsim-cpu-arm` 有 AArch64 执行 + cortex-a53/57/72 profile，ARM64 Linux DTB boot 测试存在 | 无 Neoverse N1、无 ARM ACPI describer、无 OVMF/fw_cfg MMIO/PSCI、无 GICv3 ITS/LPI、无 SMMU、无 M6g 平台/实例；`projects/arm-m6g.md` 的 `ARM-S0`–`ARM-S6` 已写好但未执行 |
-| **5. x86-kvm + Sapphire DPU** | ◐ `rhetsim-dpu-sapphire` 是 composite endpoint：func0=`RiscvSocDevice`（内部 4-hart RISC-V 控制域 + DRAM/CLINT/PLIC/UART/virtio SRAM/service/doorbell），可选 func1=`virtio-blk`（SRAM 或 inner Linux），已有 SR-IOV VF virtio-net；有自研 `hetero_pci.ko` + UAPI | **缺 Corundum NIC 组件**（无寄存器/队列/descriptor/DMA/MSI-X/包数据面）；host-visible virtio-net 只有 VF，没有 PF；Gen1 的 func0 应是 Corundum PF 而非 RiscvSocDevice；无 RDMA/RoCE、VIRTIO-RDMA、virtio-nvme、GPUDirect、e-switch |
-| **6（6.1/6.2）. x86-kvm + Sagora GPGPU** | ✗ `rhetsim-gpgpu-sagora` 约 1.4k 行：host 侧功能/解析模型，MMIO 寄存器 + VRAM，SIMT warp（4 线程，2 SM，RV64I 整数子集，无 FP/向量/共享内存/barrier/原子），上限 65536 线程/1M steps；`x86-kvm-gpgpu` 实例 README 明确“无 PCIe function、无 guest driver” | 需要：PCIe EP 化、真 SIMT/向量/矩阵 ISA 与共享内存/同步、FP16/BF16/INT8、队列/doorbell/MSI-X/DMA/FLR/IOMMU、guest 驱动、编译器/运行时/算子库、模型加载与开源小模型端到端；当前模型无法承担 LLM |
-| **6（6.3）. 多卡 GPGPU over DPU RDMA** | ✗ 仓库无任何 RDMA/RoCE/virtio-rdma/virtio-nvme 代码；仅有 virtio-net 的 null/loopback/user/tap/socket 后端、DmaPort/TranslationDomain、SR-IOV/FLR 可复用 | VIRTIO-RDMA 规范+设备+RDMA 引擎、Linux 驱动+rdma-core provider、GPGPU VRAM peer memory/GPUDirect、多卡虚拟链路 |
-| **共性底座（内置组件与机制）** | ✅ Component Kit（内置 `ComponentClass` 全能力）、启动期动态插件 ABI v1 简单设备、Domain/ExecutionScope/Boundary、`PciHost`/`PciFunction`/multifunction/SR-IOV/FLR、virtio 现代 PCI+virtqueue、ACPI/FDT、DMA/IOMMU、evidence/replay/checker、CLI/QMP；Session IP 注册/live 计数与 `<unit-id>.dma` `DmaPort`/`TranslationDomain` 绑定已闭合；2026-12-22 评审 5 批次已收口 | 非 x86 PCIe：`rhetsim-bus-pci` 通用 ECAM/MMIO/DT 和 generic virtio-pci attach 有，但 `VirtioPciHost::attach_pcie_endpoint` 只有 x86 KVM 实现，ARM/RISC-V 挂 DPU/GPGPU 需要补；外部 IP 的 DT/ACPI、ModelDesc/evidence、复合/PCIe/CPU ABI 属 ABI v2（`DEC-007`，不阻塞 v1.0） |
-| **外部 IP（ABI v1，DEC-007）** | ✅ 外部动态 IP 简单设备：显式 `ip.toml`、MMIO/IRQ/DMA/简单 memory、Functional fidelity、Session `ip load/unload` 与 live instance 计数、`<unit-id>.dma` `DmaPort`/`TranslationDomain` 绑定（平台有边界无匹配时 fail-closed）；DPU/GPGPU/Corundum/CPU 首版按内置参考模型交付 | ✗ `ComponentBehavior`/`SystemDescriber`（DT/ACPI）、`ModelDesc`/evidence/metrics、timer/async/生命周期与 PCIe endpoint/composite/executable、CPU/exec ABI 属 ABI v2（post-v1.0，`DEC-007` 触发）；非 Functional fidelity 在 v1 load 阶段拒绝 |
+| **3. RISC-V server（riscv-virt → Spinel）** | ✗ 只有 `riscv-virt` 2-hart；PLIC/CLINT/Sstc 有，AIA 明确未实现（CSR trap），无 H 扩展/SMMU/NUMA server 拓扑 | **Step 1 `riscv-virt`（REL-M7）**：完整 QEMU RISC-V virt 功能规格（`rv64`/`rv32`/`max`、512 CPU/4 sockets、CLINT/ACLINT、PLIC/AIA APLIC/IMSIC、8 virtio-mmio、PCIe/ECAM/MMIO、fw_cfg/flash/UART/RTC、ACPI/DT、OpenSBI/Linux SMP、SYS IOMMU）；**Step 2 Spinel（post-v1.0）**：多域/多 socket 拓扑、域间互联/内存窗口、Spinel 平台/实例、专属设备（复用 Step 1；`PLAN-RVSRV` / `DEC-008`） |
+| **4. ARM server（aarch64-virt → M6g.metal）** | ◐ `rhetsim-cpu-arm` 有 AArch64 执行 + cortex-a53/57/72 profile，ARM64 Linux DTB boot 测试存在 | **Step 1 `aarch64-virt`（REL-M6）**：无完整 QEMU ARM virt 平台（`cortex-a72`/`neoverse-n1`/`neoverse-n2`/`max`、OVMF/ACPI/fw_cfg/PSCI/GICv2/v3/v4/ITS/LPI、32 virtio-mmio、PCIe/ECAM/MMIO/highmem、SMMUv3、CXL/DIMM、512 CPU/highmem、ACPI/DT）；**Step 2 M6g.metal（post-v1.0）**：Graviton2/M6g 平台、64 核/256 GiB 规格、NVMe/EBS、ENA、M6g 实例/拓扑（复用 Step 1 N1/PCIe/ITS；`PLAN-ARM-M6G` / `DEC-006`） |
+| **5. x86-kvm + Sapphire DPU** | ◐ `rhetsim-dpu-sapphire` 是 composite endpoint：func0=`RiscvSocDevice`（内部 4-hart RISC-V 控制域 + DRAM/CLINT/PLIC/UART/virtio SRAM/service/doorbell），可选 func1=`virtio-blk`（SRAM 或 inner Linux），已有 SR-IOV VF virtio-net；有自研 `hetero_pci.ko` + UAPI | **缺 Corundum NIC 组件**（无寄存器/队列/descriptor/DMA/MSI-X/包数据面）；host-visible virtio-net 只有 VF，没有 PF；Gen1 的 func0 应是 Corundum PF 而非 RiscvSocDevice；无 Gen2 的 PCIe switch/管理 function/NVMe emulation/virtio-net PF/原生 PCIe RDMA/GPUDirect，无 Gen3 multi-host/virtio-fs/e-switch |
+| **6（6.1/6.2）. x86-kvm + Sagora GPGPU** | ✗ `rhetsim-gpgpu-sagora` 约 1.4k 行：host 侧功能/解析模型，MMIO 寄存器 + VRAM，SIMT warp（4 线程，2 SM，RV64I 整数子集，无 FP/向量/共享内存/barrier/原子），上限 65536 线程/1M steps；`x86-kvm-gpgpu` 实例 README 明确“无 PCIe function、无 guest driver” | 需要：PCIe EP 化、真 SIMT/向量/矩阵 ISA 与共享内存/同步、FP16/BF16/INT8、队列/doorbell/MSI-X/DMA/FLR/IOMMU、guest 驱动、编译器/运行时/算子库、模型加载与 70B 级开源大模型推理（多卡、短上下文短输出、仅推理）；当前模型无法承担 LLM |
+| **6（6.3）. 多卡 GPGPU over DPU RDMA** | ✗ 仓库无任何 RDMA/RoCE/原生 PCIe RDMA 网络 PF/RDMA 引擎代码；仅有 virtio-net 的 null/loopback/user/tap/socket 后端、DmaPort/TranslationDomain、SR-IOV/FLR 可复用 | 原生 PCIe RDMA 网络 PF + RDMA 引擎、Linux 手动驱动+rdma-core provider、GPGPU VRAM peer memory/GPUDirect、多卡虚拟链路 |
+| **共性底座（内置组件与机制）** | ✅ Component Kit（内置 `ComponentClass` 全能力）、启动期动态插件 ABI v1 简单设备、Domain/ExecutionScope/Boundary、`PciHost`/`PciFunction`/multifunction/SR-IOV/FLR、virtio 现代 PCI+virtqueue、ACPI/FDT、DMA/IOMMU、evidence/replay/checker、CLI/QMP；Session IP 注册/live 计数与 `<unit-id>.dma` `DmaPort`/`TranslationDomain` 绑定已闭合；2026-12-22 评审 5 批次已收口 | 非 x86 PCIe：`rhetsim-bus-pci` 通用 ECAM/MMIO/DT 和 generic virtio-pci attach 有，但 `VirtioPciHost::attach_pcie_endpoint` 只有 x86 KVM 实现，ARM/RISC-V 挂 DPU/GPGPU 需要补；外部 IP 的 DT/ACPI、ModelDesc/evidence、复合/PCIe/CPU ABI 属 ABI v2（`DEC-001`，不阻塞 v1.0） |
+| **外部 IP（ABI v1，DEC-001）** | ✅ 外部动态 IP 简单设备：显式 `ip.toml`、MMIO/IRQ/DMA/简单 memory、Functional fidelity、Session `ip load/unload` 与 live instance 计数、`<unit-id>.dma` `DmaPort`/`TranslationDomain` 绑定（平台有边界无匹配时 fail-closed）；DPU/GPGPU/Corundum/CPU 首版按内置参考模型交付 | ✗ `ComponentBehavior`/`SystemDescriber`（DT/ACPI）、`ModelDesc`/evidence/metrics、timer/async/生命周期与 PCIe endpoint/composite/executable、CPU/exec ABI 属 ABI v2（post-v1.0，`DEC-001` 触发）；非 Functional fidelity 在 v1 load 阶段拒绝 |
 
 源码落点（便于开工时直接定位）：
 
@@ -59,11 +59,12 @@ metadata:
 - 场景 1–6（场景 6 含 6.1 / 6.2 / 6.3）全部**端到端功能闭环**，并明确分级
   `Supported / Preview / Planned`；
 - 主流开源软件栈直接跑：OpenSBI/U-Boot/OVMF/ACPI/DT、Linux 发行版、
-  `virtio-net`/`virtio-blk`、`rdma-core`/`perftest`、开源小模型推理；个别
-  必要驱动以“手动支持驱动”清单化，源码/ABI/构建脚本公开；
+  `virtio-net`/`virtio-blk`/NVMe、`rdma-core`/`perftest`、70B 级开源大模型
+  推理（多卡、短上下文短输出、仅推理）；个别必要驱动以“手动支持驱动”
+  清单化，源码/ABI/构建脚本公开；
 - DPU 路径是真实 PCIe 语义（无绕过 PCIe/MMIO/DMA/中断的模型后门）；
-  LLM 计算确实在建模 GPGPU 上执行（非 host fallback），固定模型/量化/
-  上下文/输出与 CPU 参考对齐；
+  LLM 计算确实在建模 GPGPU 上执行（非 host fallback），固定 70B 级模型/量化/
+  短上下文/短输出与 CPU/参考实现对 align；
 - 每个支持场景有：公开资产或获取方式+hash、一条命令可复现脚本、CI
   （无 skip-as-pass）、证据包/日志、已知限制；
 - 对外定位：功能模拟器；性能/cycle-accurate/FPGA 是后续阶段（Non-goals
@@ -77,27 +78,32 @@ metadata:
 |---|---|
 | **WS-FOUND** 公共底座与契约（PCIe/virtio/IOMMU/DMA/证据/平台） | `REL-M0` 及全程支撑 |
 | **WS-REL** 发布工程与公开资产（CI、OVMF/镜像/rootfs 资产、容器） | `REL-M0`、`REL-M1`、`REL-M8` |
-| **WS-DPU** Corundum NIC + Sapphire DPU（含 2a 集成） | `REL-M2`、`REL-M3`、`REL-M5` |
-| **WS-GPG** Sagora GPGPU（6.1/6.2） | `REL-M4`、`REL-M5`（6.3 对接） |
-| **WS-RDMA** VIRTIO-RDMA / virtio-nvme / GPUDirect / 多卡 | `REL-M5` |
-| **WS-ARM** ARM server（M6g.metal） | `REL-M6` |
-| **WS-RVSRV** RISC-V server（Spinel） | `REL-M7` |
+| **WS-DPU** Corundum NIC + Sapphire DPU（Gen1 最小基线 → Gen2 BlueField-2 strict → Gen3 BlueField-3 strict post-v1.0） | `REL-M2`、`REL-M3`、`REL-M5` |
+| **WS-GPG** Sagora GPGPU（6.1/6.2，70B 级多卡推理） | `REL-M4`、`REL-M5`（6.3 对接） |
+| **WS-RDMA** 原生 PCIe RDMA 网络 PF / GPUDirect / 多卡 | `REL-M5` |
+| **WS-ARM** ARM server：Step 1 `aarch64-virt`（REL-M6）+ Step 2 M6g.metal（post-v1.0） | `REL-M6`、post-v1.0 |
+| **WS-RVSRV** RISC-V server：Step 1 `riscv-virt`（REL-M7）+ Step 2 Spinel（post-v1.0） | `REL-M7`、post-v1.0 |
 | **WS-COMPLIANCE** 合规、许可与品牌 | `REL-M0`、`REL-M8` |
 
 ### REL-M0 — 收口、契约冻结与发布地基（约 3–4 周，2027-01）
 
 - 把 2026-12-22 评审已收口项固化为回归基线；P7 做决策（P3 consumer CI 与
   P4 发布自动化/运行隔离已收口）。
-- 冻结 6 组契约/决策（见 [`decisions.md`](decisions.md)）：DPU Gen1 布局与
-  Corundum 版本/驱动（`DEC-002`）；GPGPU ISA/执行/ABI 与 LLM 目标
-  （`DEC-001`）；VIRTIO-RDMA/GPUDirect（`DEC-003`）；ARM M6g 与 RISC-V
-  Spinel 的 server 基线（`DEC-004`）；发布节奏（`DEC-005`）与合规/命名
-  （`DEC-006`）；外部 IP ABI v1 边界与 ABI v2 工作流（`DEC-007`，已决策，
-  落档并固化为回归）。
+- 冻结/确认 6 组契约/决策（见 [`decisions.md`](decisions.md)）：DPU 代际
+  布局（Gen1 最小基线/Gen2 BlueField-2 strict/Gen3 BlueField-3 strict
+  post-v1.0）与 Corundum 版本/驱动（`DEC-002`，已 decided）；GPGPU
+  ISA/执行/ABI 与 LLM 目标（70B 级多卡、短上下文短输出、仅推理，
+  `DEC-003`，已 decided）；原生 PCIe RDMA 网络 PF/GPUDirect（`DEC-004`，
+  已 decided）；ARM `aarch64-virt` server 范围（`DEC-005`，已 decided）；
+  ARM M6g.metal 完整对标（`DEC-006`，已 decided）；RISC-V `riscv-virt`
+  server 范围（`DEC-007`，已 decided）；RISC-V Spinel 自定义 server 范围
+  （`DEC-008`，已 decided）；发布节奏（`DEC-009`）与合规/命名（`DEC-010`）；
+  外部 IP ABI v1 边界与 ABI v2 工作流（`DEC-001`，已 decided，落档并固化
+  为回归）。
 - 发布资产可重复化：x86 OVMF 构建脚本（目前是缓存文件）、AlmaLinux/
   kernel/rootfs 获取脚本+hash、K230 vendor 资产方案、容器/Quick Start
   骨架、公开 CI。
-- **出口**：契约文档评审通过；`DEC-001`–`DEC-007` 落档（`DEC-007` 已 decided）；干净环境 CI 基线绿。
+- **出口**：契约文档评审通过；`DEC-001`–`DEC-010` 落档（`DEC-001`–`DEC-008` 已 decided；`DEC-009`、`DEC-010` 待定）；干净环境 CI 基线绿。
 
 ### REL-M1 — 开发者预览 v0.1（2–3 周，与 REL-M0 尾部并行）
 
@@ -141,9 +147,11 @@ metadata:
   virtio-blk `fio`/文件系统/rootfs、FLR 隔离；证据+CI。
 - **出口**：[`projects/dpu.md`](projects/dpu.md) Gen1 exit
   criteria 全过；可作 **Hero Release v0.5**。
-- 拆出并后置：DPU Gen2 拆为 **2a**（VIRTIO-RDMA/virtio-nvme + GPUDirect +
-  最小 RoCE，发布必需）和 **2b**（VF/多 PF、PCIe switch/热插拔、
-  e-switch/representor、RShim/管理面，Preview/后续），避免阻塞。
+- 后续 **Gen2（BlueField-2 strict host-visible baseline）**：PCIe switch、
+  RShim-like 管理 function、virtio-net/blk/NVMe emulation PF/VF（static/
+  hotplug PF + SR-IOV VF + SF representor）、原生 PCIe RDMA 网络 PF +
+  GPUDirect RDMA；**multi-host 放 Gen3（post-v1.0）**。Gen2 的 RDMA/GPUDirect
+  验收与 `REL-M5` 对齐。
 
 ### REL-M4 — Sagora GPGPU 6.1/6.2（16–24 周，最长路径；REL-M0 先做 ISA/驱动 spike）
 
@@ -161,56 +169,82 @@ metadata:
   - 编译器/运行时/算子/模型加载：优先复用开源推理栈的后端适配（例如
     ggml/llama.cpp 或等价路径）并补齐 transformer 必需算子（GEMM、
     Attention、RoPE、RMSNorm、Softmax、采样、tokenizer/模型加载），或最小
-    自有编译器/算子集——REL-M0 定（`DEC-001`）；
-  - 固定一个开源小模型（建议 0.5B–1.5B，如 Qwen2.5-0.5B /
-    TinyLlama-1.1B，int8/int4，短上下文+16–64 token 生成），在建模 GPGPU
-    上端到端推理，输出与 CPU 参考对齐，声明仿真耗时预算，证明无 host
-    fallback；VRAM 导出/peer memory 接口为 6.3 准备；
-  - **出口**：**v0.8 GPGPU Sagora Release**，GPGPU LLM 端到端证据+CI。
+    自有编译器/算子集——REL-M0 定（`DEC-003`）；
+  - 固定 **70B 级开源大模型推理**目标（多卡、短上下文、短输出用于功能对齐
+    与可复现；仅推理；具体模型族/量化/token 数/卡数/仿真耗时预算在
+    `GPGPU-M0` 冻结），在建模 GPGPU 上端到端推理，输出与 CPU/参考实现
+    对齐，证明无 host fallback；VRAM 导出/peer memory 接口为 6.3 准备；
+    多卡路径与 `REL-M5` 协同验收；
+  - **出口**：**v0.8 GPGPU Sagora Release**，GPGPU LLM（70B 级多卡推理）
+    端到端证据+CI。
 
-### REL-M5 — RDMA / VIRTIO-RDMA + GPUDirect + 多卡（10–16 周，依赖 REL-M3 + REL-M4；REL-M1 起可先并行做 spec）
+### REL-M5 — 原生 PCIe RDMA 网络 PF + GPUDirect + 多卡（10–16 周，依赖 REL-M3 + REL-M4；REL-M1 起可先并行做 spec）
 
-- **REL-M5a**：vFabricHub 出 `VIRTIO-RDMA v0.1` 规范 + 设备模型（modern
-  virtio-pci，virtqueue/控制队列；RDMA 引擎支持 RoCEv2 风格 RC QP、MR/
-  MKEY、RDMA READ/WRITE、CQ/事件、错误/复位语义）；虚拟链路/switch（复用
-  virtio-net 的 loopback/socket 后端思路，先单实例内多 DPU）。
+- **DPU Gen2（BlueField-2 严格 host-visible baseline）**：把 PCIe switch、
+  RShim-like 管理 function、virtio-net/blk/NVMe emulation PF/VF（含
+  hotplug PF/SR-IOV VF/SF representor）与网络 PF 的原生 PCIe RDMA 能力
+  集成到 Gen2；multi-host 明确放 Gen3（post-v1.0）；Gen2 的 RDMA/GPUDirect
+  验收与以下 `REL-M5a`–`M5c` 对齐。
+- **REL-M5a**：原生 PCIe RDMA 网络 PF + RDMA 引擎契约/设备模型（自有
+  Vendor/Device ID、PCIe config/BAR/MSI-X/队列/doorbell/UAPI；RDMA 引擎
+  支持 RoCEv2 风格 RC QP、MR/MKEY、RDMA READ/WRITE、CQ/事件、错误/复位
+  语义）；虚拟链路/switch（loopback/socket 后端，先单实例内多 DPU）。
 - **REL-M5b**：Leo-Linux 提供手动支持的 GPL 内核模块 + `rdma-core` provider
   （libibverbs）；标准 `rdma-core`/`perftest`（`ibv_devices`、
   `ibv_rc_pingpong`、读写测试）可枚举并跑通；源码/构建脚本公开，矩阵中
   标为手动支持驱动。
 - **REL-M5c**：GPUDirect RDMA——Sagora GPGPU VRAM 经 TranslationDomain/DmaPort
   暴露为 peer memory，MR 注册后 DPU RDMA 直读/直写 VRAM；先 1:1
-  `x86-kvm + GPGPU + DPU`，再多卡：单实例内 2 对（2 GPGPU + 2 DPU）经
-  虚拟 RoCE 链路做多卡通信 workload（send/recv/allreduce 的功能正确性），
+  `x86-kvm + GPGPU + DPU`，再多卡：单实例内 **2 对（2 GPGPU + 2 DPU）**
+  经虚拟 RoCE 链路做多卡通信 workload（send/recv/allreduce 的功能正确性），
   确定性可复现；跨实例 socket 可选后补。
 - **出口**：场景 6.3 验收通过，**v0.9**。
-- 独立轨道（不阻塞 6.3）：`virtio-nvme` spec/设备/驱动约 4–8 周；可作为
-  Gen2 2a 的扩展或后续版本。
+- `VIRTIO-RDMA` 若保留仅作为内部引擎/后续演进选项，不作为 Gen2 的 BF2
+  host-visible RDMA 前端；NVMe emulation 归 DPU Gen2，virtio-fs 归
+  Gen3（post-v1.0），不再作为独立 `virtio-nvme` 轨道。
 
-### REL-M6 — ARM server（M6g.metal）（6–10 周，可与 REL-M4/REL-M5 并行）
+### REL-M6 — ARM server Step 1：aarch64-virt 完整 QEMU virt（范围较大，排期待 DEC-009 复核，可与 REL-M4/REL-M5 并行）
 
-- 按 [`projects/arm-m6g.md`](projects/arm-m6g.md)
-  的 `ARM-S0`–`ARM-S6` 执行：ARM64 OVMF `QEMU_EFI.fd` 构建+缓存清单、
-  `M6g.metal` 实例、`neoverse-n1` profile + MIDR/ID 寄存器、ARM ACPI
-  describer + fw_cfg MMIO、PSCI、`m6g-metal`/`graviton2` 平台、cpus/memory
-  可配置、AlmaLinux 10 aarch64 经 OVMF+ACPI 到 userspace、2-hart SMP、
-  PSCI 关机、自动化测试/文档。
-- **REL-M0 需定（`DEC-004`）**：基线用 `virtio-mmio` 还是 `virtio-pci`；
-  若 server 要挂 PCIe 设备，需补 **GICv3 ITS/LPI + 非 x86
-  `attach_pcie_endpoint`**（建议先交 virtio-mmio 基线，PCIe 作为明确
-  Preview/后续）。
-- **出口**：`./run.sh test m6g-metal` 通过+证据。
+- 按 [`projects/arm-virt.md`](projects/arm-virt.md) 的
+  `ARM-VIRT-S0`–`ARM-VIRT-S6` 执行：完整 QEMU ARM `virt` 功能规格
+  （`ARM-VIRT-S0` 冻结参考 QEMU 版本）——完整地址布局/machine options、
+  GICv2/v3/v4 + ITS/LPI/GICv2M、32 virtio-mmio、PCIe root complex/ECAM/
+  MMIO/PIO/highmem、SMMUv3、CXL fixed windows/root bridges、DIMM/NVDIFF
+  热插拔、512 CPU/highmem、Generic Timer/PMU、PL011/PL031/GPIO/flash、
+  ACPI/DT、PSCI、EDK2 ArmVirtQemu `QEMU_EFI.fd` + ACPI、AlmaLinux 10
+  aarch64 到 userspace；CPU 仅 AArch64 `cortex-a72`（默认）/
+  `neoverse-n1`/`neoverse-n2`/`max`（RhetSim max），不提供 32-bit
+  `cortex-a15` 默认。
+- **REL-M0 需定（`DEC-005`，已 decided）**：完整 QEMU ARM virt 功能规格；
+  Step 1 不做 32-bit AArch32/`cortex-a15`、KVM/HVF `host` CPU/加速、QEMU
+  源码移植；M6g.metal 专项留 Step 2。
+- **出口**：`./run.sh test aarch64-virt` 通过+证据；QEMU ARM virt 规格对照
+  逐项验收并记录差异。
+- **Step 2（post-v1.0）**：M6g.metal 完整对标见
+  [`projects/arm-m6g.md`](projects/arm-m6g.md)（`DEC-006`），复用 Step 1
+  PCIe/ITS/LPI/highmem，增补 Neoverse N1/Graviton2、64 核/256 GiB、
+  NVMe/EBS、ENA 与 M6g 拓扑；不阻塞 REL-M6/v1.0。
 
-### REL-M7 — RISC-V server（Spinel）（6–10 周，REL-M6 后或并行）
+### REL-M7 — RISC-V server Step 1：riscv-virt 完整 QEMU virt（范围较大，排期待 DEC-009 复核，REL-M6 后或并行）
 
-- REL-M0 冻结最小多域基线（`DEC-004`）：参考平台 `spinel`+实例、域定义
-  （如 2 domain/socket × 4 hart）、每域 CLINT/PLIC/时钟、域间内存窗口/互联
-  边界、多域 boot sequencing；Linux SMP（≥4–8 hart）+ OpenSBI/U-Boot + DT
-  到 userspace + workload；复用 Domain/ExecutionScope/Boundary。
-- 若基线需要 PCIe：补通用非 x86 PCIe host/endpoint attach
-  （`rhetsim-bus-pci` + `VirtioPciHost` 实现 + MSI 路由），可与 ARM 共享；
-  明确后置项（AIA、H 扩展/EL2、SMMU、ACPI、NUMA 深化、虚拟化）。
-- **出口**：Spinel 启动 Linux SMP+证据。
+- 按 [`projects/riscv-virt.md`](projects/riscv-virt.md) 的
+  `RV-VIRT-S0`–`RV-VIRT-S6` 执行：完整 QEMU RISC-V `virt` 功能规格
+  （`RV-VIRT-S0` 冻结参考 QEMU 版本）——最多 512 CPU/4 sockets、CPU
+  `rv64`（默认）/`rv32`/`max`、CLINT/ACLINT、PLIC、AIA `aia=none|aplic|
+  aplic-imsic` + `aia-guests`（APLIC_M/S、IMSIC M/S）、8 virtio-mmio、
+  PCIe host bridge/ECAM/PIO/MMIO/high MMIO、fw_cfg、flash 2 banks、
+  NS16550 UART、Goldfish RTC、SiFive Test、platform bus、可选
+  `riscv-iommu-sys`、ACPI（默认 on）/DT、OpenSBI + Linux SMP 到
+  userspace；默认 CPU H 扩展；不纳入 KVM/HVF `host`。
+- **REL-M0 需定（`DEC-007`，已 decided）**：完整 QEMU RISC-V virt 功能
+  规格；Step 1 不做自定义 Spinel 多域/server（Step 2 留 `PLAN-RVSRV` /
+  `DEC-008`，post-v1.0）、KVM/HVF、QEMU 源码移植。
+- **出口**：`./run.sh test riscv-virt` 通过+证据；QEMU RISC-V virt 规格
+  对照逐项验收并记录差异。
+- **Step 2（post-v1.0）**：自定义 Spinel server 见
+  [`projects/riscv-server.md`](projects/riscv-server.md)（`DEC-008`），
+  复用 Step 1 AIA/IMSIC/PCIe/ACPI/DT，增加多域/多 socket 拓扑、域间互联/
+  内存窗口、Spinel 平台/实例与专属设备；不阻塞 REL-M7/v1.0。
 
 ### REL-M8 — Release hardening / v1.0（4–6 周）
 
@@ -221,7 +255,31 @@ metadata:
   （QEMU TCG 洁净室口径、LICENSE/NOTICE、CLA/DCO、BlueField 仅架构参考
   声明、旧品牌映射）；证据包/digest；外部设计伙伴按文档复现；打 `v1.0`。
 
-### Post-v1.0 — 外部 IP ABI v2（触发式，`DEC-007`）
+### Post-v1.0 — ARM M6g.metal 完整对标（Step 2，`PLAN-ARM-M6G` / `DEC-006`）
+
+- 在完整 QEMU virt 的 `aarch64-virt` 基础上交付：Neoverse N1/Graviton2
+  profile、`m6g-metal`/`graviton2` 平台与 `M6g.metal` 实例、64 核/256 GiB
+  规格配置/ACPI/GICR/内存布局验证、NVMe/EBS 功能存储路径、ENA 功能网络
+  模型与 M6g 设备/UEFI/ACPI 拓扑；复用 Step 1 的 PCIe root complex/ECAM/
+  highmem、GICv2/v3/v4 + ITS/LPI、SMMUv3 等完整 QEMU virt 能力；
+- 明确不复制 AWS Nitro 固件/专有行为/性能/周期模型；列偏差与合规清单；
+- 不阻塞 v1.0 / `REL-M8`；具体排期待 post-v1.0 计划确认。
+
+### Post-v1.0 — RISC-V Spinel 自定义 Server（Step 2，`PLAN-RVSRV` / `DEC-008`）
+
+- 在完整 QEMU RISC-V virt 的 `riscv-virt` 基础上交付：自定义 Spinel
+  server 多 domain/socket 拓扑（建议 2 domain/socket × 4 hart，S0 冻结）、
+  每域 CLINT/PLIC/AIA/时钟、域间内存窗口/互联边界（Domain/ExecutionScope/
+  Boundary、ChannelBoundary）、多域 BootSequencer/OpenSBI/Linux SMP、
+  Spinel 平台/实例、专属设备/配置、Deterministic/FreeRunning 与 evidence；
+  复用 Step 1 AIA/IMSIC/PCIe/ACPI/DT/SYS IOMMU，缺口回补 Step 1；
+- 对照 **RISC-V Server Platform Specification 1.0** 的开放合规基线输出
+  gap 矩阵并审计/补齐（RVA23S64、AIA/IMSIC、IOMMU+RIMT、PCIe RC/ACS/
+  AER/DPC、RAS/RERI、UEFI+ACPI BRS-I、Secure Boot/TPM 2.0、可管理性）；
+- 明确后置/按需：SMMU 深化、NUMA 深化、server 级虚拟化；
+- 不阻塞 v1.0 / `REL-M8`；具体排期待 post-v1.0 计划确认。
+
+### Post-v1.0 — 外部 IP ABI v2（触发式，`DEC-001`）
 
 - **定位**：post-v1.0 独立工作流，不阻塞 `REL-M8` / v1.0；默认 2028-Q2
   之后按触发条件评估启动。
@@ -234,7 +292,7 @@ metadata:
   交付且超出 ABI v1 简单设备；外部设计伙伴/合同要求完整外部 IP 接口；
   `REL-M8` 复盘确认 v1 ABI 稳定、无阻塞缺陷且资源允许。
 - **入口/出口**：启动时新增决策冻结 ABI v2 兼容策略与里程碑；出口为
-  外部参考 IP 通过 ABI v2 conformance、`DEC-007` 范围全部验收且不回归
+  外部参考 IP 通过 ABI v2 conformance、`DEC-001` 范围全部验收且不回归
   v1 ABI 边界。
 
 ## 4. 时间线与关键路径（示意）
@@ -245,18 +303,20 @@ metadata:
 | 2027-02 | **v0.1 开发者预览**（`REL-M1`：RISC-V virt + K230 + x86-kvm 基线） |
 | 2027-Q1/Q2 | `REL-M2` Corundum NIC 独立组件 |
 | 2027-05 | **v0.5 DPU Gen1 Hero**（`REL-M3`：Corundum + virtio-net + virtio-blk 三 function） |
-| 2027-09/10 | **v0.8 GPGPU Sagora**（`REL-M4`：PCIe EP + 驱动/运行时/编译器 + 开源小模型） |
-| 2027-12/2028-01 | v0.9 GPUDirect RDMA + 多卡（`REL-M5`，场景 6.3） |
-| 2028-03 | `REL-M6` ARM server（M6g.metal）+ `REL-M7` RISC-V server（Spinel） |
+| 2027-09/10 | **v0.8 GPGPU Sagora**（`REL-M4`：PCIe EP + 驱动/运行时/编译器 + 70B 级开源大模型推理） |
+| 2027-12/2028-01 | v0.9 DPU Gen2 BF2 + 原生 PCIe RDMA 网络 PF / GPUDirect RDMA + 多卡（`REL-M5`，场景 6.3） |
+| 2028-03 | `REL-M6` ARM server Step 1 `aarch64-virt` + `REL-M7` RISC-V server Step 1 `riscv-virt` |
 | 2028-Q2 | **v1.0 全场景发布**（`REL-M8`） |
-| 2028-Q2 后（触发式） | 外部 IP ABI v2（`DEC-007`；不阻塞 v1.0） |
+| post-v1.0 | ARM M6g.metal 完整对标（Step 2，`PLAN-ARM-M6G` / `DEC-006`）+ RISC-V Spinel 自定义 Server（Step 2，`PLAN-RVSRV` / `DEC-008`）；不阻塞 v1.0 |
+| 2028-Q2 后（触发式） | 外部 IP ABI v2（`DEC-001`；不阻塞 v1.0） |
 
 - **关键路径**：`REL-M0 → REL-M4（GPGPU EP/驱动 → LLM）→ REL-M5c
   （GPUDirect/多卡）→ REL-M8`；第二条是 `REL-M0 → REL-M2 Corundum →
   REL-M3 DPU Gen1 → REL-M5a/b → REL-M5c`。两条在 `REL-M5c` 汇合，所以
-  **`REL-M5a` 的 VIRTIO-RDMA spec/设备最好在 `REL-M1`–`REL-M3` 期间先并行
-  起步**。
-- 若目标压缩为“只发 DPU Gen1 + GPGPU 开源大模型”的 hero 版：可跳过
+  **原生 PCIe RDMA 网络 PF/RDMA 引擎契约与 `REL-M5a` 设备模型最好在
+  `REL-M1`–`REL-M3` 期间先并行起步**。
+
+- 若目标压缩为“只发 DPU Gen1 + GPGPU 70B 级开源大模型”的 hero 版：可跳过
   `REL-M5`/`REL-M6`/`REL-M7`，约 **8–10 个月**（2027-Q3/Q4）。
 - 若只有 1 人串行：全场景约 **14–18 个月**；有 2–3 人并行（一人
   DPU/RDMA、一人 GPGPU、server 后续）可压缩到约 **10–12 个月**。工期
@@ -265,16 +325,29 @@ metadata:
 
 ## 5. 范围与依赖约束
 
-- **DPU Gen2 拆分**：2a（发布必需）= VIRTIO-RDMA/virtio-nvme + GPUDirect
-  + 最小 RoCE 数据面；2b（Preview/后续）= VF/多 PF、PCIe switch/热插拔、
-  e-switch/representor、RShim/管理面。2b 不阻塞 v1.0。
+- **DPU 代际边界**：Gen1（`REL-M2–REL-M3`）= 初始最小基线（Corundum +
+  virtio-net + virtio-blk，static PF，不含 switch/NVMe/管理/VF/RDMA/GPUDirect/
+  multi-host）；Gen2（对齐 `REL-M5`）= BlueField-2 严格 host-visible
+  baseline（PCIe switch、RShim-like 管理 function、virtio-net/blk/NVMe
+  emulation PF/VF、原生 PCIe RDMA 网络 PF + GPUDirect RDMA）；Gen3
+  （post-v1.0）= BlueField-3 严格 host-visible baseline（**multi-host**、
+  规模 PF/VF、virtio-fs、完整 e-switch/representor、管理增强）；Gen4/后续
+  = BlueField-4 长期路线。Gen3 不阻塞 v1.0。
 - **GPGPU 分阶段（都属于场景 6）**：6.1 单卡 EP 功能闭环（PCIe/驱动/队列/
-  DMA/MSI-X/FLR/最小 kernel）；6.2 完整软件栈 + LLM + GPUDirect 显存导出；
-  6.3 GPUDirect RDMA + 多卡（GPGPU + DPU）；6.3 不另立为场景 7。
-- **Server 顺序**：ARM（M6g）先做模板，再带 RISC-V server（Spinel）；
-  两者共用的非 x86 PCIe host/ITS/端点 attach 单列工作包。
-- **先独立后集成**：VIRTIO-RDMA、virtio-nvme 作为 vFabricHub 独立
-  spec/组件先行验收，再作为 DPU function 集成。
+  DMA/MSI-X/FLR/最小 kernel）；6.2 完整软件栈 + 70B 级开源大模型多卡推理
+  （短上下文短输出、仅推理）+ GPUDirect 显存导出；6.3 GPUDirect RDMA +
+  多卡（GPGPU + DPU）；6.3 不另立为场景 7。
+- **Server 顺序**：ARM Step 1 `aarch64-virt`（完整 QEMU ARM virt，
+  `REL-M6`）；RISC-V Step 1 `riscv-virt`（完整 QEMU RISC-V virt，
+  `REL-M7`）；Step 2 均为 **post-v1.0**：ARM M6g.metal 完整对标
+  （Neoverse N1/Graviton2、64 核/256 GiB、NVMe/EBS、ENA、M6g 拓扑；复用
+  Step 1 PCIe/ITS/LPI；`PLAN-ARM-M6G` / `DEC-006`）与 RISC-V Spinel 自定义
+  server（多域/多 socket、域间互联、专属设备；复用 Step 1 AIA/PCIe/ACPI；
+  `PLAN-RVSRV` / `DEC-008`），不阻塞 v1.0；非 x86 PCIe host/ITS/端点
+  attach 作为共享工作包与 Step 2 协同。
+- **先独立后集成**：Corundum NIC、NVMe/virtio emulation、原生 PCIe RDMA
+  网络 PF / RDMA 引擎与 GPUDirect peer memory 契约作为组件/契约先行验收，
+  再集成到 DPU Gen1/Gen2；`VIRTIO-RDMA` 若保留仅作内部引擎/后续演进。
 - **每个里程碑的出口都必须有**：公开资产或获取方式、脚本化验收命令、
   CI/evidence、文档与已知限制；未达到的场景只能标 Preview/Planned。
 
@@ -282,25 +355,27 @@ metadata:
 
 | 风险 | 缓解 |
 |---|---|
-| GPGPU 全栈范围膨胀（ISA→编译器→算子→模型） | `REL-M0` 先冻结最小 ISA/ABI/模型口径（`DEC-001`）；优先复用开源编译器/推理后端；固定模型/量化/token 数；分 6.1/6.2 验收 |
+| GPGPU 全栈范围膨胀（ISA→编译器→算子→模型） | `REL-M0` 先冻结最小 ISA/ABI/模型口径（`DEC-003`）；优先复用开源编译器/推理后端；固定模型/量化/token 数；分 6.1/6.2 验收 |
 | Corundum 真实驱动兼容性 | `REL-M0` 先做驱动 probe spike+契约抽取（RTL/头文件/驱动）；失败则最小手动驱动兜底并在矩阵中如实标注 |
-| VIRTIO-RDMA 无主线内核驱动 | 接受“手动内核模块 + rdma-core provider”路径，先保证标准用户态/工具可跑 |
+| 原生 PCIe RDMA 网络 PF 无主线内核驱动 | 接受“手动内核模块 + rdma-core provider”路径，先保证标准用户态/工具可跑；`VIRTIO-RDMA` 不作为 BF2 host-visible 前端 |
 | 非 x86 PCIe/ITS 缺口 | 基线先用 virtio-mmio；明确 PCIe Preview，或单列 4–6 周 PCIe host/ITS 工作包 |
-| 仿真速度/公开资产 | 固定小模型/量化/上下文；公布仿真耗时预算；K230 vendor 资产给获取脚本+hash；容器化黄金路径 |
-| 注意力被多条线摊薄 | 严格按关键路径排；DPU Gen2 拆 2a/2b；Gen3/融合 CPU/CXL 明确出范围 |
-| 外部 IP/ABI 范围膨胀 | `DEC-007` 冻结 ABI v1 简单设备边界；DPU/GPGPU/Corundum/CPU 首版走内置参考模型；ABI v2 仅在触发条件满足后单独立项 |
+| 仿真速度/公开资产 | 固定 70B 级模型/量化/短上下文/短输出；公布仿真耗时预算；K230 vendor 资产给获取脚本+hash；容器化黄金路径 |
+| 注意力被多条线摊薄 | 严格按关键路径排；DPU Gen1 最小基线 → Gen2 BlueField-2 strict → Gen3 BlueField-3 strict（post-v1.0）；融合 CPU/CXL 明确出范围 |
+| 外部 IP/ABI 范围膨胀 | `DEC-001` 冻结 ABI v1 简单设备边界；DPU/GPGPU/Corundum/CPU 首版走内置参考模型；ABI v2 仅在触发条件满足后单独立项 |
 
 ## 7. 子项目计划映射
 
 | 子计划 | 层级/状态 | 当前文档 | 对应里程碑与分工 |
 |---|---|---|---|
-| `PLAN-DPU` | 子项目计划 / active | [`projects/dpu.md`](projects/dpu.md) | 维护 DPU Gen1/Gen2 功能范围与 exit criteria（本地里程碑 `DPU-M0`–`DPU-M5`）；Gen1=`REL-M2–REL-M3`，2a=`REL-M5`，2b 后置 Preview，Gen3 仅内部长期路线 |
+| `PLAN-DPU` | 子项目计划 / active | [`projects/dpu.md`](projects/dpu.md) | 维护 DPU Gen1（初始最小基线）/Gen2（BlueField-2 strict）/Gen3（BlueField-3 strict，post-v1.0）功能范围与 exit criteria（本地里程碑 `DPU-M0`–`DPU-M5`）；Gen1=`REL-M2–REL-M3`，Gen2 对齐 `REL-M5`，Gen3 post-v1.0；multi-host 放 Gen3 |
 | `PLAN-DPU-REQ` | 需求背景 / planned | [`projects/dpu-requirements.md`](projects/dpu-requirements.md) | Corundum NIC 寄存器/队列/驱动契约抽取与两阶段需求/方案素材；`REL-M2` 背景 |
-| `PLAN-ARM-M6G` | 子项目计划 / planned | [`projects/arm-m6g.md`](projects/arm-m6g.md) | ARM server 阶段 `ARM-S0`–`ARM-S6` 实现与验收标准；对应 `REL-M6` |
-| `PLAN-GPGPU-ISA` | 设计输入 / proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | GPGPU ISA 草案，作为 `REL-M4` 的输入；与 Sagora GPGPU ISA 的关系由 `DEC-001` 决定 |
-| `PLAN-GPGPU` | 子项目计划 / planned | [`projects/gpgpu.md`](projects/gpgpu.md) | Sagora GPGPU 6.1/6.2/6.3（本地里程碑 `GPGPU-M0`–`GPGPU-M4`）；`REL-M4`（6.1/6.2）、`REL-M5`（6.3 VRAM 导出）；依赖 `DEC-001` |
-| `PLAN-RVSRV` | 子项目计划 / planned | [`projects/riscv-server.md`](projects/riscv-server.md) | RISC-V server（Spinel）最小多域基线（本地阶段 `RVSRV-S0`–`RVSRV-S5`）；对应 `REL-M7`；依赖 `DEC-004` |
-| `PLAN-RDMA` | 子项目计划 / planned | [`projects/rdma.md`](projects/rdma.md) | VIRTIO-RDMA / GPUDirect / 多卡（本地里程碑 `RDMA-M0`–`RDMA-M5`）；对应 `REL-M5`；依赖 `DEC-003` |
+| `PLAN-ARM-VIRT` | 子项目计划 / planned | [`projects/arm-virt.md`](projects/arm-virt.md) | ARM server Step 1 `aarch64-virt`（完整 QEMU ARM virt 功能规格；CPU `cortex-a72`/`neoverse-n1`/`neoverse-n2`/`max`）；阶段 `ARM-VIRT-S0`–`ARM-VIRT-S6`；对应 `REL-M6`；`DEC-005` 已 decided |
+| `PLAN-ARM-M6G` | 子项目计划 / planned | [`projects/arm-m6g.md`](projects/arm-m6g.md) | ARM server Step 2 M6g.metal 完整对标（post-v1.0）；阶段 `ARM-S0`–`ARM-S6`；依赖 `PLAN-ARM-VIRT`；`DEC-006` 已 decided |
+| `PLAN-GPGPU-ISA` | 设计输入 / proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | GPGPU ISA 草案，作为 Sagora v1 的 ISA 起点；`DEC-003` 已决定采用方案 B 并在 `GPGPU-M0` 冻结最小子集 |
+| `PLAN-GPGPU` | 子项目计划 / planned | [`projects/gpgpu.md`](projects/gpgpu.md) | Sagora GPGPU 6.1/6.2/6.3（本地里程碑 `GPGPU-M0`–`GPGPU-M4`）；`REL-M4`（6.1/6.2）、`REL-M5`（6.3 VRAM 导出）；`DEC-003` 已决定 |
+| `PLAN-RV-VIRT` | 子项目计划 / planned | [`projects/riscv-virt.md`](projects/riscv-virt.md) | RISC-V server Step 1 `riscv-virt`（完整 QEMU RISC-V virt 功能规格；CPU `rv64`/`rv32`/`max`）；阶段 `RV-VIRT-S0`–`RV-VIRT-S6`；对应 `REL-M7`；`DEC-007` 已 decided |
+| `PLAN-RVSRV` | 子项目计划 / planned | [`projects/riscv-server.md`](projects/riscv-server.md) | RISC-V server Step 2 Spinel 自定义 server + Server Platform 1.0 开放合规基线（post-v1.0）；阶段 `RVSRV-S0`–`RVSRV-S5`；依赖 `PLAN-RV-VIRT`；`DEC-008` 已 decided |
+| `PLAN-RDMA` | 子项目计划 / planned | [`projects/rdma.md`](projects/rdma.md) | 原生 PCIe RDMA 网络 PF / GPUDirect / 多卡（本地里程碑 `RDMA-M0`–`RDMA-M5`）；对应 `REL-M5`；`DEC-004` 已决定 |
 | `PLAN-ARCH` / live | 常设工作流 | [`../status/roadmap.md`](../status/roadmap.md)、[`../memory/current-plan.md`](../memory/current-plan.md) | 仍由 `status.json` 驱动；本计划确认前为 proposed，REL-M0 决策确认后由 `status.json` 跟踪里程碑与 active queue |
 
 ## 8. 变更控制

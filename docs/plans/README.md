@@ -48,8 +48,9 @@
 
 核心规则是**单向派生**：下层引用上层的编号与范围，不反向修改上层；上层范围
 变化（例如场景、版本顺序变化）必须触发下层复审。决策单独记录在
-[`decisions.md`](decisions.md)（`DEC-###`；原 `D1–D6` 已登记为
-`DEC-001`–`DEC-006`，当前 `pending`；`DEC-007` 已 `decided`）。
+[`decisions.md`](decisions.md)（`DEC-###`；`DEC-001`–`DEC-008` 已
+`decided`，`DEC-009`–`DEC-010` 待决策；原 `D1–D6` 已登记，2026-12-25 一次性
+重排的旧→新映射见台账）。
 
 ## 2. 各层职责与边界
 
@@ -75,39 +76,44 @@ docs/
     decisions.md                   # 决策台账（DEC-###）
     projects/
       dpu.md                       # DPU（Sapphire/Corundum）
+      arm-virt.md                  # aarch64-virt（Step 1 完整 QEMU ARM virt 功能平台）
+      riscv-virt.md                # riscv-virt（Step 1 完整 QEMU RISC-V virt 功能平台）
       gpgpu.md                     # Sagora GPGPU
       arm-m6g.md                   # ARM server（M6g.metal）
-      riscv-server.md              # RISC-V server（Spinel）
-      rdma.md                      # VIRTIO-RDMA / GPUDirect / 多卡
+      riscv-server.md              # RISC-V Spinel 自定义 Server（Step 2，post-v1.0）
+      rdma.md                      # 原生 PCIe RDMA 网络 PF / GPUDirect / 多卡
     strategy/                      # 战略（parked/历史）
   status/                          # live 状态（status.json 及生成物）
   reviews/                         # 评审报告
   memory/                          # 收口、调试经验、历史工作包与归档
 ```
 
-**当前迁移状态（2026-12-22）：** 顶层规划 `roadmap.md`、顶层计划
+**当前迁移状态（2026-12-25）：** 顶层规划 `roadmap.md`、顶层计划
 `master-plan.md`、决策台账 `decisions.md` 已落成；**DPU（`dpu.md` /
-`dpu-requirements.md`）、ARM M6g（`arm-m6g.md`）、GPGPU（`gpgpu.md`）、
-RISC-V server（`riscv-server.md`）、RDMA（`rdma.md`）子项目计划已落成并位于
-`projects/`**；GPGPU ISA 设计输入暂留 `memory/plans/`；历史 completed 计划与
-工作包不搬入 `plans/`，保留在 `memory/`（必要时归档到 `memory/archive/`）。
+`dpu-requirements.md`）、ARM aarch64-virt（`arm-virt.md`）、ARM M6g
+（`arm-m6g.md`）、RISC-V virt（`riscv-virt.md`）、RISC-V Spinel server
+（`riscv-server.md`）、GPGPU（`gpgpu.md`）、RDMA（`rdma.md`）子项目计划已
+落成并位于 `projects/`**；GPGPU ISA 设计输入暂留 `memory/plans/`；历史
+completed 计划与工作包不搬入 `plans/`，保留在 `memory/`（必要时归档到
+`memory/archive/`）。
 
-## 4. 编号规则（v1.0，已冻结）
+## 4. 编号规则（v1.2，已冻结）
 
-**编号规范 v1.0 自 2026-12-22 起冻结。** 既有编号的语义不再改变、不得复用；
-新增区域码、角色或编号类型必须修订本文件并提升版本（`v1.x`），不得临时
-造号。自动校验由 `scripts/status.py` 执行（见 §7）。
+**编号规范 v1.2 自 2026-12-25 起冻结（v1.1 自 2026-12-25、v1.0 自
+2026-12-22 起）。** 既有编号的语义不再改变、不得复用；新增区域码、角色或
+编号类型必须修订本文件并提升版本（`v1.x`），不得临时造号。自动校验由
+`scripts/status.py` 执行（见 §7）。
 
 ### 4.1 格式
 
 | 对象 | 格式 | 示例 | 说明 |
 |---|---|---|---|
-| 计划文档 ID | `PLAN-<AREA>[-<ROLE>]` | `PLAN-REL`、`PLAN-MASTER`、`PLAN-DPU`、`PLAN-DPU-REQ`、`PLAN-ARM-M6G`、`PLAN-GPGPU-ISA`、`PLAN-RVSRV`、`PLAN-RDMA` | `AREA` 取自下方区域码表；`ROLE ∈ {REQ, ISA, ABI}`（省略表示主计划）；frontmatter 写 `plan_id`，并在本文件注册表登记 |
+| 计划文档 ID | `PLAN-<AREA>[-<ROLE>]` | `PLAN-REL`、`PLAN-MASTER`、`PLAN-DPU`、`PLAN-DPU-REQ`、`PLAN-ARM-VIRT`、`PLAN-ARM-M6G`、`PLAN-GPGPU-ISA`、`PLAN-RVSRV`、`PLAN-RDMA` | `AREA` 取自下方区域码表；`ROLE ∈ {REQ, ISA, ABI}`（省略表示主计划）；frontmatter 写 `plan_id`，并在本文件注册表登记 |
 | 顶层规划里程碑 | `REL-M<n>` | `REL-M0`…`REL-M8` | 仅顶层规划/顶层计划使用；子计划引用时写全 `REL-M<n>` |
 | 子项目里程碑 | `<AREA>-M<n>` | `DPU-M0`…`DPU-M5` | 必须带计划前缀；在注册表映射到 `REL-M<n>` |
 | 子项目阶段 | `<AREA>-S<n>` | `ARM-S0`…`ARM-S6` | m6g 阶段 0–6 的稳定编号 |
 | 工作包 / 评审批次 | `REV-<YYYYMMDD>` / `-B<n>`；`WP-<YYYYMMDD>-<n>` | `REV-20261222-B1` | 一次性任务；完成即归档，不进入长期编号空间 |
-| 决策 | `DEC-<NNN>` | `DEC-001` | 全局递增、不可变；被替代写 `superseded by DEC-xxx`；原 `D1–D6` 已映射为 `DEC-001`…`DEC-006`，新增决策从 `DEC-007` 起编号（见 [`decisions.md`](decisions.md)） |
+| 决策 | `DEC-<NNN>` | `DEC-003` | 全局递增、不复用；2026-12-25 一次性重排后固定（旧→新映射见 [`decisions.md`](decisions.md)）；被替代写 `superseded by DEC-xxx`；原 `D1–D6` 已纳入台账 |
 | 发布场景 | `1–6`；`6.1 / 6.2 / 6.3` | 场景 6.3 | **6 个发布场景（1–6），场景 6 含 6.1/6.2/6.3，6.3 不是独立场景 7** |
 
 #### 区域码（AREA）
@@ -117,10 +123,12 @@ RISC-V server（`riscv-server.md`）、RDMA（`rdma.md`）子项目计划已落�
 | `REL` | 顶层发布规划 | `PLAN-REL` |
 | `MASTER` | 顶层计划 | `PLAN-MASTER` |
 | `DPU` | Sapphire DPU 子项目 | `PLAN-DPU`、`PLAN-DPU-REQ`（ROLE `REQ`） |
-| `ARM-M6G` | ARM server（M6g.metal） | `PLAN-ARM-M6G` |
+| `ARM-VIRT` | ARM aarch64-virt（Step 1，完整 QEMU ARM virt 功能平台） | `PLAN-ARM-VIRT` |
+| `ARM-M6G` | ARM M6g.metal 完整对标（Step 2，post-v1.0） | `PLAN-ARM-M6G` |
 | `GPGPU` | Sagora GPGPU | `PLAN-GPGPU`、`PLAN-GPGPU-ISA`（ROLE `ISA`，设计输入） |
-| `RVSRV` | RISC-V server（Spinel） | `PLAN-RVSRV` |
-| `RDMA` | VIRTIO-RDMA / GPUDirect / 多卡 | `PLAN-RDMA` |
+| `RV-VIRT` | RISC-V QEMU virt（Step 1，完整 RISC-V virt 功能平台） | `PLAN-RV-VIRT` |
+| `RVSRV` | RISC-V Spinel 自定义 Server（Step 2，post-v1.0） | `PLAN-RVSRV` |
+| `RDMA` | 原生 PCIe RDMA 网络 PF / GPUDirect / 多卡 | `PLAN-RDMA` |
 | `ARCH` | 架构工作入口 | `PLAN-ARCH` |
 | `NPU` | NPU 接口规范 | `PLAN-NPU-ABI`（ROLE `ABI`） |
 | `K230` | K230 建模计划 | `PLAN-K230` |
@@ -147,8 +155,8 @@ RISC-V server（`riscv-server.md`）、RDMA（`rdma.md`）子项目计划已落�
 
 | 冲突 | 处理 |
 |---|---|
-| `dpu.md`（原 `dpu-roadmap.md`）的旧 `M0–M5` vs 顶层发布 `REL-M0–REL-M8` | 顶层用 `REL-M0`…`REL-M8`；DPU 本地里程碑 `DPU-M0`…`DPU-M5`，并在注册表映射（`DPU-M0` 契约冻结→`REL-M0`；`DPU-M1` Gen1 bring-up→`REL-M2–REL-M3`；`DPU-M2` Gen1 验收→`REL-M3`；`DPU-M3` Gen2 基础→2b 后置；`DPU-M4` Gen2 集成→2a 部分 `REL-M5`；`DPU-M5` Gen3 探索→post-v1.0 长期路线） |
-| 原 `D1–D6` 决策 vs 历史 `D1–D4` 工作包 | 原 `D1–D6` 已映射为 `DEC-001`…`DEC-006`（[`decisions.md`](decisions.md)）；历史 `D1–D4` 冻结为 legacy，不再用于新决策 |
+| `dpu.md`（原 `dpu-roadmap.md`）的旧 `M0–M5` vs 顶层发布 `REL-M0–REL-M8` | 顶层用 `REL-M0`…`REL-M8`；DPU 本地里程碑 `DPU-M0`…`DPU-M5`，并在注册表映射（`DPU-M0` 契约冻结→`REL-M0`；`DPU-M1` Gen1 最小基线 bring-up→`REL-M2–REL-M3`；`DPU-M2` Gen1 验收→`REL-M3`；`DPU-M3` Gen2 BlueField-2 host-visible 基础→`REL-M4–REL-M5` 前置；`DPU-M4` Gen2 RDMA/GPUDirect 集成→`REL-M5`；`DPU-M5` Gen3 BlueField-3 strict→post-v1.0） |
+| 原 `D1–D6` 决策 vs 历史 `D1–D4` 工作包 | 原 `D1–D6` 已登记并纳入 [`decisions.md`](decisions.md)（2026-12-25 重排，旧→新映射见台账）；历史 `D1–D4` 冻结为 legacy，不再用于新决策 |
 | `CLI-UX P0–P2` vs 平台 `P0–P8` | 两者均为 legacy；新文档写全称（`Platform P3`、`CLI-UX P1`） |
 | 评审批次 `b1–b5` | 仅限 `review-2026-12-22-*` 上下文内使用；新评审用 `REV-<YYYYMMDD>[-B<n>]` |
 
@@ -158,23 +166,28 @@ RISC-V server（`riscv-server.md`）、RDMA（`rdma.md`）子项目计划已落�
 
 | Plan ID | 层级 | 状态 | 当前文档 | 规划落点 | 备注 |
 |---|---|---|---|---|---|
-| `PLAN-REL` | 顶层规划 | proposed | [`roadmap.md`](roadmap.md) | `docs/plans/roadmap.md` | 已收敛为纯规划；版本列车与 `REL-M0`–`REL-M8`；`REL-M0` 决策 `DEC-001`–`DEC-006` 待确认，`DEC-007` 已决策（外部 IP ABI v1 边界/ABI v2 post-v1.0） |
+| `PLAN-REL` | 顶层规划 | proposed | [`roadmap.md`](roadmap.md) | `docs/plans/roadmap.md` | 已收敛为纯规划；版本列车与 `REL-M0`–`REL-M8`；`DEC-001`–`DEC-008` 已决策，`DEC-009`、`DEC-010` 待确认（`DEC-001` 为外部 IP ABI v1 边界/ABI v2 post-v1.0） |
 | `PLAN-MASTER` | 顶层计划 | proposed | [`master-plan.md`](master-plan.md) | `docs/plans/master-plan.md` | 已从 `PLAN-REL` 拆出：工作流、里程碑执行细节、验收门、依赖/资源/风险与子计划映射 |
-| `PLAN-DPU` | 子项目计划 | active | [`projects/dpu.md`](projects/dpu.md) | `docs/plans/projects/dpu.md` | 已迁移（原 `dpu-roadmap.md`）；维护 DPU Gen1/Gen2 范围与 exit criteria，本地里程碑 `DPU-M0`…`DPU-M5`，对应 `REL-M2–REL-M3`（Gen1）、`REL-M5`（2a），2b 后置 Preview |
+| `PLAN-DPU` | 子项目计划 | active | [`projects/dpu.md`](projects/dpu.md) | `docs/plans/projects/dpu.md` | 已迁移（原 `dpu-roadmap.md`）；维护 DPU Gen1（初始最小基线）/Gen2（BlueField-2 strict）/Gen3（BlueField-3 strict，post-v1.0）范围与 exit criteria，本地里程碑 `DPU-M0`…`DPU-M5`；multi-host 放 Gen3 |
 | `PLAN-DPU-REQ` | 子项目需求背景 | planned | [`projects/dpu-requirements.md`](projects/dpu-requirements.md) | `docs/plans/projects/dpu-requirements.md` | 已迁移（原 `sapphire-dpu-plan.md`）；Corundum NIC/Sapphire 需求与契约素材，不定义发布时间线，范围以 `PLAN-DPU` + `PLAN-REL` 为准 |
-| `PLAN-ARM-M6G` | 子项目计划 | planned | [`projects/arm-m6g.md`](projects/arm-m6g.md) | `docs/plans/projects/arm-m6g.md` | 已迁移（原 `m6g-metal-arm64-ovmf-plan.md`）；阶段 `ARM-S0`…`ARM-S6`，对应 `REL-M6` |
-| `PLAN-GPGPU` | 子项目计划 | planned | [`projects/gpgpu.md`](projects/gpgpu.md) | `docs/plans/projects/gpgpu.md` | Sagora GPGPU 6.1/6.2/6.3；对应 `REL-M4`/`REL-M5`；本地里程碑 `GPGPU-M0`…`GPGPU-M4`；依赖 `DEC-001` |
-| `PLAN-RVSRV` | 子项目计划 | planned | [`projects/riscv-server.md`](projects/riscv-server.md) | `docs/plans/projects/riscv-server.md` | RISC-V server（Spinel）最小多域基线；对应 `REL-M7`；本地阶段 `RVSRV-S0`…`RVSRV-S5`；依赖 `DEC-004` |
-| `PLAN-RDMA` | 子项目计划 | planned | [`projects/rdma.md`](projects/rdma.md) | `docs/plans/projects/rdma.md` | VIRTIO-RDMA / GPUDirect / 多卡；对应 `REL-M5`；本地里程碑 `RDMA-M0`…`RDMA-M5`；依赖 `DEC-003` |
-| `PLAN-GPGPU-ISA` | GPGPU 设计输入 | proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | `docs/plans/projects/gpgpu.md`（引用） | 暂留 `memory/plans/` 作为设计输入；RVV + Xgpu 草案，与 Sagora GPGPU ISA/ABI 的关系由 `DEC-001` 决定 |
+| `PLAN-ARM-VIRT` | 子项目计划 | planned | [`projects/arm-virt.md`](projects/arm-virt.md) | `docs/plans/projects/arm-virt.md` | ARM server Step 1（完整 QEMU ARM virt 功能平台；CPU `cortex-a72`/`neoverse-n1`/`neoverse-n2`/`max`）；阶段 `ARM-VIRT-S0`…`ARM-VIRT-S6`；对应 `REL-M6`；`DEC-005` 已 decided |
+| `PLAN-ARM-M6G` | 子项目计划 | planned | [`projects/arm-m6g.md`](projects/arm-m6g.md) | `docs/plans/projects/arm-m6g.md` | ARM server Step 2（M6g.metal 完整对标，post-v1.0；复用 Step 1 PCIe/ITS/LPI/highmem，增补 Neoverse N1/Graviton2、64 核/256 GiB、NVMe/EBS、ENA）；阶段 `ARM-S0`…`ARM-S6`；依赖 `PLAN-ARM-VIRT`；`DEC-006` 已 decided |
+| `PLAN-GPGPU` | 子项目计划 | planned | [`projects/gpgpu.md`](projects/gpgpu.md) | `docs/plans/projects/gpgpu.md` | Sagora GPGPU 6.1/6.2/6.3；对应 `REL-M4`/`REL-M5`；本地里程碑 `GPGPU-M0`…`GPGPU-M4`；依赖 `DEC-003` |
+| `PLAN-RV-VIRT` | 子项目计划 | planned | [`projects/riscv-virt.md`](projects/riscv-virt.md) | `docs/plans/projects/riscv-virt.md` | RISC-V server Step 1（完整 QEMU RISC-V virt 功能平台；CPU `rv64`/`rv32`/`max`）；阶段 `RV-VIRT-S0`…`RV-VIRT-S6`；对应 `REL-M7`；`DEC-007` 已 decided |
+| `PLAN-RVSRV` | 子项目计划 | planned | [`projects/riscv-server.md`](projects/riscv-server.md) | `docs/plans/projects/riscv-server.md` | RISC-V server Step 2（Spinel 自定义 server + Server Platform 1.0 开放合规基线，post-v1.0）；阶段 `RVSRV-S0`…`RVSRV-S5`；依赖 `PLAN-RV-VIRT`；`DEC-008` 已 decided |
+| `PLAN-RDMA` | 子项目计划 | planned | [`projects/rdma.md`](projects/rdma.md) | `docs/plans/projects/rdma.md` | 原生 PCIe RDMA 网络 PF / GPUDirect / 多卡；对应 `REL-M5`；本地里程碑 `RDMA-M0`…`RDMA-M5`；`DEC-004` 已决定 |
+| `PLAN-GPGPU-ISA` | GPGPU 设计输入 | proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | `docs/plans/projects/gpgpu.md`（引用） | 暂留 `memory/plans/` 作为设计输入；RVV + Xgpu 草案作为 Sagora v1 ISA 起点（`DEC-003` 方案 B），具体子集在 `GPGPU-M0` 冻结 |
 | `PLAN-ARCH` | 架构工作入口 | active | [`../memory/architecture-work-plan.md`](../memory/architecture-work-plan.md) | 保留 `memory/` 入口 | 阶段计划与 live 状态由 `status.json`/`status/roadmap.md` 驱动 |
 | `PLAN-NPU-ABI` | 接口规范/计划 | active | [`../memory/plans/npu-abi.md`](../memory/plans/npu-abi.md) | 保留 `memory/plans/` | 已实现初版，作为后续兼容扩展输入 |
 | `PLAN-K230` | 历史计划 | completed | [`../memory/plans/k230-modeling-plan.md`](../memory/plans/k230-modeling-plan.md) | `memory/archive/` | K0–K4 已收口 |
 | `PLAN-SUPPORT` | 历史计划 | superseded | [`../memory/plans/platform-support-plan.md`](../memory/plans/platform-support-plan.md) | `memory/archive/` | 由 [`../status/coverage.md`](../status/coverage.md) 取代 |
 
-> 决策台账：[`decisions.md`](decisions.md)（`DEC-001`–`DEC-006` 均
-> `pending`，来源 `REL-M0` 决策点；`DEC-007` 已 `decided`：外部 IP ABI v1
-> 边界与 ABI v2 post-v1.0 工作流）。
+> 决策台账：[`decisions.md`](decisions.md)（`DEC-001`–`DEC-008` 已
+> `decided`；`DEC-009`、`DEC-010` 仍 `pending`，来源 `REL-M0`；`DEC-001`
+> 为外部 IP ABI v1 边界与 ABI v2 post-v1.0 工作流；
+> `DEC-002` 为 DPU 代际；`DEC-003` 为 GPGPU；`DEC-004` 为 RDMA；
+> `DEC-005` 为 ARM virt；`DEC-006` 为 ARM M6g；`DEC-007` 为 RISC-V virt；
+> `DEC-008` 为 RISC-V Spinel）。
 
 ### 5.2 愿景 / 战略（宏观，非执行计划）
 
@@ -185,9 +198,11 @@ RISC-V server（`riscv-server.md`）、RDMA（`rdma.md`）子项目计划已落�
 | `VISION-AI` | 愿景（parked） | parked | [`../memory/plans/ai-chip-platform-vision.md`](../memory/plans/ai-chip-platform-vision.md) | AI 芯片平台愿景 |
 | `VISION-8S` | 愿景（parked） | parked | [`../memory/plans/riscv-8s-dpu-vision.md`](../memory/plans/riscv-8s-dpu-vision.md) | GPGPU+DPU 新计算平台设想 |
 
-> 所有现行/规划中子项目计划均已登记；`PLAN-GPGPU` / `PLAN-RVSRV` /
-> `PLAN-RDMA` 待 `DEC-001` / `DEC-004` / `DEC-003` 确认后细化并转 active。
-> 新增计划须先在 §5 注册。
+> 所有现行/规划中子项目计划均已登记；`PLAN-GPGPU` / `PLAN-RDMA` 对应
+> `DEC-002` / `DEC-003` / `DEC-004` 已决策；`PLAN-ARM-VIRT` 对应
+> `DEC-005`、`PLAN-RV-VIRT` 对应 `DEC-007`、`PLAN-ARM-M6G` 对应
+> `DEC-006`、`PLAN-RVSRV` 对应 `DEC-008` 均已决策（待细化/启动）。新增计划
+> 须先在 §5 注册。
 
 ## 6. 模板
 
