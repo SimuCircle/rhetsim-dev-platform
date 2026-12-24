@@ -32,18 +32,23 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `review-2026-12-22-b1.md`–`review-2026-12-22-b5.md`) 已完成，铺面
 > ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。
 >
-> **Current focus: Post-P7 focus: ecosystem specs complete; external adapters
-> pending (收敛与深入优先).** P7 JIT/SMP performance closeout is complete (see
-> `docs/memory/p7-closeout.md`), and all platform phases P0–P8 are closed.
-> Current focus is convergence and depth: two ecosystem specifications landed
-> on the simulator repository `dev` — the CXL/coherency data plane
-> specification (`rhetsim:docs/design/cxl-coherency.md`, commit `bc0b1b2c`;
-> specification only, implementation is not planned) and the external
-> simulator adapter process-transport specification
-> (`rhetsim:docs/design/external-adapters.md`, commit `192fc3b1`;
-> implementation pending review of its open decisions). Scenario SDK releases
-> are published: `riscv-virt-sdk-hello-v0.0.1` (env 0.3.3, software `c036b9f`,
-> run `51475954789`) and `riscv-virt-sdk-hello-v0.0.2` (env 0.3.4, software
+> **Current focus: Post-P7 focus: convergence and depth — EXT-1 external
+> adapter protocol/transport landed; EXT-2/3 pending.** P7 JIT/SMP performance
+> closeout is complete (see `docs/memory/p7-closeout.md`), and all platform
+> phases P0–P8 are closed. Current focus is convergence and depth: two
+> ecosystem specifications landed on the simulator repository `dev` — the
+> CXL/coherency data plane specification
+> (`rhetsim:docs/design/cxl-coherency.md`, commit `bc0b1b2c`; specification
+> only, implementation is not planned) and the external simulator adapter
+> process-transport specification (`rhetsim:docs/design/external-adapters.md`,
+> commit `192fc3b1`). EXT-1 (RHEX protocol, strict JSON schema,
+> Unix/stdio/inproc transports, hello handshake and child-process supervision,
+> manifest validation, boundary arm/lifecycle and CLI inspection) landed on
+> `dev` at `90a1ff06` with the new `rhetsim-external` crate and
+> `./run.sh test external-adapters` gate; EXT-2 (window/IRQ data plane and
+> time sync) and EXT-3 are pending. Scenario SDK releases are published:
+> `riscv-virt-sdk-hello-v0.0.1` (env 0.3.3, software `c036b9f`, run
+> `51475954789`) and `riscv-virt-sdk-hello-v0.0.2` (env 0.3.4, software
 > `a1b4c6c`, run `51605192149`); v0.3.4 was released through the real
 > `release.yml` `publish=true` workflow (this repo `78bcc31`, run
 > `51476961806`, annotated tag `v0.3.4`; CLI/env releases at targets
@@ -60,7 +65,7 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and
 > `docs/memory/`.
 >
-> Platform release `v0.4.1`; pinned simulator `192fc3b12921`; status updated
+> Platform release `v0.4.1`; pinned simulator `90a1ff0624f1`; status updated
 > 2026-12-24.
 <!-- status:end -->
 

@@ -2,8 +2,9 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.4.1` · simulator
-> pinned `192fc3b12921` · updated 2026-12-24. Current focus: Post-P7 focus:
-> ecosystem specs complete; external adapters pending (收敛与深入优先).
+> pinned `90a1ff0624f1` · updated 2026-12-24. Current focus: Post-P7 focus:
+> convergence and depth — EXT-1 external adapter protocol/transport landed;
+> EXT-2/3 pending.
 >
 > Source of truth: `docs/status/status.json`; rendered by
 > `./run.sh status render` into `README.md`, `docs/status/roadmap.md` and this

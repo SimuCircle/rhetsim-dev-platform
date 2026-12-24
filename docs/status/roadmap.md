@@ -9,15 +9,16 @@
 > (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2
 > 与 2026-12-22 评审 5 批次 done，收敛与深入优先); ecosystem specs landed — CXL/coherency
 > data plane spec complete (spec-only, implementation not planned) and
-> external simulator adapter spec complete (implementation pending); Scenario
-> SDK real publish complete (`riscv-virt-sdk-hello-v0.0.1` env 0.3.3 +
-> `riscv-virt-sdk-hello-v0.0.2` env 0.3.4, software c036b9f + a1b4c6c) and
-> v0.3.3 release follow-ups implemented (platform 6c5f127); dev-platform
-> v0.3.4 released via publish=true workflow (78bcc31, run 51476961806, tag
-> v0.3.4) and software defaults synced to 0.3.4 — credentials and consumer
-> username pending user action; ARM-M6G / DPU-SAPPHIRE 后置.
+> external simulator adapter spec complete and EXT-1
+> protocol/transport/handshake implemented (rhetsim 90a1ff06; EXT-2/3
+> pending); Scenario SDK real publish complete (`riscv-virt-sdk-hello-v0.0.1`
+> env 0.3.3 + `riscv-virt-sdk-hello-v0.0.2` env 0.3.4, software c036b9f +
+> a1b4c6c) and v0.3.3 release follow-ups implemented (platform 6c5f127);
+> dev-platform v0.3.4 released via publish=true workflow (78bcc31, run
+> 51476961806, tag v0.3.4) and software defaults synced to 0.3.4 — credentials
+> and consumer username pending user action; ARM-M6G / DPU-SAPPHIRE 后置.
 >
-> Platform release `v0.4.1`; pinned simulator `192fc3b12921`; status updated
+> Platform release `v0.4.1`; pinned simulator `90a1ff0624f1`; status updated
 > 2026-12-24.
 
 | Phase | Status | Goal |
@@ -58,7 +59,10 @@
 | UNIT-CAP | Done | Unit 能力注册表收口：Unit trait 收窄为生命周期+身份，横切能力改经 capability<T> 注册表查询，UnitCaps 从已注册视图派生，吸收 into_any/shared_handle/into_mttcg_hart 逃生口；新增能力不再改 Unit 本体，配“Unit 方法数不增长”棘轮门禁；迁移 62 个 impl 与 31 个调用点，插件 ABI 不受影响；随路清理死代码（SimClock/vm_exit/unit_thread/bus-pci 旧模型/MemSpace）（依据 2026-12-20 模拟器评审） |
 | HOTPLUG-H2 | Done | H2 热插拔与 slot 不变式：H2+ready gate、生产 E1 路径、VF 受 presence/power 门控、root-port secondary bus 权威化、热插拔子设备接入真实 IrqRouter（依据 2026-12-20 模拟器评审） |
 | CXL-SPEC | Done | CXL/coherency 数据面设计规格（只出规格，不实现）：CXL.io/mem/cache、HDM decode、CoherencyDomain 契约、Manifest/校验、分层与验收（rhetsim:docs/design/cxl-coherency.md，rhetsim dev bc0b1b2c） |
-| EXT-SPEC | Done | 外部模拟器适配器设计规格：ExternalDomain 进程传输、RHEX 帧协议、握手、窗口/IRQ/时间同步、生命周期与验收（rhetsim:docs/design/external-adapters.md，rhetsim dev 192fc3b1）；实现待启动 |
+| EXT-SPEC | Done | 外部模拟器适配器设计规格：ExternalDomain 进程传输、RHEX 帧协议、握手、窗口/IRQ/时间同步、生命周期与验收（rhetsim:docs/design/external-adapters.md，rhetsim dev 192fc3b1）；EXT-1 已实现（rhetsim 90a1ff06），EXT-2/3 待续 |
+| EXT-1 | Done | 外部模拟器适配器 EXT-1：rhetsim-external（RHEX 帧、strict JSON schema、Unix/stdio/inproc transport、hello 握手与子进程监督/超时清理）、ExternalDomainDesc 扩展与 fail-closed 校验、ExternalDomainBoundary arm/生命周期接入、CLI adapter/endpoint/command/windows/irqs/protocol 展示、mock 外部进程测试与 external-adapters 门禁（rhetsim dev 90a1ff06） |
+| EXT-2 | Planned | 外部模拟器适配器 EXT-2：side-a/side-b 窗口数据面与两阶段分块写、external.irqs 与事件应用、next_event_ns 时间同步、reset/quiesce/power/故障证据与确定性测试 |
+| EXT-3 | Planned | 外部模拟器适配器 EXT-3：adapter profile 一致性套件、test_double 完善与文档/覆盖收口 |
 | ARM-M6G | Planned | M6g.metal ARM64 参考平台：Neoverse N1、OVMF + ACPI、fw_cfg MMIO/PSCI 与 AlmaLinux 10 aarch64（阶段 0–6）；收敛与深入优先，铺面后置 |
 | DPU-SAPPHIRE | Planned | Corundum NIC 建模与 Sapphire DPU 两阶段计划（阶段 0–5；现有 rhetsim-dpu-sapphire 能力已完成）；收敛与深入优先，铺面后置 |
 <!-- status:end -->
