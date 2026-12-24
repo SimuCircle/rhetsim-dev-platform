@@ -9,9 +9,10 @@
 > (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2
 > 与 2026-12-22 评审 5 批次 done，收敛与深入优先); ecosystem specs landed — CXL/coherency
 > data plane spec complete (spec-only, implementation not planned) and
-> external simulator adapter spec complete (implementation pending); planned
-> backlog Scenario SDK publish / v0.3.3 release follow-ups / ARM-M6G /
-> DPU-SAPPHIRE 后置.
+> external simulator adapter spec complete (implementation pending); Scenario
+> SDK publish + v0.3.3 release follow-ups implemented (software d3bb527 /
+> platform 6c5f127) — real publish/Actions verification and credentials
+> pending user action; ARM-M6G / DPU-SAPPHIRE 后置.
 >
 > Platform release `v0.4.1`; pinned simulator `192fc3b12921`; status updated
 > 2026-12-24.
@@ -124,8 +125,9 @@ All platform phases P0–P8 are closed.
 
 Planned backlog:
 
-- **Scenario SDK publish**：在 software 平台实现场景 SDK 真实 GitHub Release
-  发布（当前 `publish-sdk.sh` 仅 dry-run），见
+- **Scenario SDK publish**：software 仓场景 SDK 真实发布（`d3bb527`）与本仓
+  v0.3.3 发布遗留项（`6c5f127`）已实现；待用户确认/操作真实发布、Actions
+  `publish=true` 复验、token/GHCR 凭据与软件仓 consumer 账号名，见
   [`../memory/scenario-sdk-publish-followup.md`](../memory/scenario-sdk-publish-followup.md)。
 - **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一 `QEMU_EFI.fd` +
   OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；阶段 `ARM-S0`–`ARM-S6`，
@@ -140,9 +142,12 @@ Planned backlog:
 ## 3. Next focus
 
 `status.json` records the current focus: the completed A0–A7 / 5A/5B /
-CLI-UX / P0–P8 tracks are closed (including P7 JIT/SMP performance), and
-the planned backlog records Scenario SDK publish, v0.3.3 release follow-ups,
-ARM-M6G and DPU-SAPPHIRE. The ecosystem specifications are complete:
+CLI-UX / P0–P8 tracks are closed (including P7 JIT/SMP performance).
+Scenario SDK publish and the v0.3.3 release follow-ups are implemented
+(software repo `d3bb527`, this repo `6c5f127`); real publish/Actions
+`publish=true` verification, token/GHCR credentials and the software
+consumer username remain pending user action. ARM-M6G and DPU-SAPPHIRE
+remain the planned backlog. The ecosystem specifications are complete:
 
 - CXL / coherency data plane specification
   (`rhetsim:docs/design/cxl-coherency.md`, commit `bc0b1b2c`): specification

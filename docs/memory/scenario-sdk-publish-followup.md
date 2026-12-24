@@ -1,11 +1,11 @@
 ---
 name: scenario-sdk-publish-followup
-description: "后续待实现：software-dev-platform 场景 SDK 真实 GitHub Release 发布与 v0.3.3 发布流程遗留项"
+description: "发布后续状态：software 仓场景 SDK 真实发布（d3bb527）与 v0.3.3 发布流程遗留项（6c5f127）已实现；待真实发布/Actions 复验与凭据收尾"
 metadata:
   type: project
 ---
 
-# Scenario SDK 发布后续（2026-12-23 记录，待实现）
+# Scenario SDK 发布后续（2026-12-23 记录，2026-12-24 更新）
 
 ## 确认的发布归属
 
@@ -17,52 +17,57 @@ metadata:
   `rhetsim-<instance>-env<env-version>-sdk-<scenario>-v<sdk-version>.tar.gz`，
   tag `<instance>-sdk-<scenario>-v<sdk-version>`。
 
-## 当前状态
+## 当前状态（2026-12-24）
 
 - dev-platform v0.3.3 两个 Release 已发布（CLI 在 `SimuCircle/rhetsim`，env 在
   `SimuCircle/rhetsim-dev-platform`），consumer CI run `51156211410` 通过
   （`local-loop.json` result=passed，digest `fnv1a64:5f6ddd1848254428`）。
-- software 仓的 consumer loop 只做到 `package` + `verify` + `publish_dry_run`
-  （`scripts/publish-sdk.sh` 只打印 `gh release create`，不创建 Release）；
-  `SimuCircle/rhetsim-software-dev-platform` 目前没有 GitHub Release。
+  `SimuCircle/rhetsim-software-dev-platform` 目前仍没有 GitHub Release。
+- **场景 SDK 真实发布已实现**（software 仓 `d3bb527`）：
+  - `scripts/publish-sdk.sh` 默认 dry-run，新增 `--execute`（和显式
+    `--dry-run`）；默认 `REPO` 改为 canonical
+    `SimuCircle/rhetsim-software-dev-platform`；dry-run 与 `--execute` 都校验
+    archive/`.sha256` 校验和一致及 manifest 的
+    `instance`/`scenario`/`sdk_version`/`env_version`；`--execute` 额外要求
+    工作区干净、`provenance.software_platform_commit == git HEAD`、`gh` 与
+    `GH_TOKEN`；release 不存在时 `gh release create`，已存在时
+    `upload --clobber`，notes 含组件 provenance 与 manifest 说明；
+  - `scripts/tests/local-loop.sh` 新增 `--publish`（默认关闭），开启后把
+    `publish_dry_run` 替换为真实 `publish_sdk`；`consumer-ci.sh` 透传参数；
+  - `.github/workflows/consumer.yml`：`workflow_dispatch` 新增 `publish`
+    boolean（默认 false）、`permissions.contents: write`、publish=true 时安装
+    `gh` 并传 `--publish` + `GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`，支持
+    `repository_dispatch` payload 的 `publish`；
+  - `scripts/tests/publish-sdk.sh`（fake `gh` fixture）覆盖 dry-run、create、
+    upload `--clobber` 与失败分支；README 更新；本地验证通过（未真实发布）。
+- **dev-platform 发布遗留项已实现**（本仓 `6c5f127`）：
+  - tag/publish 顺序与恢复：`Install GitHub CLI` 移到 `Push release tag` 前；
+    元数据解析抽为 `scripts/release-meta.sh`；`publish=true` 且 `v<version>`
+    已指向旧 commit 时自动 checkout tag commit 后再 gate/publish（不移动
+    tag），`version` 输入也可指向已存在的 annotated tag；`publish=false` 的
+    validation-only 行为不变；
+  - manifest 外部资源契约（方案 A）：资源条目 `exists:false` 时 `size`/
+    `sha256` MUST 为 `null`（verifier 强制并有负向测试），文档与打包脚本
+    说明同步；
+  - token/GHCR 文档：推荐 `RELEASE_TOKEN` 使用 fine-grained PAT（两仓
+    `Contents: Read and write`）或 GitHub App token；私有 GHCR 包通过
+    package settings 授权消费仓库或使用带 `read:packages` 的 fine-grained
+    PAT，凭据用服务账号/`${{ github.actor }}`，不硬编码个人用户名；
+  - `scripts/tests/release-publish.sh` 接入 smoke，覆盖 release-meta、
+    fake `gh` create/upload/provenance 失败分支与 manifest 可空资源 verifier。
 
-## 待实现（后续）
+## 剩余待办（需用户确认/操作）
 
-1. **场景 SDK 真实发布**（2026-12-23 已设计，尚未开始实现）：
-   - 目标：让 `rhetsim-software-dev-platform` 能把打包好的场景 SDK 发布到
-     `SimuCircle/rhetsim-software-dev-platform` 的
-     `<instance>-sdk-<scenario>-v<sdk-version>` Release；默认仍为 dry-run，
-     实际发布必须显式 opt-in/确认。
-   - `scripts/publish-sdk.sh`：默认 dry-run；新增 `--execute`（和显式
-     `--dry-run`）；默认 `REPO` 改为 canonical
-     `SimuCircle/rhetsim-software-dev-platform`；`--execute` 前校验
-     archive/`.sha256` 存在且校验和一致、manifest 的
-     `instance`/`scenario`/`sdk_version`/`env_version` 与参数一致、
-     `provenance.software_platform_commit == git HEAD` 且工作区干净；需要
-     `gh` + `GH_TOKEN`；无 release 时 `gh release create`，已存在时
-     `gh release upload --clobber`；notes 包含组件 provenance 与 manifest
-     说明。
-   - `scripts/tests/local-loop.sh`：增加 `--publish`（默认关闭），开启后把
-     `publish_dry_run` 步骤替换为真实 `publish_sdk`；`consumer-ci.sh` 透传。
-   - `.github/workflows/consumer.yml`：`workflow_dispatch` 增加 `publish`
-     boolean input（默认 false）；`permissions` 增加 `contents: write`
-     （同仓发布用内置 `GITHUB_TOKEN` 即可）；publish=true 时增加
-     `Install GitHub CLI` 步骤（dev 容器镜像不含 `gh`）并传 `--publish` +
-     `GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`；支持 `repository_dispatch`
-     payload 的 `publish`。
-   - 文档/测试：更新 software 仓 README 的发布用法/默认 dry-run/显式 opt-in；
-     `bash -n`/shellcheck、已有产物 dry-run、fake `gh` shim 验证 `--execute`
-     参数与失败分支；真正发布 `hello/0.0.1` 需用户再次明确确认。
-2. **v0.3.3 发布流程遗留**：
-   - Actions run `51151445997` 在 `Publish GitHub Releases` 因容器缺 `gh` 失败，
-     之后用本地 `publish-release.sh --execute` 补发；`b676b55` 已加 `gh` 安装步骤，
-     但尚未在真实 `publish=true` 路径重新验证；
-   - workflow 先 `Push release tag` 再发布，失败会留下“tag 已推、Release 未发”
-     状态且同版本不能在 main 新提交重跑；考虑调整顺序/可重试恢复；
-   - CI 构建的 env manifest 中外部资源全为 `exists:false, size/sha256:null`
-     （verifier 已放宽），需决定是否要求发布 manifest 带资源校验和或调整文档契约；
-   - `RELEASE_TOKEN` / `GHCR_TOKEN` 目前是个人 OAuth token，`consumer.yml` 硬编码
-     `username: Leo-Hou`；GHCR 包因组织策略不能设 public，考虑仓库授权或
-     fine-grained PAT。
+- **真实发布 `hello/0.0.1`**：执行 `./run.sh publish --execute` 或 consumer
+  workflow `publish=true`；需 `GH_TOKEN`，且按要求需用户再次明确确认。
+- **真实 `publish=true` Actions 复验**：`6c5f127` 后尚未在真实 GitHub Actions
+  跑过 `publish=true`；建议在下一版本（如 v0.3.4）验证，或经授权对既有 tag
+  做恢复式重跑复验。
+- **GitHub 凭据**：将 `RELEASE_TOKEN`/`GHCR_TOKEN` 从个人 OAuth token 换成
+  fine-grained PAT 或 GitHub App；更新 repo secrets；处理 GHCR 私有包授权/
+  visibility（组织策略不允许 public 时在 package settings 授予消费仓库读权限）。
+- **软件仓 `consumer.yml`**：仍硬编码 `username: Leo-Hou`；确定凭据方案后改为
+  服务账号或 `${{ github.actor }}`。
+- 真实发布/复验完成后更新 `MEMORY.md`/status 并关闭本项。
 
 相关：[[sdk-release-chain]]、[[p4-closeout]]、[[dev-platform-architecture]]。

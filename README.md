@@ -41,13 +41,17 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > specification only, implementation is not planned) and the external
 > simulator adapter process-transport specification
 > (`rhetsim:docs/design/external-adapters.md`, commit `192fc3b1`;
-> implementation pending review of its open decisions). Scenario SDK publish,
-> v0.3.3 release follow-ups, and the ARM-M6G/DPU-SAPPHIRE planned backlog
-> remain behind. P3 release assets and published SDK consumer CI are complete
-> (see `docs/memory/p3-closeout.md`); scenario SDK publication in the software
-> platform remains a tracked follow-up. The 2026-12-20 and 2026-12-22
-> simulator-closeout tracks are complete (see `docs/memory/guest-harden.md`,
-> `docs/memory/hotplug-h2.md`, `docs/memory/review-2026-12-22-plan.md` and
+> implementation pending review of its open decisions). Scenario SDK real
+> publish and the v0.3.3 release follow-up changes are implemented (software
+> repo `d3bb527`, this repo `6c5f127`); real publish/Actions `publish=true`
+> verification, token/GHCR credentials and the software consumer username
+> remain pending user action, and the ARM-M6G/DPU-SAPPHIRE planned backlog
+> remains behind. P3 release assets and published SDK consumer CI are complete
+> (see `docs/memory/p3-closeout.md`); see
+> `docs/memory/scenario-sdk-publish-followup.md` for the remaining release
+> tracking. The 2026-12-20 and 2026-12-22 simulator-closeout tracks are
+> complete (see `docs/memory/guest-harden.md`, `docs/memory/hotplug-h2.md`,
+> `docs/memory/review-2026-12-22-plan.md` and
 > `review-2026-12-22-b1.md`–`b5.md`). Details: `docs/status/roadmap.md`,
 > `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and
 > `docs/memory/`.

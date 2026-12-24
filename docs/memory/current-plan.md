@@ -37,8 +37,12 @@ P7 JIT/SMP performance is closed; see [`p7-closeout.md`](p7-closeout.md).
 
 ## Planned backlog
 
-- **Scenario SDK publish**：在 software 平台实现场景 SDK 的真实 GitHub Release
-  发布（当前 `publish-sdk.sh` 仅 dry-run），并收尾 v0.3.3 发布流程遗留项，见
+- **Scenario SDK publish**：software 仓已实现场景 SDK 真实发布（默认
+  dry-run，`--execute`/consumer `publish=true` opt-in，`d3bb527`），本仓
+  发布遗留项已实现（tag/publish 恢复顺序、可空外部资源 manifest 契约、
+  token/GHCR 文档，`6c5f127`）；待用户确认/操作：真实发布 `hello/0.0.1`、
+  真实 `publish=true` Actions 复验、token/GHCR 凭据与软件仓 `consumer.yml`
+  账号名收尾，见
   [`scenario-sdk-publish-followup.md`](scenario-sdk-publish-followup.md)。
 - **ARM-M6G — M6g.metal ARM64/OVMF**：Neoverse N1、统一
   `QEMU_EFI.fd` + OVMF/ACPI、fw_cfg MMIO、PSCI 与 AlmaLinux 10 aarch64；
