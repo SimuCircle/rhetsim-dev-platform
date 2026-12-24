@@ -32,11 +32,11 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `review-2026-12-22-b1.md`–`review-2026-12-22-b5.md`) 已完成，铺面
 > ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。
 >
-> **Current focus: Post-P7 focus: convergence and depth — EXT-1 external
-> adapter protocol/transport landed; EXT-2/3 pending.** P7 JIT/SMP performance
-> closeout is complete (see `docs/memory/p7-closeout.md`), and all platform
-> phases P0–P8 are closed. Current focus is convergence and depth: two
-> ecosystem specifications landed on the simulator repository `dev` — the
+> **Current focus: Post-P7 focus: convergence and depth — EXT-2 external
+> adapter data plane/IRQ/time sync landed; EXT-3 pending.** P7 JIT/SMP
+> performance closeout is complete (see `docs/memory/p7-closeout.md`), and all
+> platform phases P0–P8 are closed. Current focus is convergence and depth:
+> two ecosystem specifications landed on the simulator repository `dev` — the
 > CXL/coherency data plane specification
 > (`rhetsim:docs/design/cxl-coherency.md`, commit `bc0b1b2c`; specification
 > only, implementation is not planned) and the external simulator adapter
@@ -44,9 +44,13 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > commit `192fc3b1`). EXT-1 (RHEX protocol, strict JSON schema,
 > Unix/stdio/inproc transports, hello handshake and child-process supervision,
 > manifest validation, boundary arm/lifecycle and CLI inspection) landed on
-> `dev` at `90a1ff06` with the new `rhetsim-external` crate and
-> `./run.sh test external-adapters` gate; EXT-2 (window/IRQ data plane and
-> time sync) and EXT-3 are pending. Scenario SDK releases are published:
+> `dev` at `90a1ff06`, and EXT-2 (side-A/side-B window data plane with chunked
+> reads and two-phase writes, atomic operations, external.irqs event routing,
+> power/fault lifecycle, boundary metrics/checker/timeline/evidence,
+> control-loop sync with `next_event_ns` idle bounds, and the
+> `external-domain` reference fixture) landed at `030e795e`; both are covered
+> by the `./run.sh test external-adapters` gate. EXT-3 (adapter profile
+> conformance and closeout) is pending. Scenario SDK releases are published:
 > `riscv-virt-sdk-hello-v0.0.1` (env 0.3.3, software `c036b9f`, run
 > `51475954789`) and `riscv-virt-sdk-hello-v0.0.2` (env 0.3.4, software
 > `a1b4c6c`, run `51605192149`); v0.3.4 was released through the real
@@ -65,7 +69,7 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and
 > `docs/memory/`.
 >
-> Platform release `v0.4.1`; pinned simulator `90a1ff0624f1`; status updated
+> Platform release `v0.4.1`; pinned simulator `030e795ecb1e`; status updated
 > 2026-12-24.
 <!-- status:end -->
 

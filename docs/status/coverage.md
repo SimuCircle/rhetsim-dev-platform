@@ -46,14 +46,14 @@ Domain(ap) 为 Arm AP，Domain(scp) 为可执行 RISC-V 子域；`mhu0` Channel 
 Host、CXL memory/device 与 ExternalDomain 的结构声明见
 `tests/fixtures/manifests/dc3-cxl/manifest.toml`；chiplet die-to-die 参考见
 `tests/fixtures/manifests/chiplet-d2d/manifest.toml`（CXL/chiplet 为声明与
-接口；ExternalDomain 已接入 EXT-1 RHEX 协议、Unix/stdio/inproc transport 与
-arm 握手）。
+接口；ExternalDomain 已接入 EXT-1 协议/传输/握手与 EXT-2 窗口/IRQ 数据面、
+时间同步与 evidence）。
 
 - 限制：CXL.io/mem/cache 数据面、HDM 实际 decode、CoherencyDomain/CXL.cache
-  一致性协议、IDE/TSP、真实 QEMU/SystemC/RTL 数据面与 die-to-die 协议均未实现；
-  ExternalDomain 已完成 EXT-1 协议/传输/握手与 manifest/CLI 接入（rhetsim dev
-  `90a1ff06`，`./run.sh test external-adapters`），EXT-2 窗口/IRQ 数据面、事件
-  应用与时间同步及 EXT-3 适配器 profile 待续。设计规格见
+  一致性协议、IDE/TSP、真实 QEMU/SystemC/RTL 进程数据面与 die-to-die 协议均未实现；
+  ExternalDomain 已完成 EXT-1/EXT-2（rhetsim dev `030e795e`，
+  `./run.sh test external-adapters`），真实 QEMU/SystemC/RTL 适配器 profile 与
+  一致性套件（EXT-3）待续。设计规格见
   `rhetsim:docs/design/cxl-coherency.md`（2026-12-24，仅规格，实现不做）与
   `rhetsim:docs/design/external-adapters.md`（2026-12-24，EXT-1–EXT-3 分阶段）。
 
@@ -113,10 +113,10 @@ FabricPort 与 `mpu0` TranslationDomain 见
 - DC-2/EM-2 的 P1 行与 P0 通用 Fabric 行当前无 `✗`（FabricPort 提供结构性
   窗口/路由，QoS/NoC 执行与 CXL 数据面仍为计划项）。
 - DC-3 的 CXL/chiplet 专项为 `◐`：声明/接口已完成，ExternalDomain 已完成
-  EXT-1 协议/传输/握手与 manifest/CLI 接入（rhetsim dev `90a1ff06`，
-  `./run.sh test external-adapters`）；真实 CXL.io/mem/cache 数据面、HDM
-  decode、一致性协议、IDE/TSP、真实 QEMU/SystemC/RTL 数据面与 die-to-die
-  协议仍未实现，ExternalDomain 窗口/IRQ 数据面与时间同步按 EXT-2/3 待续。
+  EXT-1 协议/传输/握手与 EXT-2 窗口/IRQ 数据面、时间同步与 evidence（rhetsim
+  dev `030e795e`，`./run.sh test external-adapters`）；真实 CXL.io/mem/cache
+  数据面、HDM decode、一致性协议、IDE/TSP、真实 QEMU/SystemC/RTL 数据面与
+  die-to-die 协议仍未实现，适配器 profile/一致性套件按 EXT-3 待续。
   CXL/coherency 与外部适配器规格见 `rhetsim:docs/design/cxl-coherency.md`、
   `rhetsim:docs/design/external-adapters.md`（CXL 仅规格不实现）。
 - PMU/RAS/error injection 仅提供接口、声明和确定性 test double（`◐`），
@@ -226,7 +226,7 @@ FabricPort 与 `mpu0` TranslationDomain 见
 | P2 | CoherencyDomain | DC-2/3、EM-1/2 | ACE/CHI/CXL.cache 一致性协议 |
 | P2 | QoS / 时序 Boundary | 全部 | 带宽/延迟/队列/仲裁 |
 | P2 | CxlBoundary / Chiplet | DC-3 | 声明/接口/test double 完成；CXL/coherency 数据面规格已完成（仅规格，不实现）；IDE/TSP 与 die-to-die 协议后续 |
-| P2 | ExternalDomain 进程适配器 | DC-3 | EXT-1 协议/传输/握手完成（rhetsim-external，rhetsim dev 90a1ff06，`./run.sh test external-adapters`）；EXT-2 窗口/IRQ 数据面与时间同步、EXT-3 适配器 profile 待续 |
+| P2 | ExternalDomain 进程适配器 | DC-3 | EXT-1 协议/传输/握手与 EXT-2 窗口/IRQ 数据面、时间同步、evidence 完成（rhetsim-external，rhetsim dev 030e795e，`./run.sh test external-adapters`）；真实 QEMU/SystemC/RTL 适配器 profile 一致性套件（EXT-3）与 CLI boot 专用同步钩子待续 |
 | P2 | Always-on / retention / wake 细化 | DC-2、EM-1/2 | PowerDomain 层次 |
 | P3 | Automotive（lockstep、safety island、deadline） | 未来 | SafetyDomain + 实时 ExecutionScope |
 
