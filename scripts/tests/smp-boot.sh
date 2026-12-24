@@ -197,7 +197,8 @@ guard_check() {
     timeout "$TIMEOUT" "$ws/bin/rhetsim" "$manifest" \
         --firmware "$ws/bin/fw_jump.bin" --kernel "$KERNEL" \
         --initrd "$ws/bin/initramfs.cpio" --dtb "$ws/bin/riscv-virt.dtb" \
-        --batch --steps "$STEPS" --uart-log "$guard_uart" --log-file "$guard_sim"
+        --batch --steps "$STEPS" --uart-log "$guard_uart" --log-file "$guard_sim" \
+        2>> "$guard_sim"
     local rc=$?
     set -e
 
