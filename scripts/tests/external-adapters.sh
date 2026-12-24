@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# External simulator adapter gate (EXT-1 protocol, transport and handshake).
+# External simulator adapter gate (EXT-1 protocol/transport/handshake,
+# EXT-2 window/IRQ data plane and EXT-3 adapter conformance).
 #
 # Runs the external protocol crate tests (frame/message schema, test_double,
-# Unix/stdio mock processes, timeouts and child cleanup), manifest/realizer/CLI
-# interop tests, and validates/inspects a test_double external_domain manifest.
+# Unix/stdio mock processes, timeouts and child cleanup, adapter conformance
+# suite), manifest/realizer/CLI interop tests, boundary sync poller tests, and
+# validates/inspects test_double external_domain manifests.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -57,9 +59,12 @@ run_log clippy cargo clippy --manifest-path "$src/Cargo.toml" \
     -p rhetsim-control -p rhetsim-cli -p rhetsim-tests \
     --all-targets --no-deps -- -D warnings
 run_log protocol_tests cargo test --manifest-path "$src/Cargo.toml" -p rhetsim-external
+run_log conformance_tests cargo test --manifest-path "$src/Cargo.toml" \
+    -p rhetsim-external --test conformance
 run_log interop_tests cargo test --manifest-path "$src/Cargo.toml" \
     -p rhetsim-tests --test manifest-interop --test cli-interop \
-    --test unit-rhetsim-realizer-boundary_ext-tests
+    --test unit-rhetsim-realizer-boundary_ext-tests \
+    --test unit-rhetsim-control-free_running-tests
 run_log cli_build cargo build --manifest-path "$src/Cargo.toml" -p rhetsim-cli --bins
 
 cli_bin="$CARGO_TARGET_DIR/debug/rhetsim"
