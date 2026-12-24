@@ -1,7 +1,7 @@
 ---
 name: dpu-plan
 plan_id: PLAN-DPU
-description: "Sapphire DPU 代际路线：Gen1 初始最小基线、Gen2 对标 BlueField-2、Gen3 对标 BlueField-3（post-v1.0）、Gen4/后续 BlueField-4 长期路线"
+description: "Sapphire DPU 代际路线：Gen1 初始最小基线、Gen2 对标 BlueField-2、Gen3 对标 BlueField-3（REL-M19 / v1.6.0）、Gen4/后续 BlueField-4 长期路线"
 status: active
 metadata:
   type: project
@@ -16,9 +16,8 @@ metadata:
 >
 > 发布归属：本文（`PLAN-DPU`）维护 DPU Gen1/Gen2/Gen3 的功能范围与 exit
 > criteria 细节；发布时间线与顶层里程碑见 [`roadmap.md`](../roadmap.md) 与
-> [`master-plan.md`](../master-plan.md)（Gen1 = `REL-M2–REL-M3`；Gen2 与
-> `REL-M5`/场景 6.3 的 GPUDirect 对齐；Gen3 为 post-v1.0；具体排期待
-> `DEC-009` 确认）。
+> [`master-plan.md`](../master-plan.md)（Gen1 = `REL-M2–REL-M3`；Gen2 =
+> `REL-M5` / v0.5.0；Gen3 = `REL-M19` / v1.6.0；排期按 `DEC-010`）。
 >
 > 相关文档：[dpu-requirements.md](dpu-requirements.md)（Corundum NIC +
 > Sapphire DPU 需求/方案）、[decisions.md](../decisions.md)（`DEC-002`/`DEC-004`）、
@@ -36,7 +35,7 @@ metadata:
   switch、Corundum NIC PF + 原生 PCIe RDMA / GPUDirect RDMA、RShim-like 管理
   function、virtio-net/virtio-blk/NVMe emulation PF/VF（含 static PF、
   hotplug PF、SR-IOV VF、SF representor）；**multi-host 放 Gen3**。
-- **Gen3（BlueField-3 严格 host-visible baseline，post-v1.0）**：新增
+- **Gen3（BlueField-3 严格 host-visible baseline，`REL-M19` / v1.6.0）**：新增
   **multi-host**、更大规模 PF/VF 与端口/资源模型、virtio-fs emulation、完整
   e-switch/representor、管理面/遥测/固件配置增强与 RDMA/GPUDirect 多卡拓扑
   扩展。
@@ -61,7 +60,7 @@ metadata:
 5. **可复现验收**：每个 generation/milestone 都要求可公开获取的镜像/资产、
    一条可复现命令、`lspci`/驱动 probe/数据面结果和 evidence/CI 记录。
 6. **命名边界**：BlueField-2/3/4 仅作架构参考与能力对标，不作为产品名，
-   不宣称与 NVIDIA 硬件/固件/DOCA/SNAP/RShim 兼容；合规口径按 `DEC-010`。
+   不宣称与 NVIDIA 硬件/固件/DOCA/SNAP/RShim 兼容；合规口径按 `DEC-011`。
 
 ## 2. 当前 RhetSim 基础
 
@@ -104,7 +103,7 @@ Gen2（BlueField-2 严格 host-visible baseline，单 host）
   内部 RISC-V 控制域（非 host-visible）:
     controller/管理服务 + SF representor + e-switch/转发 + 存储后端
 
-Gen3（BlueField-3 严格 host-visible baseline，post-v1.0）
+Gen3（BlueField-3 严格 host-visible baseline，`REL-M19` / v1.6.0）
   ├─ multi-host（多个 host PCIe root complex 接入同一 DPU switch）
   ├─ 更大规模 PF/VF、端口/队列/资源模型
   ├─ virtio-fs emulation、NVMe/virtio-blk/virtio-net 规模扩展
@@ -188,7 +187,7 @@ Gen3（BlueField-3 严格 host-visible baseline，post-v1.0）
 - **GPUDirect RDMA**：经 PCIe P2P/peer memory、`DmaPort`/`TranslationDomain`/
   IOMMU 权限边界，使 RDMA 引擎直读/直写 Sagora GPGPU VRAM；host 软件路径为
   手动支持的 GPL 内核模块 + `rdma-core` provider；MR 权限/越界/错误路径纳入
-  契约与测试；与 Sagora GPGPU 端到端 1:1 联调在 `REL-M5`（场景 6.3）验收；
+  契约与测试；与 Sagora GPGPU 端到端 1:1 联调在 `REL-M4`/`REL-M5`/`REL-M7` 验收；
 - **内部 RISC-V 控制域**：controller/管理服务、配置/队列/IRQ/FLR/reset、
   SF representor、最小内部 e-switch/转发与存储后端；
 - **Gen2 明确裁剪**：multi-host 放 Gen3；不做 400GbE/PCIe Gen4 线速/物理层/
@@ -211,12 +210,12 @@ Gen3（BlueField-3 严格 host-visible baseline，post-v1.0）
    权限/错误语义正确；
 7. GPUDirect RDMA：GPGPU 显存注册 MR 后，DPU RDMA READ/WRITE 直读写出正确
    数据，无需 host 内存 bounce；越界/权限错误被拒绝（与 Sagora GPGPU 端到端
-   验收在 `REL-M5`）；
+   验收在 `REL-M4`/`REL-M5`/`REL-M7`）；
 8. 可复现、可公开资产与 evidence；性能指标仅作记录，不作签核门槛。
 
-### Gen3：BlueField-3 严格 host-visible baseline（post-v1.0）
+### Gen3：BlueField-3 严格 host-visible baseline（`REL-M19` / v1.6.0）
 
-**方向**（post-v1.0，不阻塞 v1.0/`REL-M8`）
+**方向**（`REL-M19` / v1.6.0，不阻塞 v1.0.0 / `REL-M12`）
 
 - **multi-host**：多个 host PCIe root complex 接入同一 DPU PCIe switch
   （Gen2 裁剪项，放 Gen3）；每 host 独立 downstream port/function 分区、
@@ -273,9 +272,9 @@ Gen1 DPU（x86-kvm 最小多 function 基线，static PF）
         ▼
 Gen2 DPU（BlueField-2 strict：PCIe switch + 管理 function + NVMe/virtio
           emulation + VF/hotplug + 原生 RDMA/GPUDirect RDMA）
-        │   + Gen1/Gen2 真实场景验证、Sagora GPGPU REL-M4 就绪
+        │   + Gen1/Gen2 真实场景验证、Sagora GPGPU `REL-M6` 就绪
         ▼
-Gen3 DPU（BlueField-3 strict，post-v1.0：multi-host + 规模/性能无关扩展
+Gen3 DPU（BlueField-3 strict，`REL-M19` / v1.6.0：multi-host + 规模/性能无关扩展
           + virtio-fs + 完整 e-switch/representor + 管理增强）
         │   + Gen3 真实场景验证、需求/伙伴确认
         ▼
@@ -295,23 +294,21 @@ Gen4/后续 DPU（BlueField-4 长期 roadmap）
 | **DPU-M2 Gen1 验收** | Corundum 收发、virtio-net 连通、virtio-blk 读写/rootfs、FLR/隔离/IOMMU 回归 | Gen1 exit criteria 全部通过；可复现脚本 + evidence；作为 DPU hero demo 候选 |
 | **DPU-M3 Gen2 host-visible 基础** | PCIe switch emulation、RShim-like 管理 function、virtio-net/blk/NVMe emulation PF/VF、static/hotplug PF + SR-IOV VF + SF representor | host-visible 拓扑/驱动/热插拔/VF/NVMe 回归 |
 | **DPU-M4 Gen2 RDMA/GPUDirect 集成** | 原生 PCIe RDMA 网络 PF + RDMA 引擎 + GPUDirect RDMA；与 Sagora GPGPU 单 pair/多卡路径（先 2 对） | Gen2 exit criteria；rdma-core/GPUDirect 测试与证据 |
-| **DPU-M5 Gen3 post-v1.0** | multi-host、规模 PF/VF/端口、virtio-fs、完整 e-switch/representor、管理增强 | 在 Gen3 启动前冻结范围/验收；不阻塞 v1.0 |
+| **DPU-M5 Gen3（`REL-M19` / v1.6.0）** | multi-host、规模 PF/VF/端口、virtio-fs、完整 e-switch/representor、管理增强 | 在 Gen3 启动前冻结范围/验收；不阻塞 v1.0 |
 
 时间窗口（建议，随团队/资产调整）：`DPU-M0` 先于实现；Gen1
 （`DPU-M1`–`DPU-M2`）作为首个可演示目标（`REL-M2–REL-M3`）；Gen2
 （`DPU-M3`–`DPU-M4`）在 Gen1 稳定并完成项目接口后推进，GPUDirect 端到端与
-`REL-M5`（场景 6.3）对齐；具体排期待 `DEC-009` 确认。Gen3（`DPU-M5`）
-为 post-v1.0，不设当前发布日期。映射到顶层（示意）：
-`DPU-M0`→`REL-M0`，`DPU-M1`→`REL-M2–REL-M3`，`DPU-M2`→`REL-M3`，
-`DPU-M3`/`DPU-M4`→`REL-M4–REL-M5`（GPUDirect 与 `REL-M5` 对齐），
-`DPU-M5`→post-v1.0。
+`REL-M4`/`REL-M5`/`REL-M7` 对齐（按 `DEC-010`）。Gen3（`DPU-M5`）对应
+`REL-M19` / v1.6.0。映射到顶层：`DPU-M0`→`REL-M0`，`DPU-M1`→
+`REL-M2–REL-M3`，`DPU-M2`→`REL-M3`，`DPU-M3`→`REL-M5`，`DPU-M4`→
+`REL-M4`/`REL-M5`，`DPU-M5`→`REL-M19`。
 
 ## 7. 发布与场景关系
 
 > 顶层发布时间线与里程碑编号见 [`roadmap.md`](../roadmap.md) 与
 > [`master-plan.md`](../master-plan.md)：Gen1 = `REL-M2–REL-M3`；
-> Gen2（BlueField-2 strict）与场景 6.3 的 GPUDirect 对齐 `REL-M5`；Gen3
-> （BlueField-3 strict）为 post-v1.0；具体排期待 `DEC-009` 确认。
+> Gen2 = `REL-M5` / v0.5.0；Gen3 = `REL-M19` / v1.6.0；按 `DEC-010`。
 
 - **开源功能模拟器发布**：
   - 先发 `RISC-V virt` + `K230` 的开发者预览，尽早获得社区反馈；
@@ -320,7 +317,7 @@ Gen4/后续 DPU（BlueField-4 长期 roadmap）
   - Gen2（BlueField-2 strict：PCIe switch + 管理 + NVMe/virtio emulation +
     VF/hotplug + 原生 RDMA/GPUDirect）作为后续 hero 版本，不承诺在首个正式
     发布全部就绪；
-  - Gen3（BlueField-3 strict）为 post-v1.0。
+  - Gen3（BlueField-3 strict）为 `REL-M19` / v1.6.0。
 - **与 GPGPU 场景**：Gen2 的原生 PCIe RDMA 网络 PF / GPUDirect RDMA 是
   Sagora GPGPU 多卡通信（6.3 阶段）的 DPU 侧依赖；两者按 1:1 配对、先 2 对
   （2 GPGPU + 2 DPU）联调。
@@ -332,13 +329,13 @@ Gen4/后续 DPU（BlueField-4 长期 roadmap）
 | 风险 | 影响 | 缓解 |
 |---|---|---|
 | Gen2 BF2 strict 范围膨胀（switch/管理/NVMe/VF/hotplug/RDMA/GPUDirect） | 进度延期 | Gen1 先锁定最小三 function + 内部控制域；Gen2 拆 `DPU-M3` host-visible 基础与 `DPU-M4` RDMA/GPUDirect；profile 开关隔离；按 DEC-002 列出裁剪项（multi-host 留 Gen3） |
-| multi-host 放 Gen3 后 host 可见形态与 BF2 有偏差 | 对标口径争议 | DEC-002/PLAN-DPU 明确标为 scope 裁剪；Gen3 补 multi-host（post-v1.0） |
+| multi-host 放 Gen3 后 host 可见形态与 BF2 有偏差 | 对标口径争议 | DEC-002/PLAN-DPU 明确标为 scope 裁剪；Gen3 补 multi-host（`REL-M19`） |
 | Corundum 寄存器/队列/驱动契约不完整 | 驱动 probe/收发受阻 | `DPU-M0` 从选定 Corundum 版本 RTL/头文件/驱动抽取并冻结契约；先最小测试模块再切真实驱动 |
 | 原生 PCIe RDMA 网络 PF/驱动/provider 与 GPUDirect 复杂 | 数据面错误/隔离漏洞/进度风险 | 复用 DmaPort/TranslationDomain/IOMMU；`RDMA-M0` 冻结最小 verbs/格式契约；先标准 rdma-core/本地 pair 再 2 对；MR 权限/错误路径纳入测试 |
 | NVMe/virtio 仿真设备与 PCIe switch 范围膨胀 | 集成返工 | Gen2 按 host-visible baseline 冻结最小功能集；virtio-fs/大规模留 Gen3 |
 | 功能模拟速度/资产不可公开 | 演示不可复现 | 明确功能第一、固定短上下文/短输出 workload；公开资产/hash；CI 要求显式化 |
 | 与 NVIDIA BlueField 命名/兼容误读 | 法律/市场风险 | 文档明确仅作能力对标，不使用 NVIDIA 商标/驱动/固件，不做 DOCA/SNAP/mlx5/RShim 兼容承诺 |
-| 团队/注意力被 DPU+GPGPU+server 多线稀释 | 长期停滞 | 本路线以 Gen1/Gen2 为承诺，Gen3 仅 post-v1.0 roadmap；与 RISC-V/K230 共享底层不重复造轮子 |
+| 团队/注意力被 DPU+GPGPU+server 多线稀释 | 长期停滞 | 本路线以 Gen1/Gen2 为承诺，Gen3 仅 `REL-M19` / v1.6.0 roadmap；与 RISC-V/K230 共享底层不重复造轮子 |
 
 ## 9. 待确认决策
 
@@ -352,10 +349,10 @@ Gen4/后续 DPU（BlueField-4 长期 roadmap）
    memory 边界。
 4. **Gen3 BF3 范围/验收**：在 Gen3 启动前冻结；multi-host、规模、virtio-fs、
    e-switch/representor 与管理增强的优先级/acceptance。
-5. **发布节奏/REL 映射**：待 `DEC-009` 确认 Gen1/Gen2/Gen3 与 `REL-M2–M8`
-   的正式排期。
+5. **发布节奏/REL 映射**：按 `DEC-010`；Gen1=`REL-M2–REL-M3`、
+   Gen2=`REL-M5`、Gen3=`REL-M19`。
 6. **Release/资产**：x86-kvm 宿主、公开 Linux 镜像/initramfs/驱动与
-   evidence 的公开口径由 `DEC-009`/`DEC-010` 统一约束。
+   evidence 的公开口径由 `DEC-010`/`DEC-011` 统一约束。
 
 ## 10. 参考
 

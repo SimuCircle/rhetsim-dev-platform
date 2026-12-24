@@ -1,20 +1,20 @@
 ---
 name: riscv-server-plan
 plan_id: PLAN-RVSRV
-description: "RISC-V Spinel 自定义 Server 计划（Step 2，post-v1.0）：在完整 QEMU RISC-V virt 基础上增加多域/多 socket 拓扑、域间互联/内存窗口、Spinel 平台/实例、自定义 server 设备与执行语义"
+description: "RISC-V Spinel 自定义 Server 计划（Step 2，REL-M16 / v1.3.0）：在完整 QEMU RISC-V virt 基础上增加多域/多 socket 拓扑、域间互联/内存窗口、Spinel 平台/实例、自定义 server 设备与执行语义"
 status: planned
 metadata:
   type: project
 ---
 
-# RISC-V Spinel 自定义 Server 计划（PLAN-RVSRV，Step 2 / post-v1.0）
+# RISC-V Spinel 自定义 Server 计划（PLAN-RVSRV，Step 2 / REL-M16 / v1.3.0）
 
 > 状态：**planned（草案）· 2026-12-25（按 RISC-V 两步拆分更新）**。
 > RISC-V server 两步走之 **Step 2**：在 [`PLAN-RV-VIRT`](riscv-virt.md)
-> （完整 QEMU RISC-V `virt` 功能平台，Step 1 / `REL-M7`）之上构建自定义
+> （完整 QEMU RISC-V `virt` 功能平台，Step 1 / `REL-M9`）之上构建自定义
 > **Spinel** RISC-V server。
 >
-> **定位：** **post-v1.0**，不阻塞 v1.0 / `REL-M7` / `REL-M8`；前置为
+> **定位：** **`REL-M16` / v1.3.0**，不阻塞 v1.0 / `REL-M12`；前置为
 > `PLAN-RV-VIRT` 完成，前置决策为 [`DEC-008`](../decisions.md) 已
 > `decided`（2026-12-25）。
 > **开放合规基线：** 对照 **RISC-V Server Platform Specification 1.0**
@@ -105,12 +105,12 @@ server 的多域/多 socket 拓扑、域间互联与内存窗口、Spinel 平台
 
 | 里程碑 | 对应 REL | 主要工作包 | 出口 |
 |---|---|---|---|
-| `RVSRV-S0` 契约冻结 | post-v1.0 | `DEC-008` 落档；拓扑/域/内存/中断/启动/DT+ACPI/执行范围/验收矩阵；Step 1 复用缺口清单；RISC-V Server Platform 1.0 gap 矩阵 | 契约/对照评审通过；manifest 能表达参考拓扑；Server Platform 1.0 差距/补齐范围冻结 |
-| `RVSRV-S1` 平台与实例骨架 | post-v1.0 | `spinel` machine/board/soc、实例定义、DT/ACPI/启动资产生成（复用 `PLAN-RV-VIRT`） | `./run.sh create/build spinel` 成功；manifest flatten/validate 通过 |
-| `RVSRV-S2` 多核/多域 SMP 启动 | post-v1.0 | 多域/多 hart 配置、per-domain CLINT/PLIC/AIA/clock、OpenSBI/U-Boot + Linux SMP 到 userspace、基础 workload | 串口日志到 init/userspace；各域 SMP 上线；workload 结果正确 |
-| `RVSRV-S3` 多域语义与边界 | post-v1.0 | 多域 BootSequencer、域时钟/中断/内存窗口/Channel/Fabric、边界隔离与证据 | 多域启动顺序正确；边界/隔离回归与证据包通过 |
-| `RVSRV-S4` Spinel 自定义扩展与复用对齐 | post-v1.0 | Spinel 专属设备/拓扑/配置；核对 Step 1 AIA/PCIe/ACPI/DT/SYS IOMMU 多域复用；Server Platform 1.0 合规项补齐；缺口回补 `PLAN-RV-VIRT` | Spinel 扩展功能/回归通过；Server Platform 1.0 项按矩阵通过/声明偏差；Step 1 回补关闭 |
-| `RVSRV-S5` 回归与发布硬化 | post-v1.0 | 自动化测试/脚本、文档、已知限制、支持矩阵、公开资产/证据 | 回归全绿+证据；场景 3 标为 Supported/Preview（post-v1.0） |
+| `RVSRV-S0` 契约冻结 | v1.3.0 | `DEC-008` 落档；拓扑/域/内存/中断/启动/DT+ACPI/执行范围/验收矩阵；Step 1 复用缺口清单；RISC-V Server Platform 1.0 gap 矩阵 | 契约/对照评审通过；manifest 能表达参考拓扑；Server Platform 1.0 差距/补齐范围冻结 |
+| `RVSRV-S1` 平台与实例骨架 | v1.3.0 | `spinel` machine/board/soc、实例定义、DT/ACPI/启动资产生成（复用 `PLAN-RV-VIRT`） | `./run.sh create/build spinel` 成功；manifest flatten/validate 通过 |
+| `RVSRV-S2` 多核/多域 SMP 启动 | v1.3.0 | 多域/多 hart 配置、per-domain CLINT/PLIC/AIA/clock、OpenSBI/U-Boot + Linux SMP 到 userspace、基础 workload | 串口日志到 init/userspace；各域 SMP 上线；workload 结果正确 |
+| `RVSRV-S3` 多域语义与边界 | v1.3.0 | 多域 BootSequencer、域时钟/中断/内存窗口/Channel/Fabric、边界隔离与证据 | 多域启动顺序正确；边界/隔离回归与证据包通过 |
+| `RVSRV-S4` Spinel 自定义扩展与复用对齐 | v1.3.0 | Spinel 专属设备/拓扑/配置；核对 Step 1 AIA/PCIe/ACPI/DT/SYS IOMMU 多域复用；Server Platform 1.0 合规项补齐；缺口回补 `PLAN-RV-VIRT` | Spinel 扩展功能/回归通过；Server Platform 1.0 项按矩阵通过/声明偏差；Step 1 回补关闭 |
+| `RVSRV-S5` 回归与发布硬化 | v1.3.0 | 自动化测试/脚本、文档、已知限制、支持矩阵、公开资产/证据 | 回归全绿+证据；场景 3 标为 Supported/Preview（`REL-M16` / v1.3.0） |
 
 ## 5. 验收标准与证据
 
@@ -150,7 +150,7 @@ server 的多域/多 socket 拓扑、域间互联与内存窗口、Spinel 平台
 
 ## 8. 排期与状态引用
 
-- Step 2 定位 **post-v1.0**，不阻塞 v1.0 / `REL-M7` / `REL-M8`；前置为
-  `PLAN-RV-VIRT`（Step 1 / `REL-M7`）与 `DEC-008`。
+- Step 2 定位 **`REL-M16` / v1.3.0**，不阻塞 v1.0 / `REL-M12`；前置为
+  `PLAN-RV-VIRT`（Step 1 / `REL-M9`）与 `DEC-008`。
 - 估算/依赖见 [`../master-plan.md`](../master-plan.md) §4；live 状态只由
   [`../../status/status.json`](../../status/status.json) 表达。

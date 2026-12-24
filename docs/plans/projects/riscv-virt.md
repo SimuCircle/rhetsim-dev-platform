@@ -1,7 +1,7 @@
 ---
 name: riscv-virt-plan
 plan_id: PLAN-RV-VIRT
-description: "RISC-V QEMU virt 完整功能平台计划（Step 1，REL-M7）：QEMU RISC-V virt 地址布局/设备/机器选项 + CPU rv64/rv32/max（最多 512 CPU/4 sockets）+ CLINT/PLIC/AIA/APLIC/IMSIC + 8 virtio-mmio + PCIe/ECAM/MMIO + fw_cfg/flash/UART/RTC + ACPI/DT + OpenSBI/Linux SMP"
+description: "RISC-V QEMU virt 完整功能平台计划（Step 1，REL-M9 / v0.8.0）：QEMU RISC-V virt 地址布局/设备/机器选项 + CPU rv64/rv32/max（最多 512 CPU/4 sockets）+ CLINT/PLIC/AIA/APLIC/IMSIC + 8 virtio-mmio + PCIe/ECAM/MMIO + fw_cfg/flash/UART/RTC + ACPI/DT + OpenSBI/Linux SMP"
 status: planned
 metadata:
   type: project
@@ -11,8 +11,8 @@ metadata:
 
 > 状态：**planned（草案）· 2026-12-25（按 `DEC-007`）**。RISC-V server
 > 两步走之 **Step 1**：完整对齐 QEMU RISC-V `virt` 虚拟板功能规格；Step 2
-> 自定义 Spinel server（[`riscv-server.md`](riscv-server.md)，post-v1.0，
-> `DEC-008`）依赖本计划。
+> 自定义 Spinel server（[`riscv-server.md`](riscv-server.md)，`REL-M16` /
+> v1.3.0，`DEC-008`）依赖本计划。
 >
 > **前置决策：** [`DEC-007`](../decisions.md) 已 `decided`（2026-12-25）：
 > `riscv-virt` 对齐完整 QEMU RISC-V `virt` 功能规格，CPU type 为 `rv64` /
@@ -20,7 +20,7 @@ metadata:
 >
 > 依据 [`../roadmap.md`](../roadmap.md)（`PLAN-REL`）与
 > [`../master-plan.md`](../master-plan.md)（`PLAN-MASTER`）派生；对应
-> `REL-M7`（RISC-V server 基础）。相关：`PLAN-RVSRV`
+> `REL-M9` / v0.8.0（RISC-V server 基础）。相关：`PLAN-RVSRV`
 > （[`riscv-server.md`](riscv-server.md)）、[`../decisions.md`](../decisions.md)、
 > [`../README.md`](../README.md)。
 
@@ -86,7 +86,7 @@ RISC-V virt 与 Server Platform 1.0 的差距清单（Step 1 以 QEMU virt 功�
 
 - 自定义 Spinel 多域/multi-socket server 拓扑、Spinel 平台/实例、域间互联
   /spinel 专属设备与 SMMU/NUMA/server 级虚拟化（Step 2 `PLAN-RVSRV` /
-  `DEC-008`，post-v1.0）；
+  `DEC-008`，`REL-M16` / v1.3.0）；
 - KVM/HVF `host` CPU/硬件加速；QEMU 源码移植；
 - 性能/周期/物理层签核（功能模拟器口径，但完整提供 QEMU RISC-V virt 的
   地址/设备/选项/ACPI/DT/中断/PCIe/AIA 等功能语义）。
@@ -211,7 +211,7 @@ RISC-V virt 与 Server Platform 1.0 的差距清单（Step 1 以 QEMU virt 功�
 
 ## 5. 与自定义 Spinel / 其他计划的关系
 
-- **`PLAN-RVSRV`（Step 2，post-v1.0 / `DEC-008`）**：在完整 QEMU RISC-V
+- **`PLAN-RVSRV`（Step 2，`REL-M16` / v1.3.0 / `DEC-008`）**：在完整 QEMU RISC-V
   virt 基础上增加 Spinel 多域/多 socket 拓扑、域间互联/内存窗口、Spinel
   专属设备/执行语义与 evidence；复用 Step 1 AIA/IMSIC/PCIe/ACPI/DT/
   SYS IOMMU。
@@ -223,7 +223,7 @@ RISC-V virt 与 Server Platform 1.0 的差距清单（Step 1 以 QEMU virt 功�
 
 1. **完整 QEMU RISC-V virt 范围大**：AIA（APLIC/IMSIC）、PCIe/high MMIO、
    ACLINT、ACPI/DT、512 CPU/4 sockets、`riscv-iommu-sys` 等需分批实现；
-   `REL-M7` 估算可能需 `DEC-009` 复核。
+   `REL-M9` / v0.8.0 估算按 `DEC-010` 执行。
 2. **CPU 类型/扩展差距**：`rv64`/`rv32`/`max` 的扩展/CSR/H 扩展需逐项
    审计，不虚报；RV32 范围待 S0 明确。
 3. **AIA 与 Linux/OpenSBI 兼容性**：APLIC/IMSIC 的 wired/MSI 路由与
@@ -238,7 +238,7 @@ RISC-V virt 与 Server Platform 1.0 的差距清单（Step 1 以 QEMU virt 功�
 
 ## 7. 排期与状态引用
 
-- 对应 `REL-M7`（2028-03 示意）；完整 QEMU RISC-V virt 范围大，具体排期
-  待 `DEC-009` 复核；估算/依赖见 [`../master-plan.md`](../master-plan.md) §4。
-- `PLAN-RVSRV`（Step 2）为 post-v1.0，不阻塞本计划与 v1.0。
+- 对应 `REL-M9`（v0.8.0）；完整 QEMU RISC-V virt 范围大，按 `DEC-010` 执行；
+  估算/依赖见 [`../master-plan.md`](../master-plan.md) §4。
+- `PLAN-RVSRV`（Step 2）为 `REL-M16` / v1.3.0，不阻塞本计划与 v1.0.0。
 - Live 状态只由 [`../../status/status.json`](../../status/status.json) 表达。

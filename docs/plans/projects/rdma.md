@@ -1,7 +1,7 @@
 ---
 name: rdma-plan
 plan_id: PLAN-RDMA
-description: "原生 PCIe RDMA 网络 PF / GPUDirect / 多卡子项目计划：RDMA 引擎、rdma-core 软件路径与 GPUDirect RDMA（对应 REL-M5 / DPU Gen2）"
+description: "原生 PCIe RDMA 网络 PF / GPUDirect / 多卡子项目计划：RDMA 引擎、rdma-core 软件路径与 GPUDirect RDMA（对应 REL-M4 / REL-M5 / REL-M7）"
 status: planned
 metadata:
   type: project
@@ -12,7 +12,7 @@ metadata:
 > 状态：**planned（草案）· 2026-12-25（按 `DEC-004` 修订）**。依据
 > [`../roadmap.md`](../roadmap.md)（`PLAN-REL`）与
 > [`../master-plan.md`](../master-plan.md)（`PLAN-MASTER`）派生；对应
-> `REL-M5`（场景 6.3，v0.9）。
+> `REL-M4`（RDMA，v0.4.0）、`REL-M5`（DPU Gen2，v0.5.0）、`REL-M7`（多卡，v0.6.1）。
 >
 > **前置决策：** [`DEC-004`](../decisions.md) 已决定采用**原生 PCIe RDMA 网络
 > PF 前端**（不是 `VIRTIO-RDMA` host function）；`DEC-002` 已确定 Sapphire
@@ -64,7 +64,7 @@ RDMA/GPUDirect）。
   emulation PF/VF 与多卡配对路径。
 - GPGPU 现状（`PLAN-GPGPU`）：`GpgpuVram` 是 `MemTarget`；PCIe EP/驱动/
   LLM 栈待建；VRAM peer memory 导出契约需与本计划共同冻结；70B 级多卡推理
-  的功能验收在 `REL-M5` 对齐。
+  的功能验收在 `REL-M4`/`REL-M5`/`REL-M7` 对齐。
 
 ## 3. 技术路线与契约
 
@@ -98,11 +98,11 @@ RDMA/GPUDirect）。
 | 里程碑 | 对应 REL | 主要工作包 | 出口 |
 |---|---|---|---|
 | `RDMA-M0` 规范/契约冻结 | `REL-M0` | `DEC-004` 落档；原生 PCIe RDMA 网络 PF/引擎规范；GPUDirect peer memory/MR 契约；测试计划与拓扑 | 规范/契约评审通过；测试向量就绪 |
-| `RDMA-M1` 设备模型与引擎 | `REL-M5a` | 原生 PCIe RDMA 网络 PF + RDMA 引擎（RC QP/MR/READ/WRITE/CQ/事件）；虚拟链路/switch；单元/集成测试 | 设备枚举、QP 建立、MR/读写、错误/复位回归通过 |
-| `RDMA-M2` Linux 软件路径 | `REL-M5b` | 手动 GPL 内核模块 + `rdma-core` provider；标准工具脚本/打包 | 标准 `rdma-core`/`perftest` 可枚举并跑通读写；源码/构建脚本公开；矩阵标手动支持 |
-| `RDMA-M3` GPUDirect 1:1 | `REL-M5c` | `x86-kvm + GPGPU + DPU` 拓扑；VRAM MR 注册/权限；RDMA 直读/写 VRAM | 1:1 VRAM 读写数据一致、无 host bounce；错误/边界测试通过；evidence |
-| `RDMA-M4` 多卡 | `REL-M5c` | 单实例 2 对（2 GPGPU + 2 DPU）+ 虚拟 RoCE 链路；多卡通信 workload | send/recv/allreduce 功能正确、可复现；evidence+CI |
-| `RDMA-M5` 发布硬化 | `REL-M8` | 公开资产/脚本、CI、支持矩阵（手动驱动声明）、已知限制 | 场景 6.3 验收包；v0.9/v1.0 证据 |
+| `RDMA-M1` 设备模型与引擎 | `REL-M4`（v0.4.0） | 原生 PCIe RDMA 网络 PF + RDMA 引擎（RC QP/MR/READ/WRITE/CQ/事件）；虚拟链路/switch；单元/集成测试 | 设备枚举、QP 建立、MR/读写、错误/复位回归通过 |
+| `RDMA-M2` Linux 软件路径 | `REL-M4`（v0.4.0） | 手动 GPL 内核模块 + `rdma-core` provider；标准工具脚本/打包 | 标准 `rdma-core`/`perftest` 可枚举并跑通读写；源码/构建脚本公开；矩阵标手动支持 |
+| `RDMA-M3` GPUDirect 1:1 | `REL-M4`（v0.4.0） | `x86-kvm + GPGPU + DPU` 拓扑；VRAM MR 注册/权限；RDMA 直读/写 VRAM | 1:1 VRAM 读写数据一致、无 host bounce；错误/边界测试通过；evidence |
+| `RDMA-M4` 多卡 | `REL-M7`（v0.6.1） | 单实例 2 对（2 GPGPU + 2 DPU）+ 虚拟 RoCE 链路；多卡通信 workload | send/recv/allreduce 功能正确、可复现；evidence+CI |
+| `RDMA-M5` 发布硬化 | `REL-M12`（v1.0.0） | 公开资产/脚本、CI、支持矩阵（手动驱动声明）、已知限制 | 场景 6.3 验收包；v1.0.0 证据 |
 
 **与 DPU Gen2 的协作：** DPU Gen2（BlueField-2 strict）负责 PCIe switch、
 network PF 的 PCIe/队列/DMA/MSI-X/GPUDirect 集成与 host-visible 形态；
@@ -127,7 +127,7 @@ network PF 的 PCIe/队列/DMA/MSI-X/GPUDirect 集成与 host-visible 形态；
   GPUDirect RDMA 与 PCIe switch/host-visible 形态；虚机/多 function/热插拔
   集成由 DPU 负责。
 - `PLAN-GPGPU`（[`gpgpu.md`](gpgpu.md)）：VRAM peer memory/MR 导出契约与
-  1:1 联调；`REL-M4` 完成的 GPGPU EP/驱动是 `REL-M5c` 前置。
+  1:1 联调；`REL-M6` 完成的 GPGPU EP/驱动是 `REL-M7` 前置。
 - Leo-Linux：内核模块、rdma-core provider、发行版/initramfs 与驱动兼容。
 - 模拟器公共底座：PCIe/MSI-X/FLR、`DmaPort`/IOMMU/TranslationDomain、
   evidence/checker；`x86-kvm` 宿主。
@@ -142,14 +142,14 @@ network PF 的 PCIe/队列/DMA/MSI-X/GPUDirect 集成与 host-visible 形态；
 | 规范/协议范围膨胀 | `RDMA-M0` 冻结最小范围（RC QP/MR/READ/WRITE/CQ/事件/复位）；RoCE 虚拟链路只做功能正确性 |
 | PCIe P2P/RDMA 与 GPUDirect peer 路径/IOMMU 安全 | 复用 `DmaPort`/`TranslationDomain`；MR 边界/权限/错误路径纳入测试；1:1 先行 |
 | 多卡拓扑与虚拟链路复杂 | 先单实例 2 对、确定性复现；跨实例 socket 可选后补 |
-| 依赖 DPU Gen2 与 GPGPU EP | 规范/设备模型可早期并行；`REL-M5c` 以 `REL-M4` + DPU Gen2 能力为前置 |
+| 依赖 DPU Gen2 与 GPGPU EP | 规范/设备模型可早期并行；`REL-M7` 以 `REL-M6` + DPU Gen2 能力为前置 |
 | 性能预期误解 | 文档明确功能模拟器，不承诺线速/性能指标 |
 
 ## 8. 排期与状态引用
 
-- 里程碑映射：`RDMA-M0`→`REL-M0`；`RDMA-M1`–`M4`→`REL-M5`
-  （v0.9，2027-12/2028-01 示意，10–16 周）；`RDMA-M5`→`REL-M8`。
-- 依赖 `REL-M4` + DPU Gen2（Gen1 最小基线之后的 BF2 host-visible
+- 里程碑映射：`RDMA-M0`→`REL-M0`；`RDMA-M1`–`M3`→`REL-M4`（v0.4.0）；
+  `RDMA-M4`→`REL-M7`（v0.6.1）；`RDMA-M5`→`REL-M12`（v1.0.0）。
+- 依赖 `REL-M6` + DPU Gen2（Gen1 最小基线之后的 BF2 host-visible
   baseline）；原生 PCIe RDMA PF/RDMA 引擎契约建议在 `REL-M1`–`REL-M3` 期间
   并行起步。估算/关键路径见
   [`../master-plan.md`](../master-plan.md) §4；live 状态只由

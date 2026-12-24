@@ -1,7 +1,7 @@
 ---
 name: arm-virt-plan
 plan_id: PLAN-ARM-VIRT
-description: "ARM aarch64-virt 完整 QEMU ARM virt 功能平台计划（Step 1，REL-M6）：完整地址布局/设备/machine options + CPU cortex-a72/neoverse-n1/neoverse-n2/max + ArmVirtQemu OVMF/ACPI + GICv2/v3/v4/ITS/LPI + PCIe/ECAM/highmem + SMMUv3 + CXL/DIMM hotplug + 512 CPU"
+description: "ARM aarch64-virt 完整 QEMU ARM virt 功能平台计划（Step 1，REL-M8 / v0.7.0）：完整地址布局/设备/machine options + CPU cortex-a72/neoverse-n1/neoverse-n2/max + ArmVirtQemu OVMF/ACPI + GICv2/v3/v4/ITS/LPI + PCIe/ECAM/highmem + SMMUv3 + CXL/DIMM hotplug + 512 CPU"
 status: planned
 metadata:
   type: project
@@ -12,17 +12,17 @@ metadata:
 > 状态：**planned（草案）· 2026-12-25（按 `DEC-005` 修订为完整 QEMU ARM
 > virt）**。ARM server 两步走之 **Step 1**：完整实现 QEMU ARM `virt` 虚拟板
 > 功能规格；Step 2 [`PLAN-ARM-M6G`](arm-m6g.md)（M6g.metal 完整对标，
-> post-v1.0）依赖本计划。
+> `REL-M15` / v1.2.0）依赖本计划。
 >
 > **前置决策：** [`DEC-005`](../decisions.md) 已 `decided`（2026-12-25）：
 > `aarch64-virt` 对齐完整 QEMU ARM `virt` 功能规格，CPU 类型限定
 > `cortex-a72` / `neoverse-n1`（N1） / `neoverse-n2`（N2） / `max`
 > （RhetSim max）。M6g.metal 完整对标由 [`DEC-006`](../decisions.md)
-> 另行决策（post-v1.0）。
+> 另行决策（`REL-M15` / v1.2.0）。
 >
 > 依据 [`../roadmap.md`](../roadmap.md)（`PLAN-REL`）与
 > [`../master-plan.md`](../master-plan.md)（`PLAN-MASTER`）派生；对应
-> `REL-M6`（ARM server 基础）。相关：`PLAN-ARM-M6G`
+> `REL-M8` / v0.7.0（ARM server 基础）。相关：`PLAN-ARM-M6G`
 > （[`arm-m6g.md`](arm-m6g.md)）、[`../decisions.md`](../decisions.md)、
 > [`../README.md`](../README.md)。
 
@@ -271,7 +271,7 @@ ACPI/DT、PSCI、机器选项与外设，并跑通 AlmaLinux 10 aarch64 到 user
 
 ## 5. 与 M6g.metal / 其他计划的关系
 
-- **`PLAN-ARM-M6G`（Step 2，post-v1.0）**：在完整 QEMU virt 的
+- **`PLAN-ARM-M6G`（Step 2，`REL-M15` / v1.2.0）**：在完整 QEMU virt 的
   CPU/PCIe/ITS/LPI/highmem/512 CPU 能力之上增加 Neoverse N1/Graviton2、
   M6g.metal 规格与设备（NVMe/EBS、ENA、M6g UEFI/ACPI 拓扑、64 核/256 GiB
   规格验证等）；`DEC-006` 决策。
@@ -284,8 +284,8 @@ ACPI/DT、PSCI、机器选项与外设，并跑通 AlmaLinux 10 aarch64 到 user
 ## 6. 风险与待确认
 
 1. **完整 QEMU virt 范围极大**：GICv4/EL2、SVE2/MTE/RAS、SMMUv3、CXL、
-   DIMM 热插拔等都会显著增加工作量；`REL-M6` 6–10 周估算可能需要按
-   `DEC-009` 重新评估。
+   DIMM 热插拔等都会显著增加工作量；`REL-M8` 6–10 周估算可能需要按
+   `DEC-010` 重新评估。
 2. **`neoverse-n1`/`neoverse-n2`/`max` feature 差距**：QEMU `neoverse-n1`
    为 Armv8.2-A，`neoverse-n2` 为 Armv9.0-A（SVE2/MTE/BTI/PAuth/RAS 等）；
    RhetSim 可能需补齐/如实列偏差，不能只换 MIDR。`max` 定义/版本化 RhetSim
@@ -302,7 +302,7 @@ ACPI/DT、PSCI、机器选项与外设，并跑通 AlmaLinux 10 aarch64 到 user
 
 ## 7. 排期与状态引用
 
-- 对应 `REL-M6`（2028-03 示意）；完整 QEMU virt 范围较大，具体排期待
-  `DEC-009` 复核；估算/依赖见 [`../master-plan.md`](../master-plan.md) §4。
-- `PLAN-ARM-M6G`（Step 2）为 post-v1.0，不阻塞本计划与 v1.0。
+- 对应 `REL-M8`（v0.7.0）；完整 QEMU virt 范围较大，按 `DEC-010` 执行；
+  估算/依赖见 [`../master-plan.md`](../master-plan.md) §4。
+- `PLAN-ARM-M6G`（Step 2）为 `REL-M15` / v1.2.0，不阻塞本计划与 v1.0.0。
 - Live 状态只由 [`../../status/status.json`](../../status/status.json) 表达。

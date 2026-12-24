@@ -1,21 +1,21 @@
 ---
 name: arm-m6g-plan
 plan_id: PLAN-ARM-M6G
-description: "M6g.metal 完整对标计划（Step 2，post-v1.0）：在完整 QEMU virt 的 PLAN-ARM-VIRT 之上对齐 Neoverse N1/Graviton2、64 核/256 GiB、NVMe/EBS、ENA 与 M6g.metal 设备/启动形态"
+description: "M6g.metal 完整对标计划（Step 2，REL-M15 / v1.2.0）：在完整 QEMU virt 的 PLAN-ARM-VIRT 之上对齐 Neoverse N1/Graviton2、64 核/256 GiB、NVMe/EBS、ENA 与 M6g.metal 设备/启动形态"
 status: planned
 metadata:
   type: project
 ---
 
-# M6g.metal 完整对标计划（PLAN-ARM-M6G，Step 2 / post-v1.0）
+# M6g.metal 完整对标计划（PLAN-ARM-M6G，Step 2 / REL-M15 / v1.2.0）
 
 > 状态：**planned（草案）· 2026-12-25**。ARM server 两步走之 **Step 2**：
 > 在 [`PLAN-ARM-VIRT`](arm-virt.md)（完整 QEMU ARM virt 平台 `aarch64-virt`，
-> Step 1 / `REL-M6`）之上完整对标 AWS **M6g.metal / Graviton2**；Step 1 已
+> Step 1 / `REL-M8`）之上完整对标 AWS **M6g.metal / Graviton2**；Step 1 已
 > 提供 PCIe/ECAM/MMIO/highmem、GICv2/v3/v4 + ITS/LPI、SMMUv3、CXL/DIMM
 > 与 512 CPU/highmem 能力，Step 2 复用。
 >
-> **定位：** **post-v1.0**，不阻塞 v1.0 / `REL-M6` / `REL-M8`；前置为
+> **定位：** **`REL-M15` / v1.2.0**，不阻塞 v1.0 / `REL-M12`；前置为
 > `PLAN-ARM-VIRT` 完成，前置决策为 [`DEC-006`](../decisions.md) 已
 > `decided`（2026-12-25）。
 > 发布/排期见 [`../roadmap.md`](../roadmap.md) 与
@@ -75,7 +75,7 @@ CXL/DIMM + 512 CPU/highmem + PL011/PL031/GPIO/virtio-mmio + AlmaLinux）之上�
 
 ## 3. 开发计划（`ARM-S0`–`ARM-S6`）
 
-### ARM-S0：M6g.metal 对照与契约冻结（post-v1.0 启动）
+### ARM-S0：M6g.metal 对照与契约冻结（`REL-M15` 启动）
 
 - 输出并评审 **M6g.metal 对照矩阵/偏差清单**（CPU/内存/固件/存储/网络/
   Nitro/性能）；核对 Step 1 完整 QEMU virt 能力中 M6g 需要复用的
@@ -86,7 +86,7 @@ CXL/DIMM + 512 CPU/highmem + PL011/PL031/GPIO/virtio-mmio + AlmaLinux）之上�
      配置）；
   3. M6g ACPI/UEFI/设备拓扑与需要从 Step 1 复用的 PCIe/ITS/LPI 部分；
   4. NVMe/EBS 与 ENA 功能模型边界（是否都在 S3/S4 纳入）；
-  5. 明确 non-goals/偏差与合规口径（`DEC-010`）；
+  5. 明确 non-goals/偏差与合规口径（`DEC-011`）；
 - 产出：M6g 契约文档、测试计划与验收矩阵。
 
 ### ARM-S1：Graviton2 / M6g 平台与实例（复用 Step 1 N1 profile）
@@ -138,12 +138,12 @@ CXL/DIMM + 512 CPU/highmem + PL011/PL031/GPIO/virtio-mmio + AlmaLinux）之上�
   - 64 核/256 GiB 配置/布局验证与可运行小配置；
   - PSCI 关机/复位、IOMMU/DMA 隔离；
 - 记录公开资产/镜像/模型/固件来源与 hash；证据包、已知限制与偏差清单；
-- 验收作为 post-v1.0 M6g.metal 完整对标收口。
+- 验收作为 `REL-M15` / v1.2.0 M6g.metal 完整对标收口。
 
 ### ARM-S6：文档、合规与收口
 
 - 更新平台/实例 README、`docs/ops/testing.md`、`docs/memory/` 收口记录；
-- 复核命名/品牌/洁净室与资产来源（`DEC-010`）；
+- 复核命名/品牌/洁净室与资产来源（`DEC-011`）；
 - 分批提交/pin，运行 fmt/clippy/workspace tests/架构门禁。
 
 ## 4. 验收标准汇总
@@ -170,12 +170,11 @@ CXL/DIMM + 512 CPU/highmem + PL011/PL031/GPIO/virtio-mmio + AlmaLinux）之上�
    避免重复实现与语义分歧。
 4. **ENA/NVMe 范围**：需 S0 冻结最小功能子集，避免膨胀为专有驱动复刻。
 5. **合规/命名**：M6g.metal/Amazon/Graviton 名称仅作参考画像；不使用 AWS/
-   NVIDIA 商标或专有固件，按 `DEC-010` 复核。
+   NVIDIA 商标或专有固件，按 `DEC-011` 复核。
 
 ## 6. 排期与依赖
 
-- 前置：`PLAN-ARM-VIRT`（Step 1 / `REL-M6`）完成；`DEC-006` 决策。
-- 本计划定位 **post-v1.0**，不阻塞 v1.0 / `REL-M8`；具体排期由 post-v1.0
-  计划确认。
+- 前置：`PLAN-ARM-VIRT`（Step 1 / `REL-M8`）完成；`DEC-006` 决策。
+- 本计划定位 **`REL-M15` / v1.2.0**，不阻塞 v1.0 / `REL-M12`。
 - 跨项目：`PLAN-RVSRV` 共享非 x86 PCIe/ITS/endpoint attach 经验；Leo-Linux
   负责内核/镜像/驱动适配；RhetSim 提供 PCIe/ACPI/ITS/NVMe/ENA 组件底座。

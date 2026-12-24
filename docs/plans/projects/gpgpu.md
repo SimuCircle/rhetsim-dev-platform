@@ -1,7 +1,7 @@
 ---
 name: gpgpu-plan
 plan_id: PLAN-GPGPU
-description: "Sagora GPGPU 子项目计划：PCIe EP 化、驱动/运行时/编译器、70B 级开源大模型多卡推理与 GPUDirect VRAM 导出（对应 REL-M4/REL-M5）"
+description: "Sagora GPGPU 子项目计划：PCIe EP 化、驱动/运行时/编译器、70B 级开源大模型多卡推理与 GPUDirect VRAM 导出（对应 REL-M6/REL-M7/REL-M20）"
 status: planned
 metadata:
   type: project
@@ -12,7 +12,7 @@ metadata:
 > 状态：**planned（草案）· 2026-12-25（按 `DEC-003` 更新）**。依据
 > [`../roadmap.md`](../roadmap.md)（`PLAN-REL`）与
 > [`../master-plan.md`](../master-plan.md)（`PLAN-MASTER`）派生；对应
-> `REL-M4`（场景 6.1/6.2）与 `REL-M5`（场景 6.3 的 VRAM 导出/多卡）。
+> `REL-M6`（v0.6.0，场景 6.1/6.2）、`REL-M7`（v0.6.1，场景 6.3 的 VRAM 导出/多卡）与 `REL-M20`（v1.7.0，Sagora v2）。
 >
 > **前置决策：** [`DEC-003`](../decisions.md) 已 `decided`（2026-12-25）：
 > 采用方案 B，Sagora v1 基于 RVV + 自定义扩展指令（RISC-V hart 阵列 +
@@ -30,14 +30,17 @@ metadata:
 把 `rhetsim-gpgpu-sagora` 从 host 侧功能/解析模型升级为可跑真实软件栈的
 **Sagora GPGPU PCIe 设备模型**，对应场景 6 的三个阶段：
 
-- **6.1（`REL-M4`）**：单卡 PCIe EP 功能闭环——PCIe function、BAR/寄存器、
+- **6.1（`REL-M6` / v0.6.0）**：单卡 PCIe EP 功能闭环——PCIe function、BAR/寄存器、
   队列/命令、DMA、MSI-X、FLR、IOMMU，guest 驱动 probe + 最小 kernel 结果校验。
-- **6.2（`REL-M4`）**：完整软硬件栈——编译器/运行时/算子/模型加载，
+- **6.2（`REL-M6` / v0.6.0）**：完整软硬件栈——编译器/运行时/算子/模型加载，
   **70B 级开源大模型推理**（多卡、短上下文短输出、仅推理；结果与 CPU/参考
   实现对齐、无 host fallback）。
-- **6.3（`REL-M5`）**：VRAM peer memory / GPUDirect 导出——经
+- **6.3（`REL-M7` / v0.6.1）**：VRAM peer memory / GPUDirect 导出——经
   `TranslationDomain`/`DmaPort` 暴露给 `PLAN-RDMA` 的原生 PCIe RDMA 网络 PF
   引擎，支持 1:1 与多卡场景验收（先 2 对：2 GPGPU + 2 DPU）。
+- **vfio-user x86-kvm GPGPU（`REL-M14` / v1.1.1，`DEC-009`）**：提供一版
+  GPGPU 的 vfio-user 设备形式（Sagora GPGPU 经 vfio-user 接入 x86-kvm
+  guest），要求 `Supported`；不扩展其他 vfio-user 设备类型。
 
 **当前不做（non-goals）**：NVIDIA PTX/SASS 二进制兼容、训练、完整
 PyTorch/框架兼容、cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（HetArch）、
@@ -70,11 +73,11 @@ PyTorch/框架兼容、cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（H
   功能执行器在 GPGPU 组件内实现（不得 host fallback），保留现有 RV64I
   路径做 conformance；自定义指令/执行器需提供面向大模型的粗粒度矩阵/张量
   原语。长期 Sagora v2 为自有 Sagora PTX-like + Sagora SASS-like 的双层 ISA
-  完整 GPGPU 架构（架构/语义对标 NVIDIA，名称/编码/实现独立；post-v1.0，
-  不阻塞当前交付）。
+  完整 GPGPU 架构（架构/语义对标 NVIDIA，名称/编码/实现独立；`REL-M20` /
+  v1.7.0，不阻塞当前交付）。
 - **CUDA 兼容边界**：API/运行时语义 1:1 对标（名称独立，必要时兼容头文件/
   shim 支持源码迁移）；支持 CUDA 源码重新编译到 Sagora v1/v2 后端；不做
-  NVIDIA PTX/SASS 二进制兼容或指令编码逐条复刻；合规按 `DEC-010`。
+  NVIDIA PTX/SASS 二进制兼容或指令编码逐条复刻；合规按 `DEC-011`。
 - **LLM 目标**：**70B 级开源大模型推理**；**多卡**（先单实例 2 对：
   2 GPGPU + 2 DPU）；**短上下文、短输出**用于功能对齐与可复现（不限制真实
   上下文能力）；**只做推理，不做训练**；输出与 CPU/参考实现对齐、无 host
@@ -103,10 +106,10 @@ PyTorch/框架兼容、cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（H
 | 里程碑 | 对应 REL | 主要工作包 | 出口 |
 |---|---|---|---|
 | `GPGPU-M0` 契约冻结 | `REL-M0` | `DEC-003` 落档；ISA/ABI、寄存器/队列/UAPI、内存空间、LLM 验收矩阵、驱动/运行时切分 | 契约评审通过；测试向量/参考输入就绪 |
-| `GPGPU-M1` 6.1 单卡 EP 闭环 | `REL-M4` | 执行引擎升级（多 SM/SIMT/向量原语/共享内存/原子/异步队列）；PCIe function；guest 驱动 + 最小运行时 | `lspci`/驱动 probe、`dmesg` 干净；最小 kernel 结果与参考一致；evidence+CI |
-| `GPGPU-M2` 6.2 软件栈 + LLM | `REL-M4` | 编译器/运行时/算子/模型加载；70B 级开源大模型（多卡、短上下文短输出、仅推理）端到端；对齐与耗时记录 | 一条命令可复现；输出与 CPU/参考实现对 align；证明无 host fallback；模型/配置 hash+evidence |
-| `GPGPU-M3` 6.3 VRAM peer/GPUDirect | `REL-M5` | VRAM 导出/peer memory 契约；`TranslationDomain`/`DmaPort` 绑定；与 `PLAN-RDMA` 原生 PCIe RDMA 网络 PF 1:1/多卡联调（先 2 对） | 与 DPU RDMA 的 1:1/多卡读写测试通过；证据归档 |
-| `GPGPU-M4` 发布硬化 | `REL-M8` | 公开资产/模型获取方式、CI、支持矩阵、已知限制 | 场景 6 标为 Supported/Preview 的验收包 |
+| `GPGPU-M1` 6.1 单卡 EP 闭环 | `REL-M6`（v0.6.0） | 执行引擎升级（多 SM/SIMT/向量原语/共享内存/原子/异步队列）；PCIe function；guest 驱动 + 最小运行时 | `lspci`/驱动 probe、`dmesg` 干净；最小 kernel 结果与参考一致；evidence+CI |
+| `GPGPU-M2` 6.2 软件栈 + LLM | `REL-M6`（v0.6.0） | 编译器/运行时/算子/模型加载；70B 级开源大模型（多卡、短上下文短输出、仅推理）端到端；对齐与耗时记录 | 一条命令可复现；输出与 CPU/参考实现对 align；证明无 host fallback；模型/配置 hash+evidence |
+| `GPGPU-M3` 6.3 VRAM peer/GPUDirect | `REL-M7`（v0.6.1） | VRAM 导出/peer memory 契约；`TranslationDomain`/`DmaPort` 绑定；与 `PLAN-RDMA` 原生 PCIe RDMA 网络 PF 1:1/多卡联调（先 2 对） | 与 DPU RDMA 的 1:1/多卡读写测试通过；证据归档 |
+| `GPGPU-M4` 发布硬化 | `REL-M12`（v1.0.0） | 公开资产/模型获取方式、CI、支持矩阵、已知限制 | 场景 6 标为 Supported/Preview 的验收包 |
 
 ## 5. 验收标准与证据
 
@@ -123,7 +126,7 @@ PyTorch/框架兼容、cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（H
 ## 6. 跨项目接口与依赖
 
 - `PLAN-RDMA`（[`rdma.md`](rdma.md)）：GPUDirect VRAM peer memory、MR/
-  IOMMU/`DmaPort` 契约；6.3 验收需 `REL-M5` 与 RDMA 侧同步。
+  IOMMU/`DmaPort` 契约；6.3 验收需 `REL-M7` 与 RDMA 侧同步。
 - `PLAN-DPU`（[`dpu.md`](dpu.md)）：DPU **Gen2**（BlueField-2 strict）的
   原生 PCIe RDMA 网络 PF + GPUDirect RDMA 作为配对设备；先 1:1，再多卡
   （先 2 对：2 GPGPU + 2 DPU）。
@@ -144,9 +147,8 @@ PyTorch/框架兼容、cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（H
 
 ## 8. 排期与状态引用
 
-- 里程碑映射：`GPGPU-M0`→`REL-M0`；`GPGPU-M1`/`M2`→`REL-M4`
-  （v0.8，2027-09/10 示意）；`GPGPU-M3`→`REL-M5`（v0.9，
-  2027-12/2028-01 示意）；`GPGPU-M4`→`REL-M8`。
+- 里程碑映射：`GPGPU-M0`→`REL-M0`；`GPGPU-M1`/`M2`→`REL-M6`（v0.6.0）；
+  `GPGPU-M3`→`REL-M7`（v0.6.1）；`GPGPU-M4`→`REL-M12`（v1.0.0）；Sagora v2→`REL-M20`（v1.7.0）。
 - 估算与关键路径见 [`../master-plan.md`](../master-plan.md) §4；本计划不
   重复 live 状态，执行状态只由
   [`../../status/status.json`](../../status/status.json) 表达。
@@ -192,7 +194,7 @@ PyTorch/框架兼容、cycle-accurate/性能签核、RISC-V+GPGPU 融合 CPU（H
 | Conformance inventory | `tests/conformance_coverage.toml`（`kind = "rhetsim-gpgpu-hetero"`，suite `components/accel-gpgpu/conformance.rs`） | kind 与 catalog 一致更新；suite 是否重命名按测试命名决定 | `conformance-inventory` 门禁会把 catalog 与清单逐项比对，漏改即失败 |
 | 架构/依赖门禁 | `scripts/check-component-deps.sh`（`ARCH_DEP_ALLOWLIST` 的 `rhetsim-gpgpu-hetero -> rhetsim-riscv-isa`）；`scripts/check-arch-contracts.py` self-test fixture 中 kind 字符串；`scripts/lib/check_cpu_mod_invariants.py` fixture 路径；dev-platform `scripts/tests/a4-closeout.sh`（`-p rhetsim-gpgpu-hetero` 与 descriptor grep） | 包名/路径/kind 同步更新；fixture 期望串更新 | 自测（`--self-test`）与 closeout 脚本都要跑；`rhetsim-riscv-isa` 的架构耦合 allowlist 不能漏 |
 | 模拟器 live 文档 | `README.md`、`README.zh-CN.md`、`platforms/README.md`、`docs/architecture/layering.md`、`docs/guides/use-case-handbook.md`、`docs/guides/use-case-handbook.zh-CN.md` | 更新 crate/kind/project 名与路径 | 保持中英文对照一致；`check-doc-crates.py` 校验 workspace crate 列表 |
-| dev-platform live 文档 | `docs/plans/projects/gpgpu.md`、`docs/plans/master-plan.md`（§1 场景 6、源码落点、`REL-M4`）、`docs/plans/decisions.md`（DEC-003 背景）、`docs/project-map.md` | 更新名称、源码落点与里程碑描述 | 本附录在决策后保留为历史输入；不要重写其他无关计划 |
+| dev-platform live 文档 | `docs/plans/projects/gpgpu.md`、`docs/plans/master-plan.md`（§1 场景 6、源码落点、`REL-M6`）、`docs/plans/decisions.md`（DEC-003 背景）、`docs/project-map.md` | 更新名称、源码落点与里程碑描述 | 本附录在决策后保留为历史输入；不要重写其他无关计划 |
 | 历史/收口资料 | `docs/reviews/2026-12-21-simulator-review.md`、`docs/reviews/2026-12-22-pluggability-architecture-review.md`、`docs/memory/archive/sim-legacy/cli-ux-plan-2026-12.md`、`docs/memory/membus-spec.md` 等 | 建议保留原记录作为时间快照；如需检索，可在发布/迁移说明中注明旧名映射 | 不要批量改写历史证据中的旧名称 |
 
 ### 9.3 兼容性决策点（需 `DEC-003` 明确）

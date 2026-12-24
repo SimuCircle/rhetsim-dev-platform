@@ -11,7 +11,7 @@ metadata:
 
 > 代际路线与 BlueField-2/3/4 对标见 [dpu.md](dpu.md)（`PLAN-DPU`）；
 > 发布时间线与顶层里程碑见 [`roadmap.md`](../roadmap.md) 与
-> [`master-plan.md`](../master-plan.md)（对应 `REL-M2–REL-M5`）。本文
+> [`master-plan.md`](../master-plan.md)（对应 `REL-M2–REL-M7`）。本文
 > （`PLAN-DPU-REQ`）是 Corundum NIC 与 Sapphire DPU 的需求/方案与契约抽取
 > 背景，退出标准以 [dpu.md](dpu.md) 为准。
 
