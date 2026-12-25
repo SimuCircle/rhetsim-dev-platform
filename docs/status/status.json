@@ -226,7 +226,7 @@
   "pinned": {
     "linux": "c79441cdbdb3df1e3c7ea86ed58da15178d0e2b0",
     "opensbi": "d0139edf3168bb63df9b2a499e9031a1a8edd65e",
-    "rhetsim": "d4f9453cf9bf91d417309ad7b0a91804a5cd7edf",
+    "rhetsim": "62737350562bb9146aeda5a6d5b623cf487d8960",
     "rhetsim-initramfs": "46a4e95637b4c40121228dd16006ce4e5a06631e"
   }
 }
