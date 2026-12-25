@@ -29,7 +29,10 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > 已收口，见
 > `docs/memory/guest-harden.md`、`docs/memory/plugin-harden.md`、`docs/memory/membus-spec.md`、`docs/memory/cpu-compliance.md`、`docs/memory/spike-difftest.md`、`docs/memory/plic-spec.md`、`docs/memory/gic-close.md`、`docs/memory/msi-route.md`、`docs/memory/virtio-robust.md`、`docs/memory/control-close.md`、`docs/memory/fail-closed.md`、`docs/memory/acpi-dt-fix.md`、`docs/memory/kpu-oracle.md`、`docs/memory/unit-cap.md`、`docs/memory/hotplug-h2.md`；2026-12-20
 > 模拟器评审与 2026-12-22 评审 5 批次均已全部收口，见 `docs/memory/review-2026-12-22-plan.md` 与
-> `review-2026-12-22-b1.md`–`review-2026-12-22-b5.md`) 已完成，铺面
+> `review-2026-12-22-b1.md`–`review-2026-12-22-b5.md`) 已完成；2026-12-25
+> 双评审统一修复计划 B1–B10（含 B10a 低风险治理卫生与 B10b 结构收敛）已全部收口（见
+> `docs/memory/review-2026-12-25-plan.md` 与
+> `review-2026-12-25-b1.md`–`review-2026-12-25-b10b.md`），铺面
 > ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。
 >
 > **Current focus: Post-P7 focus: convergence and depth — external adapter
@@ -74,7 +77,7 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and
 > `docs/memory/`.
 >
-> Platform release `v0.0.6`; pinned simulator `2d659444907f`; status updated
+> Platform release `v0.0.6`; pinned simulator `294455dd6b94`; status updated
 > 2026-12-25.
 <!-- status:end -->
 

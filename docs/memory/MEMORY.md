@@ -95,7 +95,7 @@
 - [HOTPLUG-H2 closeout](hotplug-h2.md) — HOTPLUG-H2 收口（slot 不变式、生产 E1、HotplugContainer/ReadyGate、domain templates/H2 child-domain 热插拔与门禁）
 - [Review 2026-12-21 follow-up plan](review-2026-12-21-plan.md) — 2026-12-21 评审后续 6 批次计划：GUEST-HARDEN-2、CPU-COMPLIANCE-2、CONTROL-REGRESS、SKIP-AS-PASS、DEVICE/IRQ、时间/MTTCG [completed]
 - [Review 2026-12-22 follow-up plan](review-2026-12-22-plan.md) — 2026-12-22 评审后续 5 批次计划：critical 数据竞争与 guest 崩溃/卡死、调度/预算/PMP、插件 ABI、生命周期/资源、架构 Low 收口 [completed]
-- [Review 2026-12-25 fix plan](review-2026-12-25-plan.md) — 2026-12-25 双评审统一修复计划（定稿，REV-20261225）：D1–D6 先行决策 + B1–B10 批次（DMA/MMIO 死锁、插件 FFI/EXT 传输、EXT 资源与同步、架构契约、CPU/JIT、证据/replay、组件生命周期、治理收敛）[active]
+- [Review 2026-12-25 fix plan](review-2026-12-25-plan.md) — 2026-12-25 双评审统一修复计划（定稿，REV-20261225）：D1–D6 先行决策 + B1–B10 批次（DMA/MMIO 死锁、插件 FFI/EXT 传输、EXT 资源与同步、架构契约、CPU/JIT、证据/replay、组件生命周期、治理收敛）[completed]
 - [Review 2026-12-25 batch 1 closeout](review-2026-12-25-b1.md) — 批次 B1 收口（C1/C2/CORE-H1）：fail-closed 非 DMA 映射、UnitMemTarget 重入守卫、VirtioMmio 锁外化、NPU GEMM MAC 预算（d4f9453c）
 - [Review 2026-12-25 batch 2 closeout](review-2026-12-25-b2.md) — 批次 B2 收口（插件错误缓冲/EXT 传输/SAFE-M2）：host error context 校验、EXT 非阻塞写与进程组清理、virtio-blk 描述符/预算硬化（62737350）
 - [Review 2026-12-25 batch 3 closeout](review-2026-12-25-b3.md) — 批次 B3 收口（EXT 资源与传输加固）：event_results 384 KiB 预算与编码前帧检查、next_event_ns 状态门控与清理、重复 JSON 键/协议字段上限与 timeout_ms 60s、conformance 16 项负向覆盖（0356d64c）
@@ -106,6 +106,7 @@
 - [Review 2026-12-25 batch 8 closeout](review-2026-12-25-b8.md) — 批次 B8 收口（证据、replay 与调度控制面）：有效 manifest/overrides digest、replay timeline 路径边界、ExternalDomain 边界 replayability、canonical JSON 单一实现、event-driven untimed stop 按 quantum 分片（b759c5a4）
 - [Review 2026-12-25 batch 9 closeout](review-2026-12-25-b9.md) — 批次 B9 收口（组件生命周期、模型声明与设备健壮性）：I9 reset/unrealize 级联、内存 Unit 生命周期与 64 GiB 上限、SDHCI kind/IRQ fail-closed 与 conformance、KPU/AI2D TIMING_ONLY、IOMMU 上限/查找索引、UART/slirp/virtio-net/MSI-X 健壮性（73e81557）
 - [Review 2026-12-25 batch 10a closeout](review-2026-12-25-b10a.md) — 批次 B10a 收口（低风险治理卫生）：门禁补洞、严格根 tests/ 布局与 ARM/CI、skip 策略、Timeline/Session/有序映射/u128 时间/base quick presets、D6 文档与 DTB/FNV 去重、ds-pro §5 Low 清理（2d659444）
+- [Review 2026-12-25 batch 10b closeout](review-2026-12-25-b10b.md) — 批次 B10b 收口（结构重构与治理契约）：Realizer 管线与 boundary 拆分、Session/双执行引擎共享核心、Boundary capability 与类型化 PCI slot host、架构策略下移与 override 去硬编码、OrchestrationError 分阶段错误模型、D6 审计与 SIZE 预算下调（294455dd）
 - [Review 2026-12-22 batch 4 plan](review-2026-12-22-b4-plan.md) — 批次 4 实施计划：DPU/PCI/virtio/热插拔生命周期、控制面/CPU 状态、JIT/DMA 资源上限 [completed]
 - [Review 2026-12-22 batch 5 plan](review-2026-12-22-b5-plan.md) — 批次 5 实施计划：manifest/ACPI/conformance 边界、boot 规划与 entry 收敛、Low 清理与回归补齐 [completed]
 - [Review 2026-12-22 batch 1 closeout](review-2026-12-22-b1.md) — 批次 1 紧急小修：单 hart direct-DRAM 数据竞争、DPU blk 畸形链、inner virtio 非阻塞状态机、热插拔 detach INTx

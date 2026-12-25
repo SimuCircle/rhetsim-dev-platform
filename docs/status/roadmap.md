@@ -7,20 +7,21 @@
 > performance closed; all platform phases P0–P8 closed; simulator-closeout
 > track
 > (GUEST-HARDEN/PLUGIN-HARDEN/MEMBUS-SPEC/CPU-COMPLIANCE/DIFFTEST-SPEC/PLIC-SPEC/GIC-CLOSE/MSI-ROUTE/VIRTIO-ROBUST/CONTROL-CLOSE/FAIL-CLOSED/ACPI-DT-FIX/KPU-ORACLE/UNIT-CAP/HOTPLUG-H2
-> 与 2026-12-22 评审 5 批次 done，收敛与深入优先); ecosystem specs landed — CXL/coherency
-> data plane spec complete (spec-only, implementation not planned) and
-> external simulator adapter spec complete with EXT-1
-> protocol/transport/handshake (90a1ff06), EXT-2 window/IRQ/time-sync data
-> plane (030e795e) and EXT-3 conformance suite/CLI boot sync (1b8b7c53)
-> implemented — EXT track complete; Scenario SDK real publish complete
-> (`riscv-virt-sdk-hello-v0.0.1` env 0.0.7 + `riscv-virt-sdk-hello-v0.0.2` env
-> 0.0.8, software c036b9f + a1b4c6c) and v0.0.7 release follow-ups implemented
-> (platform 6c5f127); dev-platform v0.0.8 released via publish=true workflow
-> (78bcc31, run 51476961806, tag v0.0.8) and software defaults synced to 0.0.8
-> — consumer workflow uses `${{ github.actor }}` (software 26748db),
-> credentials pending user action; ARM-M6G / DPU-SAPPHIRE 后置.
+> 与 2026-12-22 评审 5 批次、2026-12-25 双评审统一修复计划 B1–B10（含 B10a/B10b）均
+> done，收敛与深入优先); ecosystem specs landed — CXL/coherency data plane spec
+> complete (spec-only, implementation not planned) and external simulator
+> adapter spec complete with EXT-1 protocol/transport/handshake (90a1ff06),
+> EXT-2 window/IRQ/time-sync data plane (030e795e) and EXT-3 conformance
+> suite/CLI boot sync (1b8b7c53) implemented — EXT track complete; Scenario
+> SDK real publish complete (`riscv-virt-sdk-hello-v0.0.1` env 0.0.7 +
+> `riscv-virt-sdk-hello-v0.0.2` env 0.0.8, software c036b9f + a1b4c6c) and
+> v0.0.7 release follow-ups implemented (platform 6c5f127); dev-platform
+> v0.0.8 released via publish=true workflow (78bcc31, run 51476961806, tag
+> v0.0.8) and software defaults synced to 0.0.8 — consumer workflow uses
+> `${{ github.actor }}` (software 26748db), credentials pending user action;
+> ARM-M6G / DPU-SAPPHIRE 后置.
 >
-> Platform release `v0.0.6`; pinned simulator `2d659444907f`; status updated
+> Platform release `v0.0.6`; pinned simulator `294455dd6b94`; status updated
 > 2026-12-25.
 
 | Phase | Status | Goal |

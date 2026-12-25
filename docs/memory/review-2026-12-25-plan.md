@@ -1,14 +1,14 @@
 ---
 name: review-2026-12-25-plan
 description: 2026-12-25 双评审统一修复计划（定稿，REV-20261225）：D1–D6 先行决策 + B1–B10 批次（DMA/MMIO 死锁、插件 FFI/EXT 传输、EXT 资源与同步、架构契约、CPU/JIT、证据/replay、组件生命周期、治理收敛）
-status: active
+status: completed
 metadata:
   type: project
 ---
 
 # 2026-12-25 双评审统一修复计划（定稿）
 
-> 状态：active · 2026-12-25（定稿，以 flash 统一稿为准）。本文为 ds-pro 与
+> 状态：completed · 2026-12-25（定稿，以 flash 统一稿为准；B1–B10 已全部收口，见 B1–B10 closeout）。本文为 ds-pro 与
 > ds-flash 两份候选计划合流后的统一修复计划（`REV-20261225`）：吸收 ds-flash
 > 的 D1–D6 先行决策、覆盖清单与退出条件，以及 ds-pro 的细粒度批次、执行纪律
 > 与 closeout 约定。此前统一稿与候选稿已合并删除。

@@ -226,6 +226,15 @@ FabricPort 与 `mpu0` TranslationDomain 见
   有序总线/IRQ 映射、u128 timebase、quick presets 去 panic、D6 experimental/
   unwired 口径、MSRV 1.88、DTB/FNV 去重与 ds-pro §5 Low 清理；证据见
   [`../memory/review-2026-12-25-b10a.md`](../memory/review-2026-12-25-b10a.md)。
+- 2026-12-25 评审 B10b（结构重构与治理契约）：Realizer `PreparedDocument`/
+  `RealizePipeline` 统一入口与 `boundary_ext` 按 kind 拆分、Session 子模块化
+  与批处理/Session 共享 `SchedulerCore`、Boundary capability sub-trait 与
+  类型化 `PciSlotHost`/`PciFunction`（删除 `dyn Any`/`downcast_mut`）、
+  `X86Overrides`/quick presets 数据下沉 manifest 与 `manifest_overrides`
+  fail-closed IRQ provider、`OrchestrationError` 分阶段错误模型（删除 `Omni*`）、
+  D6 公共导出审计表（保留标注 + defer 删除/接线）、monitor/replay 装配去重
+  与 SIZE 预算下调（13059/3766/567）；证据见
+  [`../memory/review-2026-12-25-b10b.md`](../memory/review-2026-12-25-b10b.md)。
 
 ## 3. 缺口与优先级
 
