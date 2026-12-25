@@ -219,6 +219,13 @@ FabricPort 与 `mpu0` TranslationDomain 见
   移出 conformance waiver（24 covered / 27 baseline waived）、KPU/AI2D perf
   模型 TIMING_ONLY 声明、IOMMU/UART/slirp/virtio-net/MSI-X 边界；证据见
   [`../memory/review-2026-12-25-b9.md`](../memory/review-2026-12-25-b9.md)。
+- 2026-12-25 评审 B10a（低风险治理卫生）：ARCH-001 quick presets/SIZE ratchet/
+  LAYOUT-001/002、layer/doc/skip 门禁与 CI policy、严格根 `tests/` 单布局与
+  external 测试迁移、ARM 随机 difftest 与 MTTCG capability 回归、统一
+  `diag::env`/tracing/evidence、Timeline 65,536 上限与截断、Session VecDeque、
+  有序总线/IRQ 映射、u128 timebase、quick presets 去 panic、D6 experimental/
+  unwired 口径、MSRV 1.88、DTB/FNV 去重与 ds-pro §5 Low 清理；证据见
+  [`../memory/review-2026-12-25-b10a.md`](../memory/review-2026-12-25-b10a.md)。
 
 ## 3. 缺口与优先级
 

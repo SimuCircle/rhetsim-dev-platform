@@ -20,7 +20,7 @@
 > — consumer workflow uses `${{ github.actor }}` (software 26748db),
 > credentials pending user action; ARM-M6G / DPU-SAPPHIRE 后置.
 >
-> Platform release `v0.0.6`; pinned simulator `73e815572193`; status updated
+> Platform release `v0.0.6`; pinned simulator `2d659444907f`; status updated
 > 2026-12-25.
 
 | Phase | Status | Goal |
