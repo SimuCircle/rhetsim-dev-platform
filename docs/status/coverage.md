@@ -237,7 +237,7 @@ FabricPort 与 `mpu0` TranslationDomain 见
   [`../memory/review-2026-12-25-b10b.md`](../memory/review-2026-12-25-b10b.md)。
   后续 `e2017dfe` 对齐 B6 D2-A（ARM `mttcg_hart` 禁用）：ARM CLI boot 测试
   改为 manifest/DTB validate+dry-run 集成检查，执行语义由 ARM CPU 确定性
-  组件测试覆盖，不引入 skip。
+  组件测试覆盖，不引入 skip；`bdc3b69a` 修复 CI skip-report 步骤 YAML 续行。
 
 ## 3. 缺口与优先级
 
