@@ -13,7 +13,7 @@ metadata:
 > （`PLAN-REL`）派生，回答“如何达成”；规划级范围/版本/时间窗以 roadmap 为准。
 > 决策见 [`decisions.md`](decisions.md)（`DEC-001`–`DEC-011` 已 decided）。
 >
-> 基线：dev-platform `v0.4.1`，模拟器 pin `72cc7fb0`。范围：**功能模拟器**
+> 基线：dev-platform `v0.0.6`，模拟器 pin `72cc7fb0`。范围：**功能模拟器**
 > （functional）口径；估算基准：**1 名主程 + AI 协作**，复用现有底座，每阶段
 > 含测试/证据/文档；若 2–3 人并行可明显压缩。
 >

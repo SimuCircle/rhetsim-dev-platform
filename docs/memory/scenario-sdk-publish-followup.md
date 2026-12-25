@@ -1,11 +1,11 @@
 ---
 name: scenario-sdk-publish-followup
-description: "发布后续状态：场景 SDK v0.0.1（env 0.3.3）与 v0.0.2（env 0.3.4）均已发布，v0.3.4 与 release.yml publish=true 复验完成；待凭据收尾"
+description: "发布后续状态：场景 SDK v0.0.1（env 0.0.7）与 v0.0.2（env 0.0.8）均已发布，v0.0.8 与 release.yml publish=true 复验完成；待凭据收尾"
 metadata:
   type: project
 ---
 
-# Scenario SDK 发布后续（2026-12-23 记录，2026-12-24 更新：v0.0.1/v0.0.2 与 v0.3.4 发布完成）
+# Scenario SDK 发布后续（2026-12-23 记录，2026-12-24 更新：v0.0.1/v0.0.2 与 v0.0.8 发布完成）
 
 ## 确认的发布归属
 
@@ -19,54 +19,54 @@ metadata:
 
 ## 当前状态（2026-12-24）
 
-- dev-platform v0.3.3 两个 Release 已发布（CLI 在 `SimuCircle/rhetsim`，env 在
+- dev-platform v0.0.7 两个 Release 已发布（CLI 在 `SimuCircle/rhetsim`，env 在
   `SimuCircle/rhetsim-dev-platform`），consumer CI run `51156211410` 通过
   （`local-loop.json` result=passed，digest `fnv1a64:5f6ddd1848254428`）。
 - **场景 SDK 真实发布已完成（2026-12-24）**：
-  - software 仓 consumer workflow dispatch `version=0.3.3`、`publish=true`；
+  - software 仓 consumer workflow dispatch `version=0.0.7`、`publish=true`；
     首次 run `51475588697` 因容器默认 shell 为 `sh`、不支持发布步骤中的 bash
     数组而失败；修复 `c036b9f`（该 step 增加 `shell: bash`）后 run
     `51475954789` 成功（4m1s，`publish_sdk` passed，local-loop digest
     `fnv1a64:da19bba5eacc8644`），容器内 `Install GitHub CLI` 步骤通过；
   - 已创建 Release：`SimuCircle/rhetsim-software-dev-platform`
     tag `riscv-virt-sdk-hello-v0.0.1`（target `c036b9f`），资产
-    `rhetsim-riscv-virt-env0.3.3-sdk-hello-v0.0.1.tar.gz`（8,235,073 bytes）
+    `rhetsim-riscv-virt-env0.0.7-sdk-hello-v0.0.1.tar.gz`（8,235,073 bytes）
     与 `.sha256`，notes 记录 provenance（software `c036b9f`、dev-platform
     `b56ace0`、rhetsim `b42d33e`，build `bebfcbcf…`）。
-- **v0.3.4 发布与 `release.yml` `publish=true` 复验完成（2026-12-24）**：
-  - `env/sdk.toml` 升到 `0.3.4`（`78bcc31`，已 push）；dispatch
-    `release.yml`（ref `main`，`version=0.3.4`，`publish=true`）run
+- **v0.0.8 发布与 `release.yml` `publish=true` 复验完成（2026-12-24）**：
+  - `env/sdk.toml` 升到 `0.0.8`（`78bcc31`，已 push）；dispatch
+    `release.yml`（ref `main`，`version=0.0.8`，`publish=true`）run
     `51476961806` 成功（2026-12-24T00:51:47Z–01:05:40Z，约 13m53s）：
     Release gate、容器内 `Install GitHub CLI`、`Push release tag`
-    （annotated `v0.3.4` → `78bcc31`）、`Publish GitHub Releases` 全部通过；
-    v0.3.3 资产未改动；
-  - 发布 `SimuCircle/rhetsim` Release `v0.3.4`：CLI
-    `rhetsim-0.3.4-x86_64.tar.gz`（6,921,010 bytes）+ `.sha256`，target
+    （annotated `v0.0.8` → `78bcc31`）、`Publish GitHub Releases` 全部通过；
+    v0.0.7 资产未改动；
+  - 发布 `SimuCircle/rhetsim` Release `v0.0.8`：CLI
+    `rhetsim-0.0.8-x86_64.tar.gz`（6,921,010 bytes）+ `.sha256`，target
     `192fc3b1`（rhetsim pin），tag message sha256 `36df5cb67f4d…`；
-  - 发布 `SimuCircle/rhetsim-dev-platform` Release `v0.3.4`：env
-    `rhetsim-sdk-env-0.3.4.tar.gz`（204,669 bytes）+ `.sha256`，target
+  - 发布 `SimuCircle/rhetsim-dev-platform` Release `v0.0.8`：env
+    `rhetsim-sdk-env-0.0.8.tar.gz`（204,669 bytes）+ `.sha256`，target
     `78bcc31`，tag message sha256 `3284815ef252…`；
-  - run artifact `rhetsim-release-v0.3.4`（29,003,248 bytes）；
-  - software 仓默认 env 版本同步 `0.3.4`：`scripts/fetch-release.sh`、
+  - run artifact `rhetsim-release-v0.0.8`（29,003,248 bytes）；
+  - software 仓默认 env 版本同步 `0.0.8`：`scripts/fetch-release.sh`、
     `.github/workflows/consumer.yml`（默认 `version` 与示例）、`README.md`、
-    `run.sh` 示例；首个已发布 SDK 仍为 env `0.3.3` / SDK `0.0.1`
+    `run.sh` 示例；首个已发布 SDK 仍为 env `0.0.7` / SDK `0.0.1`
     （`riscv-virt-sdk-hello-v0.0.1`）。
-- **场景 SDK v0.0.2（env 0.3.4）发布完成（2026-12-24）**：
+- **场景 SDK v0.0.2（env 0.0.8）发布完成（2026-12-24）**：
   - software 仓默认 SDK 版本升至 `0.0.2`（`aebe10e`，local-loop 包名按
     `RHETSIM_SDK_PACKAGE_VERSION` 推导）；`scripts/tests/publish-sdk.sh`
     参数化（`902fafd`，fixture 参数集中定义并派生包名/tag 断言）；
-  - 首次 dispatch run `51604673647`（`version=0.3.4`, `publish=true`）在
-    `build_env` 失败：CI 恢复了 0.3.3 的 `work/sources` 缓存，其中
+  - 首次 dispatch run `51604673647`（`version=0.0.8`, `publish=true`）在
+    `build_env` 失败：CI 恢复了 0.0.7 的 `work/sources` 缓存，其中
     `rhetsim` 缺少新 pin `192fc3b1`，`git worktree add` 报
     `invalid reference`；修复 `a1b4c6c`：consumer workflow 移除跨版本
     `restore-keys`（只按精确 key 复用），`build-env.sh` 对隐式 source cache
     校验 lock 不匹配时自动 fetch 补齐 pinned refs；
-  - 重新 dispatch run `51605192149`（`version=0.3.4`, `publish=true`）成功
+  - 重新 dispatch run `51605192149`（`version=0.0.8`, `publish=true`）成功
     （5m10s，`publish_sdk` passed，local-loop digest
     `fnv1a64:2ed12a5611655062`）；容器内 `Install GitHub CLI` 通过；
   - 已创建 Release：`SimuCircle/rhetsim-software-dev-platform`
     tag `riscv-virt-sdk-hello-v0.0.2`（target `a1b4c6c`），资产
-    `rhetsim-riscv-virt-env0.3.4-sdk-hello-v0.0.2.tar.gz`（8,238,040 bytes）
+    `rhetsim-riscv-virt-env0.0.8-sdk-hello-v0.0.2.tar.gz`（8,238,040 bytes）
     与 `.sha256`，provenance：software `a1b4c6c`、dev-platform `78bcc31`、
     rhetsim `192fc3b1`（build `d72e1f39…`）；`v0.0.1` 资产保持不变。
 - **场景 SDK 真实发布实现**（software 仓 `d3bb527` + `c036b9f` 修复）：

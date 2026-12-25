@@ -18,7 +18,7 @@ metadata:
 > [`master-plan.md`](master-plan.md)；待决事项见
 > [`decisions.md`](decisions.md)（`DEC-001`–`DEC-011` decided）。
 >
-> 基线：dev-platform `v0.4.1`，模拟器 pin `72cc7fb0`。范围：**功能模拟器**
+> 基线：dev-platform `v0.0.6`，模拟器 pin `72cc7fb0`。范围：**功能模拟器**
 > （functional）口径；cycle-accurate/时序签核、性能建模、FPGA/RTL 协同属于
 > 后续阶段，不在本路线验收内。
 >

@@ -177,14 +177,14 @@
 > dev-platform publishes `rhetsim-cli-<version>-x86_64.tar.gz` (to
 > `hetworld/rhetsim`) and `rhetsim-sdk-env-<version>.tar.gz` (env definitions +
 > build recipes + per-instance resource references) via
-> `./run.sh test sdk-release`, and tags the producing commit `v0.3.0`. SDK
+> `./run.sh test sdk-release`, and tags the producing commit `v0.0.3`. SDK
 > assembly moves to `rhetsim-software-dev-platform`; the old
 > `package-sdk.sh`/`publish-sdk.sh`/`sdk/` tree/consumer test left this
-> repository. First release: tag `v0.3.0` @ `9293fc4`, gate digest
-> `fnv1a64:02a13c30f754b592`; `rhetsim-cli-0.3.0-x86_64` sha
-> `098fa71a…`, `rhetsim-sdk-env-0.3.0` sha `11a25ca9…`. The software
+> repository. First release: tag `v0.0.3` @ `9293fc4`, gate digest
+> `fnv1a64:02a13c30f754b592`; `rhetsim-cli-0.0.3-x86_64` sha
+> `098fa71a…`, `rhetsim-sdk-env-0.0.3` sha `11a25ca9…`. The software
 > repository's local loop built the env from the assets, booted `hello` and
-> packaged `rhetsim-riscv-virt-env0.3.0-sdk-hello-v0.0.1` (sha
+> packaged `rhetsim-riscv-virt-env0.0.3-sdk-hello-v0.0.1` (sha
 > `4317dbf4…`, loop digest `fnv1a64:ab867a653f8d0922`). GitHub release
 > creation remains manual (gh unauthenticated).
 >

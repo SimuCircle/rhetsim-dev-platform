@@ -1,24 +1,24 @@
 ---
 name: sdk-release-chain
-description: "SDK 0.3.0 两仓发布链：dev-platform 发布 rhetsim-cli 与 rhetsim-sdk-env 资产并打 v0.3.0 tag；software-dev-platform 消费资产、按 env 构建开发环境、发布 rhet-sim-<instance>-env<env>-sdk-<scenario>-v<sdk> 场景 SDK"
+description: "SDK 0.0.3 两仓发布链：dev-platform 发布 rhetsim-cli 与 rhetsim-sdk-env 资产并打 v0.0.3 tag；software-dev-platform 消费资产、按 env 构建开发环境、发布 rhet-sim-<instance>-env<env>-sdk-<scenario>-v<sdk> 场景 SDK"
 metadata:
   node_type: memory
   type: project
 ---
 
-# SDK 0.3.0 两仓发布链（2026-12-06）
+# SDK 0.0.3 两仓发布链（2026-12-06）
 
 ## 结论
 
 `rhetsim-dev-platform` 不再发布完整 SDK，只发布两个资产并打源码 tag：
 
-- `rhetsim-cli-0.3.0-x86_64.tar.gz` → `SimuCircle/rhetsim` Release
-  `v0.3.0`（sha256 `098fa71a…d04aced`，rhetsim `34ed7ad`，
+- `rhetsim-cli-0.0.3-x86_64.tar.gz` → `SimuCircle/rhetsim` Release
+  `v0.0.3`（sha256 `098fa71a…d04aced`，rhetsim `34ed7ad`，
   build id `f38f2b344978ab4b`）；
-- `rhetsim-sdk-env-0.3.0.tar.gz` → rhet-sim-dev-platform Release
-  `v0.3.0`（sha256 `11a25ca9…da9c496`，dev-platform `9293fc4`）。
+- `rhetsim-sdk-env-0.0.3.tar.gz` → rhet-sim-dev-platform Release
+  `v0.0.3`（sha256 `11a25ca9…da9c496`，dev-platform `9293fc4`）。
 
-dev-platform tag `v0.3.0` 打在 `9293fc4`；release gate digest
+dev-platform tag `v0.0.3` 打在 `9293fc4`；release gate digest
 `fnv1a64:02a13c30f754b592`。实际 `gh release create` 未执行（本机
 未登录 gh），打包脚本只做 dry-run。
 
@@ -26,7 +26,7 @@ dev-platform tag `v0.3.0` 打在 `9293fc4`；release gate digest
 `<workspace>/rhetsim-software-dev-platform`）消费两个资产：
 校验并解包 → 用 env 自带脚本构建开发环境（模拟器用下载的二进制，
 `RHETSIM_CLI`）→ 编译并启动 `hello` 场景 → 打包场景 SDK
-`rhetsim-riscv-virt-env0.3.0-sdk-hello-v0.0.1.tar.gz`（sha256
+`rhetsim-riscv-virt-env0.0.3-sdk-hello-v0.0.1.tar.gz`（sha256
 `4317dbf4…0489ed`）→ dry-run 发布。本地闭环 digest
 `fnv1a64:ab867a653f8d0922`，所有步骤 passed；SDK 包两次打包字节一致。
 
@@ -52,7 +52,7 @@ arch/glibc/runtime deps、artifact checksums、license、source）。
 - `scripts/build-all.sh` 支持 `RHETSIM_CLI`（跳过模拟器构建）与
   `RHETSIM_CLI_BUILD_ID`；software 仓库还设置 `RHETSIM_SRC=<env 根>`，
   让参考 platform 文件无需模拟器源码。
-- release gate `./run.sh test sdk-release --version 0.3.0 --instance
+- release gate `./run.sh test sdk-release --version 0.0.3 --instance
   riscv-virt --tag`：干净树 → verify-lock → 用 pin 源重建 → boot →
   两个资产各打包两次并 `cmp` → 解包校验（manifest/artifact/instances/
   资源/owner/mode）→ provenance（CLI commit=pin，env commit=HEAD）→
@@ -80,12 +80,12 @@ arch/glibc/runtime deps、artifact checksums、license、source）。
 
 ```bash
 # dev-platform
-./run.sh test sdk-release --version 0.3.0 --instance riscv-virt --tag
+./run.sh test sdk-release --version 0.0.3 --instance riscv-virt --tag
 # software
 cd <workspace>/rhetsim-software-dev-platform
 ./scripts/tests/local-loop.sh --refresh \
-  --rhetsim-tarball .../workspace/dist/releases/rhetsim-cli-0.3.0-x86_64.tar.gz \
-  --env-tarball .../workspace/dist/releases/rhetsim-sdk-env-0.3.0.tar.gz
+  --rhetsim-tarball .../workspace/dist/releases/rhetsim-cli-0.0.3-x86_64.tar.gz \
+  --env-tarball .../workspace/dist/releases/rhetsim-sdk-env-0.0.3.tar.gz
 ```
 
 ## 标签后验证重跑（2026-12-07）
@@ -98,25 +98,25 @@ release gate 新增 `--allow-existing-tag`（platform `7570c6b`）：当
 在 rhetsim `ba31144` / platform `7570c6b` 上运行：
 
 ```bash
-./run.sh test sdk-release --version 0.3.0 --allow-existing-tag
+./run.sh test sdk-release --version 0.0.3 --allow-existing-tag
 ```
 
 结果 `passed`，10 步全过，digest `fnv1a64:2f334a0ca435376c`。新资产：
 
-- CLI `rhetsim-cli-0.3.0-x86_64.tar.gz` sha
+- CLI `rhetsim-cli-0.0.3-x86_64.tar.gz` sha
   `a669d0517bd7dbc389d331922db173ab8455c00ddfddf4938641ddf693048e3e`，
   build id `b6267345e64b77d2`，rhetsim commit `ba31144`；
-- env `rhetsim-sdk-env-0.3.0.tar.gz` sha
+- env `rhetsim-sdk-env-0.0.3.tar.gz` sha
   `8bc929be21d4bb4fb012c0937ee67721b0f221a9f779f659b2e6b717e7894d18`，
   dev-platform commit `7570c6b`。
 
-这些资产与 `v0.3.0` 标签不配套，只用于验证 CLI 阶段 2 后发布链仍可用，
+这些资产与 `v0.0.3` 标签不配套，只用于验证 CLI 阶段 2 后发布链仍可用，
 不能发布到该 tag。真实发布仍需用户 `gh auth login`。
 
 输出隔离：验证重跑的资产写入
 `workspace/dist/releases/validation-<platform-commit>/`，不再使用正式
 `releases/` 目录（首次验证重跑发生在隔离修复之前，曾覆盖正式目录；发布
-0.3.0 前需从 `v0.3.0` 树重新生成标签资产）。隔离修复后复跑
+0.0.3 前需从 `v0.0.3` 树重新生成标签资产）。隔离修复后复跑
 （platform `d4116e9`）：`result: passed`，digest
 `fnv1a64:c67178b3a9c390cf`，输出在 `validation-d4116e93044d/`；运行前后
 正式目录两个归档的 SHA-256 完全不变。
@@ -128,15 +128,15 @@ release gate 新增 `--allow-existing-tag`（platform `7570c6b`）：当
 - P4 发布自动化与运行隔离已收口，见 [[p4-closeout]]：`.github/workflows/release.yml`
   + `scripts/publish-release.sh` 负责打包/发布与 validation-only dispatch；
   端口分配、cgroup 限制与 bwrap/OCI sandbox 已接入 `instance-run`。
-- P3 已收口（2026-12-23，见 [[p3-closeout]]）：v0.3.3 两个发布资产（CLI
+- P3 已收口（2026-12-23，见 [[p3-closeout]]）：v0.0.7 两个发布资产（CLI
   到 `SimuCircle/rhetsim`、env 到 `SimuCircle/rhetsim-dev-platform`）已发布，
   software 仓 consumer CI 下载已发布资产并完成构建/`hello`/打包验证
   （run `51156211410`，digest `fnv1a64:5f6ddd1848254428`）。
 - software 仓场景 SDK 真实 GitHub Release 发布已实现并发布
   `riscv-virt-sdk-hello-v0.0.1`（2026-12-24，software `c036b9f`，run
-  51475954789）；dev-platform `v0.3.4` 已通过 `release.yml` `publish=true`
-  发布并复验（`78bcc31`，run 51476961806），software 默认版本同步 0.3.4，
-  并发布 env 0.3.4 的 `riscv-virt-sdk-hello-v0.0.2`（software `a1b4c6c`，
+  51475954789）；dev-platform `v0.0.8` 已通过 `release.yml` `publish=true`
+  发布并复验（`78bcc31`，run 51476961806），software 默认版本同步 0.0.8，
+  并发布 env 0.0.8 的 `riscv-virt-sdk-hello-v0.0.2`（software `a1b4c6c`，
   run 51605192149）；见 [[scenario-sdk-publish-followup]]。
 
 相关：[[dev-platform-architecture]]、[[dev-platform-layout]]、

@@ -19,14 +19,14 @@ meta_field() {
 # --- release-meta.sh -------------------------------------------------------
 meta_repo="$TMP/meta"
 mkdir -p "$meta_repo/env"
-printf '[sdk]\nversion = "0.3.3"\n' > "$meta_repo/env/sdk.toml"
+printf '[sdk]\nversion = "0.0.7"\n' > "$meta_repo/env/sdk.toml"
 git -C "$meta_repo" init -q
 git -C "$meta_repo" config user.name test
 git -C "$meta_repo" config user.email test@example.com
 git -C "$meta_repo" add env/sdk.toml
 git -C "$meta_repo" commit -qm "tagged release"
 tagged_commit="$(git -C "$meta_repo" rev-parse HEAD)"
-git -C "$meta_repo" tag -a v0.3.3 -m "v0.3.3"
+git -C "$meta_repo" tag -a v0.0.7 -m "v0.0.7"
 git -C "$meta_repo" commit --allow-empty -qm "later main commit"
 
 run_meta() (
@@ -36,7 +36,7 @@ run_meta() (
 )
 
 out="$(run_meta 2>/dev/null)"
-expect_eq "$(meta_field "$out" version)" "0.3.3" "meta default version"
+expect_eq "$(meta_field "$out" version)" "0.0.7" "meta default version"
 expect_eq "$(meta_field "$out" publish)" "false" "meta default publish"
 expect_eq "$(meta_field "$out" validation_only)" "true" "meta default validation_only"
 expect_eq "$(meta_field "$out" checkout_ref)" "" "meta default checkout_ref"
@@ -46,21 +46,21 @@ expect_eq "$(meta_field "$out" publish)" "true" "meta recovery publish"
 expect_eq "$(meta_field "$out" validation_only)" "false" "meta recovery validation_only"
 expect_eq "$(meta_field "$out" checkout_ref)" "$tagged_commit" "meta recovery checkout_ref"
 
-out="$(run_meta GITHUB_REF=refs/tags/v0.3.3 2>/dev/null)"
+out="$(run_meta GITHUB_REF=refs/tags/v0.0.7 2>/dev/null)"
 expect_eq "$(meta_field "$out" publish)" "true" "meta tag-ref publish"
 expect_eq "$(meta_field "$out" checkout_ref)" "$tagged_commit" "meta tag-ref checkout_ref"
 
-printf '[sdk]\nversion = "0.3.4"\n' > "$meta_repo/env/sdk.toml"
+printf '[sdk]\nversion = "0.0.8"\n' > "$meta_repo/env/sdk.toml"
 git -C "$meta_repo" add env/sdk.toml
-git -C "$meta_repo" commit -qm "bump to 0.3.4"
+git -C "$meta_repo" commit -qm "bump to 0.0.8"
 
 out="$(run_meta 2>/dev/null)"
-expect_eq "$(meta_field "$out" version)" "0.3.4" "meta bumped version"
+expect_eq "$(meta_field "$out" version)" "0.0.8" "meta bumped version"
 expect_eq "$(meta_field "$out" validation_only)" "false" "meta bumped validation_only"
 expect_eq "$(meta_field "$out" checkout_ref)" "" "meta bumped checkout_ref"
 
-out="$(run_meta INPUT_VERSION=0.3.3 INPUT_PUBLISH=true 2>/dev/null)"
-expect_eq "$(meta_field "$out" version)" "0.3.3" "meta existing-tag version input"
+out="$(run_meta INPUT_VERSION=0.0.7 INPUT_PUBLISH=true 2>/dev/null)"
+expect_eq "$(meta_field "$out" version)" "0.0.7" "meta existing-tag version input"
 expect_eq "$(meta_field "$out" publish)" "true" "meta existing-tag publish"
 expect_eq "$(meta_field "$out" checkout_ref)" "$tagged_commit" "meta existing-tag checkout_ref"
 

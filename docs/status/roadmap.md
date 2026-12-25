@@ -13,14 +13,14 @@
 > protocol/transport/handshake (90a1ff06), EXT-2 window/IRQ/time-sync data
 > plane (030e795e) and EXT-3 conformance suite/CLI boot sync (1b8b7c53)
 > implemented — EXT track complete; Scenario SDK real publish complete
-> (`riscv-virt-sdk-hello-v0.0.1` env 0.3.3 + `riscv-virt-sdk-hello-v0.0.2` env
-> 0.3.4, software c036b9f + a1b4c6c) and v0.3.3 release follow-ups implemented
-> (platform 6c5f127); dev-platform v0.3.4 released via publish=true workflow
-> (78bcc31, run 51476961806, tag v0.3.4) and software defaults synced to 0.3.4
+> (`riscv-virt-sdk-hello-v0.0.1` env 0.0.7 + `riscv-virt-sdk-hello-v0.0.2` env
+> 0.0.8, software c036b9f + a1b4c6c) and v0.0.7 release follow-ups implemented
+> (platform 6c5f127); dev-platform v0.0.8 released via publish=true workflow
+> (78bcc31, run 51476961806, tag v0.0.8) and software defaults synced to 0.0.8
 > — consumer workflow uses `${{ github.actor }}` (software 26748db),
 > credentials pending user action; ARM-M6G / DPU-SAPPHIRE 后置.
 >
-> Platform release `v0.4.1`; pinned simulator `1b8b7c534b86`; status updated
+> Platform release `v0.0.6`; pinned simulator `1b8b7c534b86`; status updated
 > 2026-12-25.
 
 | Phase | Status | Goal |
@@ -39,7 +39,7 @@
 | P0 | Done | 仓库骨架、实例模型、脚本与 reuse-existing 启动路径 |
 | P1 | Done | Fetch/版本锁与可选 toolchain/rootfs 工具 |
 | P2 | Done | 可复现模拟器/OpenSBI/Linux 构建与预构建 rootfs |
-| P3 | Done | SDK 发布资产与 consumer CI：GitHub Release v0.3.3（CLI/env 双资产）、release workflow/provenance 与 software-platform consumer CI（下载→构建→hello→打包验证）完成 |
+| P3 | Done | SDK 发布资产与 consumer CI：GitHub Release v0.0.7（CLI/env 双资产）、release workflow/provenance 与 software-platform consumer CI（下载→构建→hello→打包验证）完成 |
 | P4 | Done | 发布自动化与运行隔离：release workflow/publish-release.sh、validation-only dispatch、per-instance 端口分配、cgroup 限制、bwrap/OCI sandbox 与 isolation gate 完成 |
 | P5 | Done | 模拟器 CPU profiles M1–M4 与 SoC/Board/Machine 拓扑 M5 |
 | P6 | Done | QEMU 风格 quick CLI 与生成式 DTB |
@@ -135,11 +135,11 @@ All platform phases P0–P8 are closed.
 Planned backlog:
 
 - **Scenario SDK publish**：software 仓场景 SDK 已发布 `v0.0.1`
-  （env 0.3.3，`c036b9f`）与 `v0.0.2`（env 0.3.4，`a1b4c6c`，run
+  （env 0.0.7，`c036b9f`）与 `v0.0.2`（env 0.0.8，`a1b4c6c`，run
   `51605192149`；含默认 SDK 版本 `0.0.2`、source cache 修复与测试参数化）；
-  本仓 v0.3.3 发布遗留项已实现（`6c5f127`），并已发布 `v0.3.4`
+  本仓 v0.0.7 发布遗留项已实现（`6c5f127`），并已发布 `v0.0.8`
   （`78bcc31`，`release.yml` `publish=true` run `51476961806` 复验成功，
-  CLI/env Release `v0.3.4`），software 默认 env 版本同步 `0.3.4`；
+  CLI/env Release `v0.0.8`），software 默认 env 版本同步 `0.0.8`；
   software consumer workflow 改用 `username: ${{ github.actor }}`（software
   `26748db`）；待用户操作 token/GHCR 凭据，见
   [`../memory/scenario-sdk-publish-followup.md`](../memory/scenario-sdk-publish-followup.md)。
@@ -158,12 +158,12 @@ Planned backlog:
 `status.json` records the current focus: the completed A0–A7 / 5A/5B /
 CLI-UX / P0–P8 tracks are closed (including P7 JIT/SMP performance).
 Scenario SDK releases are published: `riscv-virt-sdk-hello-v0.0.1`
-(env 0.3.3, software `c036b9f`) and `riscv-virt-sdk-hello-v0.0.2`
-(env 0.3.4, software `a1b4c6c`, run `51605192149`), and the v0.3.3 release
-follow-ups are implemented (this repo `6c5f127`); v0.3.4 was released
+(env 0.0.7, software `c036b9f`) and `riscv-virt-sdk-hello-v0.0.2`
+(env 0.0.8, software `a1b4c6c`, run `51605192149`), and the v0.0.7 release
+follow-ups are implemented (this repo `6c5f127`); v0.0.8 was released
 through the real `release.yml` `publish=true` workflow (`78bcc31`, run
-`51476961806`, annotated tag `v0.3.4`, CLI/env releases at
-`192fc3b1`/`78bcc31`) and the software defaults are synced to `0.3.4`. The
+`51476961806`, annotated tag `v0.0.8`, CLI/env releases at
+`192fc3b1`/`78bcc31`) and the software defaults are synced to `0.0.8`. The
 software consumer workflow now derives the GHCR username from
 `${{ github.actor }}` (software `26748db`); token/GHCR credentials remain
 pending user action. ARM-M6G and DPU-SAPPHIRE remain the planned backlog. The

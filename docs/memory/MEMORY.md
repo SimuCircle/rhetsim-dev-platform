@@ -167,11 +167,11 @@
 - [Initramfs setup](initramfs-setup.md) — BusyBox init.sh 路径与内核配置状态
 - [Soft-float BusyBox toolchain](softfloat-busybox-toolchain.md) — rv64ima lp64 musl sysroot 构建
 - [Dev container image](dev-container-image.md) — P4 OCI/devcontainer 镜像与 smoke
-- [SDK release chain](sdk-release-chain.md) — 两仓 SDK 0.3.0 发布链与 tag 校验
-- [Scenario SDK publish follow-up](scenario-sdk-publish-followup.md) — 状态：SDK v0.0.1（env 0.3.3）与 v0.0.2（env 0.3.4）已发布，v0.3.4 与 `release.yml` `publish=true` 复验完成；待凭据收尾
+- [SDK release chain](sdk-release-chain.md) — 两仓 SDK 0.0.3 发布链与 tag 校验
+- [Scenario SDK publish follow-up](scenario-sdk-publish-followup.md) — 状态：SDK v0.0.1（env 0.0.7）与 v0.0.2（env 0.0.8）已发布，v0.0.8 与 `release.yml` `publish=true` 复验完成；待凭据收尾
 - [P7 closeout](p7-closeout.md) — P7 JIT/SMP 性能与基准收口（TB cache/MemBus/解释器取指恢复、stdin 修复、验证与 pin）
 - [P4 closeout](p4-closeout.md) — P4 发布自动化与运行隔离收口（release workflow/validation-only、端口分配、cgroup 限制、bwrap/OCI sandbox）
-- [P3 closeout](p3-closeout.md) — P3 发布资产与 consumer CI 收口（v0.3.3 CLI/env Release、validation/consumer CI 证据）
+- [P3 closeout](p3-closeout.md) — P3 发布资产与 consumer CI 收口（v0.0.7 CLI/env Release、validation/consumer CI 证据）
 - [M5-E plan archive](plans/m5e-vdpa-iommu.md) — IOMMU/vDPA 原计划与修正 [archived]
 - [New-host bootstrap](plans/new-host-bootstrap.md) — 换机 bootstrap 清单 [archived]
 - [Simulator platform roadmap](plans/simulator-platform-roadmap.md) — P0/P1/P2 早期路线图 [archived]

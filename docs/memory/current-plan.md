@@ -1,7 +1,7 @@
 # Current plan and progress
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
-> **Status snapshot (generated).** Platform release `v0.4.1` · simulator
+> **Status snapshot (generated).** Platform release `v0.0.6` · simulator
 > pinned `1b8b7c534b86` · updated 2026-12-25. Current focus: Post-P7 focus:
 > convergence and depth — external adapter EXT-1/2/3 complete.
 >
@@ -40,11 +40,11 @@ P7 JIT/SMP performance is closed; see [`p7-closeout.md`](p7-closeout.md).
 ## Planned backlog
 
 - **Scenario SDK publish**：software 仓场景 SDK 已发布 `v0.0.1`
-  （env 0.3.3，`c036b9f`）与 `v0.0.2`（env 0.3.4，`a1b4c6c`，run
+  （env 0.0.7，`c036b9f`）与 `v0.0.2`（env 0.0.8，`a1b4c6c`，run
   `51605192149`；含默认 SDK 版本 `0.0.2`、source cache 修复与测试参数化）；
-  本仓发布遗留项已实现（`6c5f127`），并已发布 `v0.3.4`（`78bcc31`，
+  本仓发布遗留项已实现（`6c5f127`），并已发布 `v0.0.8`（`78bcc31`，
   `release.yml` `publish=true` run `51476961806` 复验成功，CLI/env Release
-  `v0.3.4`），software 默认 env 版本同步 `0.3.4`；software consumer
+  `v0.0.8`），software 默认 env 版本同步 `0.0.8`；software consumer
   workflow 改用 `username: ${{ github.actor }}`（`26748db`）；待用户操作：
   token/GHCR 凭据收尾，见
   [`scenario-sdk-publish-followup.md`](scenario-sdk-publish-followup.md)。

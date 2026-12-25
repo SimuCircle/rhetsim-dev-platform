@@ -43,7 +43,7 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 
 | # | 场景 | 发布内容 / 验收口径 | 当前源码状态 | 目标里程碑 | 详细资料 |
 |---|---|---|---|---|---|
-| 1 | **x86-kvm** | OVMF + ACPI、virtio-pci、virtio-iommu、VFIO 真实设备直通、vfio-user（GPGPU）、Linux/BusyBox 启动 | 可用（平台 `v0.4.1`）；VFIO/vfio-user 为 v1.1.0/v1.1.1 新增项 | `REL-M12`（v1.0.0）；VFIO/vfio-user `REL-M13`/`REL-M14`（v1.1.0/v1.1.1） | [`x86-kvm.md`](memory/x86-kvm.md)、`env/instances/x86-kvm/` |
+| 1 | **x86-kvm** | OVMF + ACPI、virtio-pci、virtio-iommu、VFIO 真实设备直通、vfio-user（GPGPU）、Linux/BusyBox 启动 | 可用（平台 `v0.0.6`）；VFIO/vfio-user 为 v1.1.0/v1.1.1 新增项 | `REL-M12`（v1.0.0）；VFIO/vfio-user `REL-M13`/`REL-M14`（v1.1.0/v1.1.1） | [`x86-kvm.md`](memory/x86-kvm.md)、`env/instances/x86-kvm/` |
 | 2 | **RISC-V 嵌入式 AI（K230）** | C908 双核、Linux + RT-Smart、KPU/AI2D、最小 AI/媒体负载 | 可用（K1–K8，K4 门禁） | 资产公开化 `REL-M1` / `REL-M12` | [`k230-k4-closeout.md`](memory/k230-k4-closeout.md)、`env/instances/canmv-k230/` |
 | 3 | **RISC-V server（riscv-virt → Spinel）** | **Step 1**：完整 QEMU RISC-V `virt` 功能规格（CPU `rv64`/`rv32`/`max`、最多 512 CPU/4 sockets、CLINT/ACLINT、PLIC/AIA APLIC/IMSIC、8 virtio-mmio、PCIe/ECAM/MMIO、fw_cfg/flash/UART/RTC、ACPI/DT、OpenSBI/Linux SMP）；**Step 2**：自定义 Spinel server（多域/多 socket 拓扑、域间互联/内存窗口、专属设备；复用 Step 1 AIA/PCIe/ACPI） | 未开始（目前仅 `riscv-virt` 2-hart；无完整 QEMU RISC-V virt/AIA/PCIe/ACPI；无 Spinel 平台） | Step 1 `REL-M9`（v0.8.0）；Step 2 `REL-M16`（v1.3.0） | [`riscv-virt.md`](plans/projects/riscv-virt.md)、[`riscv-server.md`](plans/projects/riscv-server.md) |
 | 4 | **ARM server（aarch64-virt → M6g.metal）** | **Step 1**：完整 QEMU ARM `virt` 功能规格（地址布局/machine options、GICv2/v3/v4+ITS/LPI、32 virtio-mmio、PCIe/ECAM/MMIO/highmem、SMMUv3、CXL/DIMM、512 CPU/highmem、ACPI/DT、ArmVirtQemu OVMF+ACPI；CPU `cortex-a72`/`neoverse-n1`/`neoverse-n2`/`max`）；**Step 2**：M6g.metal 完整对标（复用 Step 1 `neoverse-n1`/PCIe/ITS/LPI，增加 Graviton2/M6g 平台、64 核/256 GiB、NVMe/EBS、ENA） | 部分（ARM64 Linux DTB boot 测试存在；无完整 QEMU ARM virt 平台；无 Graviton2/M6g 平台/NVMe/ENA） | Step 1 `REL-M8`（v0.7.0）；Step 2 `REL-M15`（v1.2.0） | [`arm-virt.md`](plans/projects/arm-virt.md)、[`arm-m6g.md`](plans/projects/arm-m6g.md) |
@@ -55,7 +55,7 @@ RhetSim 是面向异构 SoC 的虚拟原型/功能仿真平台：用可组合的
 ### 4.1 Live 状态（现在实际在做什么）
 
 - 事实源：[`status.json`](status/status.json)（`./run.sh status render` 生成 [`status/roadmap.md`](status/roadmap.md)、[`memory/current-plan.md`](memory/current-plan.md) 与 README 状态块）。
-- 当前快照：平台 `v0.4.1`，模拟器 pin `1b8b7c534b86`，focus = **Post-P7 收敛与深入（外部适配器 EXT-1/2/3 全部完成）**（A0–A7、5A/5B、CLI-UX、P0–P8 已收口；CXL/coherency 与外部适配器规格已完成，CXL 仅规格不实现；外部适配器 EXT-1–EXT-3 已全部实现（`rhetsim` `dev` `1b8b7c53`），含协议/传输/握手、窗口/IRQ 数据面、时间同步、evidence、`run_conformance` 套件与 CLI boot 同步钩子，真实 QEMU/SystemC/RTL bridge 实现按规格留在外部仓/后续；Scenario SDK `v0.0.1`（env 0.3.3）与 `v0.0.2`（env 0.3.4）已发布，v0.3.3 发布遗留项已实现，v0.3.4 已通过真实 `release.yml` `publish=true` 发布/复验（run 51476961806），software 默认同步 0.3.4，consumer workflow 已改用 `${{ github.actor }}`（software `26748db`），待凭据收尾）；`ARM-M6G` 与 `DPU-SAPPHIRE` 当前列为 planned backlog。
+- 当前快照：平台 `v0.0.6`，模拟器 pin `1b8b7c534b86`，focus = **Post-P7 收敛与深入（外部适配器 EXT-1/2/3 全部完成）**（A0–A7、5A/5B、CLI-UX、P0–P8 已收口；CXL/coherency 与外部适配器规格已完成，CXL 仅规格不实现；外部适配器 EXT-1–EXT-3 已全部实现（`rhetsim` `dev` `1b8b7c53`），含协议/传输/握手、窗口/IRQ 数据面、时间同步、evidence、`run_conformance` 套件与 CLI boot 同步钩子，真实 QEMU/SystemC/RTL bridge 实现按规格留在外部仓/后续；Scenario SDK `v0.0.1`（env 0.0.7）与 `v0.0.2`（env 0.0.8）已发布，v0.0.7 发布遗留项已实现，v0.0.8 已通过真实 `release.yml` `publish=true` 发布/复验（run 51476961806），software 默认同步 0.0.8，consumer workflow 已改用 `${{ github.actor }}`（software `26748db`），待凭据收尾）；`ARM-M6G` 与 `DPU-SAPPHIRE` 当前列为 planned backlog。
 
 ### 4.2 Release Roadmap（面向全场景发布的提案）
 

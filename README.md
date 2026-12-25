@@ -55,13 +55,13 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `./run.sh test external-adapters` gate covers the full protocol, data-plane
 > and conformance path; real QEMU/SystemC/RTL bridge implementations remain
 > outside this repository per the specification scope. Scenario SDK releases
-> are published: `riscv-virt-sdk-hello-v0.0.1` (env 0.3.3, software `c036b9f`,
-> run `51475954789`) and `riscv-virt-sdk-hello-v0.0.2` (env 0.3.4, software
-> `a1b4c6c`, run `51605192149`); v0.3.4 was released through the real
+> are published: `riscv-virt-sdk-hello-v0.0.1` (env 0.0.7, software `c036b9f`,
+> run `51475954789`) and `riscv-virt-sdk-hello-v0.0.2` (env 0.0.8, software
+> `a1b4c6c`, run `51605192149`); v0.0.8 was released through the real
 > `release.yml` `publish=true` workflow (this repo `78bcc31`, run
-> `51476961806`, annotated tag `v0.3.4`; CLI/env releases at targets
-> `192fc3b1`/`78bcc31`, v0.3.3 untouched) and software defaults are synced to
-> `0.3.4`; the software consumer workflow uses `${{ github.actor }}` for GHCR
+> `51476961806`, annotated tag `v0.0.8`; CLI/env releases at targets
+> `192fc3b1`/`78bcc31`, v0.0.7 untouched) and software defaults are synced to
+> `0.0.8`; the software consumer workflow uses `${{ github.actor }}` for GHCR
 > credentials (software `26748db`), with token/GHCR credentials remaining
 > pending user action, and the ARM-M6G/DPU-SAPPHIRE planned backlog remains
 > behind. P3 release assets and published SDK consumer CI are complete (see
@@ -74,7 +74,7 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `docs/status/coverage.md`, `docs/reviews/2026-12-22-simulator-review.md` and
 > `docs/memory/`.
 >
-> Platform release `v0.4.1`; pinned simulator `1b8b7c534b86`; status updated
+> Platform release `v0.0.6`; pinned simulator `1b8b7c534b86`; status updated
 > 2026-12-25.
 <!-- status:end -->
 
