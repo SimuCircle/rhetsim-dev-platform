@@ -96,6 +96,7 @@
 - [Review 2026-12-21 follow-up plan](review-2026-12-21-plan.md) — 2026-12-21 评审后续 6 批次计划：GUEST-HARDEN-2、CPU-COMPLIANCE-2、CONTROL-REGRESS、SKIP-AS-PASS、DEVICE/IRQ、时间/MTTCG [completed]
 - [Review 2026-12-22 follow-up plan](review-2026-12-22-plan.md) — 2026-12-22 评审后续 5 批次计划：critical 数据竞争与 guest 崩溃/卡死、调度/预算/PMP、插件 ABI、生命周期/资源、架构 Low 收口 [completed]
 - [Review 2026-12-25 fix plan](review-2026-12-25-plan.md) — 2026-12-25 双评审统一修复计划（定稿，REV-20261225）：D1–D6 先行决策 + B1–B10 批次（DMA/MMIO 死锁、插件 FFI/EXT 传输、EXT 资源与同步、架构契约、CPU/JIT、证据/replay、组件生命周期、治理收敛）[active]
+- [Review 2026-12-25 batch 1 closeout](review-2026-12-25-b1.md) — 批次 B1 收口（C1/C2/CORE-H1）：fail-closed 非 DMA 映射、UnitMemTarget 重入守卫、VirtioMmio 锁外化、NPU GEMM MAC 预算（d4f9453c）
 - [Review 2026-12-22 batch 4 plan](review-2026-12-22-b4-plan.md) — 批次 4 实施计划：DPU/PCI/virtio/热插拔生命周期、控制面/CPU 状态、JIT/DMA 资源上限 [completed]
 - [Review 2026-12-22 batch 5 plan](review-2026-12-22-b5-plan.md) — 批次 5 实施计划：manifest/ACPI/conformance 边界、boot 规划与 entry 收敛、Low 清理与回归补齐 [completed]
 - [Review 2026-12-22 batch 1 closeout](review-2026-12-22-b1.md) — 批次 1 紧急小修：单 hart direct-DRAM 数据竞争、DPU blk 畸形链、inner virtio 非阻塞状态机、热插拔 detach INTx
