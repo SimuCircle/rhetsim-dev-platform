@@ -235,6 +235,9 @@ FabricPort 与 `mpu0` TranslationDomain 见
   D6 公共导出审计表（保留标注 + defer 删除/接线）、monitor/replay 装配去重
   与 SIZE 预算下调（13059/3766/567）；证据见
   [`../memory/review-2026-12-25-b10b.md`](../memory/review-2026-12-25-b10b.md)。
+  后续 `e2017dfe` 对齐 B6 D2-A（ARM `mttcg_hart` 禁用）：ARM CLI boot 测试
+  改为 manifest/DTB validate+dry-run 集成检查，执行语义由 ARM CPU 确定性
+  组件测试覆盖，不引入 skip。
 
 ## 3. 缺口与优先级
 

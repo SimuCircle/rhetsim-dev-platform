@@ -21,7 +21,7 @@
 > `${{ github.actor }}` (software 26748db), credentials pending user action;
 > ARM-M6G / DPU-SAPPHIRE 后置.
 >
-> Platform release `v0.0.6`; pinned simulator `294455dd6b94`; status updated
+> Platform release `v0.0.6`; pinned simulator `e2017dfe1f50`; status updated
 > 2026-12-25.
 
 | Phase | Status | Goal |

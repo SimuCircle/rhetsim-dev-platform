@@ -2,7 +2,7 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.0.6` · simulator
-> pinned `294455dd6b94` · updated 2026-12-25. Current focus: Post-P7 focus:
+> pinned `e2017dfe1f50` · updated 2026-12-25. Current focus: Post-P7 focus:
 > convergence and depth — external adapter EXT-1/2/3 complete.
 >
 > Source of truth: `docs/status/status.json`; rendered by

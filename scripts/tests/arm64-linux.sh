@@ -55,7 +55,7 @@ export RHETSIM_ARM64_KERNEL="$KERNEL"
 export RHETSIM_ARM64_INITRD="$INITRD"
 export RHETSIM_REQUIRE_ARM64=1
 
-log "running ARM64 Linux boot test (kernel=$KERNEL, initrd=$INITRD)"
+log "running ARM64 Linux manifest/dry-run test under D2-A boot defer (kernel=$KERNEL, initrd=$INITRD)"
 if [ ${#PASSTHROUGH[@]} -gt 0 ]; then
     cargo test --manifest-path "$src/Cargo.toml" \
         -p rhetsim-tests --test cli-arm_linux_boot -- "${PASSTHROUGH[@]}"
