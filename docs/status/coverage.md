@@ -213,6 +213,12 @@ FabricPort 与 `mpu0` TranslationDomain 见
   证据见 [`../memory/d3-closeout.md`](../memory/d3-closeout.md)。评审 D4
   收口（锁策略/CLI/test、文档与依赖门禁、模型语义/源码卫生）证据见
   [`../memory/d4-closeout.md`](../memory/d4-closeout.md)。
+- 2026-12-25 评审 B9（组件生命周期、模型声明与设备健壮性）：I9
+  `reset_domain`/`unrealize_domain`/`resolve_wake_source` 与 top-down 级联、
+  Sram/Dram/Gddr 转为 Unit 生命周期并加 64 GiB 内存上限、SDHCI 契约修复并
+  移出 conformance waiver（24 covered / 27 baseline waived）、KPU/AI2D perf
+  模型 TIMING_ONLY 声明、IOMMU/UART/slirp/virtio-net/MSI-X 边界；证据见
+  [`../memory/review-2026-12-25-b9.md`](../memory/review-2026-12-25-b9.md)。
 
 ## 3. 缺口与优先级
 

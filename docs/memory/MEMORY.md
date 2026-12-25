@@ -104,6 +104,7 @@
 - [Review 2026-12-25 batch 6 closeout](review-2026-12-25-b6.md) — 批次 B6 收口（JIT/执行后端正确性与资源）：JIT 模块释放与编译失败回退、SFENCE.VMA 本地 TB 失效、ARM JIT 预算/内存错误/SVC 取指 fault、LSE 总线原子与内存序对齐、D2-A 移除 ARM mttcg_hart、fast-TLB PMP/UnsafeCell、x86 GuestMemory/SIGUSR1 与 Dram 稳定指针（e80a5e3b）
 - [Review 2026-12-25 batch 7 closeout](review-2026-12-25-b7.md) — 批次 B7 收口（RISC-V ISA/DMA 语义与 Low）：SIE/SIP mideleg 门控、PTE 读 PMP、Sv39 完整 PPN、IOMMU 映射边界切块、visible_to/initiator id、AMO aq/rl fence、Sstc menvcfg.STCE、CSR 快照 110 字段与旧布局清理、部分存储失败 epoch、MemBus 动态映射同步、MSI-X function mask 回归与 FENCE.I raw_insn（8424d0bd）
 - [Review 2026-12-25 batch 8 closeout](review-2026-12-25-b8.md) — 批次 B8 收口（证据、replay 与调度控制面）：有效 manifest/overrides digest、replay timeline 路径边界、ExternalDomain 边界 replayability、canonical JSON 单一实现、event-driven untimed stop 按 quantum 分片（b759c5a4）
+- [Review 2026-12-25 batch 9 closeout](review-2026-12-25-b9.md) — 批次 B9 收口（组件生命周期、模型声明与设备健壮性）：I9 reset/unrealize 级联、内存 Unit 生命周期与 64 GiB 上限、SDHCI kind/IRQ fail-closed 与 conformance、KPU/AI2D TIMING_ONLY、IOMMU 上限/查找索引、UART/slirp/virtio-net/MSI-X 健壮性（73e81557）
 - [Review 2026-12-22 batch 4 plan](review-2026-12-22-b4-plan.md) — 批次 4 实施计划：DPU/PCI/virtio/热插拔生命周期、控制面/CPU 状态、JIT/DMA 资源上限 [completed]
 - [Review 2026-12-22 batch 5 plan](review-2026-12-22-b5-plan.md) — 批次 5 实施计划：manifest/ACPI/conformance 边界、boot 规划与 entry 收敛、Low 清理与回归补齐 [completed]
 - [Review 2026-12-22 batch 1 closeout](review-2026-12-22-b1.md) — 批次 1 紧急小修：单 hart direct-DRAM 数据竞争、DPU blk 畸形链、inner virtio 非阻塞状态机、热插拔 detach INTx
