@@ -102,6 +102,7 @@
 - [Review 2026-12-25 batch 4 closeout](review-2026-12-25-b4.md) — 批次 B4 收口（EXT 同步、事件身份与 Low）：跨边界窗口别名、SimClock 单一同步权威与 stale no-op、hello/reset/shutdown 回执、事件 id/seq 校验、detail 脱敏/零长 bulk/原子掩码/尾随帧/quiesce epoch（340e8c02）
 - [Review 2026-12-25 batch 5 closeout](review-2026-12-25-b5.md) — 批次 B5 收口（Domain/Boundary 与错误模型契约）：嵌套 DomainPath、确定性路径逐 quantum 同步、同步故障 fail-closed、shared-device declared Local、显式 viewless 边界、composite external owner 拒绝、跨块写事务、NoWakeSource/InFlight、I9 生命周期 ADR（76f7fed0）
 - [Review 2026-12-25 batch 6 closeout](review-2026-12-25-b6.md) — 批次 B6 收口（JIT/执行后端正确性与资源）：JIT 模块释放与编译失败回退、SFENCE.VMA 本地 TB 失效、ARM JIT 预算/内存错误/SVC 取指 fault、LSE 总线原子与内存序对齐、D2-A 移除 ARM mttcg_hart、fast-TLB PMP/UnsafeCell、x86 GuestMemory/SIGUSR1 与 Dram 稳定指针（e80a5e3b）
+- [Review 2026-12-25 batch 7 closeout](review-2026-12-25-b7.md) — 批次 B7 收口（RISC-V ISA/DMA 语义与 Low）：SIE/SIP mideleg 门控、PTE 读 PMP、Sv39 完整 PPN、IOMMU 映射边界切块、visible_to/initiator id、AMO aq/rl fence、Sstc menvcfg.STCE、CSR 快照 110 字段与旧布局清理、部分存储失败 epoch、MemBus 动态映射同步、MSI-X function mask 回归与 FENCE.I raw_insn（8424d0bd）
 - [Review 2026-12-22 batch 4 plan](review-2026-12-22-b4-plan.md) — 批次 4 实施计划：DPU/PCI/virtio/热插拔生命周期、控制面/CPU 状态、JIT/DMA 资源上限 [completed]
 - [Review 2026-12-22 batch 5 plan](review-2026-12-22-b5-plan.md) — 批次 5 实施计划：manifest/ACPI/conformance 边界、boot 规划与 entry 收敛、Low 清理与回归补齐 [completed]
 - [Review 2026-12-22 batch 1 closeout](review-2026-12-22-b1.md) — 批次 1 紧急小修：单 hart direct-DRAM 数据竞争、DPU blk 畸形链、inner virtio 非阻塞状态机、热插拔 detach INTx
