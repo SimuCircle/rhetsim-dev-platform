@@ -237,7 +237,9 @@ FabricPort 与 `mpu0` TranslationDomain 见
   [`../memory/review-2026-12-25-b10b.md`](../memory/review-2026-12-25-b10b.md)。
   后续 `e2017dfe` 对齐 B6 D2-A（ARM `mttcg_hart` 禁用）：ARM CLI boot 测试
   改为 manifest/DTB validate+dry-run 集成检查，执行语义由 ARM CPU 确定性
-  组件测试覆盖，不引入 skip；`bdc3b69a` 修复 CI skip-report 步骤 YAML 续行。
+  组件测试覆盖，不引入 skip；`bdc3b69a` 修复 CI skip-report 步骤 YAML 续行；
+  `7bddd951` 修复 CI 暴露的 ARM GICv3 timer 测试地址与 `rhetsim-external`
+  stderr lock 策略，并同步平台 5A 门禁对 `x86_quick` 数据层的受保护豁免。
 
 ## 3. 缺口与优先级
 

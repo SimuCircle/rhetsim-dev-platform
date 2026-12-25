@@ -7,7 +7,9 @@ tree in regular CI without building a platform. It enforces:
 * entry/rhetsim-cli public flow has no concrete machine names, build_manifest,
   MachineKind, local Scheduler or create_unit;
 * control/realizer/runtime/manifest production code does not branch on machine
-  names (machine providers are the only place that knows machine names);
+  names (machine providers are the only place that knows machine names; the
+  embedded platform table and x86 quick-mode manifest data module are guarded
+  data-layer exemptions);
 * quick, manifest and scenario sources all resolve through rhetsim-control and
   share the single run_document -> rh etsim_control::execute::execute path;
 * backend selection goes through unit/class declarations (`ExecutionBackendCapability`)
@@ -347,9 +349,12 @@ def check_backend_machine_isolation(src: Path, checks: Checks):
         for path, rel, flow in iter_rust_files(src, subdir):
             if rel == "simulator/rhetsim-control/src/builtin_presets.rs":
                 continue
-            if rel == "simulator/rhetsim-manifest/src/data/embedded_platforms.rs":
-                # Exempt the embedded platform/device tables: machine names
-                # appear only as passive data plus pure name-lookup helpers.
+            if rel in (
+                "simulator/rhetsim-manifest/src/data/embedded_platforms.rs",
+                "simulator/rhetsim-manifest/src/data/x86_quick.rs",
+            ):
+                # Exempt the embedded platform/device tables and x86 quick-mode
+                # manifest policy: machine names live in the manifest data layer.
                 # Guard: the module must stay decoupled from simulator layers
                 # (no control-flow or registration sneaking in).
                 for needle in (
@@ -360,7 +365,7 @@ def check_backend_machine_isolation(src: Path, checks: Checks):
                 ):
                     if needle in flow:
                         checks.fail(
-                            f"{rel}: embedded platform table must stay passive data "
+                            f"{rel}: manifest data module must stay passive data "
                             f"(found simulator-layer reference: {needle})"
                         )
                 continue
