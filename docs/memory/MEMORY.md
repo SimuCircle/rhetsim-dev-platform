@@ -99,6 +99,7 @@
 - [Review 2026-12-25 batch 1 closeout](review-2026-12-25-b1.md) — 批次 B1 收口（C1/C2/CORE-H1）：fail-closed 非 DMA 映射、UnitMemTarget 重入守卫、VirtioMmio 锁外化、NPU GEMM MAC 预算（d4f9453c）
 - [Review 2026-12-25 batch 2 closeout](review-2026-12-25-b2.md) — 批次 B2 收口（插件错误缓冲/EXT 传输/SAFE-M2）：host error context 校验、EXT 非阻塞写与进程组清理、virtio-blk 描述符/预算硬化（62737350）
 - [Review 2026-12-25 batch 3 closeout](review-2026-12-25-b3.md) — 批次 B3 收口（EXT 资源与传输加固）：event_results 384 KiB 预算与编码前帧检查、next_event_ns 状态门控与清理、重复 JSON 键/协议字段上限与 timeout_ms 60s、conformance 16 项负向覆盖（0356d64c）
+- [Review 2026-12-25 batch 4 closeout](review-2026-12-25-b4.md) — 批次 B4 收口（EXT 同步、事件身份与 Low）：跨边界窗口别名、SimClock 单一同步权威与 stale no-op、hello/reset/shutdown 回执、事件 id/seq 校验、detail 脱敏/零长 bulk/原子掩码/尾随帧/quiesce epoch（340e8c02）
 - [Review 2026-12-22 batch 4 plan](review-2026-12-22-b4-plan.md) — 批次 4 实施计划：DPU/PCI/virtio/热插拔生命周期、控制面/CPU 状态、JIT/DMA 资源上限 [completed]
 - [Review 2026-12-22 batch 5 plan](review-2026-12-22-b5-plan.md) — 批次 5 实施计划：manifest/ACPI/conformance 边界、boot 规划与 entry 收敛、Low 清理与回归补齐 [completed]
 - [Review 2026-12-22 batch 1 closeout](review-2026-12-22-b1.md) — 批次 1 紧急小修：单 hart direct-DRAM 数据竞争、DPU blk 畸形链、inner virtio 非阻塞状态机、热插拔 detach INTx
