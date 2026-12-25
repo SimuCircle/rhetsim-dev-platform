@@ -1,6 +1,6 @@
 # 异构 SoC 建模覆盖矩阵
 
-> 状态：live 覆盖矩阵 · 2026-12-24（由 `./run.sh test a6-coverage` 校验）
+> 状态：live 覆盖矩阵 · 2026-12-25（由 `./run.sh test a6-coverage` 校验）
 >
 > 把 RhetSim 作为异构 SoC 建模平台的能力拆成可验证矩阵：每个参考拓扑一列，
 > 每个能力一行。`✗` 表示抽象缺口，`◐` 表示实现/扩展缺口，`✅` 表示当前抽象
@@ -257,6 +257,11 @@ FabricPort 与 `mpu0` TranslationDomain 见
 | P2 | ExternalDomain 进程适配器 | DC-3 | EXT-1–EXT-3 全部完成：协议/传输/握手、窗口/IRQ 数据面、时间同步、evidence、`run_conformance` 套件（test_double + stdio/Unix mock 进程）与 CLI boot 同步钩子（rhetsim-external，rhetsim dev 1b8b7c53，`./run.sh test external-adapters`）；真实 QEMU/SystemC/RTL bridge 实现按规格留在外部仓/后续 |
 | P2 | Always-on / retention / wake 细化 | DC-2、EM-1/2 | PowerDomain 层次 |
 | P3 | Automotive（lockstep、safety island、deadline） | 未来 | SafetyDomain + 实时 ExecutionScope |
+
+- ARM virt 服务器任务（`PLAN-ARM-VIRT`）已进入前期工作（`ARM-VIRT-S0`
+  QEMU virt 规格冻结/探针），ARM 完整 MTTCG / 跨核内存序纳入 S2/S4 工作包；
+  当前仍按 D2-A 口径不暴露 ARM `mttcg_hart`、CLI ARM boot 执行测试 defer，
+  待该工作包完成并验证后解除。
 
 ## 4. 维护规则
 

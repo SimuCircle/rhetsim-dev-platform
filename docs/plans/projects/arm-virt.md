@@ -2,17 +2,19 @@
 name: arm-virt-plan
 plan_id: PLAN-ARM-VIRT
 description: "ARM aarch64-virt 完整 QEMU ARM virt 功能平台计划（Step 1，REL-M8 / v0.7.0）：完整地址布局/设备/machine options + CPU cortex-a72/neoverse-n1/neoverse-n2/max + ArmVirtQemu OVMF/ACPI + GICv2/v3/v4/ITS/LPI + PCIe/ECAM/highmem + SMMUv3 + CXL/DIMM hotplug + 512 CPU"
-status: planned
+status: active
 metadata:
   type: project
 ---
 
 # aarch64-virt：完整 QEMU ARM virt 功能平台计划（PLAN-ARM-VIRT）
 
-> 状态：**planned（草案）· 2026-12-25（按 `DEC-005` 修订为完整 QEMU ARM
+> 状态：**active（前期工作，2026-12-25 起；按 `DEC-005` 修订为完整 QEMU ARM
 > virt）**。ARM server 两步走之 **Step 1**：完整实现 QEMU ARM `virt` 虚拟板
 > 功能规格；Step 2 [`PLAN-ARM-M6G`](arm-m6g.md)（M6g.metal 完整对标，
-> `REL-M15` / v1.2.0）依赖本计划。
+> `REL-M15` / v1.2.0）依赖本计划。当前先执行前期工作：`ARM-VIRT-S0` 规格
+> 冻结与探针，并细化 S2/S4 的 ARM 完整 MTTCG / 跨核内存序工作包（此前按
+> D2-A 后置）。
 >
 > **前置决策：** [`DEC-005`](../decisions.md) 已 `decided`（2026-12-25）：
 > `aarch64-virt` 对齐完整 QEMU ARM `virt` 功能规格，CPU 类型限定
@@ -194,7 +196,9 @@ ACPI/DT、PSCI、机器选项与外设，并跑通 AlmaLinux 10 aarch64 到 user
   版本化规则；
 - 试构建 `QEMU_EFI.fd`，确认 FD 布局/变量区/fw_cfg 文件/ACPI 注入；
 - 产出：QEMU virt 规格对照表、CPU feature 缺口清单、M6g.metal 差异对照表
-  （供 `PLAN-ARM-M6G`）、构建命令/依赖/表结构清单。
+  （供 `PLAN-ARM-M6G`）、构建命令/依赖/表结构清单；冻结参考 QEMU 的多
+  hart/MTTCG 相关 machine options/feature 与差异，作为 S2/S4 ARM 完整
+  MTTCG 工作包输入。
 
 ### ARM-VIRT-S1：OVMF 固件资产与实例骨架
 
@@ -212,7 +216,16 @@ ACPI/DT、PSCI、机器选项与外设，并跑通 AlmaLinux 10 aarch64 到 user
 - 实现 `instance.toml`/manifest 的 cpus/memory/highmem/CPU type 配置展开；
 - 支持 2-hart 默认、可配置至 QEMU virt 能力范围（GICv2 8 / GICv3 512 /
   GICv4 317；highmem 语义）；
-- 验收：profile/feature/MIDR/ID/配置展开单测；默认行为无回归。
+- **ARM 完整 MTTCG / 跨核内存序工作包**（随本任务支持，D2-A defer 的
+  backlog）：共享 `AtomicMonitor`/`fence_epoch`（monitor 提升到 foundation，
+  RISC-V 保持 re-export 兼容）、解释器 store/LSE/CAS/独占 monitor 串行化与
+  acquire/release 顺序、远端 icache 失效、JIT 内存序对齐、恢复
+  `ArmMttcgHart`/`mttcg_hart` 能力、跨 hart litmus/stress 回归；完成并验证
+  后解除 ARM CLI boot 执行测试 defer。建议提交拆分：shared monitor →
+  interpreter memory ordering → JIT ordering → capability adapter →
+  tests/CLI execution coverage（另加 platform closeout/pin）；
+- 验收：profile/feature/MIDR/ID/配置展开单测；默认行为无回归；ARM MTTCG
+  工作包按上述提交与 litmus/stress 门禁验收。
 
 ### ARM-VIRT-S3：ACPI/DT describer + fw_cfg MMIO
 
@@ -230,7 +243,11 @@ ACPI/DT、PSCI、机器选项与外设，并跑通 AlmaLinux 10 aarch64 到 user
 - 平台设备：PL011、PL031、GPIO、Generic Timer、PMU、flash/变量区、
   platform bus、32 virtio-mmio、GICv2/v3/v4 + ITS/LPI/GICv2M、highmem
   redistributor；
-- 验收：PSCI/fw_cfg/GIC/ITS/LPI/highmem 单测；平台 manifest flatten/validate。
+- 多 hart firmware boot/PSCI 与 ARM CLI 通用 boot 执行依赖 S2 的 ARM MTTCG
+  工作包（`mttcg_hart` 恢复后解除 `tests/cli/arm_boot.rs` /
+  `tests/cli/arm_linux_boot.rs` 的执行 defer）；
+- 验收：PSCI/fw_cfg/GIC/ITS/LPI/highmem 单测；平台 manifest flatten/validate；
+  多 hart MTTCG 启动与 CLI ARM boot 执行测试通过。
 
 ### ARM-VIRT-S5：PCIe/ECAM/highmem + SMMUv3 + CXL/DIMM + 启动集成
 

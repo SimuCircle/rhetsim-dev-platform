@@ -2,8 +2,8 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.0.6` · simulator
-> pinned `7bddd951098c` · updated 2026-12-25. Current focus: Post-P7 focus:
-> convergence and depth — external adapter EXT-1/2/3 complete.
+> pinned `7bddd951098c` · updated 2026-12-25. Current focus: ARM virt server
+> preliminary work — ARM-VIRT-S0 spec freeze/probe and ARM MTTCG work package.
 >
 > Source of truth: `docs/status/status.json`; rendered by
 > `./run.sh status render` into `README.md`, `docs/status/roadmap.md` and this
@@ -24,6 +24,11 @@
 
 ## Active queue
 
+- **ARM virt 服务器任务前期工作**：`PLAN-ARM-VIRT`（Step 1，`REL-M8`/v0.7.0）
+  已登记为当前任务并进入前期工作（`active`）：细化计划（含把 ARM 完整
+  MTTCG / 跨核内存序工作包纳入 S2/S4）与 `ARM-VIRT-S0` QEMU virt 规格
+  冻结/探针；待 S0 产出后按 S1–S6 推进，见
+  [`arm-virt.md`](../plans/projects/arm-virt.md)。
 - **External simulator adapters**：设计规格与 EXT-1–EXT-3 已全部落地
   （`rhetsim:docs/design/external-adapters.md`，`rhetsim` `dev` `1b8b7c53`）：
   EXT-1 协议/传输/握手、EXT-2 窗口数据面/IRQ/时间同步/evidence、EXT-3

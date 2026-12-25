@@ -19,7 +19,8 @@
 > v0.0.8 released via publish=true workflow (78bcc31, run 51476961806, tag
 > v0.0.8) and software defaults synced to 0.0.8 — consumer workflow uses
 > `${{ github.actor }}` (software 26748db), credentials pending user action;
-> ARM-M6G / DPU-SAPPHIRE 后置.
+> ARM virt 服务器任务前期工作（PLAN-ARM-VIRT active：ARM-VIRT-S0 规格冻结/探针，ARM 完整 MTTCG /
+> 跨核内存序纳入 S2/S4 工作包）登记为当前任务；ARM-M6G / DPU-SAPPHIRE 后置.
 >
 > Platform release `v0.0.6`; pinned simulator `7bddd951098c`; status updated
 > 2026-12-25.
@@ -66,6 +67,7 @@
 | EXT-1 | Done | 外部模拟器适配器 EXT-1：rhetsim-external（RHEX 帧、strict JSON schema、Unix/stdio/inproc transport、hello 握手与子进程监督/超时清理）、ExternalDomainDesc 扩展与 fail-closed 校验、ExternalDomainBoundary arm/生命周期接入、CLI adapter/endpoint/command/windows/irqs/protocol 展示、mock 外部进程测试与 external-adapters 门禁（rhetsim dev 90a1ff06） |
 | EXT-2 | Done | 外部模拟器适配器 EXT-2：窗口数据面（side-A MemTarget 映射、分块读、两阶段分块写、原子操作）、side-B local_mem 事件与 event_results、external.irqs level/edge 事件应用、电源 Off/TargetOff 与故障清理、boundary metrics/checker/timeline/evidence、控制面 step/quantum 同步与 next_event_ns 空闲限界、external-domain 参考 fixture 与数据面测试（rhetsim dev 030e795e） |
 | EXT-3 | Done | 外部模拟器适配器 EXT-3：公开可复用 `run_conformance` 协议一致性套件（握手/帧/schema 负向、窗口/原子/两阶段写、sync/event_results、生命周期；test_double 与 stdio/Unix mock 进程覆盖）、mock 适配器 fixture、CLI boot SerializedTimingPoller/BoundarySyncPoller 同步钩子接线与 next_event_ns 空闲限界、metrics helper 下沉控制面维持 CLI 行数棘轮、external-adapters 门禁固化（rhetsim dev 1b8b7c53）；真实 QEMU/SystemC/RTL bridge 实现按规格留在外部仓/后续 |
+| ARM-VIRT | In progress | ARM aarch64-virt 服务器任务前期工作：PLAN-ARM-VIRT 细化（含 ARM 完整 MTTCG / 跨核内存序纳入 S2/S4 工作包）与 ARM-VIRT-S0 QEMU virt 规格冻结/探针 |
 | ARM-M6G | Planned | M6g.metal ARM64 参考平台：Neoverse N1、OVMF + ACPI、fw_cfg MMIO/PSCI 与 AlmaLinux 10 aarch64（阶段 0–6）；收敛与深入优先，铺面后置 |
 | DPU-SAPPHIRE | Planned | Corundum NIC 建模与 Sapphire DPU 两阶段计划（阶段 0–5；现有 rhetsim-dpu-sapphire 能力已完成）；收敛与深入优先，铺面后置 |
 <!-- status:end -->

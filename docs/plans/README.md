@@ -170,7 +170,7 @@ completed 计划与工作包不搬入 `plans/`，保留在 `memory/`（必要时
 | `PLAN-MASTER` | 顶层计划 | proposed | [`master-plan.md`](master-plan.md) | `docs/plans/master-plan.md` | 已从 `PLAN-REL` 拆出：工作流、里程碑执行细节、验收门、依赖/资源/风险与子计划映射 |
 | `PLAN-DPU` | 子项目计划 | active | [`projects/dpu.md`](projects/dpu.md) | `docs/plans/projects/dpu.md` | 已迁移（原 `dpu-roadmap.md`）；DPU Gen1（`REL-M3`）/Gen2（`REL-M5`）/Gen3（`REL-M19`）范围与 exit criteria，本地里程碑 `DPU-M0`…`DPU-M5`；multi-host 放 Gen3 |
 | `PLAN-DPU-REQ` | 子项目需求背景 | planned | [`projects/dpu-requirements.md`](projects/dpu-requirements.md) | `docs/plans/projects/dpu-requirements.md` | 已迁移（原 `sapphire-dpu-plan.md`）；Corundum NIC/Sapphire 需求与契约素材，不定义发布时间线，范围以 `PLAN-DPU` + `PLAN-REL` 为准 |
-| `PLAN-ARM-VIRT` | 子项目计划 | planned | [`projects/arm-virt.md`](projects/arm-virt.md) | `docs/plans/projects/arm-virt.md` | ARM server Step 1（完整 QEMU ARM virt 功能平台；CPU `cortex-a72`/`neoverse-n1`/`neoverse-n2`/`max`）；阶段 `ARM-VIRT-S0`…`ARM-VIRT-S6`；对应 `REL-M8` / v0.7.0；`DEC-005` 已 decided |
+| `PLAN-ARM-VIRT` | 子项目计划 | active | [`projects/arm-virt.md`](projects/arm-virt.md) | `docs/plans/projects/arm-virt.md` | ARM server Step 1（完整 QEMU ARM virt 功能平台；CPU `cortex-a72`/`neoverse-n1`/`neoverse-n2`/`max`）；阶段 `ARM-VIRT-S0`…`ARM-VIRT-S6`；当前前期工作：`ARM-VIRT-S0` 规格冻结/探针，ARM 完整 MTTCG / 跨核内存序纳入 S2/S4 工作包；对应 `REL-M8` / v0.7.0；`DEC-005` 已 decided |
 | `PLAN-ARM-M6G` | 子项目计划 | planned | [`projects/arm-m6g.md`](projects/arm-m6g.md) | `docs/plans/projects/arm-m6g.md` | ARM server Step 2（M6g.metal 完整对标，`REL-M15` / v1.2.0；复用 Step 1 PCIe/ITS/LPI/highmem，增补 Neoverse N1/Graviton2、64 核/256 GiB、NVMe/EBS、ENA）；阶段 `ARM-S0`…`ARM-S6`；依赖 `PLAN-ARM-VIRT`；`DEC-006` 已 decided |
 | `PLAN-GPGPU` | 子项目计划 | planned | [`projects/gpgpu.md`](projects/gpgpu.md) | `docs/plans/projects/gpgpu.md` | Sagora GPGPU 6.1/6.2/6.3；对应 `REL-M6`（v0.6.0）/`REL-M7`（v0.6.1）、Sagora v2 `REL-M20`（v1.7.0）；本地里程碑 `GPGPU-M0`…`GPGPU-M4`；依赖 `DEC-003` |
 | `PLAN-RV-VIRT` | 子项目计划 | planned | [`projects/riscv-virt.md`](projects/riscv-virt.md) | `docs/plans/projects/riscv-virt.md` | RISC-V server Step 1（完整 QEMU RISC-V virt 功能平台；CPU `rv64`/`rv32`/`max`）；阶段 `RV-VIRT-S0`…`RV-VIRT-S6`；对应 `REL-M9` / v0.8.0；`DEC-007` 已 decided |
@@ -202,8 +202,8 @@ completed 计划与工作包不搬入 `plans/`，保留在 `memory/`（必要时
 > 所有现行/规划中子项目计划均已登记；`PLAN-GPGPU` / `PLAN-RDMA` 对应
 > `DEC-002` / `DEC-003` / `DEC-004` 已决策；`PLAN-ARM-VIRT` 对应
 > `DEC-005`、`PLAN-RV-VIRT` 对应 `DEC-007`、`PLAN-ARM-M6G` 对应
-> `DEC-006`、`PLAN-RVSRV` 对应 `DEC-008` 均已决策（待细化/启动）。新增计划
-> 须先在 §5 注册。
+> `DEC-006`、`PLAN-RVSRV` 对应 `DEC-008` 均已决策；`PLAN-ARM-VIRT` 已进入
+> 前期工作。新增计划须先在 §5 注册。
 
 ## 6. 模板
 

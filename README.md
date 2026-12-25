@@ -33,16 +33,21 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > 双评审统一修复计划 B1–B10（含 B10a 低风险治理卫生与 B10b 结构收敛）已全部收口（见
 > `docs/memory/review-2026-12-25-plan.md` 与
 > `review-2026-12-25-b1.md`–`review-2026-12-25-b10b.md`），铺面
-> ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能。
+> ARM-M6G/DPU-SAPPHIRE 后置；当前目标是收敛和深入，不是扩张功能；2026-12-25 起 ARM virt
+> 服务器任务前期工作（PLAN-ARM-VIRT 细化与 ARM-VIRT-S0，ARM 完整 MTTCG / 跨核内存序纳入 S2/S4
+> 工作包）登记为当前任务，ARM-M6G/DPU-SAPPHIRE 仍后置。
 >
-> **Current focus: Post-P7 focus: convergence and depth — external adapter
-> EXT-1/2/3 complete.** P7 JIT/SMP performance closeout is complete (see
-> `docs/memory/p7-closeout.md`), and all platform phases P0–P8 are closed.
-> Current focus is convergence and depth: two ecosystem specifications landed
-> on the simulator repository `dev` — the CXL/coherency data plane
-> specification (`rhetsim:docs/design/cxl-coherency.md`, commit `bc0b1b2c`;
-> specification only, implementation is not planned) and the external
-> simulator adapter process-transport specification
+> **Current focus: ARM virt server preliminary work — ARM-VIRT-S0 spec
+> freeze/probe and ARM MTTCG work package.** P7 JIT/SMP performance closeout
+> is complete (see `docs/memory/p7-closeout.md`), and all platform phases
+> P0–P8 are closed. Current focus is ARM virt server preliminary work: refine
+> `PLAN-ARM-VIRT` (including the ARM full MTTCG / cross-core memory ordering
+> work package in S2/S4) and execute `ARM-VIRT-S0` QEMU virt specification
+> freeze/probe; convergence and depth remain the background: two ecosystem
+> specifications landed on the simulator repository `dev` — the CXL/coherency
+> data plane specification (`rhetsim:docs/design/cxl-coherency.md`, commit
+> `bc0b1b2c`; specification only, implementation is not planned) and the
+> external simulator adapter process-transport specification
 > (`rhetsim:docs/design/external-adapters.md`, commit `192fc3b1`). External
 > adapter delivery is complete across EXT-1–EXT-3 on `dev`: EXT-1 (RHEX
 > protocol, strict JSON schema, Unix/stdio/inproc transports, hello handshake
@@ -66,9 +71,9 @@ New here? Start with the one-page [project map](docs/project-map.md).
 > `192fc3b1`/`78bcc31`, v0.0.7 untouched) and software defaults are synced to
 > `0.0.8`; the software consumer workflow uses `${{ github.actor }}` for GHCR
 > credentials (software `26748db`), with token/GHCR credentials remaining
-> pending user action, and the ARM-M6G/DPU-SAPPHIRE planned backlog remains
-> behind. P3 release assets and published SDK consumer CI are complete (see
-> `docs/memory/p3-closeout.md`); see
+> pending user action; ARM-M6G/DPU-SAPPHIRE remain planned backlog behind the
+> ARM virt task. P3 release assets and published SDK consumer CI are complete
+> (see `docs/memory/p3-closeout.md`); see
 > `docs/memory/scenario-sdk-publish-followup.md` for the remaining release
 > tracking. The 2026-12-20 and 2026-12-22 simulator-closeout tracks are
 > complete (see `docs/memory/guest-harden.md`, `docs/memory/hotplug-h2.md`,
