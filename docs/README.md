@@ -73,6 +73,8 @@
 | [`reviews/2026-12-21-simulator-review.md`](reviews/2026-12-21-simulator-review.md) | 2026-12-21 模拟器源码评审报告（`a9536b15` 收口复核与遗留问题清单） |
 | [`reviews/2026-12-22-simulator-review.md`](reviews/2026-12-22-simulator-review.md) | 2026-12-22 模拟器源码评审报告（`3c6c96fa` 复核与新一轮 Critical/High 清单） |
 | [`reviews/2026-12-22-pluggability-architecture-review.md`](reviews/2026-12-22-pluggability-architecture-review.md) | 2026-12-22 积木架构与组件可插拔评审报告（`72cc7fb0`：Session IP 注册、插件 DMA/ABI、平台扩展与计划对齐） |
+| [`reviews/2026-12-25-simulator-code-architecture-review-ds-flash.md`](reviews/2026-12-25-simulator-code-architecture-review-ds-flash.md) | 2026-12-25 模拟器代码与架构评审报告（`1b8b7c53`，ds-flash 戳：分层/组件/证据/CPU/插件与收敛清单） |
+| [`reviews/2026-12-25-simulator-review-ds-pro.md`](reviews/2026-12-25-simulator-review-ds-pro.md) | 2026-12-25 模拟器源码评审报告（`1b8b7c53`，ds-pro：riscv-virt 核心与 EXT 外部适配器，Critical/High 与交叉评审补记） |
 | [`memory/plans/`](memory/plans/) | 早期计划与草案（非规范性）；含 GPGPU ISA 设计输入（`PLAN-GPGPU-ISA`） |
 | [`memory/archive/`](memory/archive/) | 归档流水、旧 roadmap/work-plan、被取代笔记；不参与链接检查 |
 
