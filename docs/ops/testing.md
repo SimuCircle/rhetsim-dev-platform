@@ -190,7 +190,7 @@ component tests) likewise run on local KVM hosts rather than hosted CI.
 
 ## JIT, MTTCG and SMP benchmarks
 
-JIT tiering is controlled by `RHETSIM_JIT_HOT` (default 64): a block start is
+JIT tiering is controlled by `RHETSIM_JIT_HOT` (default 256): a block start is
 interpreted until it has been seen that many times, then compiled. Set it to
 `1` for compile-on-first. `./run.sh bench --runs N` reports wall time and the
 per-hart counters (`compiles`, `compile_ms`, `fast_hits/misses`, `tier_skips`).
