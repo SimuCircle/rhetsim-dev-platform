@@ -89,6 +89,13 @@ server 的多域/多 socket 拓扑、域间互联与内存窗口、Spinel 平台
   与 Server Platform 1.0 的 gap 矩阵；按优先级补齐（AIA/IMSIC、IOMMU/
   RIMT、PCIe RC/ACS/AER/DPC、RAS/RERI、BRS-I UEFI+ACPI、TPM/Secure Boot、
   可管理性等），偏差在支持矩阵中如实声明；
+- **CPU 浮点语义与软件浮点库**：引入 Berkeley SoftFloat 3e（BSD-3-Clause，
+  与项目 Apache-2.0 兼容；不直接复制 QEMU `fpu/softfloat.c` 的混合许可
+  代码），替换当前解释器/JIT 的宿主 FPU + libc `fenv` 路径；统一标量
+  F/D、后续 Zfh 与向量 FP 的舍入模式（含 RMM）、NaN 规范化、tininess
+  与异常标志，消除宿主架构差异和编译器重排隐患。`RVSRV-S0` 冻结支持
+  范围、Rust 包装层/JIT 接入方式与许可证登记（`NOTICE`），随后在
+  `rhetsim-cpu-riscv` 落地。
 - **软件栈**：OpenSBI/Linux 构建与 DT/ACPI 生成、rootfs/initramfs、
   workload 与回归脚本；内核适配归 Leo-Linux。
 
@@ -145,6 +152,7 @@ server 的多域/多 socket 拓扑、域间互联与内存窗口、Spinel 平台
 | Step 1 对多域支持缺口 | S0 列 Step 1 复用缺口清单；回补 `PLAN-RV-VIRT` 并回归 |
 | AIA/PCIe/ACPI 多域路由差异 | 需求在 S0 按 QEMU RISC-V virt 语义冻结；多域 MSI/AIA/ACPI 定向测试 |
 | Server Platform 1.0 合规差距 | S0 输出 gap 矩阵；优先补齐 AIA/IMSIC、IOMMU/RIMT、PCIe RC/ACS/AER/DPC、RAS/RERI、BRS-I/TPM 等；偏差在支持矩阵声明 |
+| 宿主 FPU/fenv 跨宿主语义与编译重排风险 | RVSRV 引入 Berkeley SoftFloat 3e 软件浮点库统一舍入、NaN、tininess 与异常标志；不直接复制 QEMU 混合许可 `softfloat.c` |
 | 固件/内核/DT/ACPI 组合调试周期长 | 先复用 Step 1 已验证 OpenSBI/Linux 启动链；尽早跑通最小 SMP 再扩域 |
 | 仿真速度/资源占用 | 首版可运行配置，规格参数留扩展；记录步数/时间预算 |
 
