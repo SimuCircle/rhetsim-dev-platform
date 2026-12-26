@@ -192,8 +192,11 @@ component tests) likewise run on local KVM hosts rather than hosted CI.
 
 JIT tiering is controlled by `RHETSIM_JIT_HOT` (default 256): a block start is
 interpreted until it has been seen that many times, then compiled. Set it to
-`1` for compile-on-first. `./run.sh bench --runs N` reports wall time and the
-per-hart counters (`compiles`, `compile_ms`, `fast_hits/misses`, `tier_skips`).
+`1` for compile-on-first. RISC-V JIT V2 (chained TB dispatch, indirect inline
+cache and batched cold-interpreter fallback) is the default engine; set
+`RHETSIM_JIT_V2=0` to fall back to V1. `RHETSIM_TB_CHAIN=0` disables chain
+exits inside V2 for A/B runs. `./run.sh bench --runs N` reports wall time and the per-hart counters
+(`compiles`, `compile_ms`, `fast_hits/misses`, `tier_skips`).
 
 `./run.sh bench --compute` boots the instance interactively, waits for the
 guest shell and runs a BusyBox awk integer loop (10,000 iterations by default,
