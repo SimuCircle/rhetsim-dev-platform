@@ -38,7 +38,9 @@
   QEMU 只作外部基准/参照。
 - **P0：启动与重复运行**（cold boot + warm boot / CI 吞吐）。
 - **P1：单 hart 稳态计算超越或追平 QEMU**（不慢于 QEMU = 追平，明确快于
-  QEMU = 超越；不强制分阶段）。
+  QEMU = 超越）。**分步检查点**：S4/G1 记录 T1 基线（对比 QEMU 与旧 V2.3，
+  不设比例硬门禁）；S6 按暂定 ≤2× QEMU → ≤1.5× QEMU → 最终 ≤1× QEMU 分步
+  检查（数值在 T1 实测后确认），不达标即停在该检查点重评估。
 - **P2：多 hart free-running 扩展 + 确定性模式低开销**。
 - **P3：异构 / MMIO 平台特化 + FP/RVV/加密语义负载**（按产品场景立项）。
 
@@ -75,12 +77,23 @@
 clone/全局 monitor/slice 预算锁与多 hart 下 fast-TLB direct 句柄被禁用。
 本文架构不沿用现有实现的约束，只以其作为差距参照。
 
-基准口径：固定宿主绑核、1 轮 warmup + 至少 3 轮计时中位数；同一 guest
-kernel/initramfs/固件（固件差异注明）；校验和必须一致；确定性模式与
-free-running 分别标注。对比映射：
+#### 1.4.1 冻结基准协议（S0 固化）
 
-- QEMU `thread=single` / `icount` ↔ RhetSim **deterministic scope**
-- QEMU `thread=multi`（MTTCG） ↔ RhetSim **free-running scope**
+- **Cold boot**：全新进程 + 无持久化代码缓存，到 `RHETSIM_INIT_OK`；同一
+  guest 镜像/initramfs 固定包含 `/init` 的 `sleep 1`；报告原始值，并把
+  “扣除固定 sleep”作为诊断指标（不是门禁值）；QEMU 使用同一 guest/镜像。
+- **Warm boot**：全新进程 + 同 guest/ABI/宿主/平台下**持久化 AOT 缓存命中**；
+  不是 snapshot 恢复。snapshot resume 单独作为独立指标，不计入“超越 TCG”
+  的 boot 门禁（§7.5）。
+- **确定性 scope 对比**：主门禁基线取 QEMU `thread=single`（**非 `-icount`**）
+  绝对耗时；QEMU `-icount` 作为次要参考记录（语义不同，不作硬门禁，除非
+  另行明确要求）。
+- **QEMU 参数冻结**：`-machine virt -cpu rv64 -accel tcg,thread=single|multi`、
+  QEMU 自带 OpenSBI（1.8.1）、无插件/trace；宿主绑核、1 轮 warmup + ≥3 轮
+  计时取中位数；同一 guest kernel/initramfs/固件（固件差异注明）、校验和
+  一致；确定性/free-running 分别标注。对比映射：
+  - QEMU `thread=single`（主）/ `-icount`（次） ↔ RhetSim **deterministic scope**
+  - QEMU `thread=multi`（MTTCG） ↔ RhetSim **free-running scope**
 
 ## 2. 架构总览
 
@@ -110,8 +123,11 @@ foundation/rhetsim-core/ ...   # MemBus/时间/时钟/IRQ/capability 等既有�
 ```
 
 依赖方向保持 `components -> foundation`、`simulator -> foundation`，不得反向；
-CPU 组件不得引用宿主后端具体类型或 Cranelift；`runtime` 保持 ISA-agnostic；
-平台不按 ISA/CPU 类型分派（CPU-MOD-B 不变）。
+**新 vCPU 路径**（共享核心新模块与 CPU 薄前端）不得引用宿主后端具体类型或
+Cranelift；过渡期旧 JIT 目录（`components/cpu/*/src/engine/jit/` 与
+`foundation/rhetsim-tcg` 中现役 Cranelift 适配文件，见 §8.3）由显式 legacy
+allowlist grandfather 豁免，只许 bugfix、不新增依赖；`runtime` 保持
+ISA-agnostic；平台不按 ISA/CPU 类型分派（CPU-MOD-B 不变）。
 
 ### 架构不变量
 
@@ -120,7 +136,9 @@ CPU 组件不得引用宿主后端具体类型或 Cranelift；`runtime` 保持 I
   自建调度循环、链式/区域形成机制或第二份解释器。
 - **A2 薄前端**：CPU 组件只做 decode、语义 lowering 到共享 IR、GuestLayout、
   MMU walk/fault、CSR/SysReg/trap/中断、FP/向量/加密语义、profile、arch
-  helper；MUST NOT 直接依赖后端/Cranelift 类型。
+  helper；MUST NOT 直接依赖后端/Cranelift 类型。本限制适用于新 vCPU 前端；
+  legacy JIT 在退役前由显式 grandfather allowlist 豁免（§8.3），期间只许
+  bugfix、不得新增后端/Cranelift 依赖或目录。
 - **A3 宿主 ISA 正交**：宿主后端只做“共享 IR → 宿主机器码”，与 guest ISA
   解耦；现阶段 x86_64，aarch64 后置。
 - **A4 热路径纪律**：生成代码与 dispatch 热路径 MUST NOT 有 `dyn` 分派、
@@ -268,6 +286,11 @@ FastTlbEntry {
 - 大小可配置；按访问类型懒填充。
 - T1：4K 页、context 变化（satp/TTBR/特权/world）时 flush；
   T2：ASID/context tag、超页（2M/1G）表项、更大表/组相联。
+- 以上是语义布局；`mode_word` 位定义与各 ISA 映射规则、FastTlbEntry 的
+  tag/flags 位域（context/ASID/world/priv、页大小、允许属性）、flush/失效
+  触发矩阵（事件 × TLB/区域/链/代码缓存动作）与代码页反向索引协议在 S0.1
+  冻结为可测试契约（§8.3、§10.2），由 `vcpu-abi-conformance` 覆盖，实现
+  阶段不得各自定义。
 
 ### 5.2 快路径与慢路径
 
@@ -475,7 +498,8 @@ scope 内共享：不可变区域代码缓存、MemBus/宿主 RAM、设备模型
 
 - 快照只在 scope quiesce 的安全点：保存 GuestState + CPU cold state + 内存 +
   设备/scope 状态；TLB、区域快速查找、chain/IC、epoch 等派生状态不保存，
-  恢复时清空/重建（代码缓存按内容哈希校验后可复用）。
+  恢复时清空/重建（代码缓存按内容哈希校验后可复用）。snapshot resume 是独立
+  指标，单独报告，不计入 §1.4 的 warm boot/P0 门禁。
 - 热插拔/电源/domain 生命周期触发 hart 停止、epoch 失效和安全点同步；不改
   Domain 无执行、scope 拥有时间的契约。
 - 统计（per-hart + scope）：退休数、预算耗尽、safepoint、中断交付、TLB
@@ -487,7 +511,8 @@ scope 内共享：不可变区域代码缓存、MemBus/宿主 RAM、设备模型
 
 前端只经共享 IR builder 与共享契约输出内容，MUST NOT 做宿主指令选择/编码、
 区域形成/链接/调度、TLB 表管理（只提供 fill 内容与 walk/fault 钩子）、状态
-同步/写回、tiering/AOT 缓存，MUST NOT 依赖任何后端或 Cranelift 类型。
+同步/写回、tiering/AOT 缓存，MUST NOT 依赖任何后端或 Cranelift 类型（适用于
+新 vCPU 前端；legacy JIT 退役前由 §8.3 allowlist 豁免）。
 
 - **`GuestIsa`**：ISA 名称/ABI 版本、CPU profile/扩展集合、支持模式、
   `mode_word` 编码规则（特权/MMU 模式/ASID 上下文/world 等影响翻译与 TLB
@@ -533,20 +558,41 @@ scope 内共享：不可变区域代码缓存、MemBus/宿主 RAM、设备模型
   代码布局；共享引擎按后端给出的槽位元数据做链接/失效。
 - **MUST NOT 知道 guest ISA**：不引用前端 ISA 类型；宿主特化只在后端。
 - **x86_64 分级**：
-  - **T1 基线**：GPR + 基本整数/比较/分支/调用/状态/访存快路径/安全点/
-    侧退出；简单 regalloc；FP/原子/特殊指令先走 helper；x86-64 基线（SSE2）。
-  - **T2 优化**：flags 融合（icmp+brif/select→宿主 flags）、寻址模式/内存
-    操作数、内联 aligned 原子（lock xadd/cmpxchg）、宿主标量 FP（SSE2）+
-    惰性 fflags、BMI/AVX/AES/SHA 等 CPUID 检测特性变体、更好 regalloc；
-    AOT key 包含宿主特性变体。
+  - **T1 基线（明确子集）**：整数 ALU、移位/旋转、乘除（可先 helper）、
+    比较/条件码、分支/调用/返回、栈、`lea`、`movzx/movsx`、8/16/32/64 位
+    load/store、REX/ModRM/SIB、简单 regalloc；不含 SSE/AVX、内联原子、BMI。
+    FP/原子/特殊指令先走 helper；状态槽/exit/safepoint/访存快路径按 §4/§5/
+    §6 模板。宿主环境仍以 x86-64 + SSE2 为基线，但 T1 生成代码自身不发射
+    SSE/AVX 指令。
+  - **T2 优化（分族独立工作包）**：每族作为独立 WP，带 CPUID 特性变体、
+    objdump/iced-x86 字节级差分 + T0↔T1/T2 对拍后合入：1) flags 融合
+    （icmp+brif/select→宿主 flags）与寻址模式/内存操作数；2) 内联 aligned
+    原子（lock xadd/cmpxchg）；3) 宿主标量 FP（SSE2）+ 惰性 fflags；
+    4) bitmanip；5) SIMD/AVX、AES/SHA/PCLMUL 各自独立 WP；另有更好
+    regalloc。AOT key 包含宿主特性变体。
 - **Encoder**：自写最小 x86-64 encoder（label/fixup/补丁槽/固定布局），
-  dev 测试用 objdump/iced-x86 做字节级对照；第三方 encoder 不进热路径。
+  T1 仅覆盖上面的 T1 子集，T2 按族扩展；每族用 objdump/iced-x86 做字节级
+  差分并配 T0↔T1/T2 对拍后合入；第三方 encoder 不进热路径。
 - **aarch64 宿主后端后置**；IR/ABI/后端接口不泄漏 x86 细节。
 
 ### 8.3 门禁与完成定义
 
-- 静态依赖门禁：CPU 组件禁止 import 后端/Cranelift/具体宿主类型；后端禁止
-  引用 guest ISA 模块。
+- **静态依赖门禁（作用域 = 新 vCPU 路径）**：新 vCPU 的 CPU 前端模块与共享
+  核心新模块禁止 import 后端/Cranelift/具体宿主类型；后端禁止引用 guest ISA
+  模块。过渡期 legacy allowlist 文件（模拟器仓库）：
+  `scripts/legacy-cranelift-allowlist.txt`，显式列出旧 JIT 路径（至少
+  `components/cpu/rhetsim-cpu-riscv/src/engine/jit/`、
+  `components/cpu/rhetsim-cpu-arm/src/engine/jit/`、`foundation/rhetsim-tcg`
+  中现役 Cranelift 适配文件），allowlist 内只许 bugfix、不得新增依赖/路径；
+  旧 JIT 退役后删除 allowlist 文件并执行全量门禁（退役条件见 §10.4）。
+- **ABI 契约门禁**：S0.1 冻结的 `mode_word` 位定义与各 ISA 映射规则、
+  FastTlbEntry tag/flags 位域、flush/失效触发矩阵、代码页反向索引、exit 表/
+  state map 格式、ExitInfo/HelperContext/GuestLayout 编码与版本，全部由
+  `vcpu-abi-conformance` 测试套件覆盖，作为 S0 门禁。
+- **第二 ISA 前置夹具**：S1/S2 必须增加轻量合成第二 ISA fixture（不同寄存器
+  数/宽度、定长/变长取指、条件码模型、最小 MemoryOps/SystemOps）和最小
+  AArch64 lowering fixture；S1 跑通共享 IR/T0/GuestLayout，S2 跑通 T1/TLB，
+  提前暴露 RISC-V 形状假设；S5 再做完整 AArch64 前端接入。
 - IR verifier + T0 对拍 T1/T2/AOT；tier 不变性（状态/校验和/canonical 事件/
   replay）。
 - 每 ISA 必备测试：ISA compliance、difftest（RISC-V Spike/AArch64 既有）、
@@ -606,35 +652,49 @@ scope 内共享：不可变区域代码缓存、MemBus/宿主 RAM、设备模型
   从最新 `dev` 建任务分支，不叠加未合并分支。
 - 先语义正确后性能；先 RISC-V 后第二 ISA 验证；先单 hart 后多 hart；
   aarch64 宿主后端后置。QEMU 只作外部基准。
+- **过渡期旧/新路径维护边界**：
+  - 旧 V2 JIT/解释器冻结：只做 bugfix/正确性/安全修复，不做新优化和新功能；
+    新功能/性能只进新核心。
+  - 新核心语义唯一来源是 T0 共享 IR 解释器；旧解释器/旧路径在 G1 前保留为
+    差分 oracle（退役条件见 §10.4）。
+  - 可复用的底层 Rust 模块（decode/MMU/PMP/CSR/FP math 等）按模块审计后抽到
+    共享层并配 parity 测试，不能复制两份；旧 JIT 的 Cranelift 发射代码不做
+    共享。
+  - 旧 JIT 退役条件：G1 后稳定一个周期且经确认；随后删除 legacy Cranelift
+    allowlist、执行全量依赖门禁（§8.3）。
 
 ### 10.2 阶段划分
 
 | 阶段 | 内容 | 退出/门禁 |
 |---|---|---|
-| **S0 架构契约冻结** | 固化本架构文档 + ADR：IR 规范/verifier、GuestLayout/State/HelperContext ABI、TLB 布局、region/exit 元数据、HostBackend trait、PlatformHints 类型、静态依赖门禁 | 文档评审通过；不改变现有行为 |
-| **S1 自有 IR + T0 共享 IR 解释器 + RISC-V 前端** | 多块 SSA IR、verifier/dump、共享 IR 解释器（T0）、RISC-V decode→IR、GuestState/GuestLayout、MemoryOps/SystemOps 钩子与 MemBus 慢路径、trap/CSR/中断 | RISC-V `test isa` 171/171、Spike difftest、T0 启动 Linux 到 `INIT_OK`、校验和不变；旧路径仍默认 |
-| **S2 x86_64 encoder + 自有后端 T1** | 自写最小 x86-64 encoder（label/fixup/补丁槽，dev 对照 objdump/iced-x86）、T1 基线后端（简单 regalloc、整数/控制流/状态槽/helper ABI、访存快 TLB 内联+慢桩、exit/safepoint、可补丁尾跳）、最小区域缓存/dispatcher；开关启用 T1 | T0 vs T1 差分测试、boot/校验和；T1 性能基线 |
+| **S0 架构契约冻结** | 固化本架构文档 + ADR；S0.1 交付可测试契约：IR 规范/verifier、`mode_word` 位定义与各 ISA 映射规则、GuestLayout/State/HelperContext/ExitInfo 编码与版本、FastTlbEntry tag/flags 位域、flush/失效触发矩阵、代码页反向索引结构/生命周期/失效协议、exit 表/state map 二进制与物化规则、HostBackend trait、PlatformHints 类型、`vcpu-abi-conformance` 套件；S0.2 共享核心骨架 + 静态依赖门禁（新 vCPU 路径禁后端/Cranelift；legacy allowlist `scripts/legacy-cranelift-allowlist.txt`；后端禁依赖 guest ISA） | 文档评审通过；`vcpu-abi-conformance` 作为 S0 门禁；allowlist 外无违规；不改变现有行为 |
+| **S1 自有 IR + T0 共享 IR 解释器 + RISC-V 前端** | 多块 SSA IR、verifier/dump、共享 IR 解释器（T0）、RISC-V decode→IR、GuestState/GuestLayout、MemoryOps/SystemOps 钩子与 MemBus 慢路径、trap/CSR/中断；合成第二 ISA fixture + 最小 AArch64 lowering fixture 跑通 IR/T0/GuestLayout | RISC-V `test isa` 171/171、Spike difftest、T0 启动 Linux 到 `INIT_OK`、校验和不变；第二 ISA fixture 通过；旧路径仍默认 |
+| **S2 x86_64 encoder + 自有后端 T1** | 自写最小 x86-64 encoder（T1 子集：整数 ALU/移位/旋转/乘除（可 helper）/比较/分支/调用/返回/栈/lea/movzx/movsx/8-64 位 load-store/REX·ModRM·SIB；label/fixup/补丁槽，dev 对照 objdump/iced-x86）、T1 基线后端（简单 regalloc、整数/控制流/状态槽/helper ABI、访存快 TLB 内联+慢桩、exit/safepoint、可补丁尾跳）、最小区域缓存/dispatcher；开关启用 T1；**最小垂直切片门 VS**（见计划 §3.1） | T0 vs T1 差分测试、boot/校验和；第二 ISA fixture 跑通 T1/TLB；T1 性能基线；VS 记录 intbench 子集/boot 指标并给出 S3–S4 go/no-go |
 | **S3 访存/TLB 完整协议与精确异常** | per-hart load/store/fetch TLB、fill 整页校验、代码页不进写 TLB（SMC）、epoch/代次失效、原子/fence/非对齐/跨页慢路径、精确状态/state map | TLB 失效/权限/PMP/安全世界/checker/动态 map/hotplug/SMC/跨页/非对齐负向测试；ISA/difftest/boot 全过 |
-| **S4 区域形成、链接、共享缓存、安全点与确定性 scope** | 自然循环 + 超级块/trace、回边 OSR、共享不可变区域缓存 + per-hart 上下文、可补丁尾跳链接、IC/RAS、exit 表/state map、预算/IRQ/epoch 精确安全点、deterministic scope 调度集成；**默认切换门禁 G1** | 确定性/replay/evidence 一致、预算精确性（含极小预算）、T0/T1 tier 不变性；G1：新路径行为/性能与旧基线不回退 |
-| **S5 第二 ISA（AArch64）接入验证** | ARM/AArch64 前端按契约接入（decode→IR、GuestLayout、MemoryOps/SystemOps/helpers），共享核心不改（除非契约扩展评审）；x86_64 宿主验证 | ARM 测试/boot/ISA compliance/差分；证明契约不是 RISC-V 形状的 |
-| **S6 T2 优化层 + 后台编译 + PGO** | SSA 优化 pass、更好 regalloc、flags 融合、宿主 FP/原子内联、后台编译、确定性 trace PGO；按热度切 T2 | **P1 门禁**：单 hart 稳态计算**超越或追平 QEMU**（参考 43.1 ns/iter）；tier 不变性；全正确性门禁 |
-| **S7 T3 AOT/持久化缓存 + 平台特化** | 已知 ELF text 离线编译、`workspace/shared/jitcache/` 内容哈希校验缓存、PGO 持久化、MMIO 直接桩/超页 TLB/无检查变体（带 guard/epoch 失效） | **P0 门禁**：warm boot ≤ QEMU（参考 1.43 s）；cold boot 目标；hint 开/关语义等价/失效测试 |
+| **S4 区域形成、链接、共享缓存、安全点与确定性 scope** | 自然循环 + 超级块/trace、回边 OSR、共享不可变区域缓存 + per-hart 上下文、可补丁尾跳链接、IC/RAS、exit 表/state map、预算/IRQ/epoch 精确安全点、deterministic scope 调度集成；**默认切换门禁 G1** | 确定性/replay/evidence 一致、预算精确性（含极小预算）、T0/T1 tier 不变性；G1：新路径行为/性能与旧基线不回退；记录 T1 基线（对比 QEMU 与旧 V2.3，仅记录、不设比例硬门禁）；G1 经确认后切默认，旧路径保留回退开关，稳定周期确认后退役旧 JIT 并移除 allowlist（§8.3/§10.4） |
+| **S5 第二 ISA（AArch64）接入验证** | ARM/AArch64 完整前端按契约接入（decode→IR、GuestLayout、MemoryOps/SystemOps/helpers；S1/S2 合成 fixture + 最小 AArch64 lowering 已提前验证契约），共享核心不改（除非契约扩展评审）；x86_64 宿主验证 | ARM 测试/boot/ISA compliance/差分；证明契约不是 RISC-V 形状的 |
+| **S6 T2 优化层 + 后台编译 + PGO** | SSA 优化 pass、更好 regalloc、后台编译、确定性 trace PGO；T2 分族独立 WP：flags 融合/寻址模式、aligned 原子、标量 SSE2 FP+惰性 fflags、bitmanip、SIMD/AVX/AES/SHA/PCLMUL（各含 CPUID 变体 + objdump/iced-x86 字节差分 + T0↔T1/T2 对拍）；按热度切 T2 | **分步检查点**（暂定 ≤2× QEMU → ≤1.5× QEMU → 最终 **P1 ≤1× QEMU** 追平/超越，数值 T1 实测后确认，不达标停在该检查点重评估）；tier 不变性；全正确性门禁 |
+| **S7 T3 AOT/持久化缓存 + 平台特化** | 已知 ELF text 离线编译、`workspace/shared/jitcache/` 内容哈希校验缓存、PGO 持久化、MMIO 直接桩/超页 TLB/无检查变体（带 guard/epoch 失效） | **P0 门禁**：warm boot（§1.4：全新进程 + 持久化 AOT 缓存命中，非 snapshot 恢复）≤ QEMU（参考 1.43 s）；cold boot 目标；hint 开/关语义等价/失效测试；snapshot resume 单独记录 |
 | **S8 多 hart free-running MTTCG + 多引擎** | per-hart 宿主线程/ExecContext、取消共享预算锁、epoch 跨 hart 失效/TLB shootdown、线程安全设备边界、WFI/时钟、多引擎调度与 MMIO 串行化 | **P2 门禁**：8 hart 聚合扩展 ≥ QEMU multi（参考 4.10×）且吞吐更高；atomics/litmus/SMP boot；确定性 scope 开销 ≤5% |
 | **S9 aarch64 宿主后端（后置）+ P3 语义负载** | 自研 aarch64 后端（同 IR/ABI）；FP/向量/加密特化与异构场景（按产品路线） | 跨宿主正确性；对应专用性能门禁 |
 
-依赖：S1→S2→S3→S4 为主线；S4 后可并行 S5/S6/S8 中互不依赖的部分（S8 也
+依赖：S1→S2→S3→S4 为主线；S1/S2 完成后先过最小垂直切片门 VS（计划 §3.1），
+不通过不进入 S3/S4 大规模投入；S4 后可并行 S5/S6/S8 中互不依赖的部分（S8 也
 可在 S3 后开始）；S6 完成 P1 门禁，S7 完成 P0 门禁，S8 完成 P2 门禁；S9
 最后。
 
 ### 10.3 门禁矩阵
 
 - **正确性**（每阶段）：IR verifier；T0/T1/T2/AOT 差分与 tier 不变性；
-  RISC-V ISA compliance 171/171 + Spike difftest；AArch64 既有套件；
-  boot matrix；SMP/MTTCG atomics/litmus；snapshot/restore；确定性 replay/
-  evidence digest；校验和；TLB/权限/SMC 负向测试；静态门禁（CPU 组件禁止
-  依赖后端/encoder，后端禁止依赖 guest ISA）。
-- **性能**：固定宿主、同 guest/校验和、QEMU 11.2 对照、多轮中位数；G1 不
-  回退；P1/P0/P2 门禁按 §10.2；记录 compile_ms、区域/IC/TLB/safepoint 统计。
+  `vcpu-abi-conformance`（S0 起）；S1/S2 合成第二 ISA fixture + 最小 AArch64
+  lowering fixture；RISC-V ISA compliance 171/171 + Spike difftest；AArch64
+  既有套件；boot matrix；SMP/MTTCG atomics/litmus；snapshot/restore；确定性
+  replay/evidence digest；校验和；TLB/权限/SMC 负向测试；静态门禁（新 vCPU
+  CPU 前端/共享核心禁止依赖后端/encoder，后端禁止依赖 guest ISA；legacy
+  allowlist 之外无 Cranelift 依赖）。
+- **性能**：冻结协议见 §1.4；G1 记录 T1 基线、不设比例硬门禁；S6 分步检查点
+  （≤2×→≤1.5×→≤1× QEMU，T1 实测后确认）；P1/P0/P2 门禁按 §10.2；记录
+  compile_ms、区域/IC/TLB/safepoint 统计。
 - **性能基准集**：`rhetsim-bench` 10M 单 hart/多 hart、boot-to-init（冷/
   热）、后续 P3 FP/向量/加密、MMIO/异构；QEMU 对照配置固定。
 - G1 之前旧路径保持默认；可配置开关切回旧路径；每阶段可独立回退。
@@ -642,8 +702,9 @@ scope 内共享：不可变区域代码缓存、MemBus/宿主 RAM、设备模型
 ### 10.4 风险与回退
 
 - 每阶段先跑 T0 参考语义再上 JIT；不允许“先优化后补正确性”。
-- 旧 JIT/旧解释器在 G1 后一个稳定周期退役，T0 IR 解释器成为唯一语义源；
-  ARM 仍遵守 D2-A。
+- 旧 JIT/旧解释器冻结为 bugfix/正确性/安全修复（§10.1），在 G1 后稳定一个
+  周期且经确认后退役；退役后删除 legacy Cranelift allowlist、全量依赖门禁
+  生效，T0 IR 解释器成为唯一语义源；ARM 仍遵守 D2-A。
 - 基准/QEMU 构建只作外部验证，不进生产路径。
 
 ## 11. 待落地调参项（非架构决策）
