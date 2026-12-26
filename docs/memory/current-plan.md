@@ -2,7 +2,7 @@
 
 <!-- status:begin: generated from docs/status/status.json; run ./run.sh status render -->
 > **Status snapshot (generated).** Platform release `v0.0.6` · simulator
-> pinned `7bddd951098c` · updated 2026-12-25. Current focus: ARM virt server
+> pinned `17d193e9229e` · updated 2026-12-26. Current focus: ARM virt server
 > preliminary work — ARM-VIRT-S0 spec freeze/probe and ARM MTTCG work package.
 >
 > Source of truth: `docs/status/status.json`; rendered by

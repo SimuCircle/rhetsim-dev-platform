@@ -22,8 +22,8 @@
 > ARM virt 服务器任务前期工作（PLAN-ARM-VIRT active：ARM-VIRT-S0 规格冻结/探针，ARM 完整 MTTCG /
 > 跨核内存序纳入 S2/S4 工作包）登记为当前任务；ARM-M6G / DPU-SAPPHIRE 后置.
 >
-> Platform release `v0.0.6`; pinned simulator `7bddd951098c`; status updated
-> 2026-12-25.
+> Platform release `v0.0.6`; pinned simulator `17d193e9229e`; status updated
+> 2026-12-26.
 
 | Phase | Status | Goal |
 |---|---|---|
