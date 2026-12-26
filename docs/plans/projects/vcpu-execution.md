@@ -30,9 +30,10 @@ metadata:
 - 性能目标优先级（详见架构文档 §1.2/§10）：
   - **贯穿约束**：确定性/证据/replay 语义不劣化；正确性门禁；QEMU 只作外部
     基准/参照。
-  - **P0**：启动与重复运行（cold boot + warm boot / CI 吞吐）。
+  - **P0**：启动与重复运行（cold boot + warm boot / CI 吞吐；boot 门禁以
+    `boot_work` 为主、同会话比值，详见 §4/架构 §1.4.1）。
   - **P1**：**单 hart 稳态计算超越或追平 QEMU**（不慢于 QEMU = 追平，明确
-    快于 QEMU = 超越）。
+    快于 QEMU = 超越；门禁用同会话中位比值，详见 §4）。
   - **P2**：多 hart free-running 扩展 + 确定性模式低开销。
   - **P3**：异构 / MMIO 平台特化 + FP/RVV/加密语义负载（按产品场景）。
 - 范围：RISC-V + AArch64 guest 前端；host 先 x86_64，aarch64 后置；
@@ -41,16 +42,25 @@ metadata:
 - 非目标：不引入 QEMU 代码/库/进程作为实现或依赖；不扩 ARM-M6G/DPU-SAPPHIRE/
   新 ISA 功能面；不替换 SoftFloat（按既有决定留到 RISC-V server 阶段）；
   不做动态 vCPU 插件；不做 cycle-accurate/时序模型。
-- 策略：新核心**并行新增**、配置开关选择；旧解释器/JIT 在新核心通过 G1 前
-  保持默认兜底；G1 后经确认切换默认，稳定一个周期且确认后退役旧 JIT，T0
-  共享 IR 解释器成为唯一语义源。不整块重写大爆炸，每阶段独立分支、独立验证、
-  可回退。
+- 策略：新核心**并行新增**（`foundation/rhetsim-vcpu` + CPU 前端新路径）、
+  配置开关选择；旧解释器/JIT（含 legacy `foundation/rhetsim-tcg`）在新核心
+  通过 G1 前保持默认兜底；G1 后经确认切换默认，稳定一个周期且确认后退役旧
+  JIT，T0 共享 IR 解释器成为唯一语义源。不整块重写大爆炸，每阶段独立分支、
+  独立验证、可回退。
 - **过渡期旧/新路径维护边界**：旧 V2 JIT/解释器冻结（只做 bugfix/正确性/安全
   修复，不做新优化/新功能）；新功能/性能只进新核心；新核心语义唯一来源是 T0
   共享 IR 解释器，旧解释器/旧路径在 G1 前作为差分 oracle；可复用底层 Rust 模块
   （decode/MMU/PMP/CSR/FP math 等）按模块审计后抽到共享层并配 parity 测试，
   不能复制两份；旧 JIT 的 Cranelift 发射代码不共享。旧 JIT 退役条件：G1 后
-  稳定一个周期且确认，随后移除 legacy allowlist、执行全量门禁（见 §5/§6）。
+  稳定一个周期且确认，随后移除 legacy allowlist、Cranelift 依赖、执行
+  `cargo tree -p rhetsim-cpu-*` 全量门禁并删除/归档 `rhetsim-tcg`（见
+  §5/§6）。
+- **语义裁决与差异台账**：guest 架构规范/平台契约 + ISA compliance/Spike
+  difftest 是最高权威（旧路径违反规范按旧路径 bug 处理并记录）；规范未定义/
+  实现定义细节在 G1 前以旧路径为兼容基线，所有差异记入
+  `vcpu-difftest-ledger` 并分类（规范差异/实现定义/新核心 bug），附规范引用
+  或旧行为依据；G1 前按 ISA 未解释差异 = 0 才能通过；G1 后 T0 为权威，退役后
+  T0 唯一语义源。
 
 ## 2. 技术路线与契约
 
@@ -78,14 +88,23 @@ metadata:
 - **多 hart/多引擎/确定性**：deterministic scope 顺序伪时间（协作式虚拟时间
   片，预算不超支）；free-running 每 hart 独立宿主线程/上下文、取消共享预算
   锁；快照只在 quiesce 安全点、派生状态重建（§7）。
+- **共享核心 crate 与依赖边界**：新共享核心独立为
+  `foundation/rhetsim-vcpu`（`abi/ir/interp/emit/engine/runtime/tlb/
+  host_backends/cache`），无 Cranelift/后端依赖；旧 `foundation/rhetsim-tcg`
+  保留为 legacy 旧 JIT 依赖、冻结不新增模块，两者双向不依赖；
+  `cargo tree -p rhetsim-vcpu` 无任何 `cranelift-*` 为硬门禁。
 - **S0 冻结 ABI 契约**：`mode_word` 位定义与各 ISA 映射规则、FastTlbEntry
   tag/flags 位域、flush/失效触发矩阵、代码页反向索引、exit 表/state map 格式、
   ExitInfo/HelperContext/GuestLayout 编码与版本，以 `vcpu-abi-conformance`
   作为 S0 门禁（见 VCPU-S0）。
 - **前端/后端边界**：CPU 组件薄前端（decode→IR、GuestLayout、MemoryOps、
   SystemOps、helpers、退出映射），新 vCPU 前端/共享核心禁止依赖后端/Cranelift
-  或自建调度/TLB/缓存；legacy JIT 退役前由显式 allowlist 豁免（只许 bugfix、
-  不新增依赖）；后端禁止依赖 guest ISA；静态依赖门禁（§8、架构 §8.3）。
+  或自建调度/TLB/缓存；过渡期 CPU 组件 Cargo 仍有 legacy Cranelift 依赖时用
+  “新模块路径 import 扫描 + legacy allowlist”过渡，退役后删除依赖并对
+  `cargo tree -p rhetsim-cpu-*` 全量硬门禁；后端禁止依赖 guest ISA（§8、
+  架构 §8.3）。
+- **语义裁决与差异台账**：`vcpu-difftest-ledger`（S0.3 定义字段/分类，S1 起
+  维护）；G1 前按 ISA 未解释差异 = 0；G1 后 T0 权威（架构 §8.3/§10.1）。
 - **平台 hints/MMIO**：`PlatformHints` 类型化/带版本 hash、来自 manifest +
   组件能力；T1 全部通用慢路径，T2 起 MMIO 直接桩/超页 TLB/无检查变体须
   guard + epoch 失效 + 语义等价（§9）。
@@ -103,9 +122,10 @@ metadata:
 | 包 | 交付 | 验收 |
 |---|---|---|
 | S0.1 | 架构文档/ADR 落位（dev-platform `docs/architecture/`，落地后迁模拟器 `docs/architecture/`）；冻结可测试契约：IR 规范/verifier、`mode_word` 位定义与各 ISA 映射规则、FastTlbEntry tag/flags 位域（context/ASID/world/priv、页大小、允许属性）、flush/失效触发矩阵（事件 × TLB/区域/链/代码缓存动作）、代码页反向索引结构/生命周期/失效协议、exit 表/state map 二进制/结构格式与物化规则、ExitInfo/HelperContext/GuestLayout 编码与版本、HostBackend trait、PlatformHints 类型定义；`vcpu-abi-conformance` 测试套件 | 文档评审通过；`vcpu-abi-conformance` 作为 S0 门禁；`./run.sh status check` |
-| S0.2 | 共享核心模块骨架 + 静态依赖门禁：新 vCPU CPU 前端/共享核心禁依赖后端/Cranelift（模拟器仓库 legacy allowlist `scripts/legacy-cranelift-allowlist.txt` 显式列出旧 JIT 路径，至少 `components/cpu/rhetsim-cpu-riscv/src/engine/jit/`、`components/cpu/rhetsim-cpu-arm/src/engine/jit/`、`foundation/rhetsim-tcg` 现役 Cranelift 适配文件；allowlist 内只许 bugfix、不得新增依赖/路径）+ 后端禁依赖 guest ISA + 引擎开关骨架 | 编译通过；现有测试/行为不变；allowlist 外无违规；旧 JIT 退役后删除 allowlist、执行全量门禁（条件：G1 后稳定一个周期且确认） |
+| S0.2 | 新建 `foundation/rhetsim-vcpu` 共享核心骨架（`abi/ir/interp/emit/engine/runtime/tlb/host_backends/cache`）；静态依赖门禁：`cargo tree -p rhetsim-vcpu` 无任何 `cranelift-*`、与 legacy `foundation/rhetsim-tcg` 双向不依赖；`rhetsim-tcg` 标为 legacy 冻结、不新增模块；CPU 组件新前端模块路径 import 扫描 + 模拟器仓库 legacy allowlist `scripts/legacy-cranelift-allowlist.txt`（显式列出旧 JIT 路径，至少 `components/cpu/rhetsim-cpu-riscv/src/engine/jit/`、`components/cpu/rhetsim-cpu-arm/src/engine/jit/`、`foundation/rhetsim-tcg` 现役 Cranelift 适配文件；allowlist 内只许 bugfix、不得新增依赖/路径）；后端禁依赖 guest ISA；引擎开关骨架；同步更新架构文档层级图/§8.3/§10.2 与模拟器 `docs/architecture/layering.md` | 编译通过；现有测试/行为不变；`cargo tree -p rhetsim-vcpu` 与 allowlist 门禁通过；旧 JIT 退役后删除 allowlist/Cranelift 依赖，对 `cargo tree -p rhetsim-cpu-*` 执行全量门禁（条件：G1 后稳定一个周期且确认） |
+| S0.3 | `vcpu-difftest-ledger` 模板与语义裁决规则：字段（ISA/用例/PC/状态或事件差异/分类/规范引用或旧行为依据/处理结论）；优先级与分类（规范差异/实现定义/新核心 bug）；G1 前按 ISA 未解释差异 = 0 的判定规则 | 评审通过；模板可被 S1/S2/S4 使用 |
 
-建议分支：`vcpu-core-skeleton`（S0.2）。退出门禁：契约冻结、无行为变化。
+建议分支：`vcpu-core-skeleton`（S0.2）、`vcpu-difftest-ledger`（S0.3）。退出门禁：契约冻结、台账规则冻结、无行为变化。
 
 ### VCPU-S1 自有 IR + T0 共享 IR 解释器 + RISC-V 前端
 
@@ -117,9 +137,10 @@ metadata:
 | S1.4 | MemoryOps/SystemOps 钩子 + MemBus 慢路径 + helper 注册（pure/stateful slot 元数据） | 内存/CSR/trap/中断测试 |
 | S1.5 | T0 全量正确性验证 | `test isa` 171/171、Spike difftest、boot 到 `INIT_OK`、校验和不变；旧路径仍默认 |
 | S1.6 | 第二 ISA 前置夹具：轻量合成第二 ISA（不同寄存器数/宽度、定长/变长取指、条件码模型、最小 MemoryOps/SystemOps）+ 最小 AArch64 lowering fixture，跑通共享 IR/T0/GuestLayout | 夹具通过；提前验证 IR/前端契约非 RISC-V 形状（不替代 S5 完整接入） |
+| S1.7 | `vcpu-difftest-ledger` 落项：逐条记录 T0 vs 旧路径/ISA/Spike difftest 差异与处理结论（S0.3 模板） | 差异全部入账并分类；无未解释差异 |
 
 建议分支：`vcpu-ir-t0`、`vcpu-riscv-frontend`。退出门禁：T0 成为语义参考，
-上述测试全绿、合成第二 ISA fixture 通过；旧路径仍默认。
+上述测试全绿、合成第二 ISA fixture 通过、差异台账完整；旧路径仍默认。
 
 ### VCPU-S2 x86_64 encoder + 自有 T1 后端
 
@@ -157,9 +178,11 @@ metadata:
 | S4.5 | tier 不变性测试（T0/T1 强制切换）+ T1 性能基线 | T0/T1 结果/校验和/事件一致；无回退；记录 T1 基线（对比 QEMU 与旧 V2.3，仅记录、不设比例硬门禁） |
 
 建议分支：`vcpu-region-linking`、`vcpu-deterministic-scope`。**G1 门禁**：
-新路径行为/性能与旧基线不回退；T1 基线已记录；经确认后把 RISC-V 新路径切为
-默认（旧路径保留开关）；G1 后稳定一个周期且确认后退役旧 JIT、移除 legacy
-allowlist、执行全量依赖门禁（§1/§5/§6）。
+新路径行为/性能与旧基线不回退；T1 基线已记录；`vcpu-difftest-ledger` 按 ISA
+未解释差异 = 0；经确认后把 RISC-V 新路径切为默认（旧路径保留开关）；G1 后
+稳定一个周期且确认后退役旧 JIT、移除 legacy allowlist 与 Cranelift 依赖、
+执行 `cargo tree -p rhetsim-cpu-*` 全量门禁并删除/归档 `rhetsim-tcg`
+（§1/§5/§6）。
 
 ### VCPU-S5 第二 ISA（AArch64）接入验证
 
@@ -178,7 +201,7 @@ allowlist、执行全量依赖门禁（§1/§5/§6）。
 | S6.1 | SSA 优化 pass：常量/拷贝/DCE/GVN/循环/冗余消除/条件化简/死状态写回消除（保持 retire/safepoint 语义） | 优化 pass 单测 + tier 不变性 |
 | S6.2 | 更好 regalloc + 指令选择 peephole；T2 分族独立 WP（各自 CPUID 变体 + objdump/iced-x86 字节级差分 + T0↔T1/T2 对拍后合入）：① flags 融合（icmp+brif/select→宿主 flags）与寻址模式/内存操作数；② aligned 原子（lock xadd/cmpxchg）；③ 标量 SSE2 FP + 惰性 fflags；④ bitmanip；⑤ SIMD/AVX、AES/SHA/PCLMUL 各自独立 WP | 各 WP 字节差分/代码生成/性能测试与 T0↔T1/T2 对拍 |
 | S6.3 | 后台编译 + 热度/T2 切换 + 确定性 trace PGO；编译延迟统计 | 后台编译/并发发布测试 |
-| S6.4 | P1 分步检查点与 profile | 暂定 ≤2× QEMU → ≤1.5× QEMU → 最终 **≤1× QEMU 追平/超越**（参考 43.1 ns/iter；数值 T1 实测后确认，不达标停在该检查点重评估）；全正确性门禁 |
+| S6.4 | P1 分步检查点与 profile | 同会话中位比值：暂定 ≤2× QEMU → ≤1.5× QEMU → 最终 **≤1× QEMU 追平/超越**（参考 43.1 ns/iter 仅背景；数值 T1 实测后确认，不达标停在该检查点重评估）；全正确性门禁 |
 
 建议分支：`vcpu-t2-optimizer`。**P1 门禁**：分步检查点达标并最终追平/超越
 QEMU（数值 T1 实测后确认）。
@@ -187,13 +210,13 @@ QEMU（数值 T1 实测后确认）。
 
 | 包 | 交付 | 验收 |
 |---|---|---|
-| S7.1 | AOT/持久化缓存：内容哈希 key、序列化/重定位、已知 ELF 文本离线编译、`workspace/shared/jitcache/` 加载校验/失效/开关、PGO 持久化 | 缓存命中/哈希失效/安全测试 |
+| S7.1 | AOT/持久化缓存：内容哈希 key、序列化/重定位、已知 ELF 文本离线编译、`workspace/shared/jitcache/` 加载校验/失效/开关、PGO 持久化；缓存命中/fallback 指标与构建时间/大小统计 | 缓存命中/哈希失效/安全测试；确认 warm boot 实际命中且无 fallback |
 | S7.2 | PlatformHints 管线：manifest/realizer + 组件能力 → 类型化/版本化 hints（RAM/MMIO/保护状态/IRQ/scope 约束）；校验失败回退 | hints 校验/回退测试 |
 | S7.3 | MMIO 直接桩（DirectMmio capability 条件）、超页 TLB/ROM 缓存、无检查变体（guard/epoch 失效） | hint 开/关语义等价、动态失效测试 |
-| S7.4 | 冷/热启动测量 + snapshot 兼容（派生状态重建；snapshot resume 单独指标） | **warm boot ≤ QEMU（参考 1.43 s；定义：全新进程 + 同 guest/ABI/宿主/平台持久化 AOT 缓存命中，非 snapshot 恢复）**；cold boot 目标（报原始值并附“扣除 `/init sleep 1`”诊断）；正确性门禁 |
+| S7.4 | 冷/热启动测量 + snapshot 兼容（派生状态重建；snapshot resume 单独指标） | **warm boot `boot_work` 同会话中位比值 ≤1.0**（QEMU `boot_work` 参考待 S0 实测冻结；定义：全新进程 + 同 guest/ABI/宿主/平台持久化 AOT 实际命中，非 snapshot；缓存构建/`compile_ms` 单独统计不计入；缺失/校验失败算 cold boot）；cold boot `boot_work` 目标（`boot_total` 同时报告作诊断）；正确性门禁 |
 
 建议分支：`vcpu-aot-cache`、`vcpu-platform-hints`。**P0 门禁**：warm boot
-达标（非 snapshot 口径），cold boot 接近/达标。
+`boot_work` 同会话比值达标（非 snapshot 口径），cold boot 接近/达标。
 
 ### VCPU-S8 多 hart free-running MTTCG + 多引擎（P2 门禁）
 
@@ -202,10 +225,10 @@ QEMU（数值 T1 实测后确认）。
 | S8.1 | 每 hart 宿主线程 + 独立 HartExecContext/TLB/预算，取消共享预算锁；线程安全区域查找 | 线程/上下文单测 |
 | S8.2 | 共享代码缓存并发发布/epoch 回收、跨 hart TLB shootdown/代码页失效；guest 原子/fence 宿主降级（x86-64 TSO；RVWMO 映射）、LR/SC monitor | atomics/litmus、失效测试 |
 | S8.3 | per-hart 时钟/timer、WFI 停车/唤醒、supervisor；设备/边界线程安全接口；多引擎调度与 MMIO 串行化 | SMP/设备测试 |
-| S8.4 | 多 hart 性能与确定性开销验证 | **8 hart 聚合扩展 ≥ QEMU multi（参考 4.10×）且吞吐更高**；确定性 scope 开销 ≤5% |
+| S8.4 | 多 hart 性能与确定性开销验证（协议见 §4） | 同会话 QEMU multi 扩展比：8 hart 扩展比 ≥ 同会话 QEMU 8 hart 扩展比（参考 4.10×）且 8 hart 绝对聚合吞吐 > 同会话 QEMU；2/4/8 hart 无负扩展；确定性开销 B7 =（deterministic / free-running 单 hart loop 中位比值 - 1）≤5% |
 
 建议分支：`vcpu-mttcg-runtime`。**P2 门禁**：SMP 扩展达标，atomics/litmus/
-SMP boot 全过。
+SMP boot 全过（负载/指标/同会话口径见 §4）。
 
 ### VCPU-S9 aarch64 宿主后端 + P3 语义负载（后置）
 
@@ -230,8 +253,8 @@ SMP boot 全过。
 
 时间点：S1 的 T0 + RISC-V 前端通过 ISA/difftest 后，在 S2 内选择 1–2 条热
 路径（循环 + load/store + 退出/TLB）走通 T1 encoder → regalloc → exit/TLB；
-记录 `rhetsim-bench` intbench 子集与 boot 指标。VS 是 S3–S4 是否继续大规模
-投入的 go/no-go 依据：
+记录 `rhetsim-bench` intbench 子集与 `boot_work` 等 boot 指标（`boot_total`
+作诊断）。VS 是 S3–S4 是否继续大规模投入的 go/no-go 依据：
 
 - **VS-1（S1）**：T0 + RISC-V 前端通过 ISA 171/171、Spike difftest、boot；
   合成第二 ISA fixture 跑通 IR/T0/GuestLayout。
@@ -247,7 +270,7 @@ SMP boot 全过。
 
 | 阶段 | 等级 | 说明/关键耗项 |
 |---|---|---|
-| S0 契约冻结 + 骨架 | M | 可测试 ABI 契约 + `vcpu-abi-conformance` + allowlist 门禁 |
+| S0 契约冻结 + 骨架 | M | 可测试 ABI 契约 + `vcpu-abi-conformance` + 台账模板 + `rhetsim-vcpu` 骨架/allowlist 门禁 |
 | S1 IR + T0 + RISC-V 前端 | XL | 新 IR/解释器/前端全量语义 + 第二 ISA 前置夹具 |
 | S2 x86-64 encoder + T1 | XL | encoder 子集 + 后端/regalloc/exit/TLB + VS |
 | S3 TLB/精确异常 | L | 全协议 + 负向测试 |
@@ -265,28 +288,64 @@ SMP boot 全过。
 ## 4. 验收标准与证据
 
 - **正确性（每阶段适用）**：IR verifier；T0↔T1/T2/AOT 差分与 tier 不变性；
-  RISC-V ISA compliance 171/171 + Spike difftest；AArch64 既有套件；boot
-  matrix；SMP/MTTCG atomics/litmus；snapshot/restore；确定性 replay/evidence
-  digest；校验和不变；TLB/权限/SMC 负向测试；静态依赖门禁。
-- **性能**：冻结协议（架构 §1.4）：固定宿主绑核、同 guest kernel/initramfs/
-  固件（差异注明）、校验和一致、1 轮 warmup + ≥3 轮中位数；QEMU 11.2 参数
-  固定 `-machine virt -cpu rv64 -accel tcg,thread=single|multi`、自带
-  OpenSBI、无插件/trace；确定性 scope 主门禁基线取 QEMU `thread=single`
-  （非 `-icount`），`-icount` 只作次要参考；cold boot 含 `/init sleep 1`，
-  报原始值并附“扣除固定 sleep”诊断；warm boot = 全新进程 + 同 guest/ABI/
-  宿主/平台持久化 AOT 缓存命中（非 snapshot；snapshot resume 单独指标）；
-  确定性/free-running 分别标注；记录 `compile_ms`、区域/IC/TLB/safepoint
-  统计。
-- **性能门禁**（参考基线见架构文档 §1.4）：
+  `vcpu-abi-conformance`（S0 起）；S1/S2 合成第二 ISA fixture + 最小 AArch64
+  lowering fixture；RISC-V ISA compliance 171/171 + Spike difftest；AArch64
+  既有套件；boot matrix；SMP/MTTCG atomics/litmus；snapshot/restore；确定性
+  replay/evidence digest；校验和不变；TLB/权限/SMC 负向测试；静态依赖门禁
+  （`cargo tree -p rhetsim-vcpu` 无 Cranelift、CPU 新前端 import 扫描 +
+  allowlist；退役后 `cargo tree -p rhetsim-cpu-*` 全量门禁）；
+  `vcpu-difftest-ledger` 未解释差异 = 0（G1，按 ISA）。
+- **性能**：冻结协议（架构 §1.4.1）：固定宿主绑核；同会话 QEMU ↔ RhetSim
+  交替 A/B（轮换顺序），1 轮 warmup + ≥5 对计时轮（每侧 ≥5 轮），记录原始
+  各轮、中位数、最小/最大值与宿主 load；门禁只看**同会话中位比值**，不拿
+  历史绝对值跨会话判门禁；若中位比值落在门禁线 ±5% 内，追加一轮会话并按
+  预先规则（多轮合并中位数或复测同向通过）裁决，报告须含原始各轮数据。
+  QEMU 11.2 参数固定 `-machine virt -cpu rv64 -accel tcg,thread=single|multi`、
+  自带 OpenSBI、无插件/trace；同一 guest kernel/initramfs/固件（固件差异
+  注明）、校验和一致；确定性 scope 主门禁基线取 QEMU `thread=single`
+  （非 `-icount`），`-icount` 只作次要参考。boot 指标：`boot_work` = 进程
+  启动 → 首次 `RHETSIM_INIT_SLEEP`（不含固定 sleep 1，主门禁）；`boot_total`
+  = 进程启动 → `RHETSIM_INIT_OK`（含 sleep 1，诊断/参考）；QEMU 同一 guest
+  与同一串口 marker 检测，QEMU `boot_work` 参考待 S0 实测冻结；cold boot =
+  全新进程 + 无持久化代码缓存；warm boot = 全新进程 + 同 guest/ABI/宿主/
+  平台持久化 AOT 缓存实际命中（确认命中/无 fallback；缓存构建时间/
+  `compile_ms`/大小/命中率单独统计，不计入计时；缺失或校验失败算 cold boot；
+  非 snapshot，snapshot resume 单独指标）；确定性 scope 的 sleep/WFI 快进
+  策略单独冻结但门禁用 wall-time `boot_work`；记录 `compile_ms`、区域/IC/
+  TLB/safepoint 统计。
+- **参考基线脚注（架构 §1.4）**：规范参考基线来自
+  `workspace/shared/bench/qemu-vs-rhetsim/jitv2/now2/`（gitignored）3 轮
+  中位（2026-12-26）：QEMU 431.1 ms / 43.1 ns/iter；RhetSim 3484.7 ms /
+  348.5 ns/iter；最新 V2.3 复测（`jitv2/v23thr/`）为 QEMU 438.6 ms /
+  43.9 ns/iter、RhetSim 3474.5 ms / 347.4 ns/iter，差异在宿主噪声内。基线
+  仅作背景参考，门禁一律用同会话交替比值。
+- **P2 多 hart 测量协议（S0 冻结）**：
+  - 负载：当前 harness 入口 `/bin/busybox taskset -c <i> /bench/bench run <I>
+    <id>`（`rhetsim-bench` 构建产物；1 worker/hart，固定迭代数如 `I=10M`，同
+    guest kernel/initrd/固件；QEMU 同配置）。
+  - 指标：loop window（所有 `RHETSIM_BENCH_BEGIN` → 所有
+    `RHETSIM_BENCH_DONE`）中位数；聚合吞吐 = `n × I / loop_median`（iter/s）；
+    扩展比 = 同会话、同模式 `throughput(n) / throughput(1)`；job-wall 作诊断
+    记录。
+  - QEMU 扩展比 n=1..8 统一用 QEMU `thread=multi`（1 hart 基准亦取
+    `thread=multi`），RhetSim 用 free-running；8 hart 绝对聚合吞吐与同会话
+    QEMU `thread=multi` 对比。
+  - P2 门禁：8 hart 扩展比 ≥ 同会话 QEMU multi 的 8 hart 扩展比（参考 4.10×
+    仅参考），且 8 hart 绝对聚合吞吐 > 同会话 QEMU；2/4/8 hart 同会话扩展比
+    无负扩展；确定性 scope 开销 B7 =（deterministic / free-running 单 hart
+    loop 中位比值 - 1）≤5%（即比值 ≤1.05）。
+- **性能门禁**（参考基线见架构文档 §1.4，仅背景）：
   - **G1**：新路径行为/性能与旧基线不回退；记录 T1 基线（对比 QEMU 与旧
-    V2.3，不设比例硬门禁）。
-  - **P1**：S6 分步检查点（暂定 ≤2× QEMU → ≤1.5× QEMU → 最终 ≤1× QEMU
-    追平/超越，数值 T1 实测后确认；不达标停在该检查点重评估）；单 hart 稳态
-    计算**追平/超越 QEMU**（参考 43.1 ns/iter）。
-  - **P0**：warm boot（定义见上）≤ QEMU（参考 1.43 s）；cold boot 目标；
+    V2.3，不设比例硬门禁）；`vcpu-difftest-ledger` 按 ISA 未解释差异 = 0。
+  - **P1**：S6 分步检查点（同会话中位比值，暂定 ≤2× QEMU → ≤1.5× QEMU →
+    最终 ≤1× QEMU 追平/超越，数值 T1 实测后确认；不达标停在该检查点重评估）；
+    单 hart 稳态计算**追平/超越 QEMU**。
+  - **P0**：warm boot `boot_work` 同会话中位比值 ≤1.0（QEMU `boot_work`
+    参考待 S0 冻结；`boot_total` 仅诊断）；cold boot `boot_work` 目标；
     hint 开/关语义等价/失效测试。
-  - **P2**：8 hart 聚合扩展 ≥ QEMU multi（参考 4.10×）且吞吐更高；确定性
-    scope 开销 ≤5%；atomics/litmus/SMP boot。
+  - **P2**：8 hart 扩展比 ≥ 同会话 QEMU multi 的 8 hart 扩展比且 8 hart 绝对
+    聚合吞吐 > 同会话 QEMU；2/4/8 hart 无负扩展；确定性开销 B7 ≤5%；
+    atomics/litmus/SMP boot。
   - **P3**：按具体语义负载/异构场景的专用性能门禁。
 - **证据与记录**：每阶段收口记录写 dev-platform `docs/memory/`（closeout，
   含测试命令/结果/性能数据/已知限制）；live 状态只更新
@@ -300,11 +359,13 @@ SMP boot 全过。
 - **架构文档**：本计划依赖 [`../../architecture/vcpu-execution-architecture.md`](../../architecture/vcpu-execution-architecture.md)；
   S0–S9 落实并稳定后，该架构文档迁移到模拟器仓库 `docs/architecture/`，
   本计划与 README/索引同步更新链接；架构文档在迁移前是权威记录。
-- **模拟器仓库**：共享执行核心落 foundation/rhetsim-tcg（abi/ir/interp/
-  emit/engine/runtime/tlb/host_backends/cache 模块）；CPU 组件（rhetsim-cpu-riscv、
-  rhetsim-cpu-arm）只做薄前端与适配；simulator/rhetsim-runtime 保持
-  ISA-agnostic；实现遵循模拟器仓库 `docs/architecture/layering.md` 与
-  CPU-MOD 契约。
+- **模拟器仓库**：新共享执行核心独立为 `foundation/rhetsim-vcpu`
+  （`abi/ir/interp/emit/engine/runtime/tlb/host_backends/cache` 模块），无
+  Cranelift/后端依赖，与 legacy `foundation/rhetsim-tcg` 双向不依赖；旧
+  `rhetsim-tcg` 冻结、不新增模块、G1 稳定周期确认后删除/归档；CPU 组件
+  （rhetsim-cpu-riscv、rhetsim-cpu-arm）只做薄前端与适配；simulator/
+  rhetsim-runtime 保持 ISA-agnostic；S0.2 同步更新模拟器
+  `docs/architecture/layering.md` 与 CPU-MOD 契约。
 - **平台与测试**：dev-platform 构建/测试/基准脚本（`./run.sh test ...`、
   `./run.sh bench ...`，见 [`../../ops/testing.md`](../../ops/testing.md)）；
   QEMU 11.2 参考构建与基准脚本留在 workspace（gitignored，不进生产路径）。
@@ -328,10 +389,10 @@ SMP boot 全过。
 | 风险 | 缓解 |
 |---|---|
 | 抽象/共享层拖慢热路径 | 泛型单态化、模板内联、热路径禁 `dyn`/锁/分配；每步同机 A/B 门禁；保留 ISA lowering escape hatch |
-| 前端绑死在 Cranelift/后端 | 自有 IR/emit API 隔离；新 vCPU 前端/共享核心禁止 import 后端/Cranelift（静态门禁）；旧 JIT 目录显式 `scripts/legacy-cranelift-allowlist.txt` 豁免、只许 bugfix；退役后移除 allowlist 全量门禁 |
+| 前端绑死在 Cranelift/后端 | 新共享核心独立 crate `foundation/rhetsim-vcpu`（`cargo tree -p rhetsim-vcpu` 无 `cranelift-*`，与 `rhetsim-tcg` 双向不依赖）；自有 IR/emit API 隔离；新 vCPU 前端禁止 import 后端/Cranelift；过渡期 CPU 组件用新模块 import 扫描 + `scripts/legacy-cranelift-allowlist.txt`（只许 bugfix）；退役后删除 Cranelift 依赖并 `cargo tree -p rhetsim-cpu-*` 全量门禁 |
 | 契约被 RISC-V 形状化 | S1/S2 合成第二 ISA + 最小 AArch64 lowering fixture 提前验证；S5 完整 AArch64 第二消费者验证；共享 conformance 套件；接口评审 |
-| 双路径并行维护/语义分叉 | 旧 V2 冻结为 bugfix/正确性/安全；新功能/性能只进新核心；T0 是唯一语义源、旧路径为差分 oracle；可复用底层 Rust 模块审计后共享 + parity 测试（Cranelift 发射代码不共享）；G1 后稳定周期确认即退役并移除 allowlist |
-| 性能门禁口径漂移 | 架构 §1.4/计划 §4 冻结基准协议（cold/warm boot 定义、QEMU 参数、非 icount 主门禁、snapshot 单列）；S6 分步检查点，T1 实测后校准 |
+| 双路径并行维护/语义分叉 | 旧 V2 冻结为 bugfix/正确性/安全；新功能/性能只进新核心（`rhetsim-vcpu`）；T0 是唯一语义源、旧路径为差分 oracle；可复用底层 Rust 模块审计后共享 + parity 测试（Cranelift 发射代码不共享）；规范/实现定义差异按 `vcpu-difftest-ledger` 分类，G1 前按 ISA 未解释差异 = 0；G1 后稳定周期确认即退役，移除 allowlist/Cranelift 依赖并删除/归档 `rhetsim-tcg` |
+| 性能门禁口径漂移 | 架构 §1.4.1/计划 §4 冻结基准协议（boot_work/boot_total、cold/warm boot 与 AOT 命中校验、同会话交替 ≥5 对与 ±5% 复测、QEMU 参数、非 icount 主门禁、snapshot 单列、P2 负载/扩展比/B7 公式）；S6 分步检查点，T1 实测后校准 |
 | 性能优化破坏确定性/证据 | 精确退休计数、安全点、epoch 失效与 replay/evidence/快照回归门禁；tier 不变性测试 |
 | AOT/持久化缓存过期/安全 | 内容哈希 + ABI/manifest/profile key；加载校验；失效与开关；缓存仅在 workspace/shared |
 | 范围蔓延 | 遵守“收敛与深入”；只做 RISC-V/AArch64 执行层；不扩 ARM-M6G/DPU/SoftFloat；QEMU 只作参照；按阶段工作量等级与 VS 门控制投入 |
