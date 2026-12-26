@@ -49,6 +49,7 @@
 | [`ops/release.md`](ops/release.md) | 发布链、CLI/SDK env 资产与 SDK 布局契约（合并原 release/sdk-spec） |
 | [`reference/vision.md`](reference/vision.md) | 项目初心与设计原则（项目宪章） |
 | [`reference/ip-protection.md`](reference/ip-protection.md) | IP 保护策略草案（非法律意见） |
+| [`architecture/vcpu-execution-architecture.md`](architecture/vcpu-execution-architecture.md) | vCPU 执行架构 v1（架构定稿、待落地；暂存 dev-platform，S0–S9 落实后迁移到模拟器仓库 `docs/architecture/`）：ISA 无关共享核心 + 薄 ISA 前端、超越 QEMU TCG 的性能目标与门禁、迁移阶段 S0–S9 |
 
 ## 3. 模拟器架构与设计文档
 
