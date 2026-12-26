@@ -9,7 +9,7 @@
 > `rhetsim:docs/architecture/overview.md`）。
 >
 > 文档分工：**现行规划/计划**在 [`plans/`](plans/README.md)（编号规范
-> v1.2 frozen，含顶层规划、顶层计划、决策台账与子项目计划）；**live 状态**
+> v1.3 frozen，含顶层规划、顶层计划、决策台账与子项目计划）；**live 状态**
 > 在 [`status/status.json`](status/status.json)；操作手册在 [`ops/`](ops/architecture.md)；
 > 历史收口、证据与调试经验在 [`memory/`](memory/MEMORY.md)。
 >
@@ -20,7 +20,7 @@
 | 文档 | 用途 |
 |---|---|
 | [`project-map.md`](project-map.md) | 一页总图：社区/项目、发布场景、路线与状态、文档导航入口 |
-| [`plans/README.md`](plans/README.md) | 计划体系入口：层级定义、模板、编号规范 v1.2（frozen）与计划注册表 |
+| [`plans/README.md`](plans/README.md) | 计划体系入口：层级定义、模板、编号规范 v1.3（frozen）与计划注册表 |
 | [`plans/roadmap.md`](plans/roadmap.md) | 顶层发布规划（`PLAN-REL`，proposed）：6 个场景、版本列车 `v0.1.0`→`v1.0.0`→`v2.0.0`、`REL-M0`–`REL-M23` |
 | [`plans/master-plan.md`](plans/master-plan.md) | 顶层计划（`PLAN-MASTER`，proposed）：工作流、里程碑执行细节、验收门、依赖/风险与子计划映射 |
 | [`plans/decisions.md`](plans/decisions.md) | 决策台账（`DEC-001`–`DEC-011`；全部已 decided；含旧→新编号映射） |
@@ -32,6 +32,7 @@
 | [`plans/projects/riscv-virt.md`](plans/projects/riscv-virt.md) | RISC-V `riscv-virt` 完整 QEMU RISC-V virt 功能平台计划（`PLAN-RV-VIRT`，Step 1）：CPU `rv64`/`rv32`/`max`、AIA/APLIC/IMSIC、8 virtio-mmio、PCIe/ECAM/MMIO、fw_cfg/flash/UART/RTC、ACPI/DT、OpenSBI/Linux SMP |
 | [`plans/projects/riscv-server.md`](plans/projects/riscv-server.md) | RISC-V Spinel 自定义 Server 计划（`PLAN-RVSRV`，Step 2 / v1.3.0）：多域/多 socket 拓扑、域间互联/内存窗口、专属设备（复用 Step 1） |
 | [`plans/projects/rdma.md`](plans/projects/rdma.md) | RDMA 子项目计划（`PLAN-RDMA`）：原生 PCIe RDMA 网络 PF / GPUDirect / 多卡 |
+| [`plans/projects/vcpu-execution.md`](plans/projects/vcpu-execution.md) | vCPU 执行架构 v1 落地计划（`PLAN-VCPU`，planned）：ISA 无关共享执行核心 + 薄 ISA 前端，阶段 `VCPU-S0`…`VCPU-S9` 与工作包、门禁（P1 单 hart 稳态计算超越或追平 QEMU、P0 启动/重复运行、P2 多 hart 扩展）与迁移策略；依据 [`architecture/vcpu-execution-architecture.md`](architecture/vcpu-execution-architecture.md) |
 | [`status/status.json`](status/status.json) | **唯一手写 live 状态**：release、pinned refs、phases、focus |
 | [`status/roadmap.md`](status/roadmap.md) | 统一路线图与阶段计划（顶部状态块由 `status.json` 生成） |
 | [`status/coverage.md`](status/coverage.md) | 异构 SoC 覆盖矩阵与缺口优先级（A6 coverage gate 解析此文件） |
@@ -110,7 +111,7 @@
    `rhetsim:docs/...` 跨仓库引用存在性。跨仓库引用使用 `rhetsim:` /
    `rhetsim-dev-platform:` 前缀，不参与本地链接解析。
 
-现行规划/计划的层级、模板、编号规范（v1.0 frozen）与计划注册表见
+现行规划/计划的层级、模板、编号规范（v1.3 frozen）与计划注册表见
 [`plans/README.md`](plans/README.md)；待决事项见
 [`plans/decisions.md`](plans/decisions.md)；`memory/` 保留历史工作包、收口
 记录与归档。

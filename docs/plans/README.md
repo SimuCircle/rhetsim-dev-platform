@@ -1,6 +1,6 @@
 # 计划体系（Plans）
 
-> 状态：生效中 · 2026-12-22 · **编号规范 v1.0（frozen）**
+> 状态：生效中 · 2026-12-26 · **编号规范 v1.3（frozen）**
 >
 > 本目录管理 RhetSim 的**现行规划与计划**。本文件定义计划分类、各层边界、
 > 模板、编号规则和计划注册表；具体计划正文放在本目录下。
@@ -97,12 +97,13 @@ docs/
 completed 计划与工作包不搬入 `plans/`，保留在 `memory/`（必要时归档到
 `memory/archive/`）。
 
-## 4. 编号规则（v1.2，已冻结）
+## 4. 编号规则（v1.3，已冻结）
 
-**编号规范 v1.2 自 2026-12-25 起冻结（v1.1 自 2026-12-25、v1.0 自
-2026-12-22 起）。** 既有编号的语义不再改变、不得复用；新增区域码、角色或
-编号类型必须修订本文件并提升版本（`v1.x`），不得临时造号。自动校验由
-`scripts/status.py` 执行（见 §7）。
+**编号规范 v1.3 自 2026-12-26 起冻结（v1.2 自 2026-12-25、v1.1 自
+2026-12-25、v1.0 自 2026-12-22 起）。** 既有编号的语义不再改变、不得复用；
+新增区域码、角色或编号类型必须修订本文件并提升版本（`v1.x`），不得临时
+造号。v1.3 新增区域码 `VCPU`（`PLAN-VCPU`，vCPU 执行架构落地计划）。自动
+校验由 `scripts/status.py` 执行（见 §7）。
 
 ### 4.1 格式
 
@@ -130,6 +131,7 @@ completed 计划与工作包不搬入 `plans/`，保留在 `memory/`（必要时
 | `RVSRV` | RISC-V Spinel 自定义 Server（Step 2，v1.3.0 / REL-M16） | `PLAN-RVSRV` |
 | `RDMA` | 原生 PCIe RDMA 网络 PF / GPUDirect / 多卡 | `PLAN-RDMA` |
 | `ARCH` | 架构工作入口 | `PLAN-ARCH` |
+| `VCPU` | vCPU 执行架构落地（v1 架构） | `PLAN-VCPU` |
 | `NPU` | NPU 接口规范 | `PLAN-NPU-ABI`（ROLE `ABI`） |
 | `K230` | K230 建模计划 | `PLAN-K230` |
 | `SUPPORT` | 平台支持历史计划 | `PLAN-SUPPORT` |
@@ -176,6 +178,7 @@ completed 计划与工作包不搬入 `plans/`，保留在 `memory/`（必要时
 | `PLAN-RV-VIRT` | 子项目计划 | planned | [`projects/riscv-virt.md`](projects/riscv-virt.md) | `docs/plans/projects/riscv-virt.md` | RISC-V server Step 1（完整 QEMU RISC-V virt 功能平台；CPU `rv64`/`rv32`/`max`）；阶段 `RV-VIRT-S0`…`RV-VIRT-S6`；对应 `REL-M9` / v0.8.0；`DEC-007` 已 decided |
 | `PLAN-RVSRV` | 子项目计划 | planned | [`projects/riscv-server.md`](projects/riscv-server.md) | `docs/plans/projects/riscv-server.md` | RISC-V server Step 2（Spinel 自定义 server + Server Platform 1.0 开放合规基线，`REL-M16` / v1.3.0）；阶段 `RVSRV-S0`…`RVSRV-S5`；依赖 `PLAN-RV-VIRT`；`DEC-008` 已 decided |
 | `PLAN-RDMA` | 子项目计划 | planned | [`projects/rdma.md`](projects/rdma.md) | `docs/plans/projects/rdma.md` | 原生 PCIe RDMA 网络 PF / GPUDirect / 多卡；RDMA=`REL-M4` / v0.4.0，多卡=`REL-M7` / v0.6.1；本地里程碑 `RDMA-M0`…`RDMA-M5`；`DEC-004` 已决定 |
+| `PLAN-VCPU` | 子项目计划（架构执行） | planned | [`projects/vcpu-execution.md`](projects/vcpu-execution.md) | `docs/plans/projects/vcpu-execution.md` | vCPU 执行架构 v1 落地（依据 `docs/architecture/vcpu-execution-architecture.md`，落地后迁模拟器文档）；阶段 `VCPU-S0`…`VCPU-S9`；P1 单 hart 稳态计算超越或追平 QEMU、P0 启动/重复运行、P2 多 hart free-running 扩展与确定性开销；不占 `REL-M` 编号 |
 | `PLAN-GPGPU-ISA` | GPGPU 设计输入 | proposed | [`../memory/plans/rvv-gpgpu-isa-draft.md`](../memory/plans/rvv-gpgpu-isa-draft.md) | `docs/plans/projects/gpgpu.md`（引用） | 暂留 `memory/plans/` 作为设计输入；RVV + Xgpu 草案作为 Sagora v1 ISA 起点（`DEC-003` 方案 B），具体子集在 `GPGPU-M0` 冻结 |
 | `PLAN-ARCH` | 架构工作入口 | active | [`../memory/architecture-work-plan.md`](../memory/architecture-work-plan.md) | 保留 `memory/` 入口 | 阶段计划与 live 状态由 `status.json`/`status/roadmap.md` 驱动 |
 | `PLAN-NPU-ABI` | 接口规范/计划 | active | [`../memory/plans/npu-abi.md`](../memory/plans/npu-abi.md) | 保留 `memory/plans/` | 已实现初版，作为后续兼容扩展输入 |
