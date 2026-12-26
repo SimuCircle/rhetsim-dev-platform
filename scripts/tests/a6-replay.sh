@@ -139,10 +139,21 @@ timeline_bytes = (
 ).encode("utf-8")
 split_dir = report_dir / "split"
 split_dir.mkdir(parents=True, exist_ok=True)
+for name in ("checker.json", "metrics.json", "report.md"):
+    (split_dir / name).write_bytes((baseline / name).read_bytes())
+logs_src = baseline / "logs"
+if logs_src.is_dir():
+    import shutil
+    shutil.copytree(logs_src, split_dir / "logs", dirs_exist_ok=True)
 (split_dir / "timeline.jsonl").write_bytes(timeline_bytes)
 split_evidence = json.loads(json.dumps(evidence))
 split_evidence["timeline"]["digest"] = timeline_digest
+timeline_canonical_bytes = material.encode("utf-8")
 for artifact in split_evidence["artifacts"]:
+    if artifact["path"] == "timeline.jsonl":
+        artifact["bytes"] = len(timeline_canonical_bytes)
+        artifact["sha256"] = sha256_prefixed(timeline_canonical_bytes)
+for artifact in split_evidence.get("observed", {}).get("artifacts", []):
     if artifact["path"] == "timeline.jsonl":
         artifact["bytes"] = len(timeline_bytes)
         artifact["sha256"] = sha256_prefixed(timeline_bytes)

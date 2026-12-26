@@ -202,7 +202,12 @@ def verify_bundle(run_dir, expect, manifest_name):
         check(isinstance(entry, dict), "observed artifact is not an object")
         path = entry.get("path")
         check(isinstance(path, str) and path, "observed artifact path is invalid")
-        check(isinstance(entry.get("bytes"), int), "observed artifact bytes is not int")
+        check(not path.startswith("/"), f"observed artifact path is absolute: {path}")
+        check(".." not in pathlib.PurePosixPath(path).parts,
+              f"observed artifact path escapes run dir: {path}")
+        check(path not in observed_artifacts, f"duplicate observed artifact {path}")
+        check(isinstance(entry.get("bytes"), int) and entry["bytes"] >= 0,
+              f"observed artifact bytes is not int: {path}")
         check_sha(entry.get("sha256"), f"observed artifact {path}")
         observed_artifacts[path] = entry
 
@@ -226,6 +231,23 @@ def verify_bundle(run_dir, expect, manifest_name):
     for required in ("checker.json", "metrics.json", "timeline.jsonl", "report.md"):
         check(required in artifact_by_path, f"evidence bundle missing artifact {required}")
 
+    # Observed-only artifacts (for example logs/console.log) are recorded in
+    # evidence.observed.artifacts rather than the canonical artifacts list;
+    # verify their bytes/hashes and include them in the on-disk file set.
+    observed_only = {
+        path: entry for path, entry in observed_artifacts.items()
+        if path not in artifact_by_path
+    }
+    for path, entry in sorted(observed_only.items()):
+        actual_path = run_dir / path
+        check(actual_path.is_file(), f"observed artifact missing on disk: {path}")
+        actual = actual_path.read_bytes()
+        check(
+            entry["bytes"] == len(actual)
+            and entry["sha256"] == sha256_prefixed(actual),
+            f"observed artifact hash mismatch for {path}",
+        )
+
     actual_files = []
     for path in sorted(run_dir.rglob("*")):
         if not path.is_file():
@@ -234,9 +256,10 @@ def verify_bundle(run_dir, expect, manifest_name):
         if relative == "evidence.json" or relative.endswith(".tmp"):
             continue
         actual_files.append(relative)
+    expected_files = sorted(set(artifact_by_path) | set(observed_artifacts))
     check(
-        sorted(artifact_by_path) == actual_files,
-        f"artifact list does not match run directory files: artifacts={sorted(artifact_by_path)} files={actual_files}",
+        expected_files == actual_files,
+        f"artifact list does not match run directory files: artifacts={expected_files} files={actual_files}",
     )
 
     # Timeline first, so the mixed-artifact canonical projection is available.
