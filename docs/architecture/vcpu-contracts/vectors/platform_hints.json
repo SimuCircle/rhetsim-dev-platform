@@ -1,0 +1,763 @@
+{
+  "schema": "vcpu-conformance-v1",
+  "contract": "platform-hints",
+  "version": "0x00010000",
+  "vectors": [
+    {
+      "id": "HINTS-ENC-001",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.encode_hash",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "bytes": "0x5650483100000100280000000500000007000000000000000200020001000200050000000000000000100000000000000010000000000000020000000c00000000000000000000000000008000000000000000040000000001000000150000000000000000000000000000100000000000100000000000000f0f00004200000000000000000000000a000000000001000b00000001000200",
+        "hash": "0xb6a94a208fe3f5cc0fd9520782ae92ce29c9af9c007126e55aa66df7c66eb1c9"
+      }
+    },
+    {
+      "id": "HINTS-VALID-001",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "HINTS-BAD-001",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000080000000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "overlap"
+      }
+    },
+    {
+      "id": "HINTS-BAD-002",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000000000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_size"
+      }
+    },
+    {
+      "id": "HINTS-BAD-003",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 0,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_width_mask"
+      }
+    },
+    {
+      "id": "HINTS-BAD-004",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 2,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_hart"
+      }
+    },
+    {
+      "id": "HINTS-BAD-005",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 37,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "reserved_bits"
+      }
+    },
+    {
+      "id": "HINTS-BAD-006",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 13
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_granule"
+      }
+    },
+    {
+      "id": "HINTS-BAD-007",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 8,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_flags"
+      }
+    },
+    {
+      "id": "HINTS-BAD-008",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 0,
+            "component_id": 1
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "overlap"
+      }
+    },
+    {
+      "id": "HINTS-BAD-009",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          },
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 12
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "order"
+      }
+    },
+    {
+      "id": "HINTS-BAD-010",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 3,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_scope_flags"
+      }
+    },
+    {
+      "id": "HINTS-BAD-011",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 21,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_scope_flags"
+      }
+    },
+    {
+      "id": "HINTS-BAD-012",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 15,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          },
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "order"
+      }
+    },
+    {
+      "id": "HINTS-BAD-013",
+      "spec": "host-backend-hints.md#4.1",
+      "op": "platform_hints.validate",
+      "input": {
+        "flags": 5,
+        "hints_revision": "0x0000000000000007",
+        "hart_count": 2,
+        "protection_flags": 5,
+        "ram": [
+          {
+            "base_pa": "0x0000000000001000",
+            "size": "0x0000000000001000",
+            "flags": 2,
+            "max_granule_log2": 12
+          },
+          {
+            "base_pa": "0x0000000080000000",
+            "size": "0x0000000004000000",
+            "flags": 1,
+            "max_granule_log2": 21
+          }
+        ],
+        "mmio": [
+          {
+            "base_pa": "0x0000000010000000",
+            "size": "0x0000000000001000",
+            "width_mask": 15,
+            "flags": 32,
+            "component_id": 66
+          }
+        ],
+        "irq": [
+          {
+            "irq_id": 10,
+            "target_hart": 0,
+            "flags": 1
+          },
+          {
+            "irq_id": 11,
+            "target_hart": 1,
+            "flags": 2
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_flags"
+      }
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+{
+  "schema": "vcpu-conformance-v1",
+  "contract": "tlb",
+  "version": "0x00010000",
+  "vectors": [
+    {
+      "id": "MODE-RV-001",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "riscv",
+        "priv": 0,
+        "mmu_mode": 0,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 0,
+        "asid": 0,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {}
+      },
+      "expect": {
+        "word": "0x0000000000000000"
+      }
+    },
+    {
+      "id": "MODE-RV-002",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "riscv",
+        "priv": 1,
+        "mmu_mode": 2,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 1,
+        "asid": 4660,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {
+          "sum": 1,
+          "mxr": 1,
+          "mprv": 0
+        }
+      },
+      "expect": {
+        "word": "0x0000030002469011"
+      }
+    },
+    {
+      "id": "MODE-RV-003",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "riscv",
+        "priv": 1,
+        "mmu_mode": 0,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 0,
+        "asid": 0,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {
+          "sum": 0,
+          "mxr": 0,
+          "mprv": 1
+        }
+      },
+      "expect": {
+        "word": "0x0000040000000001"
+      }
+    },
+    {
+      "id": "MODE-RV-004",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "riscv",
+        "priv": 1,
+        "mmu_mode": 3,
+        "world": 1,
+        "pmp_or_checker": 1,
+        "asid_valid": 1,
+        "asid": 1,
+        "space_sel": 0,
+        "world_id": 42,
+        "perm_flags": {
+          "sum": 0,
+          "mxr": 1,
+          "mprv": 0
+        }
+      },
+      "expect": {
+        "word": "0x0000022a00003a19"
+      }
+    },
+    {
+      "id": "MODE-RV-005",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "riscv",
+        "priv": 3,
+        "mmu_mode": 0,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 0,
+        "asid": 0,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {}
+      },
+      "expect": {
+        "word": "0x0000000000000003"
+      }
+    },
+    {
+      "id": "MODE-A64-001",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "aarch64",
+        "priv": 1,
+        "mmu_mode": 1,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 1,
+        "asid": 66,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {
+          "pan": 1,
+          "uao": 0,
+          "epan": 0
+        }
+      },
+      "expect": {
+        "word": "0x0000010000085009"
+      }
+    },
+    {
+      "id": "MODE-A64-002",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "aarch64",
+        "priv": 1,
+        "mmu_mode": 3,
+        "world": 1,
+        "pmp_or_checker": 0,
+        "asid_valid": 1,
+        "asid": 48879,
+        "space_sel": 1,
+        "world_id": 0,
+        "perm_flags": {
+          "pan": 0,
+          "uao": 1,
+          "epan": 0
+        }
+      },
+      "expect": {
+        "word": "0x0000020037ddf219"
+      }
+    },
+    {
+      "id": "MODE-A64-003",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "aarch64",
+        "priv": 2,
+        "mmu_mode": 5,
+        "world": 2,
+        "pmp_or_checker": 1,
+        "asid_valid": 1,
+        "asid": 4369,
+        "space_sel": 0,
+        "world_id": 7,
+        "perm_flags": {}
+      },
+      "expect": {
+        "word": "0x0000000702223c2a"
+      }
+    },
+    {
+      "id": "MODE-SYN-001",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "synthetic",
+        "priv": 2,
+        "mmu_mode": 1,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 1,
+        "asid": 1,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {
+          "raw": 0
+        }
+      },
+      "expect": {
+        "word": "0x000000000000300a"
+      }
+    },
+    {
+      "id": "MODE-RV-BAD-001",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "riscv",
+        "priv": 1,
+        "mmu_mode": 2,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 0,
+        "asid": 5,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {}
+      },
+      "expect": {
+        "error": "bad_asid"
+      }
+    },
+    {
+      "id": "MODE-RV-BAD-002",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "riscv",
+        "priv": 4,
+        "mmu_mode": 2,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 1,
+        "asid": 5,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {}
+      },
+      "expect": {
+        "error": "bad_priv"
+      }
+    },
+    {
+      "id": "MODE-RV-BAD-003",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "riscv",
+        "priv": 1,
+        "mmu_mode": 5,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 1,
+        "asid": 5,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {}
+      },
+      "expect": {
+        "error": "bad_mmu_mode"
+      }
+    },
+    {
+      "id": "MODE-RV-BAD-004",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "riscv",
+        "priv": 1,
+        "mmu_mode": 2,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 1,
+        "asid": 5,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {
+          "sum": 0,
+          "mxr": 0,
+          "mprv": 0,
+          "reserved_bits": 8
+        }
+      },
+      "expect": {
+        "error": "bad_perm_flags"
+      }
+    },
+    {
+      "id": "MODE-RV-BAD-005",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "riscv",
+        "priv": 1,
+        "mmu_mode": 2,
+        "world": 3,
+        "pmp_or_checker": 0,
+        "asid_valid": 1,
+        "asid": 5,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {}
+      },
+      "expect": {
+        "error": "bad_world"
+      }
+    },
+    {
+      "id": "MODE-RV-BAD-006",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "riscv",
+        "priv": 1,
+        "mmu_mode": 2,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 1,
+        "asid": 5,
+        "space_sel": 1,
+        "world_id": 0,
+        "perm_flags": {}
+      },
+      "expect": {
+        "error": "bad_space_sel"
+      }
+    },
+    {
+      "id": "MODE-A64-BAD-001",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "aarch64",
+        "priv": 1,
+        "mmu_mode": 1,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 1,
+        "asid": 1,
+        "space_sel": 2,
+        "world_id": 0,
+        "perm_flags": {}
+      },
+      "expect": {
+        "error": "bad_space_sel"
+      }
+    },
+    {
+      "id": "MODE-A64-BAD-002",
+      "spec": "tlb.md#1",
+      "op": "mode_word.encode",
+      "input": {
+        "isa": "aarch64",
+        "priv": 1,
+        "mmu_mode": 1,
+        "world": 0,
+        "pmp_or_checker": 0,
+        "asid_valid": 1,
+        "asid": 1,
+        "space_sel": 0,
+        "world_id": 0,
+        "perm_flags": {
+          "pan": 0,
+          "uao": 0,
+          "epan": 0,
+          "reserved_bits": 8
+        }
+      },
+      "expect": {
+        "error": "bad_perm_flags"
+      }
+    },
+    {
+      "id": "MODE-VALID-001",
+      "spec": "tlb.md#1",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "riscv",
+        "word": "0x0000030002469011"
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "MODE-VALID-002",
+      "spec": "tlb.md#1.1",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "riscv",
+        "word": "0x0000100000000000"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "reserved_bits"
+      }
+    },
+    {
+      "id": "MODE-VALID-003",
+      "spec": "tlb.md#1.1",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "riscv",
+        "word": "0x0000000000000004"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_priv"
+      }
+    },
+    {
+      "id": "MODE-VALID-004",
+      "spec": "tlb.md#1.1",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "riscv",
+        "word": "0x0000000000000028"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_mmu_mode"
+      }
+    },
+    {
+      "id": "MODE-VALID-005",
+      "spec": "tlb.md#1.1",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "riscv",
+        "word": "0x0000000000000600"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_world"
+      }
+    },
+    {
+      "id": "MODE-VALID-006",
+      "spec": "tlb.md#1.1",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "riscv",
+        "word": "0x0000000000002000"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_asid"
+      }
+    },
+    {
+      "id": "MODE-VALID-007",
+      "spec": "tlb.md#1.1",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "riscv",
+        "word": "0x0000000020000000"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_space_sel"
+      }
+    },
+    {
+      "id": "MODE-VALID-008",
+      "spec": "tlb.md#1.1",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "riscv",
+        "word": "0x0000080000000000"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_perm_flags"
+      }
+    },
+    {
+      "id": "MODE-VALID-009",
+      "spec": "tlb.md#1.2",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "aarch64",
+        "word": "0x0000000040003009"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_space_sel"
+      }
+    },
+    {
+      "id": "MODE-VALID-010",
+      "spec": "tlb.md#1.2",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "aarch64",
+        "word": "0x0000000000085609"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_world"
+      }
+    },
+    {
+      "id": "MODE-VALID-011",
+      "spec": "tlb.md#1.2",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "aarch64",
+        "word": "0x000000000008500c"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_priv"
+      }
+    },
+    {
+      "id": "MODE-VALID-012",
+      "spec": "tlb.md#1.2",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "aarch64",
+        "word": "0x0000080000085009"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_perm_flags"
+      }
+    },
+    {
+      "id": "MODE-VALID-013",
+      "spec": "tlb.md#1.3",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "synthetic",
+        "word": "0x0000000000000010"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_mmu_mode"
+      }
+    },
+    {
+      "id": "MODE-VALID-014",
+      "spec": "tlb.md#1.3",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "synthetic",
+        "word": "0x0000000000000005"
+      },
+      "expect": {
+        "valid": false,
+        "reason": "bad_priv"
+      }
+    },
+    {
+      "id": "MODE-VALID-015",
+      "spec": "tlb.md#1.2",
+      "op": "mode_word.validate",
+      "input": {
+        "isa": "aarch64",
+        "word": "0x0000020020085009"
+      },
+      "expect": {
+        "valid": true
+      }
+    }
+  ]
+}

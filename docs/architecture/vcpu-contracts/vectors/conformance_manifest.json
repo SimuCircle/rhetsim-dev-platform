@@ -1,0 +1,79 @@
+{
+  "schema": "vcpu-conformance-v1",
+  "contract": "manifest",
+  "version": "0x00010000",
+  "s0_gate": "S0.1 freezes vectors; S0.2 executes vcpu-abi-conformance",
+  "vector_files": [
+    {
+      "file": "ir_opcodes.json",
+      "contract": "ir",
+      "ops": [
+        "opcode_table"
+      ]
+    },
+    {
+      "file": "mode_word.json",
+      "contract": "tlb",
+      "ops": [
+        "mode_word.encode",
+        "mode_word.validate"
+      ]
+    },
+    {
+      "file": "fast_tlb.json",
+      "contract": "tlb",
+      "ops": [
+        "fast_tlb.encode",
+        "fast_tlb.decode",
+        "fast_tlb.match",
+        "fast_tlb.index"
+      ]
+    },
+    {
+      "file": "flush_matrix.json",
+      "contract": "tlb",
+      "ops": [
+        "flush_matrix.event"
+      ]
+    },
+    {
+      "file": "code_page_index.json",
+      "contract": "tlb",
+      "ops": [
+        "code_page_index.scenario"
+      ]
+    },
+    {
+      "file": "abi.json",
+      "contract": "abi",
+      "ops": [
+        "guest_layout.hash",
+        "guest_layout.validate",
+        "exit_info.encode",
+        "exit_entry.encode",
+        "compiled_state_map_entry.encode",
+        "state_map.materialize",
+        "helper_context.layout",
+        "helper_table.hash"
+      ]
+    },
+    {
+      "file": "host_backend.json",
+      "contract": "host-backend",
+      "ops": [
+        "compiled_region_header.layout",
+        "compiled_region_header.encode",
+        "patch_slot.descriptor.encode",
+        "entry_target.encode"
+      ]
+    },
+    {
+      "file": "platform_hints.json",
+      "contract": "platform-hints",
+      "ops": [
+        "platform_hints.encode_hash",
+        "platform_hints.validate"
+      ]
+    }
+  ]
+}

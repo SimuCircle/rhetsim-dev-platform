@@ -1,0 +1,349 @@
+{
+  "schema": "vcpu-conformance-v1",
+  "contract": "tlb",
+  "version": "0x00010000",
+  "vectors": [
+    {
+      "id": "FLUSH-001",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "translation_root_or_format_change",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "ALL",
+        "store_tlb": "ALL",
+        "fetch_tlb": "ALL",
+        "regions": "ALL",
+        "links_ic": "ALL",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-002",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "translation_context_change",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "GUARDED",
+        "store_tlb": "GUARDED",
+        "fetch_tlb": "GUARDED",
+        "regions": "GUARDED",
+        "links_ic": "GUARDED",
+        "code_cache": "KEEP",
+        "reverse_index": "KEEP",
+        "epoch": "NONE"
+      }
+    },
+    {
+      "id": "FLUSH-003",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "priv_world_switch",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "GUARDED",
+        "store_tlb": "GUARDED",
+        "fetch_tlb": "GUARDED",
+        "regions": "GUARDED",
+        "links_ic": "GUARDED",
+        "code_cache": "KEEP",
+        "reverse_index": "KEEP",
+        "epoch": "NONE"
+      }
+    },
+    {
+      "id": "FLUSH-004",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "riscv_satp_root_change",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "ALL",
+        "store_tlb": "ALL",
+        "fetch_tlb": "ALL",
+        "regions": "ALL",
+        "links_ic": "ALL",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-005",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "aarch64_translation_root_or_format_change",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "ALL",
+        "store_tlb": "ALL",
+        "fetch_tlb": "ALL",
+        "regions": "ALL",
+        "links_ic": "ALL",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-006",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "sfence_vma_all",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "ALL",
+        "store_tlb": "ALL",
+        "fetch_tlb": "ALL",
+        "regions": "ALL",
+        "links_ic": "ALL",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-007",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "tlbi_all",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "ALL",
+        "store_tlb": "ALL",
+        "fetch_tlb": "ALL",
+        "regions": "ALL",
+        "links_ic": "ALL",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-008",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "sfence_vma_addr",
+        "scope": "addr"
+      },
+      "expect": {
+        "load_tlb": "ADDR",
+        "store_tlb": "ADDR",
+        "fetch_tlb": "ADDR",
+        "regions": "ADDR",
+        "links_ic": "ADDR",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-009",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "tlbi_va",
+        "scope": "addr"
+      },
+      "expect": {
+        "load_tlb": "ADDR",
+        "store_tlb": "ADDR",
+        "fetch_tlb": "ADDR",
+        "regions": "ADDR",
+        "links_ic": "ADDR",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-010",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "fence_i_all",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "KEEP",
+        "store_tlb": "KEEP",
+        "fetch_tlb": "KEEP",
+        "regions": "ALL",
+        "links_ic": "ALL",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-011",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "ic_iallu",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "KEEP",
+        "store_tlb": "KEEP",
+        "fetch_tlb": "KEEP",
+        "regions": "ALL",
+        "links_ic": "ALL",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-012",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "fence_i_addr",
+        "scope": "addr"
+      },
+      "expect": {
+        "load_tlb": "KEEP",
+        "store_tlb": "KEEP",
+        "fetch_tlb": "KEEP",
+        "regions": "ADDR",
+        "links_ic": "ADDR",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-013",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "ic_ivau",
+        "scope": "addr"
+      },
+      "expect": {
+        "load_tlb": "KEEP",
+        "store_tlb": "KEEP",
+        "fetch_tlb": "KEEP",
+        "regions": "ADDR",
+        "links_ic": "ADDR",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-014",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "smc_guest_store",
+        "scope": "addr"
+      },
+      "expect": {
+        "load_tlb": "KEEP",
+        "store_tlb": "KEEP",
+        "fetch_tlb": "KEEP",
+        "regions": "ADDR",
+        "links_ic": "ADDR",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "UPDATE",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-015",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "code_page_added",
+        "scope": "addr"
+      },
+      "expect": {
+        "load_tlb": "KEEP",
+        "store_tlb": "ALL",
+        "fetch_tlb": "KEEP",
+        "regions": "KEEP",
+        "links_ic": "KEEP",
+        "code_cache": "KEEP",
+        "reverse_index": "UPDATE",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-016",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "protection_or_hints_change",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "ALL",
+        "store_tlb": "ALL",
+        "fetch_tlb": "ALL",
+        "regions": "ALL",
+        "links_ic": "ALL",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-017",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "snapshot_restore",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "ALL",
+        "store_tlb": "ALL",
+        "fetch_tlb": "ALL",
+        "regions": "ALL",
+        "links_ic": "ALL",
+        "code_cache": "VALIDATE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    },
+    {
+      "id": "FLUSH-018",
+      "spec": "tlb.md#4",
+      "op": "flush_matrix.event",
+      "input": {
+        "event": "tlb_config_change",
+        "scope": "all"
+      },
+      "expect": {
+        "load_tlb": "ALL",
+        "store_tlb": "ALL",
+        "fetch_tlb": "ALL",
+        "regions": "ALL",
+        "links_ic": "ALL",
+        "code_cache": "RETAIN_UNREACHABLE",
+        "reverse_index": "REBUILD",
+        "epoch": "BUMP"
+      }
+    }
+  ]
+}

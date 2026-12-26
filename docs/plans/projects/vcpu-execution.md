@@ -106,7 +106,7 @@ metadata:
 - **语义裁决与差异台账**：`vcpu-difftest-ledger`（S0.3 定义字段/分类，S1 起
   维护）；G1 前按 ISA 未解释差异 = 0；G1 后 T0 权威（架构 §8.3/§10.1）。
 - **平台 hints/MMIO**：`PlatformHints` 类型化/带版本 hash、来自 manifest +
-  组件能力；T1 全部通用慢路径，T2 起 MMIO 直接桩/超页 TLB/无检查变体须
+  组件能力；T1 全部通用慢路径，T2 起 MMIO 直接桩/ROM 缓存/无检查变体须
   guard + epoch 失效 + 语义等价（§9）。
 - 契约变更控制：架构文档正文是权威；实现中若必须扩展契约（IR op、
   GuestLayout/ABI、后端 trait、hints 字段等），先修订架构文档并评审，不
@@ -121,7 +121,7 @@ metadata:
 
 | 包 | 交付 | 验收 |
 |---|---|---|
-| S0.1 | 架构文档/ADR 落位（dev-platform `docs/architecture/`，落地后迁模拟器 `docs/architecture/`）；冻结可测试契约：IR 规范/verifier、`mode_word` 位定义与各 ISA 映射规则、FastTlbEntry tag/flags 位域（context/ASID/world/priv、页大小、允许属性）、flush/失效触发矩阵（事件 × TLB/区域/链/代码缓存动作）、代码页反向索引结构/生命周期/失效协议、exit 表/state map 二进制/结构格式与物化规则、ExitInfo/HelperContext/GuestLayout 编码与版本、HostBackend trait、PlatformHints 类型定义；`vcpu-abi-conformance` 测试套件 | 文档评审通过；`vcpu-abi-conformance` 作为 S0 门禁；`./run.sh status check` |
+| S0.1 | 架构文档/ADR 落位（dev-platform `docs/architecture/`，落地后迁模拟器 `docs/architecture/`）；冻结可测试契约：IR 规范/verifier、`mode_word` 位定义与各 ISA 映射规则、FastTlbEntry tag/flags 位域（context/ASID/world/priv、页大小、允许属性）、flush/失效触发矩阵（事件 × TLB/区域/链/代码缓存动作）、代码页反向索引结构/生命周期/失效协议、exit 表/state map 二进制/结构格式与物化规则、ExitInfo/HelperContext/GuestLayout 编码与版本、HostBackend trait、PlatformHints 类型定义；`vcpu-abi-conformance` 测试套件；契约正文与向量见 `docs/architecture/vcpu-contracts/` | 文档评审通过；`vcpu-abi-conformance` 作为 S0 门禁；`./run.sh status check` |
 | S0.2 | 新建 `foundation/rhetsim-vcpu` 共享核心骨架（`abi/ir/interp/emit/engine/runtime/tlb/host_backends/cache`）；静态依赖门禁：`cargo tree -p rhetsim-vcpu` 无任何 `cranelift-*`、与 legacy `foundation/rhetsim-tcg` 双向不依赖；`rhetsim-tcg` 标为 legacy 冻结、不新增模块；CPU 组件新前端模块路径 import 扫描 + 模拟器仓库 legacy allowlist `scripts/legacy-cranelift-allowlist.txt`（显式列出旧 JIT 路径，至少 `components/cpu/rhetsim-cpu-riscv/src/engine/jit/`、`components/cpu/rhetsim-cpu-arm/src/engine/jit/`、`foundation/rhetsim-tcg` 现役 Cranelift 适配文件；allowlist 内只许 bugfix、不得新增依赖/路径）；后端禁依赖 guest ISA；引擎开关骨架；同步更新架构文档层级图/§8.3/§10.2 与模拟器 `docs/architecture/layering.md` | 编译通过；现有测试/行为不变；`cargo tree -p rhetsim-vcpu` 与 allowlist 门禁通过；旧 JIT 退役后删除 allowlist/Cranelift 依赖，对 `cargo tree -p rhetsim-cpu-*` 执行全量门禁（条件：G1 后稳定一个周期且确认） |
 | S0.3 | `vcpu-difftest-ledger` 模板与语义裁决规则：字段（ISA/用例/PC/状态或事件差异/分类/规范引用或旧行为依据/处理结论）；优先级与分类（规范差异/实现定义/新核心 bug）；G1 前按 ISA 未解释差异 = 0 的判定规则 | 评审通过；模板可被 S1/S2/S4 使用 |
 
@@ -212,7 +212,7 @@ QEMU（数值 T1 实测后确认）。
 |---|---|---|
 | S7.1 | AOT/持久化缓存：内容哈希 key、序列化/重定位、已知 ELF 文本离线编译、`workspace/shared/jitcache/` 加载校验/失效/开关、PGO 持久化；缓存命中/fallback 指标与构建时间/大小统计 | 缓存命中/哈希失效/安全测试；确认 warm boot 实际命中且无 fallback |
 | S7.2 | PlatformHints 管线：manifest/realizer + 组件能力 → 类型化/版本化 hints（RAM/MMIO/保护状态/IRQ/scope 约束）；校验失败回退 | hints 校验/回退测试 |
-| S7.3 | MMIO 直接桩（DirectMmio capability 条件）、超页 TLB/ROM 缓存、无检查变体（guard/epoch 失效） | hint 开/关语义等价、动态失效测试 |
+| S7.3 | MMIO 直接桩（DirectMmio capability 条件）、ROM 缓存、无检查变体（guard/epoch 失效）；超页 TLB 留待 v1 后契约扩展 | hint 开/关语义等价、动态失效测试 |
 | S7.4 | 冷/热启动测量 + snapshot 兼容（派生状态重建；snapshot resume 单独指标） | **warm boot `boot_work` 同会话中位比值 ≤1.0**（QEMU `boot_work` 参考待 S0 实测冻结；定义：全新进程 + 同 guest/ABI/宿主/平台持久化 AOT 实际命中，非 snapshot；缓存构建/`compile_ms` 单独统计不计入；缺失/校验失败算 cold boot）；cold boot `boot_work` 目标（`boot_total` 同时报告作诊断）；正确性门禁 |
 
 建议分支：`vcpu-aot-cache`、`vcpu-platform-hints`。**P0 门禁**：warm boot

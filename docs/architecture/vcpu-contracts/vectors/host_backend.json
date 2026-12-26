@@ -1,0 +1,264 @@
+{
+  "schema": "vcpu-conformance-v1",
+  "contract": "host-backend",
+  "version": "0x00010000",
+  "vectors": [
+    {
+      "id": "HB-HEADER-LAYOUT-001",
+      "spec": "host-backend-hints.md#2.1",
+      "op": "compiled_region_header.layout",
+      "input": {},
+      "expect": {
+        "size": 320,
+        "align": 8,
+        "fields": {
+          "magic": {
+            "offset": 0,
+            "size": 4
+          },
+          "header_size": {
+            "offset": 4,
+            "size": 4
+          },
+          "abi_version": {
+            "offset": 8,
+            "size": 4
+          },
+          "ir_version": {
+            "offset": 12,
+            "size": 4
+          },
+          "guest_layout_version": {
+            "offset": 16,
+            "size": 4
+          },
+          "host_backend_id": {
+            "offset": 20,
+            "size": 4
+          },
+          "host_backend_abi_version": {
+            "offset": 24,
+            "size": 4
+          },
+          "flags": {
+            "offset": 28,
+            "size": 4
+          },
+          "guest_layout_hash": {
+            "offset": 32,
+            "size": 32
+          },
+          "helper_table_hash": {
+            "offset": 64,
+            "size": 32
+          },
+          "platform_hints_hash": {
+            "offset": 96,
+            "size": 32
+          },
+          "host_features": {
+            "offset": 128,
+            "size": 8
+          },
+          "region_entry_pc": {
+            "offset": 136,
+            "size": 8
+          },
+          "region_mode_word": {
+            "offset": 144,
+            "size": 8
+          },
+          "tlb_layout_version": {
+            "offset": 152,
+            "size": 4
+          },
+          "tlb_entries_per_table": {
+            "offset": 156,
+            "size": 4
+          },
+          "guest_isa_id": {
+            "offset": 160,
+            "size": 2
+          },
+          "guest_profile_id": {
+            "offset": 162,
+            "size": 2
+          },
+          "reserved0": {
+            "offset": 164,
+            "size": 4
+          },
+          "platform_hints_revision": {
+            "offset": 168,
+            "size": 8
+          },
+          "code_size": {
+            "offset": 176,
+            "size": 4
+          },
+          "code_align": {
+            "offset": 180,
+            "size": 4
+          },
+          "entry_offset": {
+            "offset": 184,
+            "size": 4
+          },
+          "exit_count": {
+            "offset": 188,
+            "size": 4
+          },
+          "exit_table_offset": {
+            "offset": 192,
+            "size": 4
+          },
+          "state_map_count": {
+            "offset": 196,
+            "size": 4
+          },
+          "state_map_offset": {
+            "offset": 200,
+            "size": 4
+          },
+          "patch_slot_count": {
+            "offset": 204,
+            "size": 4
+          },
+          "patch_slot_offset": {
+            "offset": 208,
+            "size": 4
+          },
+          "dirty_slot_count": {
+            "offset": 212,
+            "size": 4
+          },
+          "dirty_slots_offset": {
+            "offset": 216,
+            "size": 4
+          },
+          "pc_map_count": {
+            "offset": 220,
+            "size": 4
+          },
+          "pc_map_offset": {
+            "offset": 224,
+            "size": 4
+          },
+          "code_page_count": {
+            "offset": 228,
+            "size": 4
+          },
+          "code_pages_offset": {
+            "offset": 232,
+            "size": 4
+          },
+          "ic_count": {
+            "offset": 236,
+            "size": 4
+          },
+          "ic_offset": {
+            "offset": 240,
+            "size": 4
+          },
+          "reserved1": {
+            "offset": 244,
+            "size": 4
+          },
+          "meta_size": {
+            "offset": 248,
+            "size": 8
+          },
+          "guest_code_hash": {
+            "offset": 256,
+            "size": 32
+          },
+          "guest_profile_hash": {
+            "offset": 288,
+            "size": 32
+          }
+        }
+      }
+    },
+    {
+      "id": "HB-HEADER-ENC-001",
+      "spec": "host-backend-hints.md#2.1",
+      "op": "compiled_region_header.encode",
+      "input": {
+        "magic": "RVCR",
+        "header_size": 320,
+        "abi_version": "0x00010000",
+        "ir_version": "0x00010000",
+        "guest_layout_version": "0x00010000",
+        "host_backend_id": 1,
+        "host_backend_abi_version": "0x00010000",
+        "flags": 31,
+        "guest_layout_hash": "0x787d43f9e78fcfc34619b64ff3a70de4a34344d7fc93c60acb37f0c5c72b5eee",
+        "helper_table_hash": "0x9710d1e0541bff18a77ff2fdba00f2236f6e3e03df67cf3d6e2902179c7d1f98",
+        "platform_hints_hash": "0x892f9d3075b5dba1a47a4249afe7bfbbd5e0136d288a9694c05af867937a53a4",
+        "host_features": "0x0000000000000001",
+        "region_entry_pc": "0x0000000080000000",
+        "region_mode_word": "0x0000000000000000",
+        "tlb_layout_version": "0x00010000",
+        "tlb_entries_per_table": 256,
+        "guest_isa_id": 3,
+        "guest_profile_id": 1,
+        "reserved0": 0,
+        "platform_hints_revision": "0x0000000000000007",
+        "code_size": 256,
+        "code_align": 16,
+        "entry_offset": 0,
+        "exit_count": 2,
+        "exit_table_offset": 320,
+        "state_map_count": 2,
+        "state_map_offset": 416,
+        "patch_slot_count": 1,
+        "patch_slot_offset": 448,
+        "dirty_slot_count": 2,
+        "dirty_slots_offset": 464,
+        "pc_map_count": 1,
+        "pc_map_offset": 472,
+        "code_page_count": 1,
+        "code_pages_offset": 488,
+        "ic_count": 1,
+        "ic_offset": 504,
+        "reserved1": 0,
+        "meta_size": "0x0000000000000208",
+        "guest_code_hash": "0x213069ef3236784e2980fbd5218a9215b354459d9b491e8fd98afaff4e7a5c57",
+        "guest_profile_hash": "0xed72ae3a90e3463ef2d0ad00ea2d8b6492a672008e191cffc9fc2f5900d3d89f"
+      },
+      "expect": {
+        "bytes": "0x525643524001000000000100000001000000010001000000000001001f000000787d43f9e78fcfc34619b64ff3a70de4a34344d7fc93c60acb37f0c5c72b5eee9710d1e0541bff18a77ff2fdba00f2236f6e3e03df67cf3d6e2902179c7d1f98892f9d3075b5dba1a47a4249afe7bfbbd5e0136d288a9694c05af867937a53a4010000000000000000000080000000000000000000000000000001000001000003000100000000000700000000000000000100001000000000000000020000004001000002000000a001000001000000c001000002000000d001000001000000d801000001000000e801000001000000f8010000000000000802000000000000213069ef3236784e2980fbd5218a9215b354459d9b491e8fd98afaff4e7a5c57ed72ae3a90e3463ef2d0ad00ea2d8b6492a672008e191cffc9fc2f5900d3d89f"
+      }
+    },
+    {
+      "id": "HB-PATCH-001",
+      "spec": "host-backend-hints.md#2.2",
+      "op": "patch_slot.descriptor.encode",
+      "input": {
+        "patch_id": 2,
+        "kind": 1,
+        "flags": 0,
+        "reserved": 0,
+        "code_offset": 64,
+        "reserved2": 0
+      },
+      "expect": {
+        "bytes": "0x02000000010000004000000000000000"
+      }
+    },
+    {
+      "id": "HB-ENTRY-001",
+      "spec": "host-backend-hints.md#1.1",
+      "op": "entry_target.encode",
+      "input": {
+        "region_id": "0x0000000000000001",
+        "entry_ptr": "0x00007f1234567890",
+        "generation": "0x0000000000000003",
+        "mode_word": "0x0000030002469011"
+      },
+      "expect": {
+        "bytes": "0x010000000000000090785634127f000003000000000000001190460200030000"
+      }
+    }
+  ]
+}

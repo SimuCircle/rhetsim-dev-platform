@@ -1,0 +1,296 @@
+{
+  "schema": "vcpu-conformance-v1",
+  "contract": "tlb",
+  "version": "0x00010000",
+  "vectors": [
+    {
+      "id": "CPI-001",
+      "spec": "tlb.md#5",
+      "op": "code_page_index.scenario",
+      "input": {
+        "steps": [
+          {
+            "action": "insert",
+            "region_id": "0x0000000000000001",
+            "region_generation": "0x0000000000000010",
+            "pages": [
+              {
+                "world_tag": 0,
+                "pa_page": "0x0000000000000100"
+              },
+              {
+                "world_tag": 0,
+                "pa_page": "0x0000000000000101"
+              }
+            ]
+          },
+          {
+            "action": "lookup",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000100"
+          },
+          {
+            "action": "smc_store",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000101"
+          },
+          {
+            "action": "lookup",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000100"
+          }
+        ]
+      },
+      "expect": {
+        "step_results": [
+          {
+            "ok": true
+          },
+          {
+            "regions": [
+              "0x0000000000000001"
+            ]
+          },
+          {
+            "invalidated": [
+              "0x0000000000000001"
+            ],
+            "code_page": true
+          },
+          {
+            "regions": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "CPI-002",
+      "spec": "tlb.md#5",
+      "op": "code_page_index.scenario",
+      "input": {
+        "steps": [
+          {
+            "action": "insert",
+            "region_id": "0x0000000000000002",
+            "region_generation": "0x0000000000000001",
+            "pages": [
+              {
+                "world_tag": 0,
+                "pa_page": "0x0000000000000200"
+              }
+            ]
+          },
+          {
+            "action": "insert",
+            "region_id": "0x0000000000000003",
+            "region_generation": "0x0000000000000002",
+            "pages": [
+              {
+                "world_tag": 0,
+                "pa_page": "0x0000000000000200"
+              },
+              {
+                "world_tag": 0,
+                "pa_page": "0x0000000000000201"
+              }
+            ]
+          },
+          {
+            "action": "lookup",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000200"
+          },
+          {
+            "action": "smc_store",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000201"
+          },
+          {
+            "action": "lookup",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000200"
+          },
+          {
+            "action": "remove",
+            "region_id": "0x0000000000000002"
+          },
+          {
+            "action": "lookup",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000200"
+          },
+          {
+            "action": "rebuild",
+            "regions": [
+              {
+                "region_id": "0x0000000000000004",
+                "region_generation": "0x0000000000000005",
+                "pages": [
+                  {
+                    "world_tag": 0,
+                    "pa_page": "0x0000000000000300"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "action": "lookup",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000300"
+          },
+          {
+            "action": "smc_store",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000999"
+          },
+          {
+            "action": "lookup",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000300"
+          }
+        ]
+      },
+      "expect": {
+        "step_results": [
+          {
+            "ok": true
+          },
+          {
+            "ok": true
+          },
+          {
+            "regions": [
+              "0x0000000000000002",
+              "0x0000000000000003"
+            ]
+          },
+          {
+            "invalidated": [
+              "0x0000000000000003"
+            ],
+            "code_page": true
+          },
+          {
+            "regions": [
+              "0x0000000000000002"
+            ]
+          },
+          {
+            "removed": true
+          },
+          {
+            "regions": []
+          },
+          {
+            "ok": true
+          },
+          {
+            "regions": [
+              "0x0000000000000004"
+            ]
+          },
+          {
+            "invalidated": [],
+            "code_page": false
+          },
+          {
+            "regions": [
+              "0x0000000000000004"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CPI-003",
+      "spec": "tlb.md#5.1",
+      "op": "code_page_index.scenario",
+      "input": {
+        "steps": [
+          {
+            "action": "insert",
+            "region_id": "0x0000000000000005",
+            "region_generation": "0x0000000000000001",
+            "pages": [
+              {
+                "world_tag": 1,
+                "pa_page": "0x0000000000000100"
+              }
+            ]
+          },
+          {
+            "action": "insert",
+            "region_id": "0x0000000000000006",
+            "region_generation": "0x0000000000000001",
+            "pages": [
+              {
+                "world_tag": 0,
+                "pa_page": "0x0000000000000100"
+              }
+            ]
+          },
+          {
+            "action": "lookup",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000100"
+          },
+          {
+            "action": "lookup",
+            "world_tag": 1,
+            "pa_page": "0x0000000000000100"
+          },
+          {
+            "action": "smc_store",
+            "world_tag": 1,
+            "pa_page": "0x0000000000000100"
+          },
+          {
+            "action": "lookup",
+            "world_tag": 0,
+            "pa_page": "0x0000000000000100"
+          },
+          {
+            "action": "lookup",
+            "world_tag": 1,
+            "pa_page": "0x0000000000000100"
+          }
+        ]
+      },
+      "expect": {
+        "step_results": [
+          {
+            "ok": true
+          },
+          {
+            "ok": true
+          },
+          {
+            "regions": [
+              "0x0000000000000006"
+            ]
+          },
+          {
+            "regions": [
+              "0x0000000000000005"
+            ]
+          },
+          {
+            "invalidated": [
+              "0x0000000000000005"
+            ],
+            "code_page": true
+          },
+          {
+            "regions": [
+              "0x0000000000000006"
+            ]
+          },
+          {
+            "regions": []
+          }
+        ]
+      }
+    }
+  ]
+}

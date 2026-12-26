@@ -1,0 +1,1480 @@
+{
+  "schema": "vcpu-conformance-v1",
+  "contract": "abi",
+  "version": "0x00010000",
+  "vectors": [
+    {
+      "id": "ABI-LAYOUT-HASH-001",
+      "spec": "abi.md#3.2",
+      "op": "guest_layout.hash",
+      "input": {
+        "isa_id": 3,
+        "state_size": 48,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12289,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12290,
+            "alias_of": 0,
+            "offset": 40,
+            "width": 4,
+            "ty": 3,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "bytes": "0x564c4159000001000300070030000000080000000000000001000000000000000800040101000000020000000800000008000407010000000300000010000000040003070100000004000000140000000400030701000000003000001800000008000403000000000130000020000000080004030000000002300000280000000400030300000000",
+        "hash": "0x787d43f9e78fcfc34619b64ff3a70de4a34344d7fc93c60acb37f0c5c72b5eee"
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-HASH-002",
+      "spec": "abi.md#3.2",
+      "op": "guest_layout.hash",
+      "input": {
+        "isa_id": 2,
+        "state_size": 64,
+        "state_align": 16,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 8224,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 16,
+            "ty": 9,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 8256,
+            "alias_of": 0,
+            "offset": 48,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "bytes": "0x564c41590000010002000600400000001000000000000000010000000000000008000401010000000200000008000000080004070100000003000000100000000400030701000000040000001400000004000307010000002020000020000000100009030000000040200000300000000800040300000000",
+        "hash": "0x272f8da1d67597fcd85113f5a70458a3f8f81b559f29b8ff4792e9def105707f"
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-OK-001",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 3,
+        "state_size": 48,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12289,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12290,
+            "alias_of": 0,
+            "offset": 40,
+            "width": 4,
+            "ty": 3,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-OK-002",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 3,
+        "state_size": 48,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12289,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12290,
+            "alias_of": 0,
+            "offset": 40,
+            "width": 4,
+            "ty": 3,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12291,
+            "alias_of": 12288,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-BAD-001",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 3,
+        "state_size": 48,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12289,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12290,
+            "alias_of": 0,
+            "offset": 40,
+            "width": 4,
+            "ty": 3,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "overlap"
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-BAD-002",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 3,
+        "state_size": 48,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 28,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "misaligned"
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-BAD-003",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 3,
+        "state_size": 48,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12289,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12290,
+            "alias_of": 0,
+            "offset": 40,
+            "width": 4,
+            "ty": 3,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12291,
+            "alias_of": 39321,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_alias"
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-BAD-004",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 3,
+        "state_size": 48,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 19,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12289,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12290,
+            "alias_of": 0,
+            "offset": 40,
+            "width": 4,
+            "ty": 3,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "reserved_bits"
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-BAD-005",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 3,
+        "state_size": 48,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12289,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 65535,
+            "alias_of": 0,
+            "offset": 40,
+            "width": 4,
+            "ty": 3,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_slot_id"
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-BAD-006",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 3,
+        "state_size": 48,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12289,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12290,
+            "alias_of": 0,
+            "offset": 40,
+            "width": 4,
+            "ty": 12,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_type"
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-BAD-007",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 3,
+        "state_size": 52,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12289,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12290,
+            "alias_of": 0,
+            "offset": 40,
+            "width": 4,
+            "ty": 3,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "size"
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-BAD-008",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 3,
+        "state_size": 48,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12289,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12290,
+            "alias_of": 0,
+            "offset": 40,
+            "width": 4,
+            "ty": 3,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "missing_core"
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-BAD-009",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 9,
+        "state_size": 48,
+        "state_align": 8,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 12288,
+            "alias_of": 0,
+            "offset": 24,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12289,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 12290,
+            "alias_of": 0,
+            "offset": 40,
+            "width": 4,
+            "ty": 3,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": false,
+        "rule": "bad_isa"
+      }
+    },
+    {
+      "id": "ABI-LAYOUT-OK-003",
+      "spec": "abi.md#3",
+      "op": "guest_layout.validate",
+      "input": {
+        "isa_id": 2,
+        "state_size": 64,
+        "state_align": 16,
+        "slots": [
+          {
+            "slot_id": 1,
+            "alias_of": 0,
+            "offset": 0,
+            "width": 8,
+            "ty": 4,
+            "flags": 1,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 2,
+            "alias_of": 0,
+            "offset": 8,
+            "width": 8,
+            "ty": 4,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 3,
+            "alias_of": 0,
+            "offset": 16,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 4,
+            "alias_of": 0,
+            "offset": 20,
+            "width": 4,
+            "ty": 3,
+            "flags": 7,
+            "dirty_policy": 1
+          },
+          {
+            "slot_id": 8224,
+            "alias_of": 0,
+            "offset": 32,
+            "width": 16,
+            "ty": 9,
+            "flags": 3,
+            "dirty_policy": 0
+          },
+          {
+            "slot_id": 8256,
+            "alias_of": 0,
+            "offset": 48,
+            "width": 8,
+            "ty": 4,
+            "flags": 3,
+            "dirty_policy": 0
+          }
+        ]
+      },
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "ABI-EXITINFO-001",
+      "spec": "abi.md#5.2",
+      "op": "exit_info.encode",
+      "input": {
+        "version": "0x00010000",
+        "kind": 3,
+        "flags": 3,
+        "reserved0": 0,
+        "exit_id": 7,
+        "reserved1": 0,
+        "guest_pc": "0x0000000080001234",
+        "retired": "0x000000000000000a",
+        "fault_cause": "0x0000000000000002",
+        "fault_tval": "0x0000000012345678",
+        "target_pc": "0x0000000080002000",
+        "reserved2": "0x0000000000000000"
+      },
+      "expect": {
+        "bytes": "0x0000010003030000070000000000000034120080000000000a000000000000000200000000000000785634120000000000200080000000000000000000000000"
+      }
+    },
+    {
+      "id": "ABI-EXITENTRY-001",
+      "spec": "abi.md#5.3",
+      "op": "exit_entry.encode",
+      "input": {
+        "exit_id": 3,
+        "kind": 1,
+        "flags": 6,
+        "state_map_len": 2,
+        "guest_pc": "0x0000000080002000",
+        "target_pc": "0x0000000080002004",
+        "state_map_offset": 256,
+        "slow_stub_offset": 32,
+        "exit_stub_offset": 128,
+        "reserved0": 0,
+        "reserved1": "0x0000000000000000"
+      },
+      "expect": {
+        "bytes": "0x030000000106020000200080000000000420008000000000000100002000000080000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "ABI-STMAP-ENC-001",
+      "spec": "abi.md#5.4",
+      "op": "compiled_state_map_entry.encode",
+      "input": {
+        "slot_id": 12288,
+        "source_kind": "GPR",
+        "flags": 0,
+        "location_index": 0,
+        "location_offset": 0,
+        "reserved": 0
+      },
+      "expect": {
+        "bytes": "0x00300100000000000000000000000000"
+      }
+    },
+    {
+      "id": "ABI-STMAP-ENC-002",
+      "spec": "abi.md#5.4",
+      "op": "compiled_state_map_entry.encode",
+      "input": {
+        "slot_id": 2,
+        "source_kind": "STACK",
+        "flags": 0,
+        "location_index": 0,
+        "location_offset": -16,
+        "reserved": 0
+      },
+      "expect": {
+        "bytes": "0x0200030000000000f0ffffff00000000"
+      }
+    },
+    {
+      "id": "ABI-MAT-001",
+      "spec": "abi.md#5.5",
+      "op": "state_map.materialize",
+      "input": {
+        "layout_slots": [
+          {
+            "slot_id": 1,
+            "offset": 0,
+            "width": 8,
+            "ty": 4
+          },
+          {
+            "slot_id": 2,
+            "offset": 8,
+            "width": 8,
+            "ty": 4
+          },
+          {
+            "slot_id": 3,
+            "offset": 16,
+            "width": 4,
+            "ty": 3
+          },
+          {
+            "slot_id": 4,
+            "offset": 20,
+            "width": 4,
+            "ty": 3
+          },
+          {
+            "slot_id": 12288,
+            "offset": 24,
+            "width": 8,
+            "ty": 4
+          },
+          {
+            "slot_id": 12289,
+            "offset": 32,
+            "width": 8,
+            "ty": 4
+          },
+          {
+            "slot_id": 12290,
+            "offset": 40,
+            "width": 4,
+            "ty": 3
+          }
+        ],
+        "entries": [
+          {
+            "slot_id": 2,
+            "source_kind": "STACK",
+            "value": "0x0000000000000001",
+            "location_index": 0,
+            "location_offset": -8
+          },
+          {
+            "slot_id": 12288,
+            "source_kind": "GPR",
+            "value": "0x1122334455667788",
+            "location_index": 1,
+            "location_offset": 0
+          },
+          {
+            "slot_id": 12289,
+            "source_kind": "GPR",
+            "value": "0xdeadbeefcafebabe",
+            "location_index": 2,
+            "location_offset": 0
+          }
+        ],
+        "full_writeback": false,
+        "dirty_slots": [],
+        "dirty_values": [],
+        "initial_state": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expect": {
+        "writes": [
+          {
+            "slot_id": 2,
+            "offset": 8,
+            "width": 8,
+            "value": "0x0000000000000001"
+          },
+          {
+            "slot_id": 12288,
+            "offset": 24,
+            "width": 8,
+            "value": "0x1122334455667788"
+          },
+          {
+            "slot_id": 12289,
+            "offset": 32,
+            "width": 8,
+            "value": "0xdeadbeefcafebabe"
+          }
+        ],
+        "final_state": "0x0000000000000000010000000000000000000000000000008877665544332211bebafecaefbeadde0000000000000000"
+      }
+    },
+    {
+      "id": "ABI-MAT-002",
+      "spec": "abi.md#5.5",
+      "op": "state_map.materialize",
+      "input": {
+        "layout_slots": [
+          {
+            "slot_id": 1,
+            "offset": 0,
+            "width": 8,
+            "ty": 4
+          },
+          {
+            "slot_id": 2,
+            "offset": 8,
+            "width": 8,
+            "ty": 4
+          },
+          {
+            "slot_id": 3,
+            "offset": 16,
+            "width": 4,
+            "ty": 3
+          },
+          {
+            "slot_id": 4,
+            "offset": 20,
+            "width": 4,
+            "ty": 3
+          },
+          {
+            "slot_id": 12288,
+            "offset": 24,
+            "width": 8,
+            "ty": 4
+          },
+          {
+            "slot_id": 12289,
+            "offset": 32,
+            "width": 8,
+            "ty": 4
+          },
+          {
+            "slot_id": 12290,
+            "offset": 40,
+            "width": 4,
+            "ty": 3
+          }
+        ],
+        "entries": [],
+        "full_writeback": true,
+        "dirty_slots": [
+          2,
+          12288
+        ],
+        "dirty_values": [
+          {
+            "slot_id": 2,
+            "value": "0x0000000000000001"
+          },
+          {
+            "slot_id": 12288,
+            "value": "0xdeadbeefcafebabe"
+          }
+        ],
+        "initial_state": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expect": {
+        "writes": [
+          {
+            "slot_id": 2,
+            "offset": 8,
+            "width": 8,
+            "value": "0x0000000000000001"
+          },
+          {
+            "slot_id": 12288,
+            "offset": 24,
+            "width": 8,
+            "value": "0xdeadbeefcafebabe"
+          }
+        ],
+        "final_state": "0x000000000000000001000000000000000000000000000000bebafecaefbeadde00000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "ABI-HELPERCTX-LAYOUT-001",
+      "spec": "abi.md#7",
+      "op": "helper_context.layout",
+      "input": {},
+      "expect": {
+        "size": 128,
+        "align": 16,
+        "fields": {
+          "version": {
+            "offset": 0,
+            "size": 4
+          },
+          "header_size": {
+            "offset": 4,
+            "size": 4
+          },
+          "state_ptr": {
+            "offset": 8,
+            "size": 8
+          },
+          "cpu_runtime_ptr": {
+            "offset": 16,
+            "size": 8
+          },
+          "tlb_base_ptr": {
+            "offset": 24,
+            "size": 8
+          },
+          "exit_info_ptr": {
+            "offset": 32,
+            "size": 8
+          },
+          "budget_remaining": {
+            "offset": 40,
+            "size": 8
+          },
+          "irq_pending": {
+            "offset": 48,
+            "size": 4
+          },
+          "safepoint_counter": {
+            "offset": 52,
+            "size": 4
+          },
+          "epoch_generation": {
+            "offset": 56,
+            "size": 8
+          },
+          "chain_generation": {
+            "offset": 64,
+            "size": 8
+          },
+          "helper_table_ptr": {
+            "offset": 72,
+            "size": 8
+          },
+          "helper_table_len": {
+            "offset": 80,
+            "size": 4
+          },
+          "reserved0": {
+            "offset": 84,
+            "size": 4
+          },
+          "stats_ptr": {
+            "offset": 88,
+            "size": 8
+          },
+          "fault_code": {
+            "offset": 96,
+            "size": 8
+          },
+          "fault_tval": {
+            "offset": 104,
+            "size": 8
+          },
+          "reserved1": {
+            "offset": 112,
+            "size": 16
+          }
+        }
+      }
+    },
+    {
+      "id": "ABI-HELPER-TABLE-001",
+      "spec": "abi.md#6.4",
+      "op": "helper_table.hash",
+      "input": {
+        "helpers": [
+          {
+            "helper_id": 0,
+            "flags": 1,
+            "param_count": 2,
+            "ret_type": 4,
+            "param_types": [
+              4,
+              4
+            ],
+            "read_slots": {
+              "kind": "EMPTY",
+              "slots": []
+            },
+            "write_slots": {
+              "kind": "EMPTY",
+              "slots": []
+            }
+          },
+          {
+            "helper_id": 1,
+            "flags": 2,
+            "param_count": 1,
+            "ret_type": 0,
+            "param_types": [
+              4
+            ],
+            "read_slots": {
+              "kind": "LIST",
+              "slots": [
+                2
+              ]
+            },
+            "write_slots": {
+              "kind": "LIST",
+              "slots": [
+                12288
+              ]
+            }
+          }
+        ]
+      },
+      "expect": {
+        "bytes": "0x56484c50000001000200000000000000000000000100020404040000000000000000010000000200010004010001000200010001000030",
+        "hash": "0xbf0cba8360c61dce63f1c8679f95e906eb3570f1828702b0d8dbc2052c11c2fd"
+      }
+    }
+  ]
+}

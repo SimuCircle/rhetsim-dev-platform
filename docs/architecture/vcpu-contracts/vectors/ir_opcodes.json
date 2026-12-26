@@ -1,0 +1,628 @@
+{
+  "schema": "vcpu-conformance-v1",
+  "contract": "ir",
+  "version": "0x00010000",
+  "vectors": [
+    {
+      "id": "IR-OPCODE-TABLE-001",
+      "spec": "ir.md#2",
+      "op": "opcode_table",
+      "input": {},
+      "expect": {
+        "opcodes": [
+          {
+            "value": 1,
+            "name": "const",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 2,
+            "name": "i.add",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 3,
+            "name": "i.sub",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 4,
+            "name": "i.mul",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 5,
+            "name": "i.mulh_s",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 6,
+            "name": "i.mulh_u",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 7,
+            "name": "i.div_s",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 8,
+            "name": "i.div_u",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 9,
+            "name": "i.rem_s",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 10,
+            "name": "i.rem_u",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 11,
+            "name": "i.and",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 12,
+            "name": "i.or",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 13,
+            "name": "i.xor",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 14,
+            "name": "i.shl",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 15,
+            "name": "i.shr_s",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 16,
+            "name": "i.shr_u",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 17,
+            "name": "i.rotl",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 18,
+            "name": "i.rotr",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 19,
+            "name": "i.clz",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 20,
+            "name": "i.ctz",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 21,
+            "name": "i.popcnt",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 22,
+            "name": "i.sext",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 23,
+            "name": "i.zext",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 24,
+            "name": "i.trunc",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 25,
+            "name": "select",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 26,
+            "name": "i.cmp",
+            "category": "integer",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 27,
+            "name": "cond.not",
+            "category": "cond",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 28,
+            "name": "cond.and",
+            "category": "cond",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 29,
+            "name": "cond.or",
+            "category": "cond",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 30,
+            "name": "cond.xor",
+            "category": "cond",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 32,
+            "name": "jump",
+            "category": "control",
+            "effects": [
+              "CONTROL"
+            ]
+          },
+          {
+            "value": 33,
+            "name": "brif",
+            "category": "control",
+            "effects": [
+              "CONTROL"
+            ]
+          },
+          {
+            "value": 34,
+            "name": "guard",
+            "category": "control",
+            "effects": [
+              "CONTROL",
+              "MAY_EXIT"
+            ]
+          },
+          {
+            "value": 35,
+            "name": "side_exit",
+            "category": "control",
+            "effects": [
+              "CONTROL",
+              "MAY_EXIT"
+            ]
+          },
+          {
+            "value": 36,
+            "name": "trap",
+            "category": "control",
+            "effects": [
+              "CONTROL",
+              "MAY_EXIT",
+              "MAY_FAULT"
+            ]
+          },
+          {
+            "value": 37,
+            "name": "indirect_exit",
+            "category": "control",
+            "effects": [
+              "CONTROL",
+              "MAY_EXIT"
+            ]
+          },
+          {
+            "value": 38,
+            "name": "retire",
+            "category": "control",
+            "effects": [
+              "RETIRE"
+            ]
+          },
+          {
+            "value": 39,
+            "name": "safepoint",
+            "category": "control",
+            "effects": [
+              "SAFEPOINT",
+              "MAY_EXIT"
+            ]
+          },
+          {
+            "value": 40,
+            "name": "call_helper",
+            "category": "control",
+            "effects": [
+              "CALL"
+            ]
+          },
+          {
+            "value": 48,
+            "name": "state.load",
+            "category": "state",
+            "effects": [
+              "READ_STATE"
+            ]
+          },
+          {
+            "value": 49,
+            "name": "state.store",
+            "category": "state",
+            "effects": [
+              "WRITE_STATE"
+            ]
+          },
+          {
+            "value": 64,
+            "name": "g.load",
+            "category": "memory",
+            "effects": [
+              "READ_MEM",
+              "MAY_FAULT",
+              "MAY_EXIT"
+            ]
+          },
+          {
+            "value": 65,
+            "name": "g.store",
+            "category": "memory",
+            "effects": [
+              "WRITE_MEM",
+              "MAY_FAULT",
+              "MAY_EXIT"
+            ]
+          },
+          {
+            "value": 66,
+            "name": "g.atomic_rmw",
+            "category": "memory",
+            "effects": [
+              "READ_MEM",
+              "WRITE_MEM",
+              "MAY_FAULT",
+              "MAY_EXIT",
+              "ORDER_MEM"
+            ]
+          },
+          {
+            "value": 67,
+            "name": "g.lr",
+            "category": "memory",
+            "effects": [
+              "READ_MEM",
+              "MAY_FAULT",
+              "MAY_EXIT",
+              "ORDER_MEM"
+            ]
+          },
+          {
+            "value": 68,
+            "name": "g.sc",
+            "category": "memory",
+            "effects": [
+              "WRITE_MEM",
+              "MAY_FAULT",
+              "MAY_EXIT",
+              "ORDER_MEM"
+            ]
+          },
+          {
+            "value": 69,
+            "name": "fence",
+            "category": "memory",
+            "effects": [
+              "ORDER_MEM"
+            ]
+          },
+          {
+            "value": 70,
+            "name": "g.fetch",
+            "category": "memory",
+            "effects": [
+              "READ_MEM",
+              "MAY_FAULT",
+              "MAY_EXIT"
+            ]
+          },
+          {
+            "value": 96,
+            "name": "f.add",
+            "category": "fp",
+            "effects": [
+              "READ_STATE",
+              "WRITE_STATE"
+            ]
+          },
+          {
+            "value": 97,
+            "name": "f.sub",
+            "category": "fp",
+            "effects": [
+              "READ_STATE",
+              "WRITE_STATE"
+            ]
+          },
+          {
+            "value": 98,
+            "name": "f.mul",
+            "category": "fp",
+            "effects": [
+              "READ_STATE",
+              "WRITE_STATE"
+            ]
+          },
+          {
+            "value": 99,
+            "name": "f.div",
+            "category": "fp",
+            "effects": [
+              "READ_STATE",
+              "WRITE_STATE"
+            ]
+          },
+          {
+            "value": 100,
+            "name": "f.sqrt",
+            "category": "fp",
+            "effects": [
+              "READ_STATE",
+              "WRITE_STATE"
+            ]
+          },
+          {
+            "value": 101,
+            "name": "f.fma",
+            "category": "fp",
+            "effects": [
+              "READ_STATE",
+              "WRITE_STATE"
+            ]
+          },
+          {
+            "value": 102,
+            "name": "f.min",
+            "category": "fp",
+            "effects": [
+              "READ_STATE",
+              "WRITE_STATE"
+            ]
+          },
+          {
+            "value": 103,
+            "name": "f.max",
+            "category": "fp",
+            "effects": [
+              "READ_STATE",
+              "WRITE_STATE"
+            ]
+          },
+          {
+            "value": 104,
+            "name": "f.cmp",
+            "category": "fp",
+            "effects": [
+              "READ_STATE",
+              "WRITE_STATE"
+            ]
+          },
+          {
+            "value": 105,
+            "name": "f.conv",
+            "category": "fp",
+            "effects": [
+              "READ_STATE",
+              "WRITE_STATE"
+            ]
+          },
+          {
+            "value": 106,
+            "name": "f.class",
+            "category": "fp",
+            "effects": [
+              "PURE"
+            ]
+          },
+          {
+            "value": 107,
+            "name": "f.move_bits",
+            "category": "fp",
+            "effects": [
+              "PURE"
+            ]
+          }
+        ],
+        "types": [
+          {
+            "value": 0,
+            "name": "INVALID"
+          },
+          {
+            "value": 1,
+            "name": "I8"
+          },
+          {
+            "value": 2,
+            "name": "I16"
+          },
+          {
+            "value": 3,
+            "name": "I32"
+          },
+          {
+            "value": 4,
+            "name": "I64"
+          },
+          {
+            "value": 5,
+            "name": "I128"
+          },
+          {
+            "value": 6,
+            "name": "F16"
+          },
+          {
+            "value": 7,
+            "name": "F32"
+          },
+          {
+            "value": 8,
+            "name": "F64"
+          },
+          {
+            "value": 9,
+            "name": "V128"
+          },
+          {
+            "value": 10,
+            "name": "COND"
+          },
+          {
+            "value": 11,
+            "name": "PTR"
+          }
+        ],
+        "predicates": {
+          "i.cmp": [
+            "EQ",
+            "NE",
+            "LT_S",
+            "LE_S",
+            "GT_S",
+            "GE_S",
+            "LT_U",
+            "LE_U",
+            "GT_U",
+            "GE_U"
+          ],
+          "f.cmp": [
+            "EQ",
+            "LT",
+            "LE",
+            "GT",
+            "GE",
+            "NE",
+            "ORD",
+            "UNO"
+          ]
+        },
+        "atomic_ops": [
+          "ADD",
+          "AND",
+          "OR",
+          "XOR",
+          "MIN_S",
+          "MIN_U",
+          "MAX_S",
+          "MAX_U",
+          "XCHG"
+        ],
+        "effects": {
+          "PURE": 1,
+          "READ_MEM": 2,
+          "WRITE_MEM": 4,
+          "MAY_FAULT": 8,
+          "MAY_EXIT": 16,
+          "READ_STATE": 32,
+          "WRITE_STATE": 64,
+          "ORDER_MEM": 128,
+          "CONTROL": 256,
+          "RETIRE": 512,
+          "SAFEPOINT": 1024,
+          "CALL": 2048
+        }
+      }
+    }
+  ]
+}

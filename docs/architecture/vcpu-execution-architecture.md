@@ -15,6 +15,9 @@
 > [`ops/testing.md`](../ops/testing.md)；模拟器仓库 `docs/design/cpu.md`
 > （CPU 模型/CPU-MOD）、`docs/architecture/layering.md`。
 >
+> S0.1 契约正文：[`vcpu-contracts/README.md`](vcpu-contracts/README.md)
+> 与 `vcpu-contracts/vectors/` 测试向量。
+>
 > 规范用语：**MUST**（必须）、**MUST NOT**（禁止）、**SHOULD**（建议）、
 > **MAY**（可选）。本文是架构契约与迁移计划，不是具体实现说明；实现阈值
 > 与调参项见 §11。
@@ -133,7 +136,7 @@ components/cpu/<isa>/          # 薄 ISA 前端 + CPU Unit
   cpu/                         # Unit、状态/快照/调试/指标、ExecutionBackend/MttcgHart 适配
         │
 foundation/rhetsim-vcpu/       # 新共享执行核心（无 Cranelift 依赖）
-  abi/                         # GuestLayout、BlockExit、ChainSlot/ExitInfo、HelperContext、偏移断言
+  abi/                         # GuestLayout、ExitInfo/ExitEntry/StateMap、HelperContext、偏移断言
   ir/                          # 自有 ISA/宿主无关 SSA IR（多基本块控制流图）
   interp/                      # T0 共享 IR 解释器（唯一语义参考）
   emit/                        # 共享发射/降级辅助：state 驻留、退出/安全点、TLB 快路径模板
@@ -299,33 +302,38 @@ ISA/CPU 类型分派（CPU-MOD-B 不变）。
 ### 5.1 Fast TLB 组织
 
 - **per-hart**，按访问类型分三张直接映射表：`load TLB / store TLB /
-  fetch TLB`。快路径只做 tag 比较（不做权限位判断）；权限在 fill 时校验——
-  没有权限就不填对应表，访问自然 miss 走慢路径（交付 guest fault 或慢处理）。
-- 表项布局（预留大页/上下文位）：
+  fetch TLB`。快路径只做 valid/tag/ctx 比较与页内/对齐/原子属性检查（不做
+  权限位判断）；权限在 fill 时校验——没有权限就不填对应表，访问自然 miss
+  走慢路径（交付 guest fault 或慢处理）。
+- 表项布局（32 字节，完整位域见 [`vcpu-contracts/tlb.md`](vcpu-contracts/tlb.md)
+  §2）：
 
 ```text
 FastTlbEntry {
-  tag:     u64   // VA 页号 + 上下文/ASID/world/特权 标记（T1 可只用页号）
+  tag:     u64   // VA 页号（52 位规范页号；v1 固定 4K 页号）
+  ctx:     u64   // 完整规范 mode_word（ASID/world/priv/MMU 模式等）
   addend:  u64   // host_addr = addend + va（整页 host 映射可线性加）
-  flags:   u64   // 页大小/granule（4K/64K/2M/1G）+ 是否允许非对齐/原子等
+  flags:   u64   // VALID/允许属性/页大小（v1 固定 4K）/对齐/原子/epoch_lo
 }
 ```
 
-- 大小可配置；按访问类型懒填充。
+- 大小可配置（`FastTlbSet` 头 + 三张表，N 为 2 的幂）；按访问类型懒填充。
+- **v1（T1/T2）fast TLB 只支持 4K 表项**；超页（64K/2M/1G）fast TLB 留待
+  v1 后契约版本单独设计表/索引（guest 页表大页按 4K 展开或走慢路径）。
 - T1：4K 页、context 变化（satp/TTBR/特权/world）时 flush；
-  T2：ASID/context tag、超页（2M/1G）表项、更大表/组相联。
-- 以上是语义布局；`mode_word` 位定义与各 ISA 映射规则、FastTlbEntry 的
-  tag/flags 位域（context/ASID/world/priv、页大小、允许属性）、flush/失效
-  触发矩阵（事件 × TLB/区域/链/代码缓存动作）与代码页反向索引协议在 S0.1
-  冻结为可测试契约（§8.3、§10.2），由 `vcpu-abi-conformance` 覆盖，实现
-  阶段不得各自定义。
+  T2：可依赖 ctx 匹配保留表项（ASID/context tag）、更大表/组相联。
+- 以上精确定义（`mode_word` 位、各 ISA 映射、FastTlbEntry tag/ctx/flags
+  位域、FastTlbSet 布局、fill/快路径规则、flush/失效触发矩阵、代码页反向
+  索引协议）已在 S0.1 冻结为可测试契约（[`vcpu-contracts/tlb.md`](vcpu-contracts/tlb.md)），
+  由 `vcpu-abi-conformance` 向量覆盖，实现阶段不得各自定义。
 
 ### 5.2 快路径与慢路径
 
 - 快路径（由共享 emit/后端降级 `g.load/g.store` 生成）：
   1. 计算 `va_page = va >> 12`，索引取表项；
-  2. 比较 tag（含上下文标记）→ miss 跳到慢桩；
-  3. 读 addend，检查跨页/访问大小（快路径只处理单页内访问）；
+  2. 检查 VALID，比较 `tag` 与 `ctx == mode_word` → miss 跳到慢桩；
+  3. 读 addend，检查页大小/跨页/访问大小/非对齐/原子属性（快路径只处理
+     单页内访问）；
   4. 直接宿主 load/store（x86-64 可用宿主寻址模式）。
   - 目标约 5–6 条宿主指令；**命中绝不 fault/不触发 guest 异常**。
   - 原子操作：对齐、单页、表项允许时用宿主原子指令；非对齐、跨页、非标量
@@ -378,7 +386,8 @@ FastTlbEntry {
   - **循环区域**：自然循环（回边 target < pc，且回边计数器热）→ 整个循环体
     作为一个区域，循环内分支为内部边，回边留在区域内部；
   - **超级块/trace**：从热入口沿高频路径串多个基本块；未走分支变 guard
-    侧退出，附 exit 表条目（PC、退休数、状态映射）。
+    侧退出，附 exit 表条目（PC/kind/state map/stub 偏移；退休数由 `retire`
+    动态累计）。
 - 停止/侧退出条件：间接分支（JALR/RET 等，可先目标预测 guard + miss 侧
   退出，T2 加 IC/RAS）、系统/特权指令（CSR 写、SFENCE/FENCE.I/WFI/ECALL/
   SVC/MRET/ERET 等）、可能 trap/fault 的指令边界、区域指令数或 IR 大小
@@ -394,7 +403,8 @@ FastTlbEntry {
 
 ### 6.2 编译结果与共享代码缓存
 
-- 每个编译区域产出：代码字节 + 入口 + exit 表（PC/kind/退休数/state map）+
+- 每个编译区域产出：代码字节 + 入口 + exit 表（PC/kind/state map/stub
+  偏移；退休数由 IR `retire` 动态计数并在 `ExitInfo.retired` 累计）+
   guest PC→代码偏移表 + 覆盖的物理代码页 + 可补丁槽位表 + 布局/ABI/编译器
   版本。
 - **共享不可变区域代码缓存**：每 ISA/地址空间域共享一份（多 hart 共用）；
@@ -418,7 +428,7 @@ FastTlbEntry {
   miss 回 dispatcher 解析回填；call/return 可加返回地址栈（RAS）；预测目标
   先用 guard，失败侧退出。
 - 安全点/预算/中断：
-  - 退休数在 IR/exit 表按路径精确维护；
+  - 退休数由 IR `retire` 按路径精确维护，并在 `ExitInfo.retired` 累计；
   - 在**循环回边**和**区域出口**检查预算/IRQ/epoch：预算与 IRQ 窗口在生成
     代码里扣减/比较；耗尽/中断挂起/代次变化才回 runtime；
   - 确定性伪时间、canonical 事件/evidence/replay 只在 runtime 安全点处理；
@@ -629,7 +639,8 @@ scope 内共享：不可变区域代码缓存、MemBus/宿主 RAM、设备模型
 - **ABI 契约门禁**：S0.1 冻结的 `mode_word` 位定义与各 ISA 映射规则、
   FastTlbEntry tag/flags 位域、flush/失效触发矩阵、代码页反向索引、exit 表/
   state map 格式、ExitInfo/HelperContext/GuestLayout 编码与版本，全部由
-  `vcpu-abi-conformance` 测试套件覆盖，作为 S0 门禁。
+  [`vcpu-contracts/`](vcpu-contracts/README.md) 正文与 `vectors/` 测试向量
+  定义，并由 `vcpu-abi-conformance` 测试套件覆盖，作为 S0 门禁。
 - **第二 ISA 前置夹具**：S1/S2 必须增加轻量合成第二 ISA fixture（不同寄存器
   数/宽度、定长/变长取指、条件码模型、最小 MemoryOps/SystemOps）和最小
   AArch64 lowering fixture；S1 跑通共享 IR/T0/GuestLayout，S2 跑通 T1/TLB，
@@ -665,8 +676,8 @@ scope 内共享：不可变区域代码缓存、MemBus/宿主 RAM、设备模型
     在同线程/scheduler 顺序内调用，free-running 要求线程安全；观测/evidence/
     trace 关闭或仍经共享 `MmioOp` 钩子产生 canonical 事件（开启观测/checker
     时回退慢路径）；精确状态退出且跨 fence 不被重排；
-  - 超页 TLB / ROM 缓存：hints 声明的大页 RAM 填超页表项；只读 ROM 可填只读
-    TLB；
+  - ROM 缓存：只读 ROM 可填只读 4K TLB 表项；超页 TLB 留待 v1 后契约版本
+    单独设计（v1 Fast TLB 只做 4K，`tlb.md` §2.1）；
   - 无检查变体：平台声明无 PMP/无安全世界/无 checker 时生成去掉对应检查的
     region 变体；key 含 hint hash + mode word；guest 写入相关状态或平台变化
     时切回通用变体/失效；
@@ -713,14 +724,14 @@ scope 内共享：不可变区域代码缓存、MemBus/宿主 RAM、设备模型
 
 | 阶段 | 内容 | 退出/门禁 |
 |---|---|---|
-| **S0 架构契约冻结** | 固化本架构文档 + ADR；S0.1 交付可测试契约：IR 规范/verifier、`mode_word` 位定义与各 ISA 映射规则、GuestLayout/State/HelperContext/ExitInfo 编码与版本、FastTlbEntry tag/flags 位域、flush/失效触发矩阵、代码页反向索引结构/生命周期/失效协议、exit 表/state map 二进制与物化规则、HostBackend trait、PlatformHints 类型、`vcpu-abi-conformance` 套件；S0.2 新建 `foundation/rhetsim-vcpu` 共享核心骨架 + 静态依赖门禁（`cargo tree -p rhetsim-vcpu` 无 `cranelift-*`、与 `rhetsim-tcg` 双向不依赖；`rhetsim-tcg` 冻结 legacy；CPU 新前端 import 扫描 + legacy allowlist `scripts/legacy-cranelift-allowlist.txt`；后端禁依赖 guest ISA；同步模拟器 `docs/architecture/layering.md`）；S0.3 定义 `vcpu-difftest-ledger` 模板与语义裁决规则 | 文档评审通过；`vcpu-abi-conformance` 作为 S0 门禁；`cargo tree -p rhetsim-vcpu`/allowlist 门禁通过；台账规则评审通过；不改变现有行为 |
+| **S0 架构契约冻结** | 固化本架构文档 + ADR；S0.1 交付可测试契约（正文见 [`vcpu-contracts/`](vcpu-contracts/README.md)、测试向量见 `vcpu-contracts/vectors/`）：IR 规范/verifier、`mode_word` 位定义与各 ISA 映射规则、GuestLayout/State/HelperContext/ExitInfo 编码与版本、FastTlbEntry tag/flags 位域、flush/失效触发矩阵、代码页反向索引结构/生命周期/失效协议、exit 表/state map 二进制与物化规则、HostBackend trait、PlatformHints 类型、`vcpu-abi-conformance` 套件；S0.2 新建 `foundation/rhetsim-vcpu` 共享核心骨架 + 静态依赖门禁（`cargo tree -p rhetsim-vcpu` 无 `cranelift-*`、与 `rhetsim-tcg` 双向不依赖；`rhetsim-tcg` 冻结 legacy；CPU 新前端 import 扫描 + legacy allowlist `scripts/legacy-cranelift-allowlist.txt`；后端禁依赖 guest ISA；同步模拟器 `docs/architecture/layering.md`）；S0.3 定义 `vcpu-difftest-ledger` 模板与语义裁决规则 | 文档评审通过；`vcpu-abi-conformance` 作为 S0 门禁；`cargo tree -p rhetsim-vcpu`/allowlist 门禁通过；台账规则评审通过；不改变现有行为 |
 | **S1 自有 IR + T0 共享 IR 解释器 + RISC-V 前端** | 多块 SSA IR、verifier/dump、共享 IR 解释器（T0）、RISC-V decode→IR、GuestState/GuestLayout、MemoryOps/SystemOps 钩子与 MemBus 慢路径、trap/CSR/中断；合成第二 ISA fixture + 最小 AArch64 lowering fixture 跑通 IR/T0/GuestLayout；建立并维护 `vcpu-difftest-ledger` | RISC-V `test isa` 171/171、Spike difftest、T0 启动 Linux 到 `INIT_OK`、校验和不变；第二 ISA fixture 通过；差异全部入台账并分类；旧路径仍默认 |
 | **S2 x86_64 encoder + 自有后端 T1** | 自写最小 x86-64 encoder（T1 子集：整数 ALU/移位/旋转/乘除（可 helper）/比较/分支/调用/返回/栈/lea/movzx/movsx/8-64 位 load-store/REX·ModRM·SIB；label/fixup/补丁槽，dev 对照 objdump/iced-x86）、T1 基线后端（简单 regalloc、整数/控制流/状态槽/helper ABI、访存快 TLB 内联+慢桩、exit/safepoint、可补丁尾跳）、最小区域缓存/dispatcher；开关启用 T1；**最小垂直切片门 VS**（见计划 §3.1） | T0 vs T1 差分测试、boot/校验和；第二 ISA fixture 跑通 T1/TLB；T1 性能基线；VS 记录 intbench 子集/boot 指标并给出 S3–S4 go/no-go |
 | **S3 访存/TLB 完整协议与精确异常** | per-hart load/store/fetch TLB、fill 整页校验、代码页不进写 TLB（SMC）、epoch/代次失效、原子/fence/非对齐/跨页慢路径、精确状态/state map | TLB 失效/权限/PMP/安全世界/checker/动态 map/hotplug/SMC/跨页/非对齐负向测试；ISA/difftest/boot 全过 |
 | **S4 区域形成、链接、共享缓存、安全点与确定性 scope** | 自然循环 + 超级块/trace、回边 OSR、共享不可变区域缓存 + per-hart 上下文、可补丁尾跳链接、IC/RAS、exit 表/state map、预算/IRQ/epoch 精确安全点、deterministic scope 调度集成；**默认切换门禁 G1** | 确定性/replay/evidence 一致、预算精确性（含极小预算）、T0/T1 tier 不变性；G1：新路径行为/性能与旧基线不回退；记录 T1 基线（对比 QEMU 与旧 V2.3，仅记录、不设比例硬门禁）；`vcpu-difftest-ledger` 未解释差异 = 0（按 ISA）；G1 经确认后切默认，旧路径保留回退开关，稳定周期确认后退役旧 JIT 并移除 allowlist（§8.3/§10.4） |
 | **S5 第二 ISA（AArch64）接入验证** | ARM/AArch64 完整前端按契约接入（decode→IR、GuestLayout、MemoryOps/SystemOps/helpers；S1/S2 合成 fixture + 最小 AArch64 lowering 已提前验证契约），共享核心不改（除非契约扩展评审）；x86_64 宿主验证 | ARM 测试/boot/ISA compliance/差分；证明契约不是 RISC-V 形状的 |
 | **S6 T2 优化层 + 后台编译 + PGO** | SSA 优化 pass、更好 regalloc、后台编译、确定性 trace PGO；T2 分族独立 WP：flags 融合/寻址模式、aligned 原子、标量 SSE2 FP+惰性 fflags、bitmanip、SIMD/AVX/AES/SHA/PCLMUL（各含 CPUID 变体 + objdump/iced-x86 字节差分 + T0↔T1/T2 对拍）；按热度切 T2 | **分步检查点**（同会话中位比值，暂定 ≤2× QEMU → ≤1.5× QEMU → 最终 **P1 ≤1× QEMU** 追平/超越，数值 T1 实测后确认，不达标停在该检查点重评估）；tier 不变性；全正确性门禁 |
-| **S7 T3 AOT/持久化缓存 + 平台特化** | 已知 ELF text 离线编译、`workspace/shared/jitcache/` 内容哈希校验缓存、PGO 持久化、MMIO 直接桩/超页 TLB/无检查变体（带 guard/epoch 失效） | **P0 门禁**：warm boot `boot_work` 同会话中位比值 ≤1.0（§1.4.1：全新进程 + 持久化 AOT 实际命中，非 snapshot；QEMU `boot_work` 参考待 S0 冻结；`boot_total` 1.43 s 仅参考/诊断）；cold boot `boot_work` 目标；缓存命中/fallback 校验；hint 开/关语义等价/失效测试；snapshot resume 单独记录 |
+| **S7 T3 AOT/持久化缓存 + 平台特化** | 已知 ELF text 离线编译、`workspace/shared/jitcache/` 内容哈希校验缓存、PGO 持久化、MMIO 直接桩/ROM 缓存/无检查变体（超页 TLB 留待 v1 后契约扩展；带 guard/epoch 失效） | **P0 门禁**：warm boot `boot_work` 同会话中位比值 ≤1.0（§1.4.1：全新进程 + 持久化 AOT 实际命中，非 snapshot；QEMU `boot_work` 参考待 S0 冻结；`boot_total` 1.43 s 仅参考/诊断）；cold boot `boot_work` 目标；缓存命中/fallback 校验；hint 开/关语义等价/失效测试；snapshot resume 单独记录 |
 | **S8 多 hart free-running MTTCG + 多引擎** | per-hart 宿主线程/ExecContext、取消共享预算锁、epoch 跨 hart 失效/TLB shootdown、线程安全设备边界、WFI/时钟、多引擎调度与 MMIO 串行化 | **P2 门禁**：8 hart 扩展比 ≥ 同会话 QEMU multi 的 8 hart 扩展比（参考 4.10×）且 8 hart 绝对聚合吞吐 > 同会话 QEMU；2/4/8 hart 无负扩展；确定性 scope 开销 B7 =（deterministic / free-running 单 hart loop 中位比值 - 1）≤5%；atomics/litmus/SMP boot |
 | **S9 aarch64 宿主后端（后置）+ P3 语义负载** | 自研 aarch64 后端（同 IR/ABI）；FP/向量/加密特化与异构场景（按产品路线） | 跨宿主正确性；对应专用性能门禁 |
 

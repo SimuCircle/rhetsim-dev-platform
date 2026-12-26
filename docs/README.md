@@ -51,6 +51,7 @@
 | [`reference/vision.md`](reference/vision.md) | 项目初心与设计原则（项目宪章） |
 | [`reference/ip-protection.md`](reference/ip-protection.md) | IP 保护策略草案（非法律意见） |
 | [`architecture/vcpu-execution-architecture.md`](architecture/vcpu-execution-architecture.md) | vCPU 执行架构 v1（架构定稿、待落地；暂存 dev-platform，S0–S9 落实后迁移到模拟器仓库 `docs/architecture/`）：ISA 无关共享核心 + 薄 ISA 前端、超越 QEMU TCG 的性能目标与门禁、迁移阶段 S0–S9 |
+| [`architecture/vcpu-contracts/README.md`](architecture/vcpu-contracts/README.md) | vCPU S0.1 契约冻结 v1（待评审）：[`ir.md`](architecture/vcpu-contracts/ir.md)、[`abi.md`](architecture/vcpu-contracts/abi.md)、[`tlb.md`](architecture/vcpu-contracts/tlb.md)、[`host-backend-hints.md`](architecture/vcpu-contracts/host-backend-hints.md)、[`conformance.md`](architecture/vcpu-contracts/conformance.md) 与 `vectors/` 机器可读 conformance 测试向量 |
 
 ## 3. 模拟器架构与设计文档
 
